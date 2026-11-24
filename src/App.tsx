@@ -23,6 +23,7 @@ import { ResourceFilters } from './components/ResourceFilters';
 import { PdfCard } from './components/PdfCard';
 import { ArticlesSection } from './components/ArticlesSection';
 import { JobCircularsPage, JobCircularsHomeSection } from './components/JobCircularsSection';
+import { EducationNewsPage, EducationNewsHomeSection } from './components/EducationNewsSection';
 import { ArticleDetailView } from './components/ArticleDetailView';
 import { AdPlacement } from './components/AdPlacement';
 import { Footer } from './components/Footer';
@@ -400,6 +401,17 @@ export default function App() {
       return;
     }
 
+    if (pathname === 'education-news') {
+      setActiveTab('education-news');
+      setSelectedArticleForRead(null);
+      updateSEOMetadata({
+        title: 'শিক্ষা সংবাদ | ইসলামী ব্যাংকিং ডিপ্লোমা',
+        description: 'এনটিআরসিএ শিক্ষক নিবন্ধন ও নিয়োগ, পরীক্ষার তারিখ, ফলাফল, বিজ্ঞপ্তি এবং শিক্ষা বিষয়ক যাচাই করা খবর — সহজ বাংলায়, উৎসসহ।',
+        canonicalPath: '/education-news'
+      });
+      return;
+    }
+
     if (pathname === 'admin' || pathname === 'login') {
       setSelectedArticleForRead(null);
       // Protected route: check Supabase session
@@ -442,7 +454,7 @@ export default function App() {
     const validTabs: ActiveTab[] = [
       'home', 'banking', 'diploma', 'previous-questions', 'islamic-studies',
       'quran-hadith', 'fiqh-fatwa', 'pdf-library', 'articles', 'mock-test', 'quiz',
-      'faq', 'job-circulars', 'bookmarks-view', 'about', 'contact', 'privacy', 'disclaimer', 'wp-blueprint',
+      'faq', 'job-circulars', 'education-news', 'bookmarks-view', 'about', 'contact', 'privacy', 'disclaimer', 'wp-blueprint',
       'zakat-calculator', 'admin', 'login'
     ];
     if (validTabs.includes(pathname as ActiveTab)) {
@@ -530,6 +542,12 @@ export default function App() {
         title: 'নিয়োগ বিজ্ঞপ্তি | ইসলামী ব্যাংকিং ডিপ্লোমা',
         description: 'ইসলামী ব্যাংক ও বাংলাদেশ ব্যাংকের চলমান নিয়োগ বিজ্ঞপ্তি — পদ, পদসংখ্যা, আবেদনের শেষ তারিখ ও অফিসিয়াল আবেদনের লিংকসহ এক নজরে।',
         canonicalPath: '/job-circulars'
+      });
+    } else if (tab === 'education-news') {
+      updateSEOMetadata({
+        title: 'শিক্ষা সংবাদ | ইসলামী ব্যাংকিং ডিপ্লোমা',
+        description: 'এনটিআরসিএ শিক্ষক নিবন্ধন ও নিয়োগ, পরীক্ষার তারিখ, ফলাফল, বিজ্ঞপ্তি এবং শিক্ষা বিষয়ক যাচাই করা খবর — সহজ বাংলায়, উৎসসহ।',
+        canonicalPath: '/education-news'
       });
     } else {
       updateSEOMetadata({
@@ -844,6 +862,14 @@ export default function App() {
                   lang={lang}
                 />
 
+                {/* 3c. Recent Education News: up to 3 newest "শিক্ষা সংবাদ" articles; honest empty-state line when none yet */}
+                <EducationNewsHomeSection
+                  articles={publishedArticles}
+                  onOpenArticle={handleOpenArticle}
+                  onNavigateUrl={handleNavigateUrl}
+                  lang={lang}
+                />
+
                 {/* 4. Three Category Cards: "ডিআইবি পরীক্ষা", "আর্টিকেলসমূহ", "পিডিএফ কর্নার" */}
                 <FeaturedCategories
                   onNavigateUrl={handleNavigateUrl}
@@ -901,6 +927,16 @@ export default function App() {
         {/* 4b. JOB CIRCULARS LIST PAGE */}
         {activeTab === 'job-circulars' && (
           <JobCircularsPage
+            articles={publishedArticles}
+            onOpenArticle={handleOpenArticle}
+            onNavigateUrl={handleNavigateUrl}
+            lang={lang}
+          />
+        )}
+
+        {/* 4c. EDUCATION NEWS LIST PAGE */}
+        {activeTab === 'education-news' && (
+          <EducationNewsPage
             articles={publishedArticles}
             onOpenArticle={handleOpenArticle}
             onNavigateUrl={handleNavigateUrl}

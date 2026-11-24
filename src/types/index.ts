@@ -141,6 +141,7 @@ export type ActiveTab =
   | 'quiz'
   | 'faq'
   | 'job-circulars'
+  | 'education-news'
   | 'bookmarks-view'
   | 'about' 
   | 'contact' 

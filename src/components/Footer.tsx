@@ -280,6 +280,22 @@ export const Footer: React.FC<FooterProps> = ({
             </li>
             <li>
               <a
+                href="/education-news"
+                onClick={(e) => {
+                  e.preventDefault();
+                  if (typeof window !== 'undefined') {
+                    window.history.pushState(null, '', '/education-news');
+                    window.dispatchEvent(new PopStateEvent('popstate'));
+                  }
+                }}
+                className="text-stone-300 hover:text-white hover:underline transition-colors flex items-center gap-1.5"
+              >
+                <span className="text-[#D4AF37]">›</span>
+                <span>শিক্ষা সংবাদ</span>
+              </a>
+            </li>
+            <li>
+              <a
                 href="/quran-hadith"
                 onClick={(e) => {
                   e.preventDefault();

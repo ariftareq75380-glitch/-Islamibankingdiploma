@@ -18,6 +18,7 @@ import {
   GraduationCap,
   Building2,
   Briefcase,
+  Newspaper,
   Scale,
   CheckCircle2,
   HelpCircle,
@@ -204,6 +205,7 @@ export const Navbar: React.FC<NavbarProps> = ({
     { tab: 'home' as ActiveTab, labelBn: 'হোম', labelEn: 'Home' },
     { tab: 'previous-questions' as ActiveTab, labelBn: 'বিগত প্রশ্ন', labelEn: 'Past Papers' },
     { tab: 'job-circulars' as ActiveTab, labelBn: 'নিয়োগ বিজ্ঞপ্তি', labelEn: 'Job Circulars' },
+    { tab: 'education-news' as ActiveTab, labelBn: 'শিক্ষা সংবাদ', labelEn: 'Education News' },
     { tab: 'mock-test' as ActiveTab, labelBn: 'মডেল টেস্ট', labelEn: 'Mock Test', isNew: true },
     { tab: 'quiz' as ActiveTab, labelBn: 'কুইজ', labelEn: 'Quiz', isNew: true },
     { tab: 'zakat-calculator' as ActiveTab, labelBn: 'যাকাত ক্যালকুলেটর', labelEn: 'Zakat Calculator' },
@@ -635,6 +637,30 @@ export const Navbar: React.FC<NavbarProps> = ({
                       </div>
                       <div className="text-[10px] text-stone-500">
                         {lang === 'bn' ? 'ব্যাংক চাকরির চলমান নিয়োগ বিজ্ঞপ্তি' : 'Open /job-circulars'}
+                      </div>
+                    </div>
+                  </div>
+                  <ChevronRight className="w-3.5 h-3.5 text-stone-400" />
+                </button>
+
+                {/* Education News Link */}
+                <button
+                  onClick={() => {
+                    handleNavigate('/education-news', 'education-news');
+                    setMobileMenuOpen(false);
+                  }}
+                  className="w-full text-left px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center justify-between min-h-[42px] cursor-pointer text-stone-800 hover:bg-stone-50 border border-stone-200/80"
+                >
+                  <div className="flex items-center gap-2.5">
+                    <div className="p-1.5 rounded-lg bg-emerald-50 text-emerald-700">
+                      <Newspaper className="w-4 h-4" />
+                    </div>
+                    <div>
+                      <div className="font-bold text-stone-900 leading-snug">
+                        {lang === 'bn' ? 'শিক্ষা সংবাদ (Education News)' : 'Education News'}
+                      </div>
+                      <div className="text-[10px] text-stone-500">
+                        {lang === 'bn' ? 'এনটিআরসিএ ও শিক্ষা বিষয়ক যাচাই করা খবর' : 'Open /education-news'}
                       </div>
                     </div>
                   </div>
