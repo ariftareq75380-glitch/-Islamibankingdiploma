@@ -84,6 +84,13 @@ export default function App() {
   // True when the live load timed out and the page is showing the bundled
   // fallback (content.json) instead of fresh Supabase data.
   const [isDataStale, setIsDataStale] = useState<boolean>(false);
+  // True while a single-article fetch for a deep link is in flight. The
+  // loading screen stays up until it settles so a deep link is never
+  // judged a 404 before Supabase has had its say.
+  const [isResolvingDeepLink, setIsResolvingDeepLink] = useState<boolean>(false);
+  // Deep-link slugs already attempted this page load (one try each — a
+  // failed single fetch must still end in a 404, not a retry loop).
+  const deepLinkSlugAttemptedRef = useRef<Set<string>>(new Set());
 
   // Reading Experience: Theme & Font Size
   const [theme, setThemeState] = useState<'light' | 'sepia' | 'dark'>(() => StorageService.getTheme());
@@ -171,6 +178,12 @@ export default function App() {
   useEffect(() => {
     armLoadingWatchdog();
     loadAllData().catch(() => setIsLoadingData(false));
+    // Deep-link fast path: if the URL points straight at an article,
+    // fetch just that article in parallel with the full load so the
+    // page can render without waiting for the whole table on a cold
+    // start. resolveDeepLinkArticle opens the gate early when it lands.
+    const deepLink = getDeepLinkArticleSlug();
+    if (deepLink) resolveDeepLinkArticle(deepLink.slug, deepLink.section);
     return () => clearLoadingWatchdog();
   }, []);
 
@@ -220,7 +233,8 @@ export default function App() {
       setIsDataStale(false);
       armLoadingWatchdog();
     }
-    try {
+    // One attempt: the full load racing the timeout.
+    const loadOnce = () => {
       const loadPromise = Promise.all([
         StorageService.getPdfResources(),
         StorageService.getArticles(),
@@ -229,16 +243,34 @@ export default function App() {
       const timeoutPromise = new Promise<null>((resolve) => {
         setTimeout(() => resolve(null), DATA_LOAD_TIMEOUT_MS);
       });
-      const result = await Promise.race([loadPromise, timeoutPromise]);
+      return Promise.race([loadPromise, timeoutPromise]);
+    };
+    try {
+      let result = await loadOnce();
+      if (!result && !opts?.silent) {
+        // First window expired — most likely a Supabase cold start that
+        // the first attempt has now woken up. Give it one more window
+        // (watchdog re-armed, so the gate stays closed for the retry)
+        // before falling back to the bundled content.
+        console.warn('[Data Load] Live data timed out after 5s; retrying once before showing fallback content.');
+        armLoadingWatchdog();
+        result = await loadOnce();
+      }
       if (result) {
         const [fetchedResources, fetchedArticles, fetchedSettings] = result;
         setResources(fetchedResources);
         setArticles(fetchedArticles);
         setSettings(fetchedSettings);
         if (!opts?.silent) setIsDataStale(false);
+        // If a deep-link single-article fetch is still in flight but the
+        // full load already brought that article, stop waiting for it.
+        const deepLink = getDeepLinkArticleSlug();
+        if (deepLink && fetchedArticles.some((a) => a.slug === deepLink.slug || a.id === deepLink.slug)) {
+          setIsResolvingDeepLink(false);
+        }
       } else {
         if (!opts?.silent) setIsDataStale(true);
-        console.warn('[Data Load] Live data timed out after 5s; showing bundled fallback content.');
+        console.warn('[Data Load] Live data timed out after retry; showing bundled fallback content.');
       }
     } catch (err) {
       console.warn('Error loading data in loadAllData:', err);
@@ -252,6 +284,54 @@ export default function App() {
     setBookmarks(StorageService.getBookmarks());
     setCompletedIds(StorageService.getCompletedResources());
     setLastRead(StorageService.getLastReadResource());
+  };
+
+  // The article slug from a /diploma/:slug or /articles/:slug deep link,
+  // or null when the current URL is not an article deep link.
+  const getDeepLinkArticleSlug = (): { slug: string; section: 'diploma' | 'articles' } | null => {
+    if (typeof window === 'undefined') return null;
+    const pathname = window.location.pathname.replace(/^\/+|\/+$/g, '');
+    const segments = pathname.split('/');
+    if (segments.length >= 2 && (segments[0] === 'diploma' || segments[0] === 'articles')) {
+      return { slug: segments[1], section: segments[0] as 'diploma' | 'articles' };
+    }
+    return null;
+  };
+
+  // Fetch ONE article by slug for a deep link. Returns true when a fetch
+  // was started (callers must defer the 404 verdict until it settles)
+  // and false when this slug was already attempted (callers may 404).
+  // On success the article is merged into the list and shown at once,
+  // and the loading gate opens early — the visitor does not wait for the
+  // full table when the one article they asked for is already here.
+  const resolveDeepLinkArticle = (slug: string, section: 'diploma' | 'articles'): boolean => {
+    if (deepLinkSlugAttemptedRef.current.has(slug)) return false;
+    deepLinkSlugAttemptedRef.current.add(slug);
+    setIsResolvingDeepLink(true);
+    const fetchPromise = StorageService.getArticleBySlug(slug);
+    const timeoutPromise = new Promise<null>((resolve) => {
+      setTimeout(() => resolve(null), DATA_LOAD_TIMEOUT_MS);
+    });
+    Promise.race([fetchPromise, timeoutPromise])
+      .then((article) => {
+        if (article) {
+          setArticles((prev) => {
+            if (prev.some((a) => a.slug === article.slug || a.id === article.id)) return prev;
+            return [article, ...prev];
+          });
+          setSelectedArticleForRead(article);
+          setActiveTab(section === 'articles' ? 'articles' : 'diploma');
+          clearLoadingWatchdog();
+          setIsLoadingData(false);
+        }
+      })
+      .catch((err) => {
+        console.warn('[Deep Link] Failed to fetch article by slug:', slug, err?.message);
+      })
+      .finally(() => {
+        setIsResolvingDeepLink(false);
+      });
+    return true;
   };
 
   const handleThemeChange = (newTheme: 'light' | 'sepia' | 'dark') => {
@@ -356,6 +436,15 @@ export default function App() {
         if (matchedRes) {
           setSelectedPdfForPreview(matchedRes);
           setActiveTab('diploma');
+          return;
+        }
+        // No match in the loaded lists. The article may exist only in
+        // Supabase (published after the last deploy) and the full load
+        // may have timed out on a cold start — fetch just this slug
+        // before calling it a 404. resolveDeepLinkArticle returns true
+        // while that fetch is in flight (the verdict waits for it) and
+        // false once it has been attempted (fall through to 404 below).
+        if (resolveDeepLinkArticle(slug, section as 'diploma' | 'articles')) {
           return;
         }
       } else if (section === 'questions') {
@@ -488,13 +577,15 @@ export default function App() {
   // in-app 404 page for any article/PDF published after the last deploy —
   // even though the live Supabase data (which arrives moments later)
   // contains it. Deferring the verdict until loading finishes means a
-  // deep link is judged against live data, not the old bundle.
+  // deep link is judged against live data, not the old bundle. Also wait
+  // out a deep-link single-article fetch (isResolvingDeepLink): the 404
+  // verdict must wait for that fetch to settle, not race it.
   useEffect(() => {
-    if (isLoadingData) return;
+    if (isLoadingData || isResolvingDeepLink) return;
     if (articles.length > 0 || resources.length > 0) {
       syncRouteFromLocation(articles, resources);
     }
-  }, [articles, resources, isLoadingData]);
+  }, [articles, resources, isLoadingData, isResolvingDeepLink]);
 
   const handleOpenArticle = (art: Article) => {
     setSelectedArticleForRead(art);
@@ -763,11 +854,13 @@ export default function App() {
 
       {/* Main View Router */}
       <main className="flex-1">
-        {isLoadingData ? (
+        {isLoadingData || isResolvingDeepLink ? (
           /* Loading screen — shown instead of the homepage while the live
              data is still arriving, so a deep link never looks like the
              wrong page for the first ~5 seconds. An independent watchdog
-             guarantees this screen can never stay up forever. */
+             guarantees this screen can never stay up forever. It also
+             stays up while a deep-link single-article fetch is in flight,
+             so the 404 verdict never flashes before Supabase answers. */
           <div className="max-w-2xl mx-auto px-4 py-24 text-center font-bengali">
             <div className="mx-auto mb-4 h-10 w-10 animate-spin rounded-full border-4 border-emerald-200 border-t-emerald-700" />
             <p className="text-base font-bold text-stone-900">লোড হচ্ছে…</p>

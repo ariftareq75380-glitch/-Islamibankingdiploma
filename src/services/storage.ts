@@ -13,8 +13,73 @@ const STORAGE_KEYS = {
   BOOKMARKS: 'ikl_bookmarked_ids_v1'
 };
 
+// Map one Supabase `articles` row to the Article the app renders.
+// Shared by getArticles (full list) and getArticleBySlug (single row)
+// so both paths apply the same column syncs.
+const mapArticleRow = (row: any): Article | null => {
+  if (!row?.data) return null;
+  const article = { ...(row.data as Article) };
+
+  // Sync is_highlighted boolean to article.featured
+  if (typeof row.is_highlighted === 'boolean') {
+    article.featured = row.is_highlighted;
+  }
+
+  // Sync is_published to status and isDraft
+  if (row.is_published === false) {
+    article.status = 'draft';
+    article.isDraft = true;
+  }
+
+  // Sync pdf_url
+  if (row.pdf_url) {
+    article.pdfUrl = row.pdf_url;
+    article.pdf_url = row.pdf_url;
+  }
+
+  // Sync cover_image
+  if (row.cover_image) {
+    article.coverImage = row.cover_image;
+  }
+
+  return article;
+};
+
 export const StorageService = {
   // --- Public & Admin Reads from Supabase ---
+
+  // Fetch ONE article by slug instead of the whole table. PostgREST can
+  // filter on the JSONB column with the ->> operator; supabase-js
+  // percent-encodes it (data-%3E%3Eslug=eq.<slug>), which is the form
+  // PostgREST accepts — a raw `data->>slug=` in the query string does
+  // not work. Verified live against the DB (2026-11-25): returns the
+  // single matching row, null when the slug does not exist. Returns
+  // null (never the bundled fallback) on error/empty so callers can
+  // tell "not found in Supabase" apart from "Supabase unreachable".
+  // No DB change is needed: the table is small and the filter works.
+  async getArticleBySlug(slug: string): Promise<Article | null> {
+    try {
+      const { data, error } = await supabase
+        .from('articles')
+        .select('id, data, is_highlighted, is_published, summary, category, author, cover_image, pdf_url, updated_at')
+        .eq('data->>slug', slug)
+        .limit(1);
+
+      if (error) {
+        console.warn('[Data Source] getArticleBySlug query error:', error.message);
+        return null;
+      }
+
+      if (!data || data.length === 0) return null;
+
+      const article = mapArticleRow(data[0]);
+      if (!article || article.slug === 'article-publish' || article.id === 'article-publish') return null;
+      return article;
+    } catch (err: any) {
+      console.warn('[Data Source] getArticleBySlug exception:', err?.message);
+      return null;
+    }
+  },
 
   async getArticles(): Promise<Article[]> {
     try {
@@ -33,34 +98,7 @@ export const StorageService = {
       }
 
       const articles = data
-        .map((row: any) => {
-          if (!row.data) return null;
-          const article = { ...(row.data as Article) };
-
-          // Sync is_highlighted boolean to article.featured
-          if (typeof row.is_highlighted === 'boolean') {
-            article.featured = row.is_highlighted;
-          }
-
-          // Sync is_published to status and isDraft
-          if (row.is_published === false) {
-            article.status = 'draft';
-            article.isDraft = true;
-          }
-
-          // Sync pdf_url
-          if (row.pdf_url) {
-            article.pdfUrl = row.pdf_url;
-            article.pdf_url = row.pdf_url;
-          }
-
-          // Sync cover_image
-          if (row.cover_image) {
-            article.coverImage = row.cover_image;
-          }
-
-          return article;
-        })
+        .map((row: any) => mapArticleRow(row))
         .filter(Boolean)
         .filter((art: any) => art.slug !== 'article-publish' && art.id !== 'article-publish') as Article[];
 
