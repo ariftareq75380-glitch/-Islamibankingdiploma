@@ -11,17 +11,18 @@ interface ArticleSectionProps {
 }
 
 // Real per-article read counts from Supabase (null = analytics not set up yet).
-const useArticleViewCounts = (): Record<string, number> | null => {
+const useArticleViewCounts = (articles: Article[]): Record<string, number> | null => {
   const [counts, setCounts] = useState<Record<string, number> | null>(null);
+  const slugKey = articles.map((a) => a.slug).filter(Boolean).join('|');
   useEffect(() => {
     let cancelled = false;
-    StorageService.getArticleViewCounts().then((map) => {
+    StorageService.getArticleViewCounts(slugKey.split('|').filter(Boolean)).then((map) => {
       if (!cancelled) setCounts(map);
     });
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [slugKey]);
   return counts;
 };
 
@@ -37,7 +38,7 @@ export const HighlightedArticlesSection: React.FC<ArticleSectionProps> = ({
   onOpenArticle,
   lang
 }) => {
-  const viewCounts = useArticleViewCounts();
+  const viewCounts = useArticleViewCounts(articles);
   // Up to six articles where featured is true, sorted by publishedAt descending.
   // Six is enough to show the newest featured books (the six DIB books)
   // while keeping older featured seed articles out of this section.
@@ -171,7 +172,7 @@ export const RecentArticlesSection: React.FC<ArticleSectionProps> = ({
   onNavigateUrl,
   lang
 }) => {
-  const viewCounts = useArticleViewCounts();
+  const viewCounts = useArticleViewCounts(articles);
   // 3 newest articles by publishedAt descending
   const recentArticles = React.useMemo(() => {
     return [...articles]

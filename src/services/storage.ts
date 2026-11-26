@@ -793,17 +793,23 @@ export const StorageService = {
     }
   },
 
-  // View counts for all articles, keyed by slug (null when unavailable).
-  async getArticleViewCounts(): Promise<Record<string, number> | null> {
+  // View counts for the given article slugs, keyed by slug (null when unavailable).
+  // Each slug is counted with an exact-count query (the same one the article
+  // page uses), NOT by fetching all rows and counting client-side: once the
+  // table passes PostgREST's 1000-row cap, a full fetch silently drops the
+  // newest rows, so the newest articles were badly undercounted on list pages
+  // (e.g. 9 shown for an article with 74 real views).
+  async getArticleViewCounts(slugs: string[]): Promise<Record<string, number> | null> {
     try {
-      const { data, error } = await supabase
-        .from('article_views')
-        .select('article_slug')
-        .limit(5000);
-      if (error || !data) return null;
+      const list = [...new Set((slugs ?? []).filter(Boolean))];
+      if (list.length === 0) return {};
+      const entries = await Promise.all(
+        list.map(async (slug) => [slug, await this.getArticleViewCount(slug)] as const),
+      );
       const counts: Record<string, number> = {};
-      for (const row of data as Array<{ article_slug: string }>) {
-        if (row.article_slug) counts[row.article_slug] = (counts[row.article_slug] || 0) + 1;
+      for (const [slug, count] of entries) {
+        if (count === null) return null;
+        counts[slug] = count;
       }
       return counts;
     } catch {

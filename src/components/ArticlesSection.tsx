@@ -85,15 +85,19 @@ export const ArticlesSection: React.FC<ArticlesSectionProps> = ({
 
   // Real per-article read counts from Supabase (null = analytics not set up yet).
   const [viewCounts, setViewCounts] = useState<Record<string, number> | null>(null);
+  const slugKey = useMemo(
+    () => articles.map((a) => a.slug).filter(Boolean).join('|'),
+    [articles],
+  );
   useEffect(() => {
     let cancelled = false;
-    StorageService.getArticleViewCounts().then((map) => {
+    StorageService.getArticleViewCounts(slugKey.split('|').filter(Boolean)).then((map) => {
       if (!cancelled) setViewCounts(map);
     });
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [slugKey]);
 
   // 1. Read the menu query parameter from props or current URL
   const activeMenuKey = useMemo<ArticleMenuCategoryKey | null>(() => {
