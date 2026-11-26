@@ -66,6 +66,14 @@ const PDF_COVER_LOADERS: {
     match: 'dib-part-1-104-repeated-model-answers-bengali.pdf',
     load: () => import('./pdfCovers/104-repeated'),
   },
+  {
+// Code 106 model-answers book, year-wise 2023-2025 (291 pages: 42 main
+// questions + 48 short notes, 6 papers May 2023 - Nov 2025, 2025 first).
+// Attached to the article dib-part-1-106-model-answers-2023-2025; the
+// match is the distinctive file name.
+    match: 'dib-part-1-106-model-answers-2025-2024-2023.pdf',
+    load: () => import('./pdfCovers/106-model-answers-2023-2025'),
+  },
 ];
 
 // Cover/first-page images for a PDF, or [] when none was generated.
