@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="ইসলামী ব্যাংকিং ডিপ্লোমা — লোগো">
+  <title>ইসলামী ব্যাংকিং ডিপ্লোমা</title>
+  <!--
+    Brand mark: an open book cradling a dome.
+    The dome stands for the mosque / Islamic tradition, the open book
+    for the diploma's study library. Two flat colours only — deep
+    green #14532D and gold #D4AF37 — so the mark stays crisp from a
+    16 px favicon to a full-size header. The book carries a thin gold
+    outline so its silhouette also holds on dark surfaces.
+  -->
+
+  <!-- Dome (gold) with finial sitting on its crown -->
+  <path d="M60 40 L60 31" stroke="#D4AF37" stroke-width="3.5" stroke-linecap="round"/>
+  <circle cx="60" cy="27" r="4" fill="#D4AF37"/>
+  <path d="M31 78 C31 52 44 39 60 39 C76 39 89 52 89 78 L89 80 L31 80 Z" fill="#D4AF37"/>
+  <!-- Dome ribs -->
+  <path d="M47 78 C47 58 52 48 60 44" fill="none" stroke="#14532D" stroke-width="2.2" stroke-linecap="round" opacity="0.5"/>
+  <path d="M73 78 C73 58 68 48 60 44" fill="none" stroke="#14532D" stroke-width="2.2" stroke-linecap="round" opacity="0.5"/>
+
+  <!-- Open book (deep green, thin gold outline) -->
+  <path d="M58 82 L58 106 Q34 98 10 106 L10 84 Q34 76 58 82 Z" fill="#14532D" stroke="#D4AF37" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M62 82 L62 106 Q86 98 110 106 L110 84 Q86 76 62 82 Z" fill="#14532D" stroke="#D4AF37" stroke-width="1.6" stroke-linejoin="round"/>
+  <!-- Page lines (gold) -->
+  <path d="M19 90 Q34 85 51 89" fill="none" stroke="#D4AF37" stroke-width="2.2" stroke-linecap="round" opacity="0.9"/>
+  <path d="M19 97 Q34 92 51 96" fill="none" stroke="#D4AF37" stroke-width="2.2" stroke-linecap="round" opacity="0.9"/>
+  <path d="M69 89 Q86 85 101 90" fill="none" stroke="#D4AF37" stroke-width="2.2" stroke-linecap="round" opacity="0.9"/>
+  <path d="M69 96 Q86 92 101 97" fill="none" stroke="#D4AF37" stroke-width="2.2" stroke-linecap="round" opacity="0.9"/>
+  <!-- Centre spine -->
+  <path d="M60 80 L60 106" stroke="#D4AF37" stroke-width="2.5" stroke-linecap="round"/>
+</svg>

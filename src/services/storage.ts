@@ -45,6 +45,45 @@ const mapArticleRow = (row: any): Article | null => {
   return article;
 };
 
+// Map one row of the light list query (getArticlesLight) to an Article.
+// The row carries flat metadata keys (data->>slug etc.) instead of the
+// whole `data` jsonb, and NO body text: contentMarkdownBn/En are empty
+// strings and are filled in later by getArticleBySlug when the article
+// is opened. Verified against live data 2026-11-28: `data->tags` and
+// `data->keywords` arrive as real JSON arrays, `data->featured` as a
+// real boolean, and every other key as a string or null.
+const mapLightArticleRow = (row: any): Article | null => {
+  if (!row || !row.slug) return null;
+  const article: Article = {
+    id: row.id || `art-${row.slug}`,
+    title: row.title || '',
+    titleBn: row.titleBn || row.title || '',
+    slug: row.slug,
+    author: row.author || 'Admin',
+    authorDesignation: row.authorDesignation || '',
+    publishedDate: row.publishedDate || row.publishedAt || '',
+    readTime: row.readTime || '',
+    category: row.category || '',
+    categoryBn: row.categoryBn || row.category || '',
+    summary: row.summary || '',
+    summaryBn: row.summaryBn || row.summary || '',
+    contentMarkdownEn: '',
+    contentMarkdownBn: '',
+    tags: Array.isArray(row.tags) ? row.tags : [],
+    keywords: Array.isArray(row.keywords) ? row.keywords : [],
+    coverImage: row.coverImage || undefined,
+    featured: typeof row.is_highlighted === 'boolean' ? row.is_highlighted : row.featured === true,
+    menuCategory: row.menuCategory || undefined,
+    publishedAt: row.publishedAt || row.publishedDate || null,
+    pdfId: row.pdfId || null,
+    pdfUrl: row.pdf_url || null,
+    pdf_url: row.pdf_url || null,
+    status: row.is_published === false ? 'draft' : 'published',
+    isDraft: row.is_published === false,
+  };
+  return article;
+};
+
 export const StorageService = {
   // --- Public & Admin Reads from Supabase ---
 
@@ -85,7 +124,10 @@ export const StorageService = {
     try {
       const { data, error } = await supabase
         .from('articles')
-        .select('id, data, is_highlighted, is_published, summary, category, author, cover_image, pdf_url, updated_at');
+        .select('id, data, is_highlighted, is_published, summary, category, author, cover_image, pdf_url, updated_at')
+        // The seed test article is excluded server-side so its bytes
+        // (including a ~130 KB base64 cover) never transfer.
+        .neq('data->>slug', 'article-publish');
 
       if (error) {
         console.warn('[Data Source Fallback] Supabase query error reading articles, using fallback content.json:', error.message);
@@ -118,6 +160,62 @@ export const StorageService = {
       return articles;
     } catch (err: any) {
       console.warn('[Data Source Fallback] Exception reading articles from Supabase, using fallback content.json:', err?.message);
+      return this.getFallbackArticles();
+    }
+  },
+
+  // Light list query: article metadata WITHOUT the body text. The full
+  // `data` jsonb carries contentMarkdownBn/En for every article (~1.2 MB
+  // for the whole table), so list views (homepage, categories, search)
+  // fetch only the fields cards actually render. Verified live 2026-11-28:
+  // 32 rows ≈ 56 KB once the 105 book's base64 cover is replaced
+  // (the coverImage key still carries it until then). The full body is
+  // fetched on demand with getArticleBySlug when an article is opened.
+  // NOTE: the row-level cover_image column is deliberately NOT selected:
+  // it always duplicates data.coverImage (or is null), so selecting it
+  // would double-transfer the 105 book's ~297 KB base64 cover.
+  async getArticlesLight(): Promise<Article[]> {
+    try {
+      const { data, error } = await supabase
+        .from('articles')
+        .select(
+          'id, data->>slug, data->>title, data->>titleBn, data->>category, data->>categoryBn, ' +
+          'data->>menuCategory, data->>summary, data->>summaryBn, data->>coverImage, data->>pdfId, ' +
+          'data->>publishedDate, data->>publishedAt, data->>author, data->>authorDesignation, ' +
+          'data->>readTime, data->tags, data->keywords, data->featured, ' +
+          'is_highlighted, is_published, pdf_url'
+        )
+        .neq('data->>slug', 'article-publish');
+
+      if (error) {
+        console.warn('[Data Source Fallback] Supabase light query error reading articles, using fallback content.json:', error.message);
+        return this.getFallbackArticles();
+      }
+
+      if (!data || data.length === 0) {
+        console.warn('[Data Source Fallback] Supabase articles table returned 0 rows, using fallback content.json');
+        return this.getFallbackArticles();
+      }
+
+      const articles = data
+        .map((row: any) => mapLightArticleRow(row))
+        .filter(Boolean) as Article[];
+
+      if (articles.length === 0) {
+        console.warn('[Data Source Fallback] Mapped light articles array is empty, using fallback content.json');
+        return this.getFallbackArticles();
+      }
+
+      articles.sort((a, b) => {
+        const dateA = a.publishedAt || a.publishedDate || '';
+        const dateB = b.publishedAt || b.publishedDate || '';
+        return dateB.localeCompare(dateA);
+      });
+
+      console.log(`[Data Source: Supabase] Light article list loaded (${articles.length} items, no body text)`);
+      return articles;
+    } catch (err: any) {
+      console.warn('[Data Source Fallback] Exception reading light article list, using fallback content.json:', err?.message);
       return this.getFallbackArticles();
     }
   },

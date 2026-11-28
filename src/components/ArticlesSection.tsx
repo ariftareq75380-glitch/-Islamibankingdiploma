@@ -22,6 +22,7 @@ import { normalizeSearchText, searchTextMatches } from '../utils/searchNormalize
 export const VALID_ARTICLE_MENU_CATEGORIES = [
   'dib-part-1',
   'dib-part-2',
+  'bfiu',
   'islamic-economics',
   'islamic-essays',
   'miscellaneous'
@@ -41,6 +42,12 @@ export const ARTICLE_MENU_META: Record<ArticleMenuCategoryKey, { en: string; bn:
     bn: 'ডিআইবি পার্ট ২',
     descEn: 'Banking laws, BFIU regulations, AML/CFT compliance, and DIB Part 2 papers',
     descBn: 'ব্যাংক কোম্পানি আইন, বিএফআইইউ সার্কুলার ২৬, এএমএল কমপ্লায়েন্স ও পার্ট-২ সহায়িকা'
+  },
+  'bfiu': {
+    en: 'BFIU Circulars',
+    bn: 'বিএফআইইউ সার্কুলার',
+    descEn: 'BFIU circulars and AML/CFT compliance explained in simple Bengali',
+    descBn: 'বিএফআইইউ সার্কুলার ও মানি লন্ডারিং প্রতিরোধ — সহজ বাংলায় ব্যাখ্যা'
   },
   'islamic-economics': {
     en: 'Islamic Economics',

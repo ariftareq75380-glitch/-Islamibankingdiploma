@@ -655,7 +655,21 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
   };
 
   // Article Actions
-  const handleEditArticle = (art: Article) => {
+  // The admin article list is LIGHT (no body text), so an article
+  // opened for editing may not carry its content yet. Fetch the full
+  // article first in that case — otherwise the editor would open with
+  // an empty body and saving would overwrite the real content with
+  // just the summary.
+  const handleEditArticle = async (art: Article) => {
+    let full = art;
+    if (!art.contentMarkdownBn && !art.contentMarkdownEn) {
+      const fetched = await StorageService.getArticleBySlug(art.slug);
+      if (fetched) full = fetched;
+    }
+    populateArticleForm(full);
+  };
+
+  const populateArticleForm = (art: Article) => {
     setEditingArticleId(art.id);
     setArtTitle(art.title || '');
     setArtTitleBn(art.titleBn || art.title || '');

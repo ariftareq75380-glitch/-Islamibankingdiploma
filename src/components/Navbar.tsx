@@ -327,11 +327,13 @@ export const Navbar: React.FC<NavbarProps> = ({
               onClick={() => setActiveTab('home')}
               className="flex items-center gap-2 sm:gap-3 text-left shrink-0 group focus:outline-none"
             >
-              {/* Islamic Emblem Icon with restrained gold accent */}
-              <div className="relative w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-[#14532D] via-[#047857] to-[#064e3b] text-white flex items-center justify-center shadow-xs border border-[#D4AF37]/40 group-hover:border-[#D4AF37] transition-all">
-                <BookOpen className="w-4 h-4 sm:w-5 sm:h-5 text-emerald-100" />
-                <span className="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-[#D4AF37] ring-1 ring-white" />
-              </div>
+              {/* Brand mark: the site logo (open book + dome, deep green
+                  and gold) — replaces the generic gradient box + icon. */}
+              <img
+                src="/logo.svg"
+                alt={lang === 'bn' ? 'ইসলামী ব্যাংকিং ডিপ্লোমা — লোগো' : 'Islami Banking Diploma — logo'}
+                className="w-8 h-8 sm:w-10 sm:h-10 shrink-0"
+              />
 
               <div className="flex flex-col">
                 <div className="flex items-center gap-1.5">
@@ -459,6 +461,16 @@ export const Navbar: React.FC<NavbarProps> = ({
                     <div>
                       <div className="font-semibold">{lang === 'bn' ? 'ইসলামিক প্রবন্ধ' : 'Islamic Essays'}</div>
                       <div className="text-[10px] text-stone-400">/articles?menu=islamic-essays</div>
+                    </div>
+                    <ChevronRight className="w-3.5 h-3.5 text-stone-300" />
+                  </button>
+                  <button
+                    onClick={() => handleNavigate('/articles?menu=bfiu', 'articles')}
+                    className="w-full text-left px-3.5 py-2 text-xs hover:bg-emerald-50 hover:text-[#14532D] flex items-center justify-between text-stone-700 transition-colors cursor-pointer"
+                  >
+                    <div>
+                      <div className="font-semibold">{lang === 'bn' ? 'বিএফআইইউ সার্কুলার' : 'BFIU Circulars'}</div>
+                      <div className="text-[10px] text-stone-400">/articles?menu=bfiu</div>
                     </div>
                     <ChevronRight className="w-3.5 h-3.5 text-stone-300" />
                   </button>
@@ -776,7 +788,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                       <span>{lang === 'bn' ? 'আর্টিকেলসমূহ (Articles)' : 'Articles'}</span>
                     </div>
                     <span className="text-[10px] text-amber-800 font-semibold px-1.5 py-0.5 rounded bg-amber-100">
-                      ৩টি বিভাগ
+                      ৪টি বিভাগ
                     </span>
                   </div>
                   <div className="pl-6 pr-1 space-y-1">
@@ -798,6 +810,16 @@ export const Navbar: React.FC<NavbarProps> = ({
                       className="w-full text-left px-2.5 py-1.5 rounded-lg text-xs font-medium text-stone-700 hover:text-amber-900 hover:bg-amber-100/60 transition-colors flex items-center justify-between cursor-pointer"
                     >
                       <span>{lang === 'bn' ? 'ইসলামিক প্রবন্ধ (Islamic Essays)' : 'Islamic Essays'}</span>
+                      <ChevronRight className="w-3.5 h-3.5 text-stone-400" />
+                    </button>
+                    <button
+                      onClick={() => {
+                        handleNavigate('/articles?menu=bfiu', 'articles');
+                        setMobileMenuOpen(false);
+                      }}
+                      className="w-full text-left px-2.5 py-1.5 rounded-lg text-xs font-medium text-stone-700 hover:text-amber-900 hover:bg-amber-100/60 transition-colors flex items-center justify-between cursor-pointer"
+                    >
+                      <span>{lang === 'bn' ? 'বিএফআইইউ সার্কুলার (BFIU Circulars)' : 'BFIU Circulars'}</span>
                       <ChevronRight className="w-3.5 h-3.5 text-stone-400" />
                     </button>
                     <button

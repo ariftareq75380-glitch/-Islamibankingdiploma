@@ -80,14 +80,22 @@ export default function App() {
   const [bookmarks, setBookmarks] = useState<string[]>([]);
   const [completedIds, setCompletedIds] = useState<string[]>([]);
   const [lastRead, setLastRead] = useState<{ id: string; title: string; titleBn: string; timestamp: number } | null>(null);
-  const [isLoadingData, setIsLoadingData] = useState<boolean>(true);
+  // First paint is NOT blocked on the network: the bundled fallback
+  // (content.json) is already in state, so the homepage renders at
+  // once and the live load swaps in silently in the background.
+  // isLoadingData is only set true by a deliberate, visible refresh
+  // (e.g. the admin panel's refresh), never by the initial load.
+  const [isLoadingData, setIsLoadingData] = useState<boolean>(false);
   // True when the live load timed out and the page is showing the bundled
   // fallback (content.json) instead of fresh Supabase data.
   const [isDataStale, setIsDataStale] = useState<boolean>(false);
   // True while a single-article fetch for a deep link is in flight. The
   // loading screen stays up until it settles so a deep link is never
-  // judged a 404 before Supabase has had its say.
-  const [isResolvingDeepLink, setIsResolvingDeepLink] = useState<boolean>(false);
+  // judged a 404 before Supabase has had its say. Initialised from the
+  // URL so a deep link never flashes the homepage for one frame first.
+  const [isResolvingDeepLink, setIsResolvingDeepLink] = useState<boolean>(() =>
+    typeof window !== 'undefined' && /^\/(diploma|articles)\/[^/]+/.test(window.location.pathname)
+  );
   // Deep-link slugs already attempted this page load (one try each — a
   // failed single fetch must still end in a 404, not a retry loop).
   const deepLinkSlugAttemptedRef = useRef<Set<string>>(new Set());
@@ -173,11 +181,13 @@ export default function App() {
     StorageService.setTheme(theme);
   }, [theme]);
 
-  // Load initial data. The watchdog is armed first so the loading
-  // screen can never stay up forever even if this load never starts.
+  // Load initial data in the background: the bundled fallback is
+  // already on screen, so the visitor never waits on a spinner for
+  // the live load (a Supabase cold start used to blank the page for
+  // ~10s: a 5s window, one retry, then the fallback). The watchdog is
+  // not armed for the background load — it only guards visible loads.
   useEffect(() => {
-    armLoadingWatchdog();
-    loadAllData().catch(() => setIsLoadingData(false));
+    loadAllData({ background: true }).catch(() => {});
     // Deep-link fast path: if the URL points straight at an article,
     // fetch just that article in parallel with the full load so the
     // page can render without waiting for the whole table on a cold
@@ -227,17 +237,31 @@ export default function App() {
     }, DATA_LOAD_TIMEOUT_MS);
   };
 
-  const loadAllData = async (opts?: { silent?: boolean }) => {
-    if (!opts?.silent) {
+  const loadAllData = async (opts?: { silent?: boolean; background?: boolean }) => {
+    // showGate: only a deliberate visible refresh blanks the page with
+    // the loading screen. The initial load runs as `background` (the
+    // bundled fallback is already on screen), and `silent` refreshes
+    // (e.g. after a download click) never show it either.
+    // allowRetry / markStale: a background load still gets one retry
+    // after a cold-start timeout and still raises the stale banner when
+    // live data cannot be reached at all — it just never blanks the
+    // page while doing so. A silent refresh does neither.
+    const showGate = !opts?.silent && !opts?.background;
+    const allowRetry = !opts?.silent || Boolean(opts?.background);
+    const markStale = !opts?.silent || Boolean(opts?.background);
+    if (showGate) {
       setIsLoadingData(true);
       setIsDataStale(false);
       armLoadingWatchdog();
     }
-    // One attempt: the full load racing the timeout.
+    // One attempt: the full load racing the timeout. The article list
+    // is the LIGHT query (metadata only, no body text — see
+    // getArticlesLight); a single article's full body is fetched on
+    // demand when it is opened.
     const loadOnce = () => {
       const loadPromise = Promise.all([
         StorageService.getPdfResources(),
-        StorageService.getArticles(),
+        StorageService.getArticlesLight(),
         StorageService.getSiteSettings()
       ]);
       const timeoutPromise = new Promise<null>((resolve) => {
@@ -247,13 +271,14 @@ export default function App() {
     };
     try {
       let result = await loadOnce();
-      if (!result && !opts?.silent) {
+      if (!result && allowRetry) {
         // First window expired — most likely a Supabase cold start that
         // the first attempt has now woken up. Give it one more window
-        // (watchdog re-armed, so the gate stays closed for the retry)
-        // before falling back to the bundled content.
+        // (watchdog re-armed for a visible load, so the gate stays
+        // closed for the retry) before falling back to the bundled
+        // content.
         console.warn('[Data Load] Live data timed out after 5s; retrying once before showing fallback content.');
-        armLoadingWatchdog();
+        if (showGate) armLoadingWatchdog();
         result = await loadOnce();
       }
       if (result) {
@@ -261,7 +286,7 @@ export default function App() {
         setResources(fetchedResources);
         setArticles(fetchedArticles);
         setSettings(fetchedSettings);
-        if (!opts?.silent) setIsDataStale(false);
+        if (markStale) setIsDataStale(false);
         // If a deep-link single-article fetch is still in flight but the
         // full load already brought that article, stop waiting for it.
         const deepLink = getDeepLinkArticleSlug();
@@ -269,14 +294,14 @@ export default function App() {
           setIsResolvingDeepLink(false);
         }
       } else {
-        if (!opts?.silent) setIsDataStale(true);
+        if (markStale) setIsDataStale(true);
         console.warn('[Data Load] Live data timed out after retry; showing bundled fallback content.');
       }
     } catch (err) {
       console.warn('Error loading data in loadAllData:', err);
-      if (!opts?.silent) setIsDataStale(true);
+      if (markStale) setIsDataStale(true);
     } finally {
-      if (!opts?.silent) {
+      if (showGate) {
         clearLoadingWatchdog();
         setIsLoadingData(false);
       }
@@ -405,6 +430,22 @@ export default function App() {
     setSearchQuery('');
   };
 
+  // Fetch the full body for a list (light) article in the background
+  // and swap it in when it lands. List rows carry no contentMarkdown,
+  // so opening one must fetch the body on demand — otherwise the
+  // reader would see only the summary. The article view opens at once
+  // (title, cover, summary) and the body fills in when it arrives.
+  const ensureFullArticleContent = (art: Article) => {
+    if (art.contentMarkdownBn || art.contentMarkdownEn) return;
+    StorageService.getArticleBySlug(art.slug)
+      .then((full) => {
+        if (!full) return;
+        setArticles((prev) => prev.map((a) => (a.slug === full.slug || a.id === full.id ? full : a)));
+        setSelectedArticleForRead((prev) => (prev && (prev.slug === full.slug || prev.id === full.id) ? full : prev));
+      })
+      .catch(() => {});
+  };
+
   // URL routing synchronization (HTML5 History API)
   const syncRouteFromLocation = (articlesList: Article[] = articles, resourcesList: PdfResource[] = resources) => {
     if (typeof window === 'undefined') return;
@@ -429,6 +470,7 @@ export default function App() {
         const matched = articlesList.find(a => a.slug === slug || a.id === slug);
         if (matched) {
           setSelectedArticleForRead(matched);
+          ensureFullArticleContent(matched);
           setActiveTab(section === 'articles' ? 'articles' : 'diploma');
           return;
         }
@@ -594,6 +636,7 @@ export default function App() {
 
   const handleOpenArticle = (art: Article) => {
     setSelectedArticleForRead(art);
+    ensureFullArticleContent(art);
     if (typeof window !== 'undefined') {
       window.history.pushState(null, '', `/diploma/${art.slug}`);
     }
@@ -888,7 +931,7 @@ export default function App() {
                       : 'Showing temporarily cached content — live data could not be loaded.'}
                   </span>
                   <button
-                    onClick={() => loadAllData()}
+                    onClick={() => loadAllData({ background: true })}
                     className="px-3 py-1.5 rounded-lg bg-amber-100 hover:bg-amber-200 border border-amber-300 font-semibold text-amber-900 transition-colors cursor-pointer"
                   >
                     {lang === 'bn' ? 'আবার চেষ্টা করুন' : 'Try again'}
@@ -1377,7 +1420,7 @@ export default function App() {
             isOpen={isContentEditorOpen}
             onClose={() => setIsContentEditorOpen(false)}
             onArticleSaved={(savedArticle) => {
-              loadAllData();
+              loadAllData({ background: true });
               handleOpenArticle(savedArticle);
             }}
             existingArticle={editingArticleForEditor}
