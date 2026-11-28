@@ -9,6 +9,7 @@ import {
   AlertTriangle, 
   Check, 
   FileText, 
+  Inbox,
   BookOpen, 
   Database, 
   Download, 
@@ -162,7 +163,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
 
 
 
-  const [activeTab, setActiveTab] = useState<'resources' | 'new-resource' | 'seo-audit' | 'articles' | 'new-article' | 'quiz' | 'settings' | 'backup'>('resources');
+  const [activeTab, setActiveTab] = useState<'resources' | 'new-resource' | 'seo-audit' | 'articles' | 'new-article' | 'quiz' | 'submissions' | 'settings' | 'backup'>('resources');
 
   // Search & Filter state for Admin resources archive
   const [resourceSearch, setResourceSearch] = useState('');
@@ -272,6 +273,134 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
       loadQuizQuestions();
     }
   }, [activeTab, session]);
+
+  // Guest article submissions — rows from `article_submissions` (see
+  // supabase/migrations/20261119_article_submissions.sql). SELECT / UPDATE /
+  // DELETE are allowed only for the authenticated admin, so these queries
+  // run through the signed-in `supabase` client — never the anon key.
+  type ArticleSubmission = {
+    id: number;
+    name: string;
+    email: string;
+    title: string;
+    category: string | null;
+    content: string;
+    status: 'pending' | 'approved' | 'published' | 'rejected';
+    created_at: string;
+  };
+
+  const SUBMISSION_STATUSES: Array<ArticleSubmission['status']> = ['pending', 'approved', 'published', 'rejected'];
+
+  const [submissions, setSubmissions] = useState<ArticleSubmission[]>([]);
+  const [submissionsLoaded, setSubmissionsLoaded] = useState(false);
+  const [submissionsLoading, setSubmissionsLoading] = useState(false);
+  const [submissionsError, setSubmissionsError] = useState<string | null>(null);
+  const [expandedSubmissionId, setExpandedSubmissionId] = useState<number | null>(null);
+  const [confirmDeleteId, setConfirmDeleteId] = useState<number | null>(null);
+  const [deletingSubmissionId, setDeletingSubmissionId] = useState<number | null>(null);
+  const [updatingSubmissionId, setUpdatingSubmissionId] = useState<number | null>(null);
+
+  const loadSubmissions = async () => {
+    setSubmissionsLoading(true);
+    setSubmissionsError(null);
+    const { data, error } = await supabase
+      .from('article_submissions')
+      .select('id, name, email, title, category, content, status, created_at')
+      .order('created_at', { ascending: false });
+    setSubmissionsLoading(false);
+    if (error) {
+      setSubmissionsError(
+        lang === 'bn'
+          ? 'জমা লেখা আনা যায়নি। টেবিলটি তৈরি আছে কি না যাচাই করুন (supabase/migrations/20261119_article_submissions.sql), তারপর আবার চেষ্টা করুন।'
+          : 'Could not load submissions. Check that the table exists, then try again.'
+      );
+      return;
+    }
+    setSubmissions((data ?? []) as ArticleSubmission[]);
+    setSubmissionsLoaded(true);
+  };
+
+  // Load once on sign-in (so the tab count is fresh) and refresh whenever
+  // the tab is opened, in case a reader submitted while the panel was open.
+  useEffect(() => {
+    if (session) {
+      loadSubmissions();
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [session]);
+
+  useEffect(() => {
+    if (activeTab === 'submissions' && session) {
+      loadSubmissions();
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [activeTab, session]);
+
+  const handleSubmissionStatusChange = async (id: number, nextStatus: ArticleSubmission['status']) => {
+    setUpdatingSubmissionId(id);
+    const { error } = await supabase
+      .from('article_submissions')
+      .update({ status: nextStatus })
+      .eq('id', id);
+    setUpdatingSubmissionId(null);
+    if (error) {
+      showToast(lang === 'bn' ? 'অবস্থা বদলানো যায়নি।' : 'Could not update the status.', 'error');
+      return;
+    }
+    setSubmissions((prev) => prev.map((s) => (s.id === id ? { ...s, status: nextStatus } : s)));
+    showToast(lang === 'bn' ? 'অবস্থা বদলানো হয়েছে।' : 'Status updated.');
+  };
+
+  const handleDeleteSubmission = async (id: number) => {
+    setDeletingSubmissionId(id);
+    const { error } = await supabase.from('article_submissions').delete().eq('id', id);
+    setDeletingSubmissionId(null);
+    setConfirmDeleteId(null);
+    if (error) {
+      showToast(lang === 'bn' ? 'লেখাটি মোছা যায়নি।' : 'Could not delete the submission.', 'error');
+      return;
+    }
+    setSubmissions((prev) => prev.filter((s) => s.id !== id));
+    if (expandedSubmissionId === id) setExpandedSubmissionId(null);
+    showToast(lang === 'bn' ? 'লেখাটি মোছা হয়েছে।' : 'Submission deleted.');
+  };
+
+  const formatSubmissionDate = (iso: string) => {
+    try {
+      return new Date(iso).toLocaleDateString('bn-BD', { day: 'numeric', month: 'long', year: 'numeric' });
+    } catch {
+      return iso;
+    }
+  };
+
+  const submissionCategoryLabel = (category: string | null) => {
+    switch (category) {
+      case 'DIB Part 1': return 'ডিআইবি পার্ট ১';
+      case 'DIB Part 2': return 'ডিআইবি পার্ট ২';
+      case 'JAIBB/DAIBB': return 'JAIBB / DAIBB';
+      case 'Islamic Economics': return 'ইসলামী অর্থনীতি';
+      case 'Other': return 'অন্যান্য';
+      default: return 'উল্লেখ করা হয়নি';
+    }
+  };
+
+  const submissionStatusLabel = (status: ArticleSubmission['status']) => {
+    switch (status) {
+      case 'pending': return 'অপেক্ষমাণ';
+      case 'approved': return 'অনুমোদিত';
+      case 'published': return 'প্রকাশিত';
+      case 'rejected': return 'বাতিল';
+    }
+  };
+
+  const submissionStatusBadgeClass = (status: ArticleSubmission['status']) => {
+    switch (status) {
+      case 'pending': return 'bg-amber-50 text-amber-800 border-amber-200';
+      case 'approved': return 'bg-sky-50 text-sky-800 border-sky-200';
+      case 'published': return 'bg-emerald-50 text-emerald-800 border-emerald-200';
+      case 'rejected': return 'bg-red-50 text-red-800 border-red-200';
+    }
+  };
 
   const resetQuizForm = () => {
     setQuizTopic('ইসলামের মৌলিক বিষয়');
@@ -1174,6 +1303,15 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
             {editingArticleId
               ? (lang === 'bn' ? 'আর্টিকেল সম্পাদনা' : 'Edit Article')
               : (lang === 'bn' ? '+ নতুন আর্টিকেল লিখুন' : '+ Write Article')}
+          </button>
+          <button
+            onClick={() => setActiveTab('submissions')}
+            className={`px-4 py-2 font-semibold rounded-t-lg transition-colors flex items-center gap-1.5 ${
+              activeTab === 'submissions' ? 'bg-white text-emerald-900 border-t-2 border-emerald-800' : 'text-stone-600 hover:text-stone-900'
+            }`}
+          >
+            <Inbox className="w-3.5 h-3.5 text-emerald-600" />
+            <span>{lang === 'bn' ? `জমা লেখা${submissionsLoaded ? ` (${submissions.length})` : ''}` : `Submissions${submissionsLoaded ? ` (${submissions.length})` : ''}`}</span>
           </button>
           <button
             onClick={() => setActiveTab('quiz')}
@@ -2767,6 +2905,145 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
           )}
 
           {/* TAB 5: BACKUP & RESTORE */}
+          {/* TAB: GUEST ARTICLE SUBMISSIONS (জমা লেখা) */}
+          {activeTab === 'submissions' && (
+            <div className="space-y-6 text-xs">
+              <div className="flex items-center justify-between border-b border-stone-200 pb-2">
+                <div>
+                  <h3 className="text-base font-bold text-stone-900">
+                    {lang === 'bn' ? 'জমা লেখা' : 'Guest Article Submissions'}
+                  </h3>
+                  <p className="text-stone-500 mt-1">
+                    {lang === 'bn'
+                      ? 'পাঠকরা "লেখা পাঠান" পাতা থেকে যে লেখাগুলো জমা দিয়েছেন — নতুনগুলো আগে দেখানো হয়। যাচাই করে অবস্থা বদলান; প্রকাশ করতে চাইলে "নতুন আর্টিকেল" ট্যাব থেকে আর্টিকেল হিসেবে প্রকাশ করুন।'
+                      : 'Writing sent by readers from the "Write for Us" page — newest first. Review each one and update its status; to publish one, create it from the "Write Article" tab.'}
+                  </p>
+                </div>
+                <div className="flex items-center gap-2 shrink-0">
+                  <span className="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 font-semibold border border-emerald-200">
+                    {lang === 'bn' ? `মোট ${submissions.length}টি` : `${submissions.length} total`}
+                  </span>
+                  <button
+                    onClick={loadSubmissions}
+                    disabled={submissionsLoading}
+                    className="px-3 py-1.5 rounded-lg border border-stone-200 bg-white text-stone-700 font-semibold hover:bg-stone-50 transition-colors cursor-pointer flex items-center gap-1.5 disabled:opacity-50"
+                  >
+                    <RefreshCw className="w-3.5 h-3.5" />
+                    <span>{submissionsLoading ? 'আনা হচ্ছে…' : 'রিফ্রেশ'}</span>
+                  </button>
+                </div>
+              </div>
+
+              {submissionsLoading && submissions.length === 0 && (
+                <p className="text-stone-500">জমা লেখা আনা হচ্ছে…</p>
+              )}
+
+              {submissionsError && (
+                <div className="p-4 rounded-xl border border-red-200 bg-red-50 text-red-800 leading-relaxed">
+                  {submissionsError}
+                </div>
+              )}
+
+              {!submissionsLoading && !submissionsError && submissions.length === 0 && (
+                <div className="p-8 text-center rounded-xl border border-stone-200 bg-stone-50">
+                  <Inbox className="w-8 h-8 text-stone-300 mx-auto mb-2" />
+                  <p className="font-bold text-stone-700 text-sm">এখনো কোনো লেখা জমা পড়েনি</p>
+                  <p className="text-stone-500 mt-1">পাঠক "লেখা পাঠান" পাতা থেকে লেখা জমা দিলে তা এখানে দেখা যাবে।</p>
+                </div>
+              )}
+
+              <div className="space-y-3">
+                {submissions.map((sub) => {
+                  const isExpanded = expandedSubmissionId === sub.id;
+                  const isConfirmingDelete = confirmDeleteId === sub.id;
+                  const isDeleting = deletingSubmissionId === sub.id;
+                  const isUpdating = updatingSubmissionId === sub.id;
+                  const previewLimit = 280;
+                  const showToggle = sub.content.length > previewLimit;
+                  const shownContent = !showToggle || isExpanded
+                    ? sub.content
+                    : `${sub.content.slice(0, previewLimit)}…`;
+                  return (
+                    <div key={sub.id} className="p-4 bg-white rounded-xl border border-stone-200 space-y-3">
+                      <div className="flex items-start justify-between gap-3">
+                        <div className="min-w-0">
+                          <h4 className="text-sm font-bold text-stone-900 leading-snug">{sub.title}</h4>
+                          <p className="text-stone-500 mt-1">
+                            <span className="font-semibold text-stone-700">{sub.name}</span>
+                            {' • '}
+                            <a href={`mailto:${sub.email}`} className="text-emerald-800 hover:underline break-all">{sub.email}</a>
+                            {' • '}
+                            <span>{submissionCategoryLabel(sub.category)}</span>
+                            {' • '}
+                            <span>{formatSubmissionDate(sub.created_at)}</span>
+                          </p>
+                        </div>
+                        <span className={`px-2.5 py-1 rounded-full font-semibold border shrink-0 ${submissionStatusBadgeClass(sub.status)}`}>
+                          {submissionStatusLabel(sub.status)}
+                        </span>
+                      </div>
+
+                      <div className="p-3 bg-stone-50 rounded-lg border border-stone-100 text-stone-700 leading-relaxed whitespace-pre-wrap break-words">
+                        {shownContent}
+                      </div>
+                      {showToggle && (
+                        <button
+                          onClick={() => setExpandedSubmissionId(isExpanded ? null : sub.id)}
+                          className="text-emerald-800 hover:text-emerald-700 font-semibold cursor-pointer"
+                        >
+                          {isExpanded ? 'সংক্ষেপে দেখুন' : 'পুরো লেখা দেখুন'}
+                        </button>
+                      )}
+
+                      <div className="flex flex-wrap items-center gap-2 pt-1 border-t border-stone-100">
+                        <label className="font-semibold text-stone-700">অবস্থা:</label>
+                        <select
+                          value={sub.status}
+                          disabled={isUpdating}
+                          onChange={(e) => handleSubmissionStatusChange(sub.id, e.target.value as ArticleSubmission['status'])}
+                          className="p-2 bg-white border border-stone-200 rounded-lg text-stone-900 font-semibold disabled:opacity-50"
+                        >
+                          {SUBMISSION_STATUSES.map((s) => (
+                            <option key={s} value={s}>{submissionStatusLabel(s)}</option>
+                          ))}
+                        </select>
+                        {isUpdating && <span className="text-stone-500">বদলানো হচ্ছে…</span>}
+                        <span className="flex-1" />
+                        {!isConfirmingDelete ? (
+                          <button
+                            onClick={() => setConfirmDeleteId(sub.id)}
+                            className="px-3 py-1.5 rounded-lg border border-red-200 bg-white text-red-700 font-semibold hover:bg-red-50 transition-colors cursor-pointer flex items-center gap-1.5"
+                          >
+                            <Trash2 className="w-3.5 h-3.5" />
+                            <span>মুছুন</span>
+                          </button>
+                        ) : (
+                          <span className="flex items-center gap-2">
+                            <span className="text-red-700 font-semibold">মুছে ফেলবেন?</span>
+                            <button
+                              onClick={() => handleDeleteSubmission(sub.id)}
+                              disabled={isDeleting}
+                              className="px-3 py-1.5 rounded-lg bg-red-700 hover:bg-red-800 text-white font-semibold transition-colors cursor-pointer disabled:opacity-50"
+                            >
+                              {isDeleting ? 'মোছা হচ্ছে…' : 'হ্যাঁ, মুছুন'}
+                            </button>
+                            <button
+                              onClick={() => setConfirmDeleteId(null)}
+                              disabled={isDeleting}
+                              className="px-3 py-1.5 rounded-lg border border-stone-200 bg-white text-stone-700 font-semibold hover:bg-stone-50 transition-colors cursor-pointer disabled:opacity-50"
+                            >
+                              বাতিল
+                            </button>
+                          </span>
+                        )}
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+
           {activeTab === 'backup' && (
             <div className="space-y-6 text-xs">
               <div>
