@@ -297,6 +297,8 @@ export const InformationalPages: React.FC<InformationalPagesProps> = ({
               <li>{lang === 'bn' ? 'পুরো লেখা AI দিয়ে তৈরি করা যাবে না — নিজের ভাষায় লিখুন।' : 'Do not submit fully AI-generated text — write in your own words.'}</li>
               <li>{lang === 'bn' ? 'প্রতিটি লেখা প্রকাশের আগে যাচাই করা হয়; প্রয়োজনে সম্পাদনা করা হতে পারে। যাচাইয়ে উত্তীর্ণ না হলে প্রকাশ করা হবে না।' : 'Every submission is reviewed before publishing and may be edited. Submissions that fail review are not published.'}</li>
               <li>{lang === 'bn' ? 'আপাতত লেখার জন্য কোনো পারিশ্রমিক দেওয়া হয় না — প্রকাশিত লেখায় আপনার নাম লেখক হিসেবে থাকবে।' : 'No payment is offered for submissions at this time — published pieces carry your name as the author.'}</li>
+              <li>{lang === 'bn' ? 'লেখার সাথে অবশ্যই রেফারেন্স দিতে হবে — প্রতিটি তথ্যের উৎস উল্লেখ করুন (বইয়ের নাম ও লেখক, বাংলাদেশ ব্যাংকের সার্কুলার নম্বর, কুরআন-হাদিসের ক্ষেত্রে সূরা ও আয়াত নম্বর বা হাদিস গ্রন্থ ও নম্বর)। রেফারেন্স ছাড়া লেখা গ্রহণ করা হয় না।' : 'References are required — cite the source of every fact (book name and author, Bangladesh Bank circular number, and for Quran-Hadith the surah and ayah numbers or the hadith collection and number). Submissions without references are not accepted.'}</li>
+              <li>{lang === 'bn' ? 'লেখা কমপক্ষে ৫০০ শব্দের হতে হবে; ভালো হয় ৮০০–১,৫০০ শব্দের মধ্যে হলে। খুব ছোট লেখা গ্রহণ করা হয় না।' : 'Articles must be at least 500 words; 800–1,500 words is ideal. Very short pieces are not accepted.'}</li>
             </ul>
           </div>
 
