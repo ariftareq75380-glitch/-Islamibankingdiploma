@@ -240,6 +240,17 @@
       "destination": "/api/og?page=quran-hadith"
     },
     {
+      "source": "/",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(Googlebot|googlebot|Bingbot|bingbot).*"
+        }
+      ],
+      "destination": "/api/og?page=home"
+    },
+    {
       "source": "/sitemap.xml",
       "destination": "/api/sitemap"
     },

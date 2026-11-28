@@ -30,6 +30,11 @@
  * STATIC_PAGES table below. Titles match the Bengali titles the SPA sets
  * for the same routes (src/App.tsx), except where the SPA only has the
  * generic UPPERCASE fallback — those get a proper Bengali title here.
+ * The homepage itself is served the same way (vercel.json rewrites /
+ * for Googlebot/Bingbot to /api/og?page=home): the 'home' entry carries
+ * the site title and the live meta description, plus a visible body
+ * (buildHomeBody) with the hero's own H1, intro and links, so non-JS
+ * crawlers see the heading and text a human visitor sees.
  *
  * Plain JavaScript on purpose: no TypeScript transpilation step is involved
  * in building this function.
@@ -53,7 +58,16 @@ const SITE_IMAGE_HEIGHT = 768;
 // search crawlers via /api/og?page=<route> (see the vercel.json rewrites).
 // Titles follow the SPA's own title style ("<Page> | ইসলামী ব্যাংকিং
 // ডিপ্লোমা"); descriptions are each page's own one-line summary.
+// The 'home' entry is the root route (vercel.json rewrites / for
+// Googlebot/Bingbot to /api/og?page=home): its description is the live
+// 154-char meta description from index.html, and it also gets a visible
+// body (buildHomeBody) so non-JS crawlers see the H1 and intro.
 const STATIC_PAGES = {
+  home: {
+    title: SITE_TITLE,
+    description:
+      'Free PDF library & research hub for Diploma in Islamic Banking (DIB) — previous year questions, model answers, study notes and bilingual banking articles.',
+  },
   diploma: {
     title: 'ডিপ্লোমা ইন ইসলামিক ব্যাংকিং (DIB) | ইসলামী ব্যাংকিং ডিপ্লোমা',
     description:
@@ -255,12 +269,38 @@ function buildFaqBody() {
 }
 
 /**
+ * Visible homepage content for the / crawler page, so the prerendered
+ * markup is backed by the same heading, intro and links a visitor sees.
+ * The H1 and intro paragraph are the hero's own Bengali text
+ * (src/components/HeroSection.tsx — the h1 is a real <h1> in the DOM,
+ * shown in Bengali by default); the sections link only to real pages,
+ * verified against the live sitemap.
+ */
+function buildHomeBody() {
+  return `    <h1>ইসলামিক ব্যাংকিং ও ডিপ্লোমা (DIB) পরীক্ষার প্রামাণ্য পাঠাগার</h1>
+    <p>ইনস্টিটিউট অব ব্যাংকার্স, বাংলাদেশ (IBB) ডিপ্লোমা ইন ইসলামিক ব্যাংকিং (পার্ট-১ ও পার্ট-২)-এর বিগত বছরের প্রশ্ন, সমাধানকৃত মডেল উত্তর, আন্তর্জাতিক এএওআইএফআই মানদণ্ড এবং ব্যাংকিং গবেষণাপত্র।</p>
+    <h2>ডিআইবি পার্ট ১ ও পার্ট ২</h2>
+    <p><a href="${SITE_URL}/diploma/banking-diploma-guide-dib-part-1-part-2">ব্যাংকিং ডিপ্লোমা গাইড: DIB Part 1 ও Part 2 — বিষয়, পরীক্ষা পদ্ধতি ও প্রস্তুতি</a></p>
+    <p><a href="${SITE_URL}/diploma">ডিআইবি পার্ট ১ ও পার্ট ২-এর সব আর্টিকেল</a></p>
+    <h2>পিডিএফ পাঠাগার ও বিগত বছরের প্রশ্ন</h2>
+    <p><a href="${SITE_URL}/pdf-library">পিডিএফ পাঠাগার</a> — <a href="${SITE_URL}/previous-questions">বিগত বছরের প্রশ্ন</a></p>
+    <h2>আর্টিকেল ও লেখা পাঠান</h2>
+    <p><a href="${SITE_URL}/articles">আর্টিকেল ও কলাম</a> — <a href="${SITE_URL}/submit-article">লেখা পাঠান</a></p>`;
+}
+
+/**
  * Build the WebPage + BreadcrumbList JSON-LD for a static non-article
  * route, mirroring the client-side schema in src/utils/seo.ts (same
  * WebPage shape the SPA emits for non-article tabs, same breadcrumb
  * trail). The JSON is escaped the same way as the Article JSON-LD.
  */
-function buildStaticPageJsonLd({ title, description, pageUrl }) {
+function buildStaticPageJsonLd({ title, description, pageUrl, isHome }) {
+  const breadcrumbItems = isHome
+    ? [{ '@type': 'ListItem', position: 1, name: 'হোম', item: `${SITE_URL}/` }]
+    : [
+        { '@type': 'ListItem', position: 1, name: 'হোম', item: `${SITE_URL}/` },
+        { '@type': 'ListItem', position: 2, name: title, item: pageUrl },
+      ];
   const json = JSON.stringify({
     '@context': 'https://schema.org',
     '@graph': [
@@ -274,10 +314,7 @@ function buildStaticPageJsonLd({ title, description, pageUrl }) {
       },
       {
         '@type': 'BreadcrumbList',
-        itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'হোম', item: `${SITE_URL}/` },
-          { '@type': 'ListItem', position: 2, name: title, item: pageUrl },
-        ],
+        itemListElement: breadcrumbItems,
       },
     ],
   }).replace(/<\//g, '<\\/');
@@ -365,7 +402,11 @@ export default async function handler(req, res) {
   const page = url.searchParams.get('page') || '';
   if (page && Object.prototype.hasOwnProperty.call(STATIC_PAGES, page)) {
     const meta = STATIC_PAGES[page];
-    const pageUrl = `${SITE_URL}/${page}`;
+    // The 'home' entry is the root route: its canonical is the bare
+    // site URL, and it gets the visible H1 + intro body so non-JS
+    // crawlers see the same heading and text as a human visitor.
+    const isHome = page === 'home';
+    const pageUrl = isHome ? `${SITE_URL}/` : `${SITE_URL}/${page}`;
     const html = renderPage({
       title: meta.title,
       description: trimDescription(meta.description),
@@ -378,7 +419,9 @@ export default async function handler(req, res) {
         title: meta.title,
         description: meta.description.trim().replace(/\s+/g, ' '),
         pageUrl,
+        isHome,
       }),
+      bodyHtml: isHome ? buildHomeBody() : undefined,
     });
     res.status(200);
     res.setHeader('Content-Type', 'text/html; charset=utf-8');
