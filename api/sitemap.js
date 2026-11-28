@@ -33,19 +33,19 @@ const EXCLUDED_SLUGS = new Set(['article-publish']);
 
 // Static (non-article) pages, carried over from the old static sitemap.xml.
 const STATIC_URLS = [
-  { loc: `${SITE_URL}/`, lastmod: '2026-11-20', changefreq: 'daily', priority: '1.0' },
-  { loc: `${SITE_URL}/diploma`, lastmod: '2026-10-31', changefreq: 'weekly', priority: '0.9' },
+  { loc: `${SITE_URL}/`, lastmod: '2026-11-28', changefreq: 'daily', priority: '1.0' },
+  { loc: `${SITE_URL}/diploma`, lastmod: '2026-11-28', changefreq: 'weekly', priority: '0.9' },
   { loc: `${SITE_URL}/previous-questions`, lastmod: '2026-10-31', changefreq: 'weekly', priority: '0.9' },
-  { loc: `${SITE_URL}/pdf-library`, lastmod: '2026-10-31', changefreq: 'daily', priority: '0.9' },
+  { loc: `${SITE_URL}/pdf-library`, lastmod: '2026-11-26', changefreq: 'daily', priority: '0.9' },
   { loc: `${SITE_URL}/mock-test`, lastmod: '2026-10-31', changefreq: 'weekly', priority: '0.85' },
-  { loc: `${SITE_URL}/quiz`, lastmod: '2026-11-19', changefreq: 'daily', priority: '0.85' },
+  { loc: `${SITE_URL}/quiz`, lastmod: '2026-11-26', changefreq: 'daily', priority: '0.85' },
   { loc: `${SITE_URL}/banking`, lastmod: '2026-10-31', changefreq: 'weekly', priority: '0.85' },
   { loc: `${SITE_URL}/islamic-studies`, lastmod: '2026-10-31', changefreq: 'weekly', priority: '0.8' },
   { loc: `${SITE_URL}/quran-hadith`, lastmod: '2026-10-31', changefreq: 'weekly', priority: '0.8' },
   { loc: `${SITE_URL}/fiqh-fatwa`, lastmod: '2026-10-31', changefreq: 'weekly', priority: '0.8' },
-  { loc: `${SITE_URL}/articles`, lastmod: '2026-11-18', changefreq: 'daily', priority: '0.85' },
+  { loc: `${SITE_URL}/articles`, lastmod: '2026-11-26', changefreq: 'daily', priority: '0.85' },
   { loc: `${SITE_URL}/job-circulars`, lastmod: '2026-11-20', changefreq: 'daily', priority: '0.85' },
-  { loc: `${SITE_URL}/education-news`, lastmod: '2026-11-24', changefreq: 'daily', priority: '0.85' },
+  { loc: `${SITE_URL}/education-news`, lastmod: '2026-11-26', changefreq: 'daily', priority: '0.85' },
   { loc: `${SITE_URL}/faq`, lastmod: '2026-10-31', changefreq: 'monthly', priority: '0.7' },
   { loc: `${SITE_URL}/about`, lastmod: '2026-10-31', changefreq: 'monthly', priority: '0.6' },
   { loc: `${SITE_URL}/contact`, lastmod: '2026-10-31', changefreq: 'monthly', priority: '0.6' },
@@ -55,23 +55,41 @@ const STATIC_URLS = [
 ];
 
 // Fallback article list, used only when Supabase cannot be reached.
-// Kept in sync with the published articles as of 2026-11-20 (14 articles:
+// Kept in sync with the published articles as of 2026-11-28 (31 articles:
 // every published row except the seed 'article-publish' test article).
+// Dates are the articles' real published dates from Supabase.
 const FALLBACK_ARTICLES = [
-  { slug: 'dib-part-1-104-repeated-model-answers', lastmod: '2026-11-20' },
-  { slug: 'dib-part-1-103-repeated-model-answers', lastmod: '2026-11-19' },
-  { slug: 'dib-part-1-106-repeated-model-answers', lastmod: '2026-11-19' },
-  { slug: 'dib-part-1-105-repeated-questions-notes', lastmod: '2026-11-19' },
-  { slug: 'dib-part-1-code-105-business-communication-model-answers-english', lastmod: '2026-11-19' },
-  { slug: 'dib-part-1-code-106-model-answers', lastmod: '2026-11-18' },
+  { slug: 'strategic-roadmap-to-ace-dib-examination', lastmod: '2024-03-02' },
+  { slug: 'riba-vs-profit-fundamental-distinctions', lastmod: '2024-04-10' },
+  { slug: 'dynamics-and-challenges-of-islamic-banking-bangladesh', lastmod: '2024-05-18' },
+  { slug: 'mudaraba-definition', lastmod: '2024-06-01' },
+  { slug: 'has-nominee-the-rights-to-know-account-holder-s-bank-balance-', lastmod: '2026-10-30' },
+  { slug: 'bfiu-circular-26-summary', lastmod: '2026-10-31' },
+  { slug: 'bfiu-circuler-26', lastmod: '2026-11-01' },
   { slug: 'zakat-nisab', lastmod: '2026-11-16' },
-  { slug: 'has-nominee-the-rights-to-know-account-holder-s-bank-balance-', lastmod: '2026-11-16' },
-  { slug: 'bfiu-circuler-26', lastmod: '2026-11-13' },
-  { slug: 'mudaraba-definition', lastmod: '2026-11-04' },
-  { slug: 'riba-vs-profit-fundamental-distinctions', lastmod: '2026-11-04' },
-  { slug: 'strategic-roadmap-to-ace-dib-examination', lastmod: '2026-11-04' },
-  { slug: 'dynamics-and-challenges-of-islamic-banking-bangladesh', lastmod: '2026-11-04' },
-  { slug: 'bfiu-circular-26-summary', lastmod: '2026-11-04' },
+  { slug: 'dib-part-1-code-105-business-communication-model-answers-english', lastmod: '2026-11-18' },
+  { slug: 'dib-part-1-code-106-model-answers', lastmod: '2026-11-18' },
+  { slug: 'dib-part-1-105-repeated-questions-notes', lastmod: '2026-11-19' },
+  { slug: 'dib-part-1-106-repeated-model-answers', lastmod: '2026-11-19' },
+  { slug: 'dib-part-1-103-repeated-model-answers', lastmod: '2026-11-19' },
+  { slug: 'str-sar-ctr-bangla', lastmod: '2026-11-20' },
+  { slug: 'dib-part-1-104-repeated-model-answers', lastmod: '2026-11-20' },
+  { slug: 'bfiu-circular-26-master-circular-bangla', lastmod: '2026-11-20' },
+  { slug: 'kyc-cdd-edd-bangla', lastmod: '2026-11-20' },
+  { slug: 'ml-tf-definitions-stages-bangla', lastmod: '2026-11-21' },
+  { slug: 'november-2026-exam-common-analysis-103-104', lastmod: '2026-11-21' },
+  { slug: 'tbml-bangla', lastmod: '2026-11-22' },
+  { slug: 'e-kyc-bangla', lastmod: '2026-11-23' },
+  { slug: 'ntrca-230-nombor-khoshra-bidhimala-viva-30-police-verification', lastmod: '2026-11-24' },
+  { slug: 'ntrca-nobom-shikkhok-niyog-porikkha-220-nombor-prostab', lastmod: '2026-11-24' },
+  { slug: '75738-shikkhok-pod-ntrca-niyog-biggapti', lastmod: '2026-11-24' },
+  { slug: '18th-batch-9842-shuparish-bonchito-shahbagh-abosthan', lastmod: '2026-11-24' },
+  { slug: 'risk-compliance-structure-bangla', lastmod: '2026-11-24' },
+  { slug: 'mfs-wire-correspondent-bangla', lastmod: '2026-11-25' },
+  { slug: 'dib-part-1-106-model-answers-2023-2025', lastmod: '2026-11-26' },
+  { slug: '2026-sokol-chakri-porikkhar-proshner-somadhan-eksathe', lastmod: '2026-11-26' },
+  { slug: 'ntrca-shikkhok-niyog-porikkha-400-nombor-prostab', lastmod: '2026-11-26' },
+  { slug: 'bpsc-junior-instructor-technical-mcq-30-november-2026', lastmod: '2026-11-26' },
 ];
 
 function escapeXml(value) {
