@@ -843,6 +843,7 @@ export default function App() {
         onThemeChange={handleThemeChange}
         fontSize={fontSize}
         onFontSizeChange={handleFontSizeChange}
+        articles={publishedArticles}
       />
 
       {/* Neat Information Strip below Header: Hijri Date, Bengali Date & District-wise Prayer Times */}

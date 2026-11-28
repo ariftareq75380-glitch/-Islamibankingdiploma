@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { createPortal } from 'react-dom';
 import { 
   BookOpen, 
@@ -32,7 +32,8 @@ import {
   ChevronDown,
   Calculator
 } from 'lucide-react';
-import { ActiveTab } from '../types';
+import { ActiveTab, Article } from '../types';
+import { toBengaliNumerals } from '../utils/dateUtils';
 
 interface NavbarProps {
   activeTab: ActiveTab;
@@ -52,6 +53,7 @@ interface NavbarProps {
   onThemeChange: (theme: 'light' | 'sepia' | 'dark') => void;
   fontSize: 'sm' | 'base' | 'lg' | 'xl';
   onFontSizeChange: (size: 'sm' | 'base' | 'lg' | 'xl') => void;
+  articles?: Article[];
 }
 
 export const Navbar: React.FC<NavbarProps> = ({
@@ -69,10 +71,57 @@ export const Navbar: React.FC<NavbarProps> = ({
   theme,
   onThemeChange,
   fontSize,
-  onFontSizeChange
+  onFontSizeChange,
+  articles = []
 }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState<'dib-exam' | 'articles' | null>(null);
+
+  // Which DIB part's article list is expanded in the menu (mobile drawer + desktop dropdown share it).
+  const [expandedDibPart, setExpandedDibPart] = useState<'dib-part-1' | 'dib-part-2' | null>(null);
+
+  // Part 1 / Part 2 articles for the menu submenu — data-driven from Supabase, newest first.
+  // No URLs change: every item links to the article's existing /diploma/<slug> page.
+  const dibPartArticles = useMemo(() => {
+    const byDateDesc = (a: Article, b: Article) =>
+      (b.publishedDate || b.publishedAt || '').localeCompare(a.publishedDate || a.publishedAt || '');
+    return {
+      'dib-part-1': articles.filter(a => a.menuCategory === 'dib-part-1').sort(byDateDesc),
+      'dib-part-2': articles.filter(a => a.menuCategory === 'dib-part-2').sort(byDateDesc),
+    };
+  }, [articles]);
+
+  const toggleDibPart = (key: 'dib-part-1' | 'dib-part-2') =>
+    setExpandedDibPart(prev => (prev === key ? null : key));
+
+  // Nested article list for one DIB part (mobile drawer + desktop dropdown).
+  const renderDibPartArticles = (key: 'dib-part-1' | 'dib-part-2') => {
+    const list = dibPartArticles[key];
+    if (list.length === 0) return null;
+    return (
+      <div className="mt-1 rounded-lg bg-white/80 border border-emerald-100/80 overflow-hidden">
+        <div className="max-h-72 overflow-y-auto py-1">
+          {list.map(a => (
+            <button
+              key={a.id}
+              onClick={() => { handleNavigate(`/diploma/${a.slug}`); setMobileMenuOpen(false); }}
+              className="w-full text-left px-3 py-1.5 text-[11px] leading-snug text-stone-600 hover:text-[#14532D] hover:bg-emerald-50 transition-colors flex items-start gap-1.5 cursor-pointer"
+            >
+              <span className="mt-1.5 w-1 h-1 rounded-full bg-emerald-500 shrink-0" />
+              <span className="line-clamp-2">{lang === 'bn' ? (a.titleBn || a.title) : a.title}</span>
+            </button>
+          ))}
+        </div>
+        <button
+          onClick={() => { handleNavigate(`/articles?menu=${key}`, 'articles'); setMobileMenuOpen(false); }}
+          className="w-full text-left px-3 py-2 text-[11px] font-bold text-[#14532D] hover:bg-emerald-100/70 transition-colors flex items-center justify-between border-t border-emerald-100 cursor-pointer"
+        >
+          <span>{lang === 'bn' ? `সবগুলো দেখুন (${toBengaliNumerals(list.length)}টি)` : `View all (${list.length})`}</span>
+          <ChevronRight className="w-3.5 h-3.5" />
+        </button>
+      </div>
+    );
+  };
   const dropdownRef = useRef<HTMLDivElement | null>(null);
 
   // Tracks whether the currently open dropdown was opened by hovering.
@@ -297,27 +346,43 @@ export const Navbar: React.FC<NavbarProps> = ({
 
               {activeDropdown === 'dib-exam' && (
                 <div className="absolute left-0 top-full pt-1 z-50">
-                  <div className="w-56 rounded-xl bg-white shadow-xl border border-stone-200 py-1.5 animate-in fade-in zoom-in-95 font-bengali">
-                  <button
-                    onClick={() => handleNavigate('/articles?menu=dib-part-1', 'articles')}
-                    className="w-full text-left px-3.5 py-2 text-xs hover:bg-emerald-50 hover:text-[#14532D] flex items-center justify-between text-stone-700 transition-colors cursor-pointer"
-                  >
-                    <div>
+                  <div className="w-80 rounded-xl bg-white shadow-xl border border-stone-200 py-1.5 animate-in fade-in zoom-in-95 font-bengali">
+                  <div className="px-1.5">
+                    <button
+                      onClick={() => toggleDibPart('dib-part-1')}
+                      aria-expanded={expandedDibPart === 'dib-part-1'}
+                      className="w-full text-left px-3.5 py-2 text-xs hover:bg-emerald-50 hover:text-[#14532D] flex items-center justify-between text-stone-700 transition-colors cursor-pointer rounded-lg"
+                    >
                       <div className="font-semibold">{lang === 'bn' ? 'ডিআইবি পার্ট ১ (DIB Part 1)' : 'DIB Part 1'}</div>
-                      <div className="text-[10px] text-stone-400">/articles?menu=dib-part-1</div>
-                    </div>
-                    <ChevronRight className="w-3.5 h-3.5 text-stone-300" />
-                  </button>
-                  <button
-                    onClick={() => handleNavigate('/articles?menu=dib-part-2', 'articles')}
-                    className="w-full text-left px-3.5 py-2 text-xs hover:bg-emerald-50 hover:text-[#14532D] flex items-center justify-between text-stone-700 transition-colors cursor-pointer"
-                  >
-                    <div>
+                      <span className="flex items-center gap-1">
+                        {dibPartArticles['dib-part-1'].length > 0 && (
+                          <span className="text-[10px] font-bold text-emerald-700 bg-emerald-100 px-1.5 py-0.5 rounded-full">
+                            {lang === 'bn' ? toBengaliNumerals(dibPartArticles['dib-part-1'].length) : dibPartArticles['dib-part-1'].length}
+                          </span>
+                        )}
+                        <ChevronDown className={`w-3.5 h-3.5 text-stone-400 transition-transform ${expandedDibPart === 'dib-part-1' ? 'rotate-180' : ''}`} />
+                      </span>
+                    </button>
+                    {expandedDibPart === 'dib-part-1' && renderDibPartArticles('dib-part-1')}
+                  </div>
+                  <div className="px-1.5">
+                    <button
+                      onClick={() => toggleDibPart('dib-part-2')}
+                      aria-expanded={expandedDibPart === 'dib-part-2'}
+                      className="w-full text-left px-3.5 py-2 text-xs hover:bg-emerald-50 hover:text-[#14532D] flex items-center justify-between text-stone-700 transition-colors cursor-pointer rounded-lg"
+                    >
                       <div className="font-semibold">{lang === 'bn' ? 'ডিআইবি পার্ট ২ (DIB Part 2)' : 'DIB Part 2'}</div>
-                      <div className="text-[10px] text-stone-400">/articles?menu=dib-part-2</div>
-                    </div>
-                    <ChevronRight className="w-3.5 h-3.5 text-stone-300" />
-                  </button>
+                      <span className="flex items-center gap-1">
+                        {dibPartArticles['dib-part-2'].length > 0 && (
+                          <span className="text-[10px] font-bold text-emerald-700 bg-emerald-100 px-1.5 py-0.5 rounded-full">
+                            {lang === 'bn' ? toBengaliNumerals(dibPartArticles['dib-part-2'].length) : dibPartArticles['dib-part-2'].length}
+                          </span>
+                        )}
+                        <ChevronDown className={`w-3.5 h-3.5 text-stone-400 transition-transform ${expandedDibPart === 'dib-part-2' ? 'rotate-180' : ''}`} />
+                      </span>
+                    </button>
+                    {expandedDibPart === 'dib-part-2' && renderDibPartArticles('dib-part-2')}
+                  </div>
                   </div>
                 </div>
               )}
@@ -572,26 +637,42 @@ export const Navbar: React.FC<NavbarProps> = ({
                     </span>
                   </div>
                   <div className="pl-6 pr-1 space-y-1">
-                    <button
-                      onClick={() => {
-                        handleNavigate('/articles?menu=dib-part-1', 'articles');
-                        setMobileMenuOpen(false);
-                      }}
-                      className="w-full text-left px-2.5 py-1.5 rounded-lg text-xs font-medium text-stone-700 hover:text-[#14532D] hover:bg-emerald-100/70 transition-colors flex items-center justify-between cursor-pointer"
-                    >
-                      <span>{lang === 'bn' ? 'ডিআইবি পার্ট ১ (DIB Part 1)' : 'DIB Part 1'}</span>
-                      <ChevronRight className="w-3.5 h-3.5 text-stone-400" />
-                    </button>
-                    <button
-                      onClick={() => {
-                        handleNavigate('/articles?menu=dib-part-2', 'articles');
-                        setMobileMenuOpen(false);
-                      }}
-                      className="w-full text-left px-2.5 py-1.5 rounded-lg text-xs font-medium text-stone-700 hover:text-[#14532D] hover:bg-emerald-100/70 transition-colors flex items-center justify-between cursor-pointer"
-                    >
-                      <span>{lang === 'bn' ? 'ডিআইবি পার্ট ২ (DIB Part 2)' : 'DIB Part 2'}</span>
-                      <ChevronRight className="w-3.5 h-3.5 text-stone-400" />
-                    </button>
+                    <div>
+                      <button
+                        onClick={() => toggleDibPart('dib-part-1')}
+                        aria-expanded={expandedDibPart === 'dib-part-1'}
+                        className="w-full text-left px-2.5 py-1.5 rounded-lg text-xs font-medium text-stone-700 hover:text-[#14532D] hover:bg-emerald-100/70 transition-colors flex items-center justify-between cursor-pointer"
+                      >
+                        <span>{lang === 'bn' ? 'ডিআইবি পার্ট ১ (DIB Part 1)' : 'DIB Part 1'}</span>
+                        <span className="flex items-center gap-1">
+                          {dibPartArticles['dib-part-1'].length > 0 && (
+                            <span className="text-[10px] font-bold text-emerald-700 bg-emerald-100 px-1.5 py-0.5 rounded-full">
+                              {lang === 'bn' ? toBengaliNumerals(dibPartArticles['dib-part-1'].length) : dibPartArticles['dib-part-1'].length}
+                            </span>
+                          )}
+                          <ChevronDown className={`w-3.5 h-3.5 text-stone-400 transition-transform ${expandedDibPart === 'dib-part-1' ? 'rotate-180' : ''}`} />
+                        </span>
+                      </button>
+                      {expandedDibPart === 'dib-part-1' && renderDibPartArticles('dib-part-1')}
+                    </div>
+                    <div>
+                      <button
+                        onClick={() => toggleDibPart('dib-part-2')}
+                        aria-expanded={expandedDibPart === 'dib-part-2'}
+                        className="w-full text-left px-2.5 py-1.5 rounded-lg text-xs font-medium text-stone-700 hover:text-[#14532D] hover:bg-emerald-100/70 transition-colors flex items-center justify-between cursor-pointer"
+                      >
+                        <span>{lang === 'bn' ? 'ডিআইবি পার্ট ২ (DIB Part 2)' : 'DIB Part 2'}</span>
+                        <span className="flex items-center gap-1">
+                          {dibPartArticles['dib-part-2'].length > 0 && (
+                            <span className="text-[10px] font-bold text-emerald-700 bg-emerald-100 px-1.5 py-0.5 rounded-full">
+                              {lang === 'bn' ? toBengaliNumerals(dibPartArticles['dib-part-2'].length) : dibPartArticles['dib-part-2'].length}
+                            </span>
+                          )}
+                          <ChevronDown className={`w-3.5 h-3.5 text-stone-400 transition-transform ${expandedDibPart === 'dib-part-2' ? 'rotate-180' : ''}`} />
+                        </span>
+                      </button>
+                      {expandedDibPart === 'dib-part-2' && renderDibPartArticles('dib-part-2')}
+                    </div>
                   </div>
                 </div>
 
