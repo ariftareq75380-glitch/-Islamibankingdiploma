@@ -96,6 +96,15 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   // Nested article list for one DIB part (mobile drawer + desktop dropdown).
   const renderDibPartArticles = (key: 'dib-part-1' | 'dib-part-2') => {
+    // Part 2 content is not ready yet — show "coming soon" instead of posts.
+    if (key === 'dib-part-2') {
+      return (
+        <div className="mt-1 rounded-lg bg-white/80 border border-emerald-100/80 px-3 py-2.5 text-[11px] text-stone-500 flex items-center gap-1.5">
+          <Clock className="w-3.5 h-3.5 text-amber-600 shrink-0" />
+          <span>{lang === 'bn' ? 'শীঘ্রই আসছে' : 'Coming soon'}</span>
+        </div>
+      );
+    }
     const list = dibPartArticles[key];
     if (list.length === 0) return null;
     return (
@@ -373,11 +382,9 @@ export const Navbar: React.FC<NavbarProps> = ({
                     >
                       <div className="font-semibold">{lang === 'bn' ? 'ডিআইবি পার্ট ২ (DIB Part 2)' : 'DIB Part 2'}</div>
                       <span className="flex items-center gap-1">
-                        {dibPartArticles['dib-part-2'].length > 0 && (
-                          <span className="text-[10px] font-bold text-emerald-700 bg-emerald-100 px-1.5 py-0.5 rounded-full">
-                            {lang === 'bn' ? toBengaliNumerals(dibPartArticles['dib-part-2'].length) : dibPartArticles['dib-part-2'].length}
-                          </span>
-                        )}
+                        <span className="text-[10px] font-bold text-amber-800 bg-amber-100 px-1.5 py-0.5 rounded-full">
+                          {lang === 'bn' ? 'শীঘ্রই আসছে' : 'Coming soon'}
+                        </span>
                         <ChevronDown className={`w-3.5 h-3.5 text-stone-400 transition-transform ${expandedDibPart === 'dib-part-2' ? 'rotate-180' : ''}`} />
                       </span>
                     </button>
@@ -663,11 +670,9 @@ export const Navbar: React.FC<NavbarProps> = ({
                       >
                         <span>{lang === 'bn' ? 'ডিআইবি পার্ট ২ (DIB Part 2)' : 'DIB Part 2'}</span>
                         <span className="flex items-center gap-1">
-                          {dibPartArticles['dib-part-2'].length > 0 && (
-                            <span className="text-[10px] font-bold text-emerald-700 bg-emerald-100 px-1.5 py-0.5 rounded-full">
-                              {lang === 'bn' ? toBengaliNumerals(dibPartArticles['dib-part-2'].length) : dibPartArticles['dib-part-2'].length}
-                            </span>
-                          )}
+                          <span className="text-[10px] font-bold text-amber-800 bg-amber-100 px-1.5 py-0.5 rounded-full">
+                            {lang === 'bn' ? 'শীঘ্রই আসছে' : 'Coming soon'}
+                          </span>
                           <ChevronDown className={`w-3.5 h-3.5 text-stone-400 transition-transform ${expandedDibPart === 'dib-part-2' ? 'rotate-180' : ''}`} />
                         </span>
                       </button>
