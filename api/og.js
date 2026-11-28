@@ -30,11 +30,19 @@
  * STATIC_PAGES table below. Titles match the Bengali titles the SPA sets
  * for the same routes (src/App.tsx), except where the SPA only has the
  * generic UPPERCASE fallback — those get a proper Bengali title here.
- * The homepage itself is served the same way (vercel.json rewrites /
+ * The homepage itself is served the same way (vercel.json routes /
  * for Googlebot/Bingbot to /api/og?page=home): the 'home' entry carries
  * the site title and the live meta description, plus a visible body
  * (buildHomeBody) with the hero's own H1, intro and links, so non-JS
  * crawlers see the heading and text a human visitor sees.
+ *
+ * NOTE: the homepage rule lives in `routes`, not `rewrites` — Vercel
+ * gives the filesystem precedence over `rewrites`, and `/` maps to the
+ * real index.html, so a `rewrites` rule for `/` never fires (verified
+ * live 2026-11-28: the rewrite was deployed yet Googlebot still got
+ * the SPA shell). `routes` are evaluated before the filesystem, so the
+ * rule there works. The other 14 static routes stay in `rewrites`
+ * because no real file exists at those paths.
  *
  * Plain JavaScript on purpose: no TypeScript transpilation step is involved
  * in building this function.
@@ -58,8 +66,10 @@ const SITE_IMAGE_HEIGHT = 768;
 // search crawlers via /api/og?page=<route> (see the vercel.json rewrites).
 // Titles follow the SPA's own title style ("<Page> | ইসলামী ব্যাংকিং
 // ডিপ্লোমা"); descriptions are each page's own one-line summary.
-// The 'home' entry is the root route (vercel.json rewrites / for
-// Googlebot/Bingbot to /api/og?page=home): its description is the live
+// The 'home' entry is the root route (vercel.json `routes` / for
+// Googlebot/Bingbot to /api/og?page=home — it must be a `routes` rule,
+// not a `rewrites` rule, because the filesystem (real index.html)
+// takes precedence over `rewrites`): its description is the live
 // 154-char meta description from index.html, and it also gets a visible
 // body (buildHomeBody) so non-JS crawlers see the H1 and intro.
 const STATIC_PAGES = {
