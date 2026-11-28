@@ -47,6 +47,7 @@ const STATIC_URLS = [
   { loc: `${SITE_URL}/job-circulars`, lastmod: '2026-11-20', changefreq: 'daily', priority: '0.85' },
   { loc: `${SITE_URL}/education-news`, lastmod: '2026-11-26', changefreq: 'daily', priority: '0.85' },
   { loc: `${SITE_URL}/faq`, lastmod: '2026-10-31', changefreq: 'monthly', priority: '0.7' },
+  { loc: `${SITE_URL}/submit-article`, lastmod: '2026-11-28', changefreq: 'monthly', priority: '0.6' },
   { loc: `${SITE_URL}/about`, lastmod: '2026-10-31', changefreq: 'monthly', priority: '0.6' },
   { loc: `${SITE_URL}/contact`, lastmod: '2026-10-31', changefreq: 'monthly', priority: '0.6' },
   { loc: `${SITE_URL}/privacy`, lastmod: '2026-10-31', changefreq: 'yearly', priority: '0.4' },

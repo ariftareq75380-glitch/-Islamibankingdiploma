@@ -543,14 +543,19 @@ export default function App() {
     const validTabs: ActiveTab[] = [
       'home', 'banking', 'diploma', 'previous-questions', 'islamic-studies',
       'quran-hadith', 'fiqh-fatwa', 'pdf-library', 'articles', 'mock-test', 'quiz',
-      'faq', 'job-circulars', 'education-news', 'bookmarks-view', 'about', 'contact', 'privacy', 'disclaimer', 'wp-blueprint',
+      'faq', 'job-circulars', 'education-news', 'bookmarks-view', 'about', 'contact', 'submit-article', 'privacy', 'disclaimer', 'wp-blueprint',
       'zakat-calculator', 'admin', 'login'
     ];
     if (validTabs.includes(pathname as ActiveTab)) {
       setActiveTab(pathname as ActiveTab);
       setSelectedArticleForRead(null);
+      // Proper Bengali titles for informational pages (the generic
+      // fallback would render the raw slug, e.g. "SUBMIT-ARTICLE").
+      const infoPageTitles: Record<string, string> = {
+        'submit-article': 'লেখা পাঠান | ইসলামী ব্যাংকিং ডিপ্লোমা',
+      };
       updateSEOMetadata({
-        title: `${pathname.toUpperCase()} | ইসলামী ব্যাংকিং ডিপ্লোমা`,
+        title: infoPageTitles[pathname] || `${pathname.toUpperCase()} | ইসলামী ব্যাংকিং ডিপ্লোমা`,
         canonicalPath: `/${pathname}`
       });
     } else {
@@ -1175,7 +1180,7 @@ export default function App() {
         )}
 
         {/* 7. INFORMATIONAL & LEGAL PAGES */}
-        {(activeTab === 'about' || activeTab === 'contact' || activeTab === 'privacy' || activeTab === 'disclaimer') && (
+        {(activeTab === 'about' || activeTab === 'contact' || activeTab === 'submit-article' || activeTab === 'privacy' || activeTab === 'disclaimer') && (
           <Suspense fallback={<LazyViewFallback />}>
             <InformationalPages
               page={activeTab}

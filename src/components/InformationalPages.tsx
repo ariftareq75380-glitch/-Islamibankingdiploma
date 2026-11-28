@@ -6,13 +6,14 @@ import {
   FileText, 
   AlertCircle,
   HelpCircle,
-  Building
+  Building,
+  PenLine
 } from 'lucide-react';
 import { SiteSettings } from '../types';
 import { supabase } from '../utils/supabase';
 
 interface InformationalPagesProps {
-  page: 'about' | 'contact' | 'privacy' | 'disclaimer';
+  page: 'about' | 'contact' | 'submit-article' | 'privacy' | 'disclaimer';
   settings: SiteSettings;
   lang: 'bn' | 'en';
 }
@@ -59,6 +60,52 @@ export const InformationalPages: React.FC<InformationalPagesProps> = ({
     setFormEmail('');
     setFormSubject('');
     setFormMessage('');
+  };
+
+  // "লেখা পাঠান" (Write for Us) form state — guest article submissions.
+  const [subName, setSubName] = useState('');
+  const [subEmail, setSubEmail] = useState('');
+  const [subTitle, setSubTitle] = useState('');
+  const [subCategory, setSubCategory] = useState('');
+  const [subContent, setSubContent] = useState('');
+  const [subSubmitted, setSubSubmitted] = useState(false);
+  const [subSending, setSubSending] = useState(false);
+  const [subError, setSubError] = useState<string | null>(null);
+
+  const handleSubmitArticle = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!subName || !subEmail || !subTitle || !subContent) return;
+    setSubError(null);
+    setSubSending(true);
+    // Submissions are stored in the `article_submissions` table (see
+    // supabase/migrations/20261119_article_submissions.sql — it must be run
+    // once in the Supabase SQL Editor, same as contact_messages).
+    // A failure is shown honestly; success is only shown after the row
+    // is actually saved. Nothing is published automatically — the admin
+    // reviews every submission before it appears on the site.
+    const { error } = await supabase.from('article_submissions').insert({
+      name: subName.trim(),
+      email: subEmail.trim(),
+      title: subTitle.trim(),
+      category: subCategory || null,
+      content: subContent.trim(),
+      status: 'pending'
+    });
+    setSubSending(false);
+    if (error) {
+      setSubError(
+        lang === 'bn'
+          ? 'দুঃখিত, লেখা জমা দেওয়া যায়নি। অনুগ্রহ করে কিছুক্ষণ পর আবার চেষ্টা করুন।'
+          : 'Sorry, your submission could not be sent. Please try again in a while.'
+      );
+      return;
+    }
+    setSubSubmitted(true);
+    setSubName('');
+    setSubEmail('');
+    setSubTitle('');
+    setSubCategory('');
+    setSubContent('');
   };
 
   return (
@@ -214,6 +261,158 @@ export const InformationalPages: React.FC<InformationalPagesProps> = ({
                 <div className="p-3 bg-red-50 border border-red-200 rounded-xl text-red-700 text-xs flex items-center gap-2">
                   <AlertCircle className="w-4 h-4 shrink-0 text-red-600" />
                   <span>{formError}</span>
+                </div>
+              )}
+            </form>
+          )}
+        </div>
+      )}
+
+      {/* Write for Us / Submit Article Page */}
+      {page === 'submit-article' && (
+        <div className="bg-white rounded-2xl border border-stone-200 p-8 shadow-xs space-y-6">
+          <div className="border-b border-stone-200 pb-4">
+            <span className="text-xs font-semibold text-emerald-800 uppercase tracking-wider">
+              {lang === 'bn' ? 'অতিথি লেখক' : 'Guest Writers'}
+            </span>
+            <h1 className="text-2xl sm:text-3xl font-bold text-stone-900 mt-1">
+              {lang === 'bn' ? 'লেখা পাঠান' : 'Write for Us'}
+            </h1>
+            <p className="text-sm text-stone-600 mt-2 font-bengali">
+              {lang === 'bn'
+                ? 'DIB, JAIBB/DAIBB, ইসলামী ব্যাংকিং বা ইসলামী অর্থনীতি নিয়ে আপনার লেখা এই সাইটে প্রকাশ করা হয়। আপনার লেখা প্রকাশ পেলে আপনার নামসহ দেখানো হবে, আর আপনি নিজেও সেটা শেয়ার করতে পারবেন।'
+                : 'Write about DIB, JAIBB/DAIBB, Islamic banking or Islamic economics and get published on this site — with your name as the author.'}
+            </p>
+          </div>
+
+          <div className="p-4 bg-amber-50 border border-amber-200 rounded-xl text-amber-900 text-xs leading-relaxed space-y-2 font-bengali">
+            <h3 className="font-bold text-sm flex items-center gap-2">
+              <PenLine className="w-4 h-4 text-amber-700" />
+              {lang === 'bn' ? 'লেখা পাঠানোর নিয়ম' : 'Submission rules'}
+            </h3>
+            <ul className="list-disc pl-5 space-y-1">
+              <li>{lang === 'bn' ? 'লেখা অবশ্যই আপনার নিজের হতে হবে — অন্যের লেখা বা কপি করা লেখা গ্রহণ করা হয় না।' : 'The writing must be your own — copied work is not accepted.'}</li>
+              <li>{lang === 'bn' ? 'বিষয় হতে হবে DIB, JAIBB/DAIBB, ইসলামী ব্যাংকিং বা ইসলামী অর্থনীতি সংক্রান্ত।' : 'Topic must be DIB, JAIBB/DAIBB, Islamic banking or Islamic economics.'}</li>
+              <li>{lang === 'bn' ? 'তথ্য, সংখ্যা ও সূত্র যাচাইযোগ্য হতে হবে — ভুল তথ্য থাকলে লেখা প্রকাশ করা হবে না।' : 'Facts, figures and references must be verifiable — wrong information will not be published.'}</li>
+              <li>{lang === 'bn' ? 'পুরো লেখা AI দিয়ে তৈরি করা যাবে না — নিজের ভাষায় লিখুন।' : 'Do not submit fully AI-generated text — write in your own words.'}</li>
+              <li>{lang === 'bn' ? 'প্রতিটি লেখা প্রকাশের আগে যাচাই করা হয়; প্রয়োজনে সম্পাদনা করা হতে পারে। যাচাইয়ে উত্তীর্ণ না হলে প্রকাশ করা হবে না।' : 'Every submission is reviewed before publishing and may be edited. Submissions that fail review are not published.'}</li>
+              <li>{lang === 'bn' ? 'আপাতত লেখার জন্য কোনো পারিশ্রমিক দেওয়া হয় না — প্রকাশিত লেখায় আপনার নাম লেখক হিসেবে থাকবে।' : 'No payment is offered for submissions at this time — published pieces carry your name as the author.'}</li>
+            </ul>
+          </div>
+
+          {subSubmitted ? (
+            <div className="p-6 bg-emerald-50 border border-emerald-200 rounded-xl text-center space-y-2">
+              <CheckCircle2 className="w-8 h-8 text-emerald-700 mx-auto" />
+              <h3 className="font-bold text-emerald-950 text-base">
+                {lang === 'bn' ? 'আপনার লেখাটি জমা হয়েছে!' : 'Your submission has been received!'}
+              </h3>
+              <p className="text-xs text-emerald-800">
+                {lang === 'bn'
+                  ? 'যাচাই শেষে প্রকাশযোগ্য হলে আপনার লেখাটি সাইটে প্রকাশ করা হবে। ধন্যবাদ!'
+                  : 'We will review it and publish it if it passes review. Thank you!'}
+              </p>
+              <button
+                onClick={() => setSubSubmitted(false)}
+                className="mt-2 text-xs font-semibold text-emerald-900 underline"
+              >
+                {lang === 'bn' ? 'আরেকটি লেখা পাঠান' : 'Submit another piece'}
+              </button>
+            </div>
+          ) : (
+            <form onSubmit={handleSubmitArticle} className="space-y-4 pt-2">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+                <div>
+                  <label className="block font-medium text-stone-700 mb-1">
+                    {lang === 'bn' ? 'আপনার নাম *' : 'Your Full Name *'}
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    value={subName}
+                    onChange={(e) => setSubName(e.target.value)}
+                    placeholder={lang === 'bn' ? 'যেমন: আব্দুল্লাহ আল মামুন' : 'e.g. Abdullah Al Mamun'}
+                    className="w-full p-2.5 bg-stone-50 border border-stone-200 rounded-lg text-stone-900 focus:outline-emerald-800"
+                  />
+                </div>
+                <div>
+                  <label className="block font-medium text-stone-700 mb-1">
+                    {lang === 'bn' ? 'ইমেইল অ্যাড্রেস *' : 'Email Address *'}
+                  </label>
+                  <input
+                    type="email"
+                    required
+                    value={subEmail}
+                    onChange={(e) => setSubEmail(e.target.value)}
+                    placeholder="user@example.com"
+                    className="w-full p-2.5 bg-stone-50 border border-stone-200 rounded-lg text-stone-900 focus:outline-emerald-800"
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+                <div>
+                  <label className="block font-medium text-stone-700 mb-1">
+                    {lang === 'bn' ? 'লেখার শিরোনাম *' : 'Article Title *'}
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    value={subTitle}
+                    onChange={(e) => setSubTitle(e.target.value)}
+                    placeholder={lang === 'bn' ? 'যেমন: মুদারাবা ও মুশারাকার পার্থক্য' : 'e.g. Mudaraba vs Musharaka'}
+                    className="w-full p-2.5 bg-stone-50 border border-stone-200 rounded-lg text-stone-900 focus:outline-emerald-800"
+                  />
+                </div>
+                <div>
+                  <label className="block font-medium text-stone-700 mb-1">
+                    {lang === 'bn' ? 'বিষয় (ক্যাটাগরি)' : 'Category'}
+                  </label>
+                  <select
+                    value={subCategory}
+                    onChange={(e) => setSubCategory(e.target.value)}
+                    className="w-full p-2.5 bg-stone-50 border border-stone-200 rounded-lg text-stone-900 focus:outline-emerald-800"
+                  >
+                    <option value="">{lang === 'bn' ? 'বেছে নিন' : 'Choose one'}</option>
+                    <option value="DIB Part 1">DIB পার্ট ১</option>
+                    <option value="DIB Part 2">DIB পার্ট ২</option>
+                    <option value="JAIBB/DAIBB">JAIBB / DAIBB</option>
+                    <option value="Islamic Economics">ইসলামী অর্থনীতি</option>
+                    <option value="Other">অন্যান্য</option>
+                  </select>
+                </div>
+              </div>
+
+              <div className="text-xs">
+                <label className="block font-medium text-stone-700 mb-1">
+                  {lang === 'bn' ? 'আপনার লেখা *' : 'Your Article *'}
+                </label>
+                <textarea
+                  rows={12}
+                  required
+                  value={subContent}
+                  onChange={(e) => setSubContent(e.target.value)}
+                  placeholder={lang === 'bn' ? 'আপনার লেখাটি এখানে লিখুন। শিরোনাম, ভূমিকা, মূল আলোচনা ও উপসংহার — পয়েন্ট আকারে লিখতে পারেন। তথ্যের সূত্র থাকলে শেষে লিখে দিন।' : 'Write your article here, with headings and points. Add your sources at the end.'}
+                  className="w-full p-2.5 bg-stone-50 border border-stone-200 rounded-lg text-stone-900 focus:outline-emerald-800"
+                />
+              </div>
+
+              <button
+                type="submit"
+                disabled={subSending}
+                className="px-6 py-2.5 bg-emerald-800 hover:bg-emerald-700 disabled:bg-stone-400 text-white font-semibold text-xs rounded-lg transition-colors flex items-center gap-2 shadow-xs"
+              >
+                <Send className="w-3.5 h-3.5" />
+                <span>
+                  {subSending
+                    ? (lang === 'bn' ? 'পাঠানো হচ্ছে…' : 'Sending…')
+                    : (lang === 'bn' ? 'লেখা জমা দিন' : 'Submit Article')}
+                </span>
+              </button>
+
+              {subError && (
+                <div className="p-3 bg-red-50 border border-red-200 rounded-xl text-red-700 text-xs flex items-center gap-2">
+                  <AlertCircle className="w-4 h-4 shrink-0 text-red-600" />
+                  <span>{subError}</span>
                 </div>
               )}
             </form>

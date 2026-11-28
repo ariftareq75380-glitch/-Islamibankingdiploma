@@ -145,6 +145,7 @@ export type ActiveTab =
   | 'bookmarks-view'
   | 'about' 
   | 'contact' 
+  | 'submit-article'
   | 'privacy' 
   | 'disclaimer'
   | 'wp-blueprint'

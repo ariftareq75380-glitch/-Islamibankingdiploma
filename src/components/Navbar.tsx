@@ -24,6 +24,7 @@ import {
   HelpCircle,
   Info,
   Mail,
+  PenLine,
   Sparkles,
   BookMarked,
   FileCheck,
@@ -260,6 +261,13 @@ export const Navbar: React.FC<NavbarProps> = ({
           labelEn: 'Contact Us',
           icon: <Mail className="w-4 h-4 text-stone-600" />,
           descBn: 'কোনো প্রশ্ন বা নোটস পাঠানোর জন্য'
+        },
+        { 
+          tab: 'submit-article' as ActiveTab, 
+          labelBn: 'লেখা পাঠান', 
+          labelEn: 'Write for Us',
+          icon: <PenLine className="w-4 h-4 text-emerald-600" />,
+          descBn: 'আপনার লেখা সাইটে প্রকাশ করুন'
         }
       ]
     }

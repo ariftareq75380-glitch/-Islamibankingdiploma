@@ -172,6 +172,14 @@ export const Footer: React.FC<FooterProps> = ({
               </li>
               <li>
                 <button 
+                  onClick={() => setActiveTab('submit-article')} 
+                  className="hover:text-white transition-colors text-stone-300"
+                >
+                  {lang === 'bn' ? 'লেখা পাঠান' : 'Write for Us'}
+                </button>
+              </li>
+              <li>
+                <button 
                   onClick={() => setActiveTab('privacy')} 
                   className="hover:text-white transition-colors text-stone-300"
                 >
