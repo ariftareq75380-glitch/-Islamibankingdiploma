@@ -72,6 +72,149 @@
       "destination": "/api/og?faq=1"
     },
     {
+      "source": "/diploma",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(Googlebot|googlebot|Bingbot|bingbot).*"
+        }
+      ],
+      "destination": "/api/og?page=diploma"
+    },
+    {
+      "source": "/pdf-library",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(Googlebot|googlebot|Bingbot|bingbot).*"
+        }
+      ],
+      "destination": "/api/og?page=pdf-library"
+    },
+    {
+      "source": "/previous-questions",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(Googlebot|googlebot|Bingbot|bingbot).*"
+        }
+      ],
+      "destination": "/api/og?page=previous-questions"
+    },
+    {
+      "source": "/mock-test",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(Googlebot|googlebot|Bingbot|bingbot).*"
+        }
+      ],
+      "destination": "/api/og?page=mock-test"
+    },
+    {
+      "source": "/articles",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(Googlebot|googlebot|Bingbot|bingbot).*"
+        }
+      ],
+      "destination": "/api/og?page=articles"
+    },
+    {
+      "source": "/about",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(Googlebot|googlebot|Bingbot|bingbot).*"
+        }
+      ],
+      "destination": "/api/og?page=about"
+    },
+    {
+      "source": "/banking",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(Googlebot|googlebot|Bingbot|bingbot).*"
+        }
+      ],
+      "destination": "/api/og?page=banking"
+    },
+    {
+      "source": "/contact",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(Googlebot|googlebot|Bingbot|bingbot).*"
+        }
+      ],
+      "destination": "/api/og?page=contact"
+    },
+    {
+      "source": "/disclaimer",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(Googlebot|googlebot|Bingbot|bingbot).*"
+        }
+      ],
+      "destination": "/api/og?page=disclaimer"
+    },
+    {
+      "source": "/fiqh-fatwa",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(Googlebot|googlebot|Bingbot|bingbot).*"
+        }
+      ],
+      "destination": "/api/og?page=fiqh-fatwa"
+    },
+    {
+      "source": "/islamic-studies",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(Googlebot|googlebot|Bingbot|bingbot).*"
+        }
+      ],
+      "destination": "/api/og?page=islamic-studies"
+    },
+    {
+      "source": "/privacy",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(Googlebot|googlebot|Bingbot|bingbot).*"
+        }
+      ],
+      "destination": "/api/og?page=privacy"
+    },
+    {
+      "source": "/quran-hadith",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(Googlebot|googlebot|Bingbot|bingbot).*"
+        }
+      ],
+      "destination": "/api/og?page=quran-hadith"
+    },
+    {
       "source": "/sitemap.xml",
       "destination": "/api/sitemap"
     },

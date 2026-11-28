@@ -21,6 +21,16 @@
  * FaqSection.tsx renders — with the questions and answers visible in
  * the body so the markup matches what a visitor sees.
  *
+ * It also serves the main non-article routes to search crawlers
+ * (vercel.json rewrites them for Googlebot/Bingbot to /api/og?page=<route>).
+ * Those routes otherwise serve index.html with a hardcoded homepage
+ * canonical and generic title — Google listed 17 of them as "Discovered –
+ * currently not indexed" — so each gets its own title, description,
+ * self-canonical and WebPage + BreadcrumbList JSON-LD here, from the
+ * STATIC_PAGES table below. Titles match the Bengali titles the SPA sets
+ * for the same routes (src/App.tsx), except where the SPA only has the
+ * generic UPPERCASE fallback — those get a proper Bengali title here.
+ *
  * Plain JavaScript on purpose: no TypeScript transpilation step is involved
  * in building this function.
  */
@@ -38,6 +48,77 @@ const SITE_DESCRIPTION =
 const SITE_IMAGE = `${SITE_URL}/images/hero_islamic_library_1793322325013.jpg`;
 const SITE_IMAGE_WIDTH = 1376;
 const SITE_IMAGE_HEIGHT = 768;
+
+// Per-route title + description for the main non-article routes, served to
+// search crawlers via /api/og?page=<route> (see the vercel.json rewrites).
+// Titles follow the SPA's own title style ("<Page> | ইসলামী ব্যাংকিং
+// ডিপ্লোমা"); descriptions are each page's own one-line summary.
+const STATIC_PAGES = {
+  diploma: {
+    title: 'ডিপ্লোমা ইন ইসলামিক ব্যাংকিং (DIB) | ইসলামী ব্যাংকিং ডিপ্লোমা',
+    description:
+      'DIB পার্ট ১ ও পার্ট ২-এর সব আর্টিকেল, মডেল উত্তর, স্টাডি নোট ও পরীক্ষার প্রস্তুতির উপকরণ — এক জায়গায়।',
+  },
+  'pdf-library': {
+    title: 'পাঠাগার | ইসলামী ব্যাংকিং ডিপ্লোমা',
+    description:
+      'ডিআইবি পরীক্ষার সব পিডিএফ বই, মডেল উত্তর ও স্টাডি নোটের উন্মুক্ত পাঠাগার — বিনামূল্যে ডাউনলোড করুন।',
+  },
+  'previous-questions': {
+    title: 'বিগত বছরের প্রশ্ন | ইসলামী ব্যাংকিং ডিপ্লোমা',
+    description:
+      'DIB পরীক্ষার বিগত বছরের প্রশ্নপত্র — সেশন অনুযায়ী সাজানো, মডেল উত্তরসহ।',
+  },
+  'mock-test': {
+    title: 'মক টেস্ট | ইসলামী ব্যাংকিং ডিপ্লোমা',
+    description:
+      'DIB পরীক্ষার প্রস্তুতি যাচাই করুন মক টেস্ট দিয়ে — প্রশ্ন, উত্তর ও ব্যাখ্যাসহ।',
+  },
+  articles: {
+    title: 'আর্টিকেল ও কলাম | ইসলামী ব্যাংকিং ডিপ্লোমা',
+    description:
+      'ইসলামী ব্যাংকিং, ইসলামী অর্থনীতি ও ফিকহ নিয়ে প্রবন্ধ ও কলাম — যাচাই করা তথ্যসহ।',
+  },
+  about: {
+    title: 'আমাদের সম্পর্কে | ইসলামী ব্যাংকিং ডিপ্লোমা',
+    description:
+      'ইসলামী ব্যাংকিং ডিপ্লোমা — DIB পরীক্ষার্থীদের জন্য উন্মুক্ত পাঠাগার। এই সাইট সম্পর্কে জানুন।',
+  },
+  banking: {
+    title: 'ইসলামী ব্যাংকিং | ইসলামী ব্যাংকিং ডিপ্লোমা',
+    description:
+      'ইসলামী ব্যাংকিংয়ের মূলনীতি, পণ্য ও সেবা, বিএফআইইউ সার্কুলার এবং ব্যাংকিং পরীক্ষার প্রস্তুতি।',
+  },
+  contact: {
+    title: 'যোগাযোগ ও ফিডব্যাক | ইসলামী ব্যাংকিং ডিপ্লোমা',
+    description:
+      'প্রশ্ন, পরামর্শ বা ফিডব্যাক পাঠান — ইসলামী ব্যাংকিং ডিপ্লোমা টিমের সঙ্গে যোগাযোগ করুন।',
+  },
+  disclaimer: {
+    title: 'আইনি দায়মুক্তি ও ঘোষণা | ইসলামী ব্যাংকিং ডিপ্লোমা',
+    description:
+      'এই সাইটের তথ্যের ব্যবহার, দায়মুক্তি ও পরীক্ষার সততা সংক্রান্ত ঘোষণা।',
+  },
+  'fiqh-fatwa': {
+    title: 'ফিকহ ও ফতোয়া | ইসলামী ব্যাংকিং ডিপ্লোমা',
+    description:
+      'ইসলামী ব্যাংকিং ও দৈনন্দিন জীবনের ফিকহি মাসয়ালা ও ফতোয়া — দলিলসহ।',
+  },
+  'islamic-studies': {
+    title: 'ইসলামিক স্টাডিজ | ইসলামী ব্যাংকিং ডিপ্লোমা',
+    description:
+      'ইসলামিক স্টাডিজের আর্টিকেল, নোট ও অধ্যয়ন উপকরণ — কুরআন, হাদীস ও ইসলামী জ্ঞান।',
+  },
+  privacy: {
+    title: 'Privacy Policy ও সেবার শর্তাবলী | ইসলামী ব্যাংকিং ডিপ্লোমা',
+    description: 'এই সাইটের গোপনীয়তা নীতি ও সেবার শর্তাবলী।',
+  },
+  'quran-hadith': {
+    title: 'কুরআন ও হাদীস | ইসলামী ব্যাংকিং ডিপ্লোমা',
+    description:
+      'কুরআন ও হাদীসের আয়াত ও বাণী — বিষয়ভিত্তিক সংকলন, অনুবাদ ও ব্যাখ্যাসহ।',
+  },
+};
 
 const SLUG_RE = /^[a-z0-9][a-z0-9-]{0,119}$/;
 
@@ -173,6 +254,36 @@ function buildFaqBody() {
   return `    <h1>ডিআইবি পরীক্ষা ও প্রস্তুতি সংক্রান্ত প্রশ্নোত্তরি</h1>\n${items}\n    <p><a href="${SITE_URL}/faq">FAQ | ইসলামী ব্যাংকিং ডিপ্লোমা</a></p>`;
 }
 
+/**
+ * Build the WebPage + BreadcrumbList JSON-LD for a static non-article
+ * route, mirroring the client-side schema in src/utils/seo.ts (same
+ * WebPage shape the SPA emits for non-article tabs, same breadcrumb
+ * trail). The JSON is escaped the same way as the Article JSON-LD.
+ */
+function buildStaticPageJsonLd({ title, description, pageUrl }) {
+  const json = JSON.stringify({
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'WebPage',
+        '@id': pageUrl,
+        name: title,
+        description,
+        url: pageUrl,
+        inLanguage: ['bn', 'en'],
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'হোম', item: `${SITE_URL}/` },
+          { '@type': 'ListItem', position: 2, name: title, item: pageUrl },
+        ],
+      },
+    ],
+  }).replace(/<\//g, '<\\/');
+  return json;
+}
+
 function renderPage(options) {
   const t = escapeAttr(options.title);
   const d = escapeAttr(options.description);
@@ -245,6 +356,37 @@ export default async function handler(req, res) {
   }
 
   const rawSlug = url.searchParams.get('slug') || '';
+
+  // Static non-article routes for search crawlers: each gets its own
+  // title, description, self-canonical and WebPage + BreadcrumbList
+  // JSON-LD from STATIC_PAGES. An unknown ?page= value falls through to
+  // the article/site fallback below, so a bad value can never break the
+  // function.
+  const page = url.searchParams.get('page') || '';
+  if (page && Object.prototype.hasOwnProperty.call(STATIC_PAGES, page)) {
+    const meta = STATIC_PAGES[page];
+    const pageUrl = `${SITE_URL}/${page}`;
+    const html = renderPage({
+      title: meta.title,
+      description: trimDescription(meta.description),
+      pageUrl,
+      ogType: 'website',
+      imageUrl: SITE_IMAGE,
+      imageWidth: SITE_IMAGE_WIDTH,
+      imageHeight: SITE_IMAGE_HEIGHT,
+      jsonLd: buildStaticPageJsonLd({
+        title: meta.title,
+        description: meta.description.trim().replace(/\s+/g, ' '),
+        pageUrl,
+      }),
+    });
+    res.status(200);
+    res.setHeader('Content-Type', 'text/html; charset=utf-8');
+    res.setHeader('Cache-Control', 'public, max-age=3600');
+    res.send(html);
+    return;
+  }
+
   const slug = SLUG_RE.test(rawSlug) ? rawSlug : '';
   const articleUrl = slug ? `${SITE_URL}/diploma/${slug}` : SITE_URL;
 
