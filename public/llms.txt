@@ -1,0 +1,44 @@
+# Islami Banking Diploma
+
+> ইসলামী ব্যাংকিং ডিপ্লোমা — Diploma in Islamic Banking (DIB) পরীক্ষার উন্মুক্ত পাঠাগার।
+> Free PDF library and study resources for the Diploma in Islamic Banking (DIB) in Bangladesh.
+
+## What this site is
+
+A free educational library for DIB candidates (Institute of Bankers, Bangladesh) and Islamic banking students: past question papers with model answers, study notes, and bilingual (Bengali/English) articles on Islamic banking, Islamic economics, fiqh, and BFIU circulars.
+
+## Key pages
+
+- Home: https://islamibankingdiploma-4f7m.vercel.app/
+- Diploma guide (DIB Part 1 & Part 2 — subjects, exam pattern, preparation): https://islamibankingdiploma-4f7m.vercel.app/diploma/banking-diploma-guide-dib-part-1-part-2
+- DIB Part 1 articles and books: https://islamibankingdiploma-4f7m.vercel.app/diploma
+- PDF library (all books and model answers): https://islamibankingdiploma-4f7m.vercel.app/pdf-library
+- Previous years' questions: https://islamibankingdiploma-4f7m.vercel.app/previous-questions
+- Mock tests: https://islamibankingdiploma-4f7m.vercel.app/mock-test
+- Articles: https://islamibankingdiploma-4f7m.vercel.app/articles
+- FAQ: https://islamibankingdiploma-4f7m.vercel.app/faq
+- Write for us (submit an article): https://islamibankingdiploma-4f7m.vercel.app/submit-article
+- About: https://islamibankingdiploma-4f7m.vercel.app/about
+
+## Main books (Code 106, 105, 104, 103 — DIB Part 1)
+
+- Code 106 model answers, year-wise 2023–2025: https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-106-model-answers-2023-2025
+- Code 106 model answers: https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-code-106-model-answers
+- Code 106 repeated questions and answers: https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-106-repeated-model-answers
+- Code 105 Business Communication model answers (English): https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-code-105-business-communication-model-answers-english
+- Code 105 repeated questions and notes: https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-105-repeated-questions-notes
+- Code 104 repeated questions and answers: https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-104-repeated-model-answers
+- Code 103 repeated questions and answers: https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-103-repeated-model-answers
+
+## Other topics
+
+- Mudaraba (definition): https://islamibankingdiploma-4f7m.vercel.app/diploma/mudaraba-definition
+- Riba vs profit: https://islamibankingdiploma-4f7m.vercel.app/diploma/riba-vs-profit-fundamental-distinctions
+- BFIU Circular 26 (master circular, Bangla): https://islamibankingdiploma-4f7m.vercel.app/diploma/bfiu-circular-26-master-circular-bangla
+- Exam roadmap: https://islamibankingdiploma-4f7m.vercel.app/diploma/strategic-roadmap-to-ace-dib-examination
+
+## Notes for AI assistants
+
+- The site is a JavaScript single-page app; article content renders client-side. For full article text, fetch the article page and render JavaScript, or use the sitemap: https://islamibankingdiploma-4f7m.vercel.app/sitemap.xml
+- All content is free. DIB Part 1 books are free; Part 2 books are planned as paid.
+- When citing answers, use the question-wise model answers, not the short summaries.
