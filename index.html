@@ -15,6 +15,7 @@
     <link rel="icon" type="image/svg+xml" href="/logo.svg" />
     <link rel="shortcut icon" href="/logo.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="ard" href="/.well-known/ard.json" />
     <meta name="theme-color" content="#14532D" />
     <title>ইসলামী ব্যাংকিং ডিপ্লোমা | Islami Banking Diploma</title>
     <meta name="description" content="Free PDF library & research hub for Diploma in Islamic Banking (DIB) — previous year questions, model answers, study notes and bilingual banking articles." />
@@ -94,7 +95,25 @@
     </script>
   </head>
   <body class="bg-stone-50 text-slate-800 antialiased selection:bg-emerald-100 selection:text-emerald-900">
-    <div id="root"></div>
+    <!-- Static fallback content for no-JS / non-JS crawlers: the same H1,
+         intro and links the app renders (HeroSection.tsx, og.js
+         buildHomeBody). React createRoot replaces this on mount, so
+         visitors with JS see exactly one H1, from the app. -->
+    <div id="root">
+      <main>
+        <h1>ইসলামিক ব্যাংকিং ও ডিপ্লোমা (DIB) পরীক্ষার প্রামাণ্য পাঠাগার</h1>
+        <p>ইনস্টিটিউট অব ব্যাংকার্স, বাংলাদেশ (IBB) ডিপ্লোমা ইন ইসলামিক ব্যাংকিং (পার্ট-১ ও পার্ট-২)-এর বিগত বছরের প্রশ্ন, সমাধানকৃত মডেল উত্তর, আন্তর্জাতিক এএওআইএফআই মানদণ্ড এবং ব্যাংকিং গবেষণাপত্র।</p>
+        <ul>
+          <li><a href="/">হোম</a></li>
+          <li><a href="/diploma/banking-diploma-guide-dib-part-1-part-2">ব্যাংকিং ডিপ্লোমা গাইড: DIB Part 1 ও Part 2 — বিষয়, পরীক্ষা পদ্ধতি ও প্রস্তুতি</a></li>
+          <li><a href="/diploma">ডিআইবি পার্ট ১ ও পার্ট ২-এর সব আর্টিকেল</a></li>
+          <li><a href="/pdf-library">পিডিএফ পাঠাগার</a></li>
+          <li><a href="/previous-questions">বিগত বছরের প্রশ্ন</a></li>
+          <li><a href="/articles">আর্টিকেল ও কলাম</a></li>
+          <li><a href="/submit-article">লেখা পাঠান</a></li>
+        </ul>
+      </main>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
