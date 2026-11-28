@@ -17,6 +17,7 @@ import { ResumeStudyBanner } from './components/ResumeStudyBanner';
 import { FeaturedCategories } from './components/FeaturedCategories';
 import { DiplomaExamSection } from './components/DiplomaExamSection';
 import { HighlightedArticlesSection, RecentArticlesSection } from './components/HomeArticleSections';
+import { WriteForUsBanner } from './components/WriteForUsBanner';
 import { DailyQuiz, QuizHomeCard } from './components/DailyQuiz';
 import { FaqSection } from './components/FaqSection';
 import { ResourceFilters } from './components/ResourceFilters';
@@ -946,6 +947,7 @@ export default function App() {
             onBack={handleCloseArticle}
             allResources={publishedResources}
             onOpenResource={handlePreviewResource}
+            onNavigateUrl={handleNavigateUrl}
             // Edit is an admin-only action: never hand the callback to visitors.
             onEditArticle={isAdminAuthenticated ? (art) => {
               setEditingArticleForEditor(art);
@@ -987,6 +989,12 @@ export default function App() {
                 <HighlightedArticlesSection
                   articles={publishedArticles}
                   onOpenArticle={handleOpenArticle}
+                  onNavigateUrl={handleNavigateUrl}
+                  lang={lang}
+                />
+
+                {/* 2b. Write for Us banner — guest-writing invite, right after Highlighted Articles */}
+                <WriteForUsBanner
                   onNavigateUrl={handleNavigateUrl}
                   lang={lang}
                 />

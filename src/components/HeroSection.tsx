@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect, useMemo } from 'react';
-import { Search, X, GraduationCap, ArrowRight, FileText } from 'lucide-react';
+import { Search, X, GraduationCap, ArrowRight, FileText, PenLine } from 'lucide-react';
 import { PdfResource, Article, ActiveTab } from '../types';
 import { normalizeSearchText, searchTextMatches } from '../utils/searchNormalize';
 
@@ -292,6 +292,17 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                   {item.label}
                 </button>
               ))}
+            </div>
+
+            {/* Guest-writing CTA — gold button under the search tags */}
+            <div className="mt-3">
+              <button
+                onClick={() => onNavigateTab?.('submit-article')}
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#D4AF37] hover:bg-[#c9a227] text-[#14532D] text-xs sm:text-sm font-bold shadow-lg transition-colors cursor-pointer"
+              >
+                <PenLine className="w-4 h-4" />
+                <span>{lang === 'bn' ? 'আপনিও লিখুন — লেখা পাঠান' : 'Write for Us — Submit Your Article'}</span>
+              </button>
             </div>
 
           </div>

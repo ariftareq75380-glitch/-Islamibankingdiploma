@@ -283,6 +283,8 @@ export const Navbar: React.FC<NavbarProps> = ({
     { tab: 'quiz' as ActiveTab, labelBn: 'কুইজ', labelEn: 'Quiz', isNew: true },
     { tab: 'zakat-calculator' as ActiveTab, labelBn: 'যাকাত ক্যালকুলেটর', labelEn: 'Zakat Calculator' },
     { tab: 'faq' as ActiveTab, labelBn: 'এফএকিউ', labelEn: 'FAQ' },
+    // Guest-writing CTA — gold button, always visible (no dropdown needed).
+    { tab: 'submit-article' as ActiveTab, labelBn: 'লেখা পাঠান', labelEn: 'Write for Us', isGoldButton: true },
   ];
 
   // Dark first: the button is read as a dark-mode toggle, so the first
@@ -494,6 +496,16 @@ export const Navbar: React.FC<NavbarProps> = ({
 
             {/* Existing Menu Links Kept Intact */}
             {primaryDesktopLinks.map((item) => (
+              item.isGoldButton ? (
+                <button
+                  key={item.tab}
+                  onClick={() => handleNavigate(`/${item.tab === 'home' ? '' : item.tab}`, item.tab)}
+                  className="transition-colors whitespace-nowrap shrink-0 px-3 py-1.5 rounded-full bg-[#D4AF37] hover:bg-[#c9a227] text-[#14532D] text-xs font-bold shadow-xs flex items-center gap-1.5 font-bengali cursor-pointer"
+                >
+                  <PenLine className="w-3.5 h-3.5" />
+                  <span>{lang === 'bn' ? item.labelBn : item.labelEn}</span>
+                </button>
+              ) : (
               <button
                 key={item.tab}
                 onClick={() => handleNavigate(`/${item.tab === 'home' ? '' : item.tab}`, item.tab)}
@@ -510,6 +522,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   </span>
                 )}
               </button>
+              )
             ))}
           </nav>
 
@@ -658,6 +671,31 @@ export const Navbar: React.FC<NavbarProps> = ({
                   <span className="w-1.5 h-1.5 rounded-full bg-[#D4AF37]" />
                   <span>{lang === 'bn' ? 'প্রধান মেনু' : 'Primary Menu'}</span>
                 </div>
+
+                {/* Guest-writing CTA — gold button at the top of the drawer,
+                    so writers find it without opening any dropdown group. */}
+                <button
+                  onClick={() => {
+                    handleNavigate('/submit-article', 'submit-article');
+                    setMobileMenuOpen(false);
+                  }}
+                  className="w-full text-left px-3 py-2.5 rounded-xl bg-[#D4AF37] hover:bg-[#c9a227] text-[#14532D] transition-all flex items-center justify-between min-h-[42px] cursor-pointer shadow-xs"
+                >
+                  <div className="flex items-center gap-2.5">
+                    <div className="p-1.5 rounded-lg bg-[#14532D]/15 text-[#14532D]">
+                      <PenLine className="w-4 h-4" />
+                    </div>
+                    <div>
+                      <div className="font-bold text-stone-900 leading-snug">
+                        {lang === 'bn' ? 'লেখা পাঠান' : 'Write for Us'}
+                      </div>
+                      <div className="text-[10px] text-[#14532D]/80">
+                        {lang === 'bn' ? 'আপনার লেখা সাইটে প্রকাশ করুন' : 'Get your writing published here'}
+                      </div>
+                    </div>
+                  </div>
+                  <ChevronRight className="w-3.5 h-3.5 text-[#14532D]" />
+                </button>
 
                 {/* DIB Exam Item with Nested Sub-items */}
                 <div className="rounded-xl border border-emerald-100 bg-emerald-50/50 p-2 space-y-1">

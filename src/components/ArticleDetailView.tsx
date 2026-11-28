@@ -18,7 +18,8 @@ import {
   ChevronRight,
   ExternalLink,
   Edit3,
-  Eye
+  Eye,
+  PenLine
 } from 'lucide-react';
 import { Article, PdfResource } from '../types';
 import { updateSEOMetadata } from '../utils/seo';
@@ -39,6 +40,8 @@ interface ArticleDetailViewProps {
   // (permalink/SEO strip, Edit button) must never render for visitors.
   isAdmin?: boolean;
   lang: 'bn' | 'en';
+  // Lets the end-of-article "write for us" box navigate to /submit-article.
+  onNavigateUrl?: (url: string) => void;
 }
 
 export const ArticleDetailView: React.FC<ArticleDetailViewProps> = ({
@@ -48,7 +51,8 @@ export const ArticleDetailView: React.FC<ArticleDetailViewProps> = ({
   onOpenResource,
   onEditArticle,
   isAdmin,
-  lang
+  lang,
+  onNavigateUrl
 }) => {
   const [contentLang, setContentLang] = useState<'bn' | 'en'>(lang);
   const [fontSize, setFontSize] = useState<'sm' | 'base' | 'lg'>('base');
@@ -588,6 +592,27 @@ export const ArticleDetailView: React.FC<ArticleDetailViewProps> = ({
           </div>
         </div>
       )}
+
+      {/* 9b. Write for Us — invite readers to contribute on this topic.
+          Sits at the end of every article, above the back/share buttons. */}
+      <div className="mt-8 p-5 rounded-2xl border border-[#D4AF37]/50 bg-gradient-to-br from-emerald-50 via-white to-amber-50 shadow-xs">
+        <h3 className="text-base font-bold text-[#14532D] flex items-center gap-2 font-bengali">
+          <PenLine className="w-5 h-5 text-[#D4AF37]" />
+          <span>{lang === 'bn' ? 'এই বিষয়ে আপনিও লিখুন' : 'Write on this topic too'}</span>
+        </h3>
+        <p className="text-xs text-stone-600 mt-1.5 leading-relaxed font-bengali">
+          {lang === 'bn'
+            ? 'DIB, JAIBB/DAIBB, ইসলামী ব্যাংকিং বা ইসলামী অর্থনীতি নিয়ে আপনার লেখা এই সাইটে প্রকাশ করা হয় — প্রকাশিত লেখায় আপনার নাম লেখক হিসেবে থাকবে।'
+            : 'Write about DIB, JAIBB/DAIBB, Islamic banking or Islamic economics and get published here — with your name as the author.'}
+        </p>
+        <button
+          onClick={() => onNavigateUrl?.('/submit-article')}
+          className="mt-3 inline-flex items-center gap-2 px-4 py-2 bg-[#D4AF37] hover:bg-[#c9a227] text-[#14532D] text-xs font-bold rounded-xl shadow-xs transition-colors cursor-pointer"
+        >
+          <PenLine className="w-4 h-4" />
+          <span>{lang === 'bn' ? 'লেখা পাঠান' : 'Submit your writing'}</span>
+        </button>
+      </div>
 
       {/* 10. Back button bottom */}
       <div className="mt-8 pt-6 border-t border-stone-200 flex items-center justify-between">
