@@ -112,12 +112,18 @@ export const ArticlesSection: React.FC<ArticlesSectionProps> = ({
   }, [menuFilter]);
 
   // 2. Filter by menuCategory and sort by publishedAt descending (or fallback to all if missing/unknown)
+  // Older posts carry the display category but no menuCategory flag — match them
+  // by display category too, so the Part 1/2 pages list everything published there.
   const categoryFilteredArticles = useMemo(() => {
     if (!activeMenuKey) {
       return articles;
     }
+    const fallbackCategory =
+      activeMenuKey === 'dib-part-1' ? 'Diploma in Islamic Banking (Part 1)'
+      : activeMenuKey === 'dib-part-2' ? 'Diploma in Islamic Banking (Part 2)'
+      : undefined;
     return articles
-      .filter((a) => a.menuCategory === activeMenuKey)
+      .filter((a) => a.menuCategory === activeMenuKey || (fallbackCategory !== undefined && a.category === fallbackCategory))
       .sort((a, b) => {
         const dateA = a.publishedAt || a.publishedDate || '';
         const dateB = b.publishedAt || b.publishedDate || '';
@@ -233,7 +239,11 @@ export const ArticlesSection: React.FC<ArticlesSectionProps> = ({
           </button>
           {VALID_ARTICLE_MENU_CATEGORIES.map((catKey) => {
             const meta = ARTICLE_MENU_META[catKey];
-            const count = articles.filter(a => a.menuCategory === catKey).length;
+            const fallbackCategory =
+              catKey === 'dib-part-1' ? 'Diploma in Islamic Banking (Part 1)'
+              : catKey === 'dib-part-2' ? 'Diploma in Islamic Banking (Part 2)'
+              : undefined;
+            const count = articles.filter(a => a.menuCategory === catKey || (fallbackCategory !== undefined && a.category === fallbackCategory)).length;
             const isSelected = activeMenuKey === catKey;
             return (
               <button

@@ -82,11 +82,18 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   // Part 1 / Part 2 articles for the menu submenu — data-driven from Supabase, newest first.
   // No URLs change: every item links to the article's existing /diploma/<slug> page.
+  // Menu rule (owner, 28 Nov 2026): Part 1 lists only the posts that carry a subject
+  // PDF (the model-answer books). Older posts have no menuCategory flag, so match
+  // them by display category as well.
   const dibPartArticles = useMemo(() => {
     const byDateDesc = (a: Article, b: Article) =>
       (b.publishedDate || b.publishedAt || '').localeCompare(a.publishedDate || a.publishedAt || '');
+    const isDibPart = (a: Article, key: 'dib-part-1' | 'dib-part-2') =>
+      a.menuCategory === key ||
+      a.category === (key === 'dib-part-1' ? 'Diploma in Islamic Banking (Part 1)' : 'Diploma in Islamic Banking (Part 2)');
+    const hasPdf = (a: Article) => Boolean(a.pdfUrl || a.pdf_url || a.pdfId);
     return {
-      'dib-part-1': articles.filter(a => a.menuCategory === 'dib-part-1').sort(byDateDesc),
+      'dib-part-1': articles.filter(a => isDibPart(a, 'dib-part-1') && hasPdf(a)).sort(byDateDesc),
       'dib-part-2': articles.filter(a => a.menuCategory === 'dib-part-2').sort(byDateDesc),
     };
   }, [articles]);
@@ -125,7 +132,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           onClick={() => { handleNavigate(`/articles?menu=${key}`, 'articles'); setMobileMenuOpen(false); }}
           className="w-full text-left px-3 py-2 text-[11px] font-bold text-[#14532D] hover:bg-emerald-100/70 transition-colors flex items-center justify-between border-t border-emerald-100 cursor-pointer"
         >
-          <span>{lang === 'bn' ? `সবগুলো দেখুন (${toBengaliNumerals(list.length)}টি)` : `View all (${list.length})`}</span>
+          <span>{lang === 'bn' ? 'সব পার্ট ১ পোস্ট দেখুন' : 'View all Part 1 posts'}</span>
           <ChevronRight className="w-3.5 h-3.5" />
         </button>
       </div>

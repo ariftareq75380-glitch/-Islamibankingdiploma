@@ -799,7 +799,10 @@ export default function App() {
 
   // Computed counts for category cards
   const dibArticlesCount = useMemo(() => {
-    return publishedArticles.filter(a => a.menuCategory === 'dib-part-1' || a.menuCategory === 'dib-part-2').length;
+    return publishedArticles.filter(a =>
+      a.menuCategory === 'dib-part-1' || a.menuCategory === 'dib-part-2' ||
+      a.category === 'Diploma in Islamic Banking (Part 1)' || a.category === 'Diploma in Islamic Banking (Part 2)'
+    ).length;
   }, [publishedArticles]);
 
   const dibResourcesCount = useMemo(() => {
