@@ -57,6 +57,10 @@ export const ArticleDetailView: React.FC<ArticleDetailViewProps> = ({
   const [contentLang, setContentLang] = useState<'bn' | 'en'>(lang);
   const [fontSize, setFontSize] = useState<'sm' | 'base' | 'lg'>('base');
   const [copiedLink, setCopiedLink] = useState(false);
+  // Bottom "আর্টিকেল শেয়ার করুন" button feedback: idle | shared (native
+  // sheet) | copied (link copied) | failed (nothing worked — show the URL
+  // so the reader can long-press-copy it manually).
+  const [shareStatus, setShareStatus] = useState<'idle' | 'shared' | 'copied' | 'failed'>('idle');
   // Real read count from Supabase (null = analytics tables not set up yet).
   const [viewCount, setViewCount] = useState<number | null>(null);
   // Real download count for this article's attached PDF (null = counting
@@ -140,10 +144,65 @@ export const ArticleDetailView: React.FC<ArticleDetailViewProps> = ({
   const origin = typeof window !== 'undefined' ? window.location.origin : 'https://islamibankingdiploma-4f7m.vercel.app';
   const fullArticleUrl = `${origin}/diploma/${article.slug}`;
 
-  const handleCopyLink = () => {
-    navigator.clipboard.writeText(fullArticleUrl);
-    setCopiedLink(true);
-    setTimeout(() => setCopiedLink(false), 2000);
+  // Copy text even where navigator.clipboard is missing (in-app browsers
+  // such as Facebook/WhatsApp/Gmail WebViews, older Android browsers).
+  // Falls back to a hidden textarea + document.execCommand('copy').
+  const copyTextRobust = async (text: string): Promise<boolean> => {
+    try {
+      if (typeof navigator !== 'undefined' && navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(text);
+        return true;
+      }
+      throw new Error('clipboard unavailable');
+    } catch {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '0';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        const ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        return ok;
+      } catch {
+        return false;
+      }
+    }
+  };
+
+  const handleCopyLink = async () => {
+    const ok = await copyTextRobust(fullArticleUrl);
+    if (ok) {
+      setCopiedLink(true);
+      setTimeout(() => setCopiedLink(false), 2000);
+    }
+  };
+
+  // Bottom "আর্টিকেল শেয়ার করুন" button: native share sheet first (mobile),
+  // then robust copy-link, then a visible failure state with the URL.
+  // The old handler only called navigator.clipboard.writeText with no error
+  // handling and no feedback on this button, so in browsers without the
+  // Clipboard API the tap visibly did nothing.
+  const handleShare = async () => {
+    const shareTitle = article.titleBn || article.title;
+    try {
+      if (typeof navigator !== 'undefined' && navigator.share) {
+        await navigator.share({ title: shareTitle, text: shareTitle, url: fullArticleUrl });
+        setShareStatus('shared');
+        setTimeout(() => setShareStatus('idle'), 3000);
+        return;
+      }
+    } catch (err) {
+      // User dismissed the share sheet — nothing to do.
+      if (err instanceof DOMException && err.name === 'AbortError') return;
+      // Any other share error falls through to copy-link.
+    }
+    const ok = await copyTextRobust(fullArticleUrl);
+    setShareStatus(ok ? 'copied' : 'failed');
+    if (ok) setTimeout(() => setShareStatus('idle'), 3000);
   };
 
   const relatedPdfs = allResources.filter(r => 
@@ -625,13 +684,35 @@ export const ArticleDetailView: React.FC<ArticleDetailViewProps> = ({
         </button>
 
         <button
-          onClick={handleCopyLink}
+          onClick={handleShare}
           className="inline-flex items-center gap-2 px-4 py-2 bg-emerald-800 hover:bg-emerald-700 text-white text-xs font-semibold rounded-xl shadow-xs transition-colors"
         >
-          <Share2 className="w-4 h-4" />
-          <span>আর্টিকেল শেয়ার করুন</span>
+          {shareStatus === 'shared' || shareStatus === 'copied' ? (
+            <Check className="w-4 h-4" />
+          ) : (
+            <Share2 className="w-4 h-4" />
+          )}
+          <span>
+            {shareStatus === 'shared'
+              ? 'শেয়ার হয়েছে!'
+              : shareStatus === 'copied'
+                ? 'লিংক কপি হয়েছে!'
+                : shareStatus === 'failed'
+                  ? 'লিংক কপি হয়নি'
+                  : 'আর্টিকেল শেয়ার করুন'}
+          </span>
         </button>
       </div>
+
+      {/* Shown only when neither the share sheet nor copying worked
+          (e.g. a restricted in-app browser): the reader can long-press
+          the URL below to copy it by hand. */}
+      {shareStatus === 'failed' && (
+        <p className="mt-3 text-xs text-stone-600 bg-amber-50 border border-amber-200 rounded-xl px-3 py-2">
+          এই ব্রাউজারে স্বয়ংক্রিয় কপি হয়নি — নিচের লিংকটি চেপে ধরে কপি করুন:
+          <span className="block mt-1 font-mono break-all select-all text-emerald-900">{fullArticleUrl}</span>
+        </p>
+      )}
     </article>
   );
 };
