@@ -152,5 +152,6 @@ export type ActiveTab =
   | 'zakat-calculator'
   | 'admin'
   | 'login'
-  | 'not-found';
+  | 'not-found'
+  | 'subject';
 

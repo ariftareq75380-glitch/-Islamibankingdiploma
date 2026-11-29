@@ -128,6 +128,7 @@ export const ArticlesSection: React.FC<ArticlesSectionProps> = ({
     const fallbackCategory =
       activeMenuKey === 'dib-part-1' ? 'Diploma in Islamic Banking (Part 1)'
       : activeMenuKey === 'dib-part-2' ? 'Diploma in Islamic Banking (Part 2)'
+      : activeMenuKey === 'islamic-economics' ? 'Islamic Economics & Banking'
       : undefined;
     return articles
       .filter((a) => a.menuCategory === activeMenuKey || (fallbackCategory !== undefined && a.category === fallbackCategory))
@@ -249,6 +250,7 @@ export const ArticlesSection: React.FC<ArticlesSectionProps> = ({
             const fallbackCategory =
               catKey === 'dib-part-1' ? 'Diploma in Islamic Banking (Part 1)'
               : catKey === 'dib-part-2' ? 'Diploma in Islamic Banking (Part 2)'
+              : catKey === 'islamic-economics' ? 'Islamic Economics & Banking'
               : undefined;
             const count = articles.filter(a => a.menuCategory === catKey || (fallbackCategory !== undefined && a.category === fallbackCategory)).length;
             const isSelected = activeMenuKey === catKey;

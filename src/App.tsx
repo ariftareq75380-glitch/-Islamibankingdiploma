@@ -14,9 +14,13 @@ import { Navbar } from './components/Navbar';
 import { PrayerAndDateStrip } from './components/PrayerAndDateStrip';
 import { HeroSection } from './components/HeroSection';
 import { ResumeStudyBanner } from './components/ResumeStudyBanner';
-import { FeaturedCategories } from './components/FeaturedCategories';
 import { DiplomaExamSection } from './components/DiplomaExamSection';
 import { HighlightedArticlesSection, RecentArticlesSection } from './components/HomeArticleSections';
+import { SubjectCardsSection } from './components/SubjectCardsSection';
+import { CategoryArticleSection } from './components/CategoryArticleSection';
+import { PdfLibraryStrip } from './components/PdfLibraryStrip';
+import { SubjectHubPage } from './components/SubjectHubPage';
+import { getSubjectByCode, isSubjectCode } from './data/subjects';
 import { WriteForUsBanner } from './components/WriteForUsBanner';
 import { DailyQuiz, QuizHomeCard } from './components/DailyQuiz';
 import { FaqSection } from './components/FaqSection';
@@ -117,6 +121,11 @@ export default function App() {
   // Modals & Reader state
   const [selectedPdfForPreview, setSelectedPdfForPreview] = useState<PdfResource | null>(null);
   const [selectedArticleForRead, setSelectedArticleForRead] = useState<Article | null>(null);
+  // Subject hub state: the code of the open hub (/subject/101 ... /subject/206).
+  const [subjectCode, setSubjectCode] = useState<string | null>(null);
+  // Where the article reader returns to on back: a subject hub path when the
+  // article was opened from a hub, null otherwise (home / list fallback).
+  const [articleReturnPath, setArticleReturnPath] = useState<string | null>(null);
   const [isAdminOpen, setIsAdminOpen] = useState(false);
   const [isAdminAuthenticated, setIsAdminAuthenticated] = useState<boolean>(false);
   // Total site visits from Supabase (null = analytics tables not set up yet).
@@ -465,6 +474,32 @@ export default function App() {
     }
 
     const segments = pathname.split('/');
+    // Subject hub pages: /subject/101 ... /subject/206 (additive routes).
+    // The hub component owns the FAQPage JSON-LD, so only title/canonical
+    // are set here. /subject with no (or an invalid) code is not a page.
+    if (segments[0] === 'subject') {
+      const code = segments[1];
+      if (code && isSubjectCode(code)) {
+        setSubjectCode(code);
+        setSelectedArticleForRead(null);
+        setActiveTab('subject');
+        const subj = getSubjectByCode(code);
+        updateSEOMetadata({
+          title: `কোড ${code} — ${subj?.nameBn} | ইসলামী ব্যাংকিং ডিপ্লোমা`,
+          description: `DIB Part ${subj?.part} কোড ${code} (${subj?.nameEn}) — মডেল উত্তর, গাইড ও বারবার আসা প্রশ্ন।`,
+          canonicalPath: `/subject/${code}`
+        });
+        return;
+      }
+      setSubjectCode(null);
+      setActiveTab('home');
+      setSelectedArticleForRead(null);
+      updateSEOMetadata({
+        title: 'ইসলামী ব্যাংকিং ডিপ্লোমা | Islami Banking Diploma (DIB)',
+        canonicalPath: '/'
+      });
+      return;
+    }
     if (segments.length >= 2) {
       const [section, slug] = segments;
       if (section === 'diploma' || section === 'articles') {
@@ -635,9 +670,13 @@ export default function App() {
     }
   }, [articles, resources, isLoadingData, isResolvingDeepLink]);
 
-  const handleOpenArticle = (art: Article) => {
+  const handleOpenArticle = (art: Article, returnPath?: string) => {
     setSelectedArticleForRead(art);
     ensureFullArticleContent(art);
+    // Remember where the reader came from (a subject hub path) so the back
+    // button returns there. Undefined = keep the current return path (the
+    // "পরের লেখা" card chains within the same hub).
+    if (returnPath !== undefined) setArticleReturnPath(returnPath);
     if (typeof window !== 'undefined') {
       window.history.pushState(null, '', `/diploma/${art.slug}`);
     }
@@ -646,13 +685,18 @@ export default function App() {
 
   const handleCloseArticle = () => {
     setSelectedArticleForRead(null);
+    // Back to where the article was opened from (a subject hub), else the
+    // previous tab's list. The return path is one-shot: clear it so the
+    // next article opened from a list does not inherit it.
+    const returnPath = articleReturnPath;
+    setArticleReturnPath(null);
     if (typeof window !== 'undefined') {
-      const fallbackPath = activeTab === 'articles' ? '/articles' : (activeTab === 'home' ? '/' : `/${activeTab}`);
+      const fallbackPath = returnPath || (activeTab === 'articles' ? '/articles' : (activeTab === 'home' ? '/' : (activeTab === 'subject' && subjectCode ? `/subject/${subjectCode}` : `/${activeTab}`)));
       window.history.pushState(null, '', fallbackPath);
     }
     updateSEOMetadata({
       title: 'ইসলামী ব্যাংকিং ডিপ্লোমা | Islami Banking Diploma (DIB)',
-      canonicalPath: activeTab === 'articles' ? '/articles' : (activeTab === 'home' ? '/' : `/${activeTab}`)
+      canonicalPath: returnPath || (activeTab === 'articles' ? '/articles' : (activeTab === 'home' ? '/' : (activeTab === 'subject' && subjectCode ? `/subject/${subjectCode}` : `/${activeTab}`)))
     });
   };
 
@@ -660,6 +704,7 @@ export default function App() {
   const handleSelectTabWithFilter = (tab: ActiveTab) => {
     setActiveTab(tab);
     setSelectedArticleForRead(null);
+    setArticleReturnPath(null);
     setArticleMenuFilter(null);
     if (typeof window !== 'undefined') {
       const targetPath = tab === 'home' ? '/' : `/${tab}`;
@@ -744,6 +789,23 @@ export default function App() {
         title: 'পাঠাগার | ইসলামী ব্যাংকিং ডিপ্লোমা',
         canonicalPath: '/pdf-library'
       });
+    } else if (cleanPath.startsWith('subject/')) {
+      // Subject hub pages: /subject/101 ... /subject/206.
+      const code = cleanPath.split('/')[1];
+      setArticleReturnPath(null);
+      if (isSubjectCode(code)) {
+        setSubjectCode(code);
+        setSelectedArticleForRead(null);
+        setActiveTab('subject');
+        const subj = getSubjectByCode(code);
+        updateSEOMetadata({
+          title: `কোড ${code} — ${subj?.nameBn} | ইসলামী ব্যাংকিং ডিপ্লোমা`,
+          description: `DIB Part ${subj?.part} কোড ${code} (${subj?.nameEn}) — মডেল উত্তর, গাইড ও বারবার আসা প্রশ্ন।`,
+          canonicalPath: `/subject/${code}`
+        });
+      } else {
+        handleSelectTabWithFilter('home');
+      }
     } else if (cleanPath === 'admin' || cleanPath === 'login') {
       supabase.auth.getSession().then(({ data: { session } }) => {
         const isAuth = Boolean(session);
@@ -846,21 +908,24 @@ export default function App() {
     return articles.filter(a => a.status !== 'draft' && !a.isDraft);
   }, [articles]);
 
-  // Computed counts for category cards
-  const dibArticlesCount = useMemo(() => {
+  // Homepage category sections (live data only — never hardcoded lists).
+  // Islamic Economics: menuCategory 'islamic-economics' OR the display
+  // category 'Islamic Economics & Banking' (older posts carry no
+  // menuCategory flag). Islamic Writing: menuCategory 'islamic-essays'
+  // plus guest-authored pieces in the Islamic Economics category (a
+  // non-Admin author there means a submitted guest essay).
+  const islamicEconomicsArticles = useMemo(() => {
     return publishedArticles.filter(a =>
-      a.menuCategory === 'dib-part-1' || a.menuCategory === 'dib-part-2' ||
-      a.category === 'Diploma in Islamic Banking (Part 1)' || a.category === 'Diploma in Islamic Banking (Part 2)'
-    ).length;
+      a.menuCategory === 'islamic-economics' || a.category === 'Islamic Economics & Banking'
+    );
   }, [publishedArticles]);
 
-  const dibResourcesCount = useMemo(() => {
-    return publishedResources.filter(r => r.course === 'DIB-1' || r.course === 'DIB-2').length;
-  }, [publishedResources]);
-
-  const totalDibCount = useMemo(() => {
-    return dibArticlesCount + dibResourcesCount;
-  }, [dibArticlesCount, dibResourcesCount]);
+  const islamicWritingArticles = useMemo(() => {
+    return publishedArticles.filter(a =>
+      a.menuCategory === 'islamic-essays' ||
+      (a.author !== 'Admin' && a.category === 'Islamic Economics & Banking')
+    );
+  }, [publishedArticles]);
 
   // Bookmarked Resources
   const bookmarkedResources = useMemo(() => {
@@ -948,6 +1013,8 @@ export default function App() {
             allResources={publishedResources}
             onOpenResource={handlePreviewResource}
             onNavigateUrl={handleNavigateUrl}
+            allArticles={publishedArticles}
+            onOpenArticle={handleOpenArticle}
             // Edit is an admin-only action: never hand the callback to visitors.
             onEditArticle={isAdminAuthenticated ? (art) => {
               setEditingArticleForEditor(art);
@@ -978,6 +1045,7 @@ export default function App() {
                   onExploreClick={() => handleNavigateUrl('/pdf-library')}
                   onNavigateTab={(tab) => handleSelectTabWithFilter(tab)}
                   onOpenArticle={handleOpenArticle}
+                  onOpenSubject={(code) => handleNavigateUrl(`/subject/${code}`)}
                   totalResourcesCount={publishedResources.length}
                   totalArticlesCount={publishedArticles.length}
                   lang={lang}
@@ -985,7 +1053,14 @@ export default function App() {
                   articles={publishedArticles}
                 />
 
-                {/* 2. Highlighted Section: up to six articles where featured is true; hidden if none */}
+                {/* 2. Subject cards with Part 1 / Part 2 toggle + full subjects table */}
+                <SubjectCardsSection
+                  articles={publishedArticles}
+                  onOpenSubject={(code) => handleNavigateUrl(`/subject/${code}`)}
+                  lang={lang}
+                />
+
+                {/* 3. Highlighted Section: up to six articles where featured is true; hidden if none */}
                 <HighlightedArticlesSection
                   articles={publishedArticles}
                   onOpenArticle={handleOpenArticle}
@@ -993,13 +1068,7 @@ export default function App() {
                   lang={lang}
                 />
 
-                {/* 2b. Write for Us banner — guest-writing invite, right after Highlighted Articles */}
-                <WriteForUsBanner
-                  onNavigateUrl={handleNavigateUrl}
-                  lang={lang}
-                />
-
-                {/* 3. Recent Articles Section: 3 newest articles by publishedAt with "সব দেখুন" link to /articles */}
+                {/* 4. Recent Articles Section: 3 newest articles by publishedAt with "সব লেখা দেখুন" link to /articles */}
                 <RecentArticlesSection
                   articles={publishedArticles}
                   onOpenArticle={handleOpenArticle}
@@ -1007,7 +1076,71 @@ export default function App() {
                   lang={lang}
                 />
 
-                {/* 3b. Recent Job Circulars: up to 3 newest "নিয়োগ বিজ্ঞপ্তি" articles; honest empty-state line when none yet */}
+                {/* 5. Islamic Economics: live articles in the Islamic Economics & Banking category */}
+                <CategoryArticleSection
+                  id="islamic-economics"
+                  eyebrow={lang === 'bn' ? 'ইসলামী অর্থনীতি' : 'Islamic Economics'}
+                  title={lang === 'bn' ? 'ইসলামী অর্থনীতি' : 'Islamic Economics'}
+                  intro={lang === 'bn'
+                    ? 'প্রচলিত অর্থনীতির পাশাপাশি ইসলামী অর্থনীতির মূল ধারণাগুলো — সাবজেক্ট ও টপিক অনুযায়ী সাজানো।'
+                    : 'The core ideas of Islamic economics alongside conventional economics — arranged by subject and topic.'}
+                  articles={islamicEconomicsArticles}
+                  onOpenArticle={handleOpenArticle}
+                  onNavigateUrl={handleNavigateUrl}
+                  viewAllHref="/articles?menu=islamic-economics"
+                  viewAllLabel={lang === 'bn' ? 'সব দেখুন' : 'View All'}
+                  variant="cards"
+                  lang={lang}
+                />
+
+                {/* 6. Islamic Writing: essays + guest-authored pieces, with subject-hub rows */}
+                <CategoryArticleSection
+                  id="islamic-writings"
+                  eyebrow={lang === 'bn' ? 'ইসলামী লেখা' : 'Islamic Writings'}
+                  title={lang === 'bn' ? 'ইসলামী লেখা' : 'Islamic Writings'}
+                  intro={lang === 'bn'
+                    ? 'ডিপ্লোমার পাঠ্যবইয়ের বাইরে ইসলামি ব্যাংকিং ও অর্থনীতি নিয়ে প্রবন্ধ ও অতিথি লেখা — পড়ুন, আর নিজেও লিখুন।'
+                    : 'Essays and guest writing on Islamic banking and economics, beyond the diploma textbooks — read, and write yourself too.'}
+                  articles={islamicWritingArticles}
+                  onOpenArticle={handleOpenArticle}
+                  onNavigateUrl={handleNavigateUrl}
+                  onOpenSubject={(code) => handleNavigateUrl(`/subject/${code}`)}
+                  viewAllHref="/articles?menu=islamic-essays"
+                  viewAllLabel={lang === 'bn' ? 'সব দেখুন' : 'View All'}
+                  variant="rows"
+                  hubLinks={[
+                    {
+                      code: '101',
+                      description: lang === 'bn'
+                        ? 'টপিকভিত্তিক লেখা — বিকল্প আর্থিক ব্যবস্থা, সুকুক ও তাকাফুল নিয়ে সাজানো লেখা — কোড ১০১ হাবে'
+                        : 'Topic-wise writing — Alternative Financial System, Sukuk and Takaful, arranged in the Code 101 hub',
+                    },
+                    {
+                      code: '106',
+                      description: lang === 'bn'
+                        ? 'টপিকভিত্তিক লেখা — মুদারাবা, মুশারাকা ও রিবা বনাম মুনাফা নিয়ে সাজানো লেখা — কোড ১০৬ হাবে'
+                        : 'Topic-wise writing — Mudaraba, Musharaka and Riba vs Profit, arranged in the Code 106 hub',
+                    },
+                  ]}
+                  showSubmitNote
+                  lang={lang}
+                />
+
+                {/* 7. PDF library strip: 5 most recent downloadable PDFs */}
+                <PdfLibraryStrip
+                  resources={publishedResources}
+                  onPreviewResource={handlePreviewResource}
+                  onNavigateUrl={handleNavigateUrl}
+                  lang={lang}
+                />
+
+                {/* 8. Write for Us banner — guest-writing invite */}
+                <WriteForUsBanner
+                  onNavigateUrl={handleNavigateUrl}
+                  lang={lang}
+                />
+
+                {/* 9. Recent Job Circulars: up to 3 newest "নিয়োগ বিজ্ঞপ্তি" articles; honest empty-state line when none yet */}
                 <JobCircularsHomeSection
                   articles={publishedArticles}
                   onOpenArticle={handleOpenArticle}
@@ -1015,24 +1148,27 @@ export default function App() {
                   lang={lang}
                 />
 
-                {/* 3c. Recent Education News: up to 3 newest "শিক্ষা সংবাদ" articles; honest empty-state line when none yet */}
+                {/* 10. Recent Education News: up to 3 newest "শিক্ষা সংবাদ" articles; honest empty-state line when none yet */}
                 <EducationNewsHomeSection
                   articles={publishedArticles}
                   onOpenArticle={handleOpenArticle}
                   onNavigateUrl={handleNavigateUrl}
                   lang={lang}
                 />
-
-                {/* 4. Three Category Cards: "ডিআইবি পরীক্ষা", "আর্টিকেলসমূহ", "পিডিএফ কর্নার" */}
-                <FeaturedCategories
-                  onNavigateUrl={handleNavigateUrl}
-                  dibCount={totalDibCount}
-                  articlesCount={publishedArticles.length}
-                  pdfCount={publishedResources.length}
-                  lang={lang}
-                />
               </>
             )}
+
+        {/* Subject hub pages: /subject/101 ... /subject/206 */}
+        {activeTab === 'subject' && subjectCode && (
+          <SubjectHubPage
+            code={subjectCode}
+            articles={publishedArticles}
+            resources={publishedResources}
+            onOpenArticle={(art) => handleOpenArticle(art, `/subject/${subjectCode}`)}
+            onNavigateUrl={handleNavigateUrl}
+            lang={lang}
+          />
+        )}
 
         {/* 2. DEDICATED PRACTICE & MOCK TEST MODE */}
         {activeTab === 'mock-test' && (

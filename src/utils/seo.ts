@@ -16,6 +16,10 @@ export interface SeoMetadataOptions {
   datePublished?: string;
   dateModified?: string;
   breadcrumbs?: { name: string; url: string }[];
+  // Subject hub pages: the hub's 5 Q&As. When present, an FAQPage node is
+  // added to the JSON-LD graph (same shape as api/og.js buildFaqJsonLd for
+  // /faq) so Google can show the hub FAQs as rich results.
+  faq?: { question: string; answer: string }[];
 }
 
 const DEFAULT_ORIGIN = 'https://islamibankingdiploma-4f7m.vercel.app';
@@ -150,6 +154,23 @@ export const updateSEOMetadata = (options: SeoMetadataOptions): void => {
       'description': description,
       'url': canonicalUrl,
       'inLanguage': ['bn', 'en']
+    });
+  }
+
+  // FAQ Schema (subject hub pages): FAQPage with the hub's Q&As, same shape
+  // as api/og.js buildFaqJsonLd. The script is rebuilt on every call, so
+  // navigating away from a hub drops its FAQPage node automatically.
+  if (options.faq && options.faq.length > 0) {
+    schemaGraph.push({
+      '@type': 'FAQPage',
+      mainEntity: options.faq.map((item) => ({
+        '@type': 'Question',
+        name: item.question,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: item.answer,
+        },
+      })),
     });
   }
 

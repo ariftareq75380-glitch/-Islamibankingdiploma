@@ -2,6 +2,21 @@ import React, { useState, useRef, useEffect, useMemo } from 'react';
 import { Search, X, GraduationCap, ArrowRight, FileText, PenLine } from 'lucide-react';
 import { PdfResource, Article, ActiveTab } from '../types';
 import { normalizeSearchText, searchTextMatches } from '../utils/searchNormalize';
+import { SUBJECTS, TOPIC_TO_SUBJECT } from '../data/subjects';
+import { hasRealPdfFile } from '../utils/pdfUtils';
+import { toBengaliNumerals } from '../utils/dateUtils';
+
+type SuggestionType = 'subject' | 'topic' | 'section' | 'year' | 'paper' | 'article';
+
+interface Suggestion {
+  title: string;
+  type: SuggestionType;
+  queryToSet: string;
+  badge: string;
+  article?: Article;
+  subjectCode?: string;
+  targetId?: string;
+}
 
 interface HeroSectionProps {
   searchQuery: string;
@@ -13,6 +28,7 @@ interface HeroSectionProps {
   onExploreClick: () => void;
   onNavigateTab?: (tab: ActiveTab) => void;
   onOpenArticle?: (art: Article) => void;
+  onOpenSubject?: (code: string) => void;
   totalResourcesCount: number;
   totalArticlesCount: number;
   lang: 'bn' | 'en';
@@ -23,36 +39,99 @@ interface HeroSectionProps {
 export const HeroSection: React.FC<HeroSectionProps> = ({
   searchQuery,
   setSearchQuery,
-  setSelectedCourse,
-  setSelectedYear,
   onExploreClick,
   onNavigateTab,
   onOpenArticle,
+  onOpenSubject,
   lang,
   resources = [],
   articles = []
 }) => {
   const [isFocused, setIsFocused] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
 
+  // Live hero stats — real counts from the loaded data, never hardcoded:
+  // 12 subjects (fixed catalogue), published articles, downloadable PDFs.
+  const realPdfCount = useMemo(
+    () => resources.filter((r) => hasRealPdfFile(r.pdfFileUrl)).length,
+    [resources]
+  );
+
+  // Popular chips (demo): tapping one fills the search box and runs the
+  // search — it does not jump away to the library.
   const quickSearches = [
-    { label: lang === 'bn' ? 'ডিআইবি পার্ট-১' : 'DIB Part-1', action: () => { setSelectedCourse('DIB-1'); onExploreClick(); } },
-    { label: lang === 'bn' ? 'ডিআইবি পার্ট-২' : 'DIB Part-2', action: () => { setSelectedCourse('DIB-2'); onExploreClick(); } },
-    { label: lang === 'bn' ? '২০২৪ মে সেশন' : '2024 May Session', action: () => { setSelectedYear('2024'); onExploreClick(); } },
-    { label: lang === 'bn' ? 'মুদারাবা ও মুশারাকা' : 'Mudaraba & Musharaka', action: () => { setSearchQuery('Mudaraba'); onExploreClick(); } },
+    { label: 'মুদারাবা', query: 'মুদারাবা' },
+    { label: 'সুকুক', query: 'সুকুক' },
+    { label: 'তাকাফুল', query: 'তাকাফুল' },
+    { label: lang === 'bn' ? 'কোড ১০৬' : 'Code 106', query: '106' },
+    { label: 'রিবা', query: 'রিবা' },
   ];
 
   // Search Autocomplete Suggestions logic.
   // The query is normalized (Bengali digits -> Latin digits, lowercase)
   // so a code number such as 104 matches in either digit system.
-  // Suggestions cover topics, articles AND pdf resources: articles used
-  // to be left out entirely, which is why searching "১০৪"/"104" found
-  // nothing even though the 104 book's title contains the code.
-  const autocompleteSuggestions = useMemo(() => {
+  // Order: subject hubs first (a code or subject name opens its hub),
+  // then the topic index (a topic name opens the subject hub that covers
+  // it), then homepage sections, then the existing topic shortcuts,
+  // articles and PDF resources.
+  const autocompleteSuggestions = useMemo((): Suggestion[] => {
     const q = normalizeSearchText(searchQuery.trim());
     if (!q || q.length < 1) return [];
 
-    const suggestions: { title: string; type: 'subject' | 'year' | 'paper' | 'article'; queryToSet: string; badge: string; article?: Article }[] = [];
+    const suggestions: Suggestion[] = [];
+
+    // Subject hubs: code (Latin or Bengali digits) or subject name.
+    SUBJECTS.forEach((s) => {
+      if (
+        q.includes(s.code) ||
+        searchTextMatches(s.nameBn, q) ||
+        searchTextMatches(s.nameEn, q)
+      ) {
+        suggestions.push({
+          title: lang === 'bn' ? `কোড ${s.code} — ${s.nameBn}` : `Code ${s.code} — ${s.nameEn}`,
+          type: 'subject',
+          queryToSet: s.code,
+          badge: lang === 'bn' ? 'সাবজেক্ট' : 'Subject',
+          subjectCode: s.code,
+        });
+      }
+    });
+
+    // Topic index: a topic name opens the subject hub that covers it.
+    TOPIC_TO_SUBJECT.forEach((t) => {
+      if (searchTextMatches(t.topicBn, q) || searchTextMatches(t.topicEn, q)) {
+        if (!suggestions.some((s) => s.subjectCode === t.code)) {
+          suggestions.push({
+            title: lang === 'bn' ? t.topicBn : t.topicEn,
+            type: 'topic',
+            queryToSet: lang === 'bn' ? t.topicBn : t.topicEn,
+            badge: lang === 'bn' ? 'টপিক' : 'Topic',
+            subjectCode: t.code,
+          });
+        }
+      }
+    });
+
+    // Homepage sections.
+    if (searchTextMatches('ইসলামী অর্থনীতি', q) || searchTextMatches('Islamic Economics', q)) {
+      suggestions.push({
+        title: lang === 'bn' ? 'ইসলামী অর্থনীতি' : 'Islamic Economics',
+        type: 'section',
+        queryToSet: 'ইসলামী অর্থনীতি',
+        badge: lang === 'bn' ? 'অংশ' : 'Section',
+        targetId: 'islamic-economics',
+      });
+    }
+    if (searchTextMatches('ইসলামী লেখা', q) || searchTextMatches('Islamic Writings', q)) {
+      suggestions.push({
+        title: lang === 'bn' ? 'ইসলামী লেখা' : 'Islamic Writings',
+        type: 'section',
+        queryToSet: 'ইসলামী লেখা',
+        badge: lang === 'bn' ? 'অংশ' : 'Section',
+        targetId: 'islamic-writings',
+      });
+    }
 
     // Check predefined popular topics
     const topics = [
@@ -70,7 +149,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       if (searchTextMatches(t.nameBn, q) || searchTextMatches(t.nameEn, q) || searchTextMatches(t.query, q)) {
         suggestions.push({
           title: lang === 'bn' ? t.nameBn : t.nameEn,
-          type: 'subject',
+          type: 'topic',
           queryToSet: t.query,
           badge: lang === 'bn' ? 'টপিক' : 'Topic'
         });
@@ -113,7 +192,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       }
     });
 
-    return suggestions.slice(0, 6);
+    return suggestions.slice(0, 8);
   }, [searchQuery, lang, resources, articles]);
 
   // Click outside listener for autocomplete dropdown
@@ -127,29 +206,35 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
 
-  const handleSelectSuggestion = (item: { queryToSet: string; article?: Article }) => {
-    // An article suggestion opens the article directly; other
-    // suggestions set the query and open the PDF library as before.
+  const handleSelectSuggestion = (item: Suggestion) => {
+    // A subject/topic suggestion opens its subject hub; a section
+    // suggestion scrolls to that homepage section; an article suggestion
+    // opens the article directly; anything else sets the query and opens
+    // the PDF library as before.
+    setIsFocused(false);
+    if (item.subjectCode && onOpenSubject) {
+      onOpenSubject(item.subjectCode);
+      return;
+    }
+    if (item.targetId) {
+      document.getElementById(item.targetId)?.scrollIntoView({ behavior: 'smooth' });
+      return;
+    }
     if (item.article && onOpenArticle) {
-      setIsFocused(false);
       onOpenArticle(item.article);
       return;
     }
     setSearchQuery(item.queryToSet);
-    setIsFocused(false);
     onExploreClick();
   };
 
-  // Enter / "অনুসন্ধান" button: if the query matches exactly one article
-  // and nothing else, open that article directly (e.g. typing "১০৪" or
-  // "104" goes straight to the 104 book). Otherwise keep the previous
-  // behaviour and open the PDF library with the query applied.
+  // Enter / "অনুসন্ধান" button: open the first suggestion (a subject hub
+  // for "১০৪"/"104" or "মুদারাবা", an article for an exact article match);
+  // with no suggestion, open the PDF library with the query applied.
   const handleSearchSubmit = () => {
     setIsFocused(false);
-    const articleOnly = autocompleteSuggestions.filter(s => s.type === 'article');
-    const others = autocompleteSuggestions.filter(s => s.type !== 'article');
-    if (articleOnly.length === 1 && others.length === 0 && articleOnly[0].article && onOpenArticle) {
-      onOpenArticle(articleOnly[0].article);
+    if (autocompleteSuggestions.length > 0) {
+      handleSelectSuggestion(autocompleteSuggestions[0]);
       return;
     }
     onExploreClick();
@@ -176,16 +261,22 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
             {/* Title */}
             <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-white mb-2 leading-snug">
-              {lang === 'bn' 
-                ? 'ইসলামিক ব্যাংকিং ও ডিপ্লোমা (DIB) পরীক্ষার প্রামাণ্য পাঠাগার' 
-                : 'Diploma in Islamic Banking Exam Papers & Research Hub'}
+              {lang === 'bn' ? (
+                <>
+                  পরীক্ষার প্রস্তুতি শুরু হোক <span className="text-[#D4AF37]">নিজের সাবজেক্ট</span> থেকে
+                </>
+              ) : (
+                <>
+                  Start your exam prep from <span className="text-[#D4AF37]">your own subject</span>
+                </>
+              )}
             </h1>
 
             {/* Short Description */}
             <p className="text-xs sm:text-sm text-stone-200/90 font-normal mb-4 leading-relaxed font-bengali">
               {lang === 'bn'
-                ? 'ইনস্টিটিউট অব ব্যাংকার্স, বাংলাদেশ (IBB) ডিপ্লোমা ইন ইসলামিক ব্যাংকিং (পার্ট-১ ও পার্ট-২)-এর বিগত বছরের প্রশ্ন, সমাধানকৃত মডেল উত্তর, আন্তর্জাতিক এএওআইএফআই মানদণ্ড এবং ব্যাংকিং গবেষণাপত্র।'
-                : 'Free high-yield past examination questions, verified model answers, AAOIFI Shariah standards, and bilingual research articles for banking professionals.'}
+                ? 'DIB Part 1 ও Part 2-এর সব সাবজেক্টের মডেল উত্তর, নোট, বিগত বছরের প্রশ্ন আর PDF — এক জায়গায়, সাজানোভাবে। নিচে সাবজেক্টে ক্লিক করুন, অথবা টপিক লিখে খুঁজুন।'
+                : 'Model answers, notes, past questions and PDFs for every DIB Part 1 & Part 2 subject — in one place, neatly arranged. Pick a subject below, or search for a topic.'}
             </p>
 
             {/* Compact Search Box with Autocomplete */}
@@ -194,6 +285,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 <div className="relative flex items-center">
                   <Search className="w-4 h-4 sm:w-5 sm:h-5 text-stone-400 ml-2.5 shrink-0" />
                   <input
+                    ref={inputRef}
                     type="text"
                     value={searchQuery}
                     onFocus={() => setIsFocused(true)}
@@ -206,7 +298,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                         handleSearchSubmit();
                       }
                     }}
-                    placeholder={lang === 'bn' ? 'বিষয়, প্রশ্ন বা কি-ওয়ার্ড লিখে খুঁজুন...' : 'Search subjects, past questions or topics...'}
+                    placeholder={lang === 'bn' ? 'খুঁজুন — মুদারাবা, সুকুক, ১০৬…' : 'Search — Mudaraba, Sukuk, 106…'}
                     className="w-full pl-2.5 pr-2 py-2 sm:py-2.5 text-xs sm:text-base text-stone-900 placeholder:text-stone-400 focus:outline-none font-bengali"
                   />
                   {searchQuery && (
@@ -249,10 +341,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                           className="px-4 py-2.5 hover:bg-emerald-50 cursor-pointer transition-colors flex items-center justify-between gap-3 text-left group"
                         >
                           <div className="flex items-center gap-2.5 truncate">
-                            {item.type === 'subject' ? (
-                              <GraduationCap className="w-4 h-4 text-[#047857] shrink-0" />
-                            ) : (
+                            {item.type === 'article' || item.type === 'paper' ? (
                               <FileText className="w-4 h-4 text-stone-400 shrink-0" />
+                            ) : (
+                              <GraduationCap className="w-4 h-4 text-[#047857] shrink-0" />
                             )}
                             <span className="text-xs sm:text-sm font-medium text-stone-800 group-hover:text-[#047857] truncate font-bengali">
                               {item.title}
@@ -278,7 +370,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               )}
             </div>
 
-            {/* Quick Filter Tags */}
+            {/* Quick Filter Tags — fill the search box and run the search */}
             <div className="mt-3 flex items-center gap-1.5 overflow-x-auto pb-1 text-xs scrollbar-none">
               <span className="text-stone-300 font-medium shrink-0 text-[11px]">
                 {lang === 'bn' ? 'জনপ্রিয়:' : 'Popular:'}
@@ -286,13 +378,24 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               {quickSearches.map((item, idx) => (
                 <button
                   key={idx}
-                  onClick={item.action}
+                  onClick={() => {
+                    setSearchQuery(item.query);
+                    setIsFocused(true);
+                    inputRef.current?.focus();
+                  }}
                   className="shrink-0 px-2.5 py-1 rounded-md bg-white/10 hover:bg-white/20 border border-white/20 text-stone-100 text-[11px] sm:text-xs transition-colors hover:border-[#D4AF37]/60 cursor-pointer"
                 >
                   {item.label}
                 </button>
               ))}
             </div>
+
+            {/* Live stats — real counts, never hardcoded */}
+            <p className="mt-2 text-[11px] sm:text-xs text-stone-300 font-bengali">
+              {lang === 'bn'
+                ? `${toBengaliNumerals(12)} সাবজেক্ট · ${toBengaliNumerals(articles.length)}+ আর্টিকেল ও বই · ${toBengaliNumerals(realPdfCount)}+ ফ্রি PDF · ১০০% ফ্রি`
+                : `12 subjects · ${articles.length}+ articles & books · ${realPdfCount}+ free PDFs · 100% free`}
+            </p>
 
             {/* Guest-writing CTA — gold button under the search tags */}
             <div className="mt-3">

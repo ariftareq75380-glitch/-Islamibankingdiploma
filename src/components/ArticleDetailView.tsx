@@ -1,6 +1,7 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { 
   ArrowLeft, 
+  ArrowRight,
   Languages, 
   Clock, 
   Calendar, 
@@ -15,10 +16,12 @@ import {
   Globe,
   Bookmark,
   Sparkles,
+  ChevronDown,
   ChevronRight,
   ExternalLink,
   Edit3,
   Eye,
+  ListTree,
   PenLine
 } from 'lucide-react';
 import { Article, PdfResource } from '../types';
@@ -42,6 +45,10 @@ interface ArticleDetailViewProps {
   lang: 'bn' | 'en';
   // Lets the end-of-article "write for us" box navigate to /submit-article.
   onNavigateUrl?: (url: string) => void;
+  // All published articles — used for the "পরের লেখা" (next article) card.
+  allArticles?: Article[];
+  // Opens another article (used by the "পরের লেখা" card).
+  onOpenArticle?: (article: Article) => void;
 }
 
 export const ArticleDetailView: React.FC<ArticleDetailViewProps> = ({
@@ -52,7 +59,9 @@ export const ArticleDetailView: React.FC<ArticleDetailViewProps> = ({
   onEditArticle,
   isAdmin,
   lang,
-  onNavigateUrl
+  onNavigateUrl,
+  allArticles,
+  onOpenArticle
 }) => {
   const [contentLang, setContentLang] = useState<'bn' | 'en'>(lang);
   const [fontSize, setFontSize] = useState<'sm' | 'base' | 'lg'>('base');
@@ -214,6 +223,119 @@ export const ArticleDetailView: React.FC<ArticleDetailViewProps> = ({
     base: 'text-base leading-relaxed',
     lg: 'text-lg leading-loose'
   };
+
+  // ---- Table of contents + next article (homepage redesign, Phase 3) ----
+  // The article's body text in the currently selected language — the same
+  // fallback chain the body renderer below uses.
+  const rawContent = useMemo(
+    () =>
+      (contentLang === 'bn' ? article.contentMarkdownBn : article.contentMarkdownEn) ||
+      article.contentMarkdownBn ||
+      article.contentMarkdownEn ||
+      article.summaryBn ||
+      article.summary ||
+      '',
+    [article, contentLang]
+  );
+
+  interface TocItem {
+    id: string;
+    text: string;
+    level: 2 | 3;
+  }
+
+  // Headings (h2/h3) in document order. HTML content is parsed with
+  // DOMParser; Markdown content is scanned the same way the body renderer
+  // below splits it (blank-line separated blocks starting with ## / ###).
+  const tocItems = useMemo<TocItem[]>(() => {
+    if (!rawContent) return [];
+    const items: TocItem[] = [];
+    if (isHtmlContent(rawContent)) {
+      if (typeof DOMParser === 'undefined') return [];
+      const doc = new DOMParser().parseFromString(rawContent, 'text/html');
+      doc.querySelectorAll('h2, h3').forEach((el) => {
+        const text = (el.textContent || '').trim();
+        if (!text) return;
+        items.push({
+          id: el.getAttribute('id') || `toc-${items.length}`,
+          text,
+          level: el.tagName === 'H2' ? 2 : 3,
+        });
+      });
+    } else {
+      rawContent.split(/\n\s*\n/).forEach((block) => {
+        const trimmed = block.trim();
+        if (trimmed.startsWith('## ')) {
+          items.push({ id: `toc-${items.length}`, text: trimmed.slice(3).trim(), level: 2 });
+        } else if (trimmed.startsWith('### ')) {
+          items.push({ id: `toc-${items.length}`, text: trimmed.slice(4).trim(), level: 3 });
+        }
+      });
+    }
+    return items;
+  }, [rawContent]);
+
+  // HTML content with the TOC ids injected into its h2/h3 tags, in the same
+  // document order the headings were extracted. A heading that already
+  // carries an id keeps it — the extracted tocItems id matches it.
+  const htmlWithTocIds = useMemo(() => {
+    if (!isHtmlContent(rawContent) || tocItems.length === 0) return rawContent;
+    let idx = -1;
+    return rawContent.replace(/<(h[23])(\s[^>]*)?>/gi, (match, tag, attrs) => {
+      idx += 1;
+      if (idx >= tocItems.length) return match;
+      if (attrs && /id\s*=/.test(attrs)) return match;
+      return `<${tag}${attrs || ''} id="${tocItems[idx].id}">`;
+    });
+  }, [rawContent, tocItems]);
+
+  // TOC state: open on desktop, folded on mobile (matches the demo's
+  // "mobile-এ ভাঁজ করা থাকে" copy). The current section is highlighted as
+  // the reader scrolls (IntersectionObserver on the heading elements).
+  const [tocOpen, setTocOpen] = useState<boolean>(
+    () => typeof window === 'undefined' || window.innerWidth >= 1024
+  );
+  const [activeTocId, setActiveTocId] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (tocItems.length === 0) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) setActiveTocId(entry.target.id);
+        });
+      },
+      { rootMargin: '-80px 0px -70% 0px' }
+    );
+    tocItems.forEach((item) => {
+      const el = document.getElementById(item.id);
+      if (el) observer.observe(el);
+    });
+    return () => observer.disconnect();
+  }, [tocItems]);
+
+  // Next article: the newest other published article in the same
+  // menuCategory; when that pool is empty, the same display category
+  // (older posts carry no menuCategory flag, and some menuCategories
+  // hold only one article). Null when there is genuinely nothing next.
+  const nextArticle = useMemo(() => {
+    if (!allArticles || allArticles.length < 2) return null;
+    const others = allArticles.filter(
+      (a) => a.status !== 'draft' && !a.isDraft && a.slug !== article.slug
+    );
+    const byDateDesc = (a: Article, b: Article) => {
+      const dateA = a.publishedAt || a.publishedDate || '';
+      const dateB = b.publishedAt || b.publishedDate || '';
+      return dateB.localeCompare(dateA);
+    };
+    let pool = article.menuCategory
+      ? others.filter((a) => a.menuCategory === article.menuCategory)
+      : others.filter((a) => a.category === article.category);
+    if (pool.length === 0 && article.menuCategory) {
+      pool = others.filter((a) => a.category === article.category);
+    }
+    return pool.length > 0 ? [...pool].sort(byDateDesc)[0] : null;
+  }, [allArticles, article]);
 
   return (
     <article className="max-w-4xl mx-auto px-4 sm:px-6 py-8 font-bengali">
@@ -437,22 +559,57 @@ export const ArticleDetailView: React.FC<ArticleDetailViewProps> = ({
         </div>
       )}
 
+      {/* 6b. Table of contents — from the article's h2/h3 headings. Real
+          anchor links (not a mock list); folded on mobile, open on desktop;
+          the current section is highlighted as the reader scrolls. */}
+      {tocItems.length >= 2 && (
+        <div className="mb-6 bg-white rounded-2xl border border-stone-200 shadow-xs overflow-hidden">
+          <button
+            onClick={() => setTocOpen(!tocOpen)}
+            className="w-full flex items-center justify-between px-4 py-3 hover:bg-stone-50/60 transition-colors cursor-pointer"
+            aria-expanded={tocOpen}
+          >
+            <span className="flex items-center gap-2 font-bold text-sm text-stone-900">
+              <ListTree className="w-4 h-4 text-[#047857]" />
+              <span>এই লেখায় যা আছে</span>
+            </span>
+            <ChevronDown className={`w-4 h-4 transition-transform ${tocOpen ? 'rotate-180 text-emerald-700' : 'text-stone-400'}`} />
+          </button>
+          {tocOpen && (
+            <ol className="px-4 pb-3 space-y-1">
+              {tocItems.map((item, i) => (
+                <li key={item.id} className={item.level === 3 ? 'pl-5' : ''}>
+                  <a
+                    href={`#${item.id}`}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      document.getElementById(item.id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }}
+                    className={`block text-xs sm:text-sm leading-relaxed py-1 px-2 rounded-lg transition-colors ${
+                      activeTocId === item.id
+                        ? 'bg-emerald-50 text-emerald-900 font-bold'
+                        : 'text-stone-600 hover:text-emerald-900 hover:bg-stone-50'
+                    }`}
+                  >
+                    {`${toBengaliNumerals(i + 1)}. ${item.text}`}
+                  </a>
+                </li>
+              ))}
+            </ol>
+          )}
+        </div>
+      )}
+
       {/* 7. Full Article Text with HTML WYSIWYG & Legacy Markdown support */}
       <div className={`text-stone-800 ${fontSizeClasses[fontSize]} font-bengali bg-white p-6 sm:p-8 rounded-2xl border border-stone-200 shadow-xs`}>
         {(() => {
-          const rawContent =
-            (contentLang === 'bn' ? article.contentMarkdownBn : article.contentMarkdownEn) ||
-            article.contentMarkdownBn ||
-            article.contentMarkdownEn ||
-            article.summaryBn ||
-            article.summary ||
-            '';
+          let headingIdx = -1;
 
           if (isHtmlContent(rawContent)) {
             return (
               <div
                 className="article-html-content text-stone-800"
-                dangerouslySetInnerHTML={{ __html: sanitizeHtmlForRender(rawContent) }}
+                dangerouslySetInnerHTML={{ __html: sanitizeHtmlForRender(htmlWithTocIds) }}
               />
             );
           }
@@ -463,16 +620,18 @@ export const ArticleDetailView: React.FC<ArticleDetailViewProps> = ({
                 if (!paragraph.trim()) return null;
 
                 if (paragraph.startsWith('## ')) {
+                  headingIdx += 1;
                   return (
-                    <h2 key={idx} className="text-xl sm:text-2xl font-bold text-stone-900 mt-8 mb-3 pb-2 border-b border-stone-100 flex items-center gap-2">
+                    <h2 key={idx} id={tocItems[headingIdx]?.id} className="text-xl sm:text-2xl font-bold text-stone-900 mt-8 mb-3 pb-2 border-b border-stone-100 flex items-center gap-2 scroll-mt-20">
                       <span className="w-2 h-5 bg-emerald-800 rounded-full inline-block"></span>
                       <span>{paragraph.replace('## ', '')}</span>
                     </h2>
                   );
                 }
                 if (paragraph.startsWith('### ')) {
+                  headingIdx += 1;
                   return (
-                    <h3 key={idx} className="text-lg font-bold text-stone-900 mt-5 mb-2 text-emerald-950">
+                    <h3 key={idx} id={tocItems[headingIdx]?.id} className="text-lg font-bold text-stone-900 mt-5 mb-2 text-emerald-950 scroll-mt-20">
                       {paragraph.replace('### ', '')}
                     </h3>
                   );
@@ -672,6 +831,28 @@ export const ArticleDetailView: React.FC<ArticleDetailViewProps> = ({
           <span>{lang === 'bn' ? 'লেখা পাঠান' : 'Submit your writing'}</span>
         </button>
       </div>
+
+      {/* 9c. Next article — the newest other article in the same category. */}
+      {nextArticle && onOpenArticle && (
+        <div className="mt-8 p-5 rounded-2xl border-2 border-[#D4AF37]/60 bg-amber-50/60 shadow-xs">
+          <div className="text-xs font-bold text-[#047857] uppercase tracking-wider mb-1">
+            {lang === 'bn' ? 'পরের লেখা' : 'Next Article'}
+          </div>
+          <h3 className="text-base font-bold text-stone-900 leading-snug">
+            {lang === 'bn' ? (nextArticle.titleBn || nextArticle.title) : (nextArticle.title || nextArticle.titleBn)}
+          </h3>
+          <p className="text-xs text-stone-500 mt-1">
+            {lang === 'bn' ? nextArticle.categoryBn : nextArticle.category}
+          </p>
+          <button
+            onClick={() => onOpenArticle(nextArticle)}
+            className="mt-3 inline-flex items-center gap-1.5 px-4 py-2 bg-[#14532D] hover:bg-[#0b3d20] text-white text-xs font-bold rounded-xl shadow-xs transition-colors cursor-pointer"
+          >
+            <span>{lang === 'bn' ? 'পড়ুন' : 'Read'}</span>
+            <ArrowRight className="w-3.5 h-3.5" />
+          </button>
+        </div>
+      )}
 
       {/* 10. Back button bottom */}
       <div className="mt-8 pt-6 border-t border-stone-200 flex items-center justify-between">

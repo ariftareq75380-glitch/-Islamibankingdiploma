@@ -354,6 +354,8 @@
   padding-bottom: 0.35rem;
   border-bottom: 1px solid #e7e5e4;
   line-height: 1.4;
+  /* TOC anchor offset: keep the heading below the sticky navbar */
+  scroll-margin-top: 84px;
 }
 
 .tiptap-editor-content h3,
@@ -364,6 +366,8 @@
   margin-top: 1.15rem;
   margin-bottom: 0.5rem;
   line-height: 1.45;
+  /* TOC anchor offset: keep the heading below the sticky navbar */
+  scroll-margin-top: 84px;
 }
 
 .tiptap-editor-content ul,

@@ -12,6 +12,19 @@ export function toBengaliNumerals(input: string | number): string {
   return String(input).replace(/[0-9]/g, (digit) => BENGALI_NUMERALS[parseInt(digit, 10)]);
 }
 
+// Gregorian date parts for a "২৯ নভেম্বর ২০২৬" style date badge.
+// Returns null when the value does not parse as a date.
+export function gregorianDateParts(value: string | null | undefined): { day: string; monthBn: string; year: string } | null {
+  if (!value) return null;
+  const d = new Date(value);
+  if (Number.isNaN(d.getTime())) return null;
+  return {
+    day: toBengaliNumerals(d.getDate()),
+    monthBn: GREGORIAN_MONTHS_BN[d.getMonth()],
+    year: toBengaliNumerals(d.getFullYear()),
+  };
+}
+
 export const BENGALI_MONTHS = [
   'বৈশাখ', 'জ্যৈষ্ঠ', 'আষাঢ়', 'শ্রাবণ', 'ভাদ্র', 'আশ্বিন',
   'কার্তিক', 'অগ্রহায়ণ', 'পৌষ', 'মাঘ', 'ফাল্গুন', 'চৈত্র'
