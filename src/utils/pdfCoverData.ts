@@ -74,6 +74,15 @@ const PDF_COVER_LOADERS: {
     match: 'dib-part-1-106-model-answers-2025-2024-2023.pdf',
     load: () => import('./pdfCovers/106-model-answers-2023-2025'),
   },
+  {
+// Code 101 model-answers book, Alternative Financial System (316 pages:
+// 26 main topics at 3+ times + 17 short-note families at 3+, 14 AFS
+// sessions Apr 2018 - May 2026). Attached to the article
+// dib-part-1-101-alternative-financial-system-model-answers; the
+// match is the distinctive file name.
+    match: 'dib-part-1-101-alternative-financial-system-model-answers-v1.pdf',
+    load: () => import('./pdfCovers/101-model-answers'),
+  },
 ];
 
 // Cover/first-page images for a PDF, or [] when none was generated.
