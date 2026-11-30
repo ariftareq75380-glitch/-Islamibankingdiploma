@@ -37,6 +37,7 @@ import {
   CheckCircle2,
   AlertCircle,
   Sliders,
+  Wrench,
   Settings as SettingsIcon
 } from 'lucide-react';
 import { PdfResource, Article, CourseType, ExamSession, ResourceCategory, SiteSettings } from '../types';
@@ -51,7 +52,7 @@ import DeleteArticleButton from './DeleteArticleButton';
 import { deleteSelectedArticles } from '../actions/article-actions';
 import { updateAppSettings } from '../actions/settings-actions';
 import { RichTextEditor } from './RichTextEditor';
-import { stripHtmlTags } from '../utils/richText';
+import { stripHtmlTags, markdownToHtml } from '../utils/richText';
 import type { Session } from '@supabase/supabase-js';
 
 interface AdminPanelProps {
@@ -178,6 +179,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
   // Batch Article selection state
   const [selectedArticleIds, setSelectedArticleIds] = useState<string[]>([]);
   const [isBatchDeleting, setIsBatchDeleting] = useState<boolean>(false);
+  const [fixingArticleId, setFixingArticleId] = useState<string | null>(null);
 
   // File upload state & feedback
   const [uploadProgress, setUploadProgress] = useState<number | null>(null);
@@ -949,6 +951,81 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
     }
     await onRefreshData();
     showToast(newStatus === 'published' ? 'আর্টিকেল প্রকাশিত করা হয়েছে!' : 'আর্টিকেল ড্রাফট করা হয়েছে', 'success');
+  };
+
+  // One-click format fix for an article saved from the admin form as plain
+  // text ("## " headings showing literally, flat lists, no cover, no
+  // menuCategory) — the same fixes that used to need a SQL run in the
+  // Supabase Dashboard. The articles table in this panel is the LIGHT
+  // query (metadata only, no body text), so the full article is fetched
+  // first; saving an empty body would wipe the article. Only changes
+  // what is actually missing; the wording is never touched.
+  const handleAutoFixArticle = async (art: Article) => {
+    if (!art.slug) return;
+    const confirmMsg = lang === 'bn'
+      ? `"${art.titleBn || art.title}" — ফরম্যাট ঠিক করবেন? শিরোনাম (##), তালিকা ও বোল্ড ঠিক হবে; কভার ছবি ও ক্যাটাগরি না থাকলে বসে যাবে। লেখার কথা বদলাবে না।`
+      : `Fix the formatting of "${art.title || art.titleBn}"? Headings, lists and bold will be fixed; cover image and category will be set if missing. The wording stays unchanged.`;
+    if (!confirm(confirmMsg)) return;
+    setFixingArticleId(art.id);
+    try {
+      const full = await StorageService.getArticleBySlug(art.slug);
+      if (!full) {
+        showToast('আর্টিকেলটি খুঁজে পাওয়া যায়নি।', 'error');
+        return;
+      }
+      const fixed: string[] = [];
+      let next: Article = { ...full };
+      // (1) Content: plain-text form output -> proper HTML via the site's
+      // own markdown converter. Section headings become <h3> (house style).
+      const raw = full.contentMarkdownBn || '';
+      if (raw && !/<[a-z]+[\s>]/.test(raw)) {
+        const html = markdownToHtml(raw).replace(/<h2>/g, '<h3>').replace(/<\/h2>/g, '</h3>');
+        if (html && html !== raw) {
+          next = { ...next, contentMarkdownBn: html };
+          fixed.push('লেখার ফরম্যাট');
+        }
+      }
+      // (2) Cover: conventional thumbnail path, only when missing and the file exists.
+      if (!full.coverImage && art.slug) {
+        const coverPath = `/images/thumbs/${art.slug}.svg`;
+        try {
+          const res = await fetch(coverPath, { method: 'HEAD' });
+          if (res.ok) {
+            next = { ...next, coverImage: coverPath };
+            fixed.push('কভার ছবি');
+          }
+        } catch {
+          // Thumbnail check failed — leave the cover alone.
+        }
+      }
+      // (3) menuCategory from the display category, only when missing.
+      if (!full.menuCategory) {
+        const menuByCategory: Record<string, Article['menuCategory']> = {
+          'Diploma in Islamic Banking (Part 1)': 'dib-part-1',
+          'Diploma in Islamic Banking (Part 2)': 'dib-part-2',
+          'Islamic Economics & Banking': 'islamic-economics',
+          'Islamic Essays & Research': 'islamic-essays',
+        };
+        const mapped = menuByCategory[full.category || ''];
+        if (mapped) {
+          next = { ...next, menuCategory: mapped };
+          fixed.push('ক্যাটাগরি');
+        }
+      }
+      if (fixed.length === 0) {
+        showToast('এই আর্টিকেলের ফরম্যাট ইতিমধ্যে ঠিক আছে।', 'success');
+        return;
+      }
+      const result = await StorageService.saveArticleToSupabase(next);
+      if (!result.success) {
+        showToast(result.message || 'ফরম্যাট ঠিক করা যায়নি।', 'error');
+        return;
+      }
+      await onRefreshData();
+      showToast(`ঠিক হয়েছে: ${fixed.join(', ')}।`, 'success');
+    } finally {
+      setFixingArticleId(null);
+    }
   };
 
   const handleDeleteSelectedArticles = async () => {
@@ -2157,6 +2234,15 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                                 title="আর্টিকেল এডিট করুন"
                               >
                                 <Edit3 className="w-4 h-4" />
+                              </button>
+                              <button
+                                type="button"
+                                disabled={fixingArticleId === art.id}
+                                onClick={() => handleAutoFixArticle(art)}
+                                className="p-1.5 text-stone-600 hover:text-emerald-800 rounded hover:bg-stone-100 transition-colors cursor-pointer disabled:opacity-50"
+                                title="ফরম্যাট ঠিক করুন — শিরোনাম, তালিকা, কভার ও ক্যাটাগরি এক ক্লিকে (SQL ছাড়া)"
+                              >
+                                <Wrench className="w-4 h-4" />
                               </button>
                               <DeleteArticleButton
                                 articleId={art.id}
