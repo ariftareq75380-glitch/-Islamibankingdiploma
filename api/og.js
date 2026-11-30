@@ -34,6 +34,18 @@
  * STATIC_PAGES table below. Titles match the Bengali titles the SPA sets
  * for the same routes (src/App.tsx), except where the SPA only has the
  * generic UPPERCASE fallback — those get a proper Bengali title here.
+ *
+ * And it serves the subject hub pages (/subject/101 ... /subject/206) to
+ * search + social crawlers (vercel.json rewrites /subject/:code for those
+ * UAs to /api/og?subject=<code>). Each hub gets its own title,
+ * description, self-canonical, WebPage + BreadcrumbList + FAQPage JSON-LD
+ * (the 5 FAQs from src/data/subjectFaqs.ts, the same source the SPA
+ * renders) and a visible body with the hub's 4 boxes' real outbound
+ * links, derived from the live articles with the SPA's own slug/tag
+ * mapping (api/subjectHubs.js, bundled from src/data/subjects.ts).
+ * Before this, Googlebot got the SPA fallback for hubs and the FAQPage
+ * JSON-LD was client-side only, so the 12 hubs sat in "Discovered –
+ * currently not indexed" with nothing to crawl.
  * The homepage itself is served the same way (vercel.json routes /
  * for Googlebot/Bingbot to /api/og?page=home): the 'home' entry carries
  * the site title and the live meta description, plus a visible body
@@ -54,6 +66,14 @@
 
 import { faqData } from './faqData.js';
 import { relatedLinks } from './relatedLinks.js';
+import {
+  getSubjectByCode,
+  getSubjectFaqs,
+  subjectBookArticles,
+  subjectRepeatedArticles,
+  subjectGuideArticle,
+  DIPLOMA_GUIDE_SLUG,
+} from './subjectHubs.js';
 
 const SITE_URL = 'https://islamibankingdiploma-4f7m.vercel.app';
 const SUPABASE_URL = 'https://cdgkjgjltlrihipnvpxb.supabase.co';
@@ -330,6 +350,182 @@ function buildArticleBody({ title, pageUrl, slug }) {
   return `${selfLink}\n    <h2>আরও পড়ুন</h2>\n${linkLines}`;
 }
 
+// DIB exam pattern — the same for every paper (verified: Nov 2026 Code 106
+// paper header and the published Banking Diploma Guide). Copied from
+// src/components/SubjectHubPage.tsx so the crawler body shows the same
+// table a visitor sees on the hub.
+const EXAM_PATTERN_ROWS = [
+  ['সময়', '৩ ঘণ্টা'],
+  ['পূর্ণমান', '১০০'],
+  ['পাস নম্বর', '৪৫'],
+  ['বড় প্রশ্ন', '৮টির মধ্যে যেকোনো ৫টি'],
+  ['শর্ট নোট', '৮টির মধ্যে যেকোনো ৫টি, প্রতিটি ৪ নম্বর'],
+];
+
+/**
+ * Fetch the published articles from Supabase, shaped as the SPA's Article
+ * objects (the `data` jsonb carries slug, tags, pdfUrl, titleBn, status,
+ * publishedDate). Same listing rule as api/sitemap.js: a row is a draft
+ * only when is_published is explicitly false, and the seed
+ * 'article-publish' test article is never listed. Returns [] on any
+ * failure, so the hub still serves with its static links.
+ */
+async function fetchPublishedArticles() {
+  try {
+    const qs = new URLSearchParams();
+    qs.set('select', 'data,is_published');
+    qs.set('limit', '1000');
+    const response = await fetch(`${SUPABASE_URL}/rest/v1/articles?${qs.toString()}`, {
+      headers: {
+        apikey: SUPABASE_KEY,
+        Authorization: `Bearer ${SUPABASE_KEY}`,
+      },
+      signal: AbortSignal.timeout(5000),
+    });
+    if (!response.ok) return [];
+    const rows = await response.json();
+    if (!Array.isArray(rows)) return [];
+    const articles = [];
+    for (const row of rows) {
+      const data = (row && row.data) || {};
+      const slug = data.slug;
+      if (typeof slug !== 'string' || !SLUG_RE.test(slug)) continue;
+      if (slug === 'article-publish') continue;
+      if (row.is_published === false) continue;
+      articles.push({ ...data });
+    }
+    return articles;
+  } catch {
+    return [];
+  }
+}
+
+/**
+ * Build the WebPage + BreadcrumbList + FAQPage JSON-LD for a subject hub,
+ * mirroring the client-side schema the SPA sets for the same hub
+ * (src/components/SubjectHubPage.tsx via src/utils/seo.ts): the same
+ * title, the same breadcrumb trail, and the same 5 FAQs from
+ * src/data/subjectFaqs.ts (via api/subjectHubs.js).
+ */
+function buildSubjectHubJsonLd({ title, description, pageUrl, breadcrumbName, faqs }) {
+  const json = JSON.stringify({
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'WebPage',
+        '@id': pageUrl,
+        name: title,
+        description,
+        url: pageUrl,
+        inLanguage: ['bn', 'en'],
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'হোম', item: `${SITE_URL}/` },
+          { '@type': 'ListItem', position: 2, name: breadcrumbName, item: pageUrl },
+        ],
+      },
+      {
+        '@type': 'FAQPage',
+        mainEntity: faqs.map((f) => ({
+          '@type': 'Question',
+          name: f.question,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: f.answer,
+          },
+        })),
+      },
+    ],
+  }).replace(/<\//g, '<\\/');
+  return json;
+}
+
+/**
+ * Visible body for a subject hub page, so Googlebot sees the same 4 boxes,
+ * exam-pattern table and FAQs a human visitor sees in SubjectHubPage.
+ * The box links are derived from the live articles with the same
+ * slug/tag mapping helpers the SPA uses (api/subjectHubs.js, bundled
+ * from src/data/subjects.ts) — subjects with no published content show
+ * the same "শীঘ্রই আসছে" note instead of invented links. The static
+ * links (PDF library, previous questions, /diploma, home) are always
+ * present, so the hub is never a dead end even if the article fetch fails.
+ */
+function buildSubjectHubBody({ subject, code, pageUrl, articles, faqs }) {
+  const books = subjectBookArticles(articles, code);
+  const repeated = subjectRepeatedArticles(articles, code);
+  const guide = subjectGuideArticle(articles, code);
+  const diplomaGuide = articles.find((a) => a.slug === DIPLOMA_GUIDE_SLUG);
+  const firstBook = books[0];
+  const articleLink = (art) =>
+    `    <p><a href="${SITE_URL}/diploma/${art.slug}">${escapeHtml(art.titleBn || art.title || art.slug)}</a></p>`;
+  const soon = (text) => `    <p>${escapeHtml(text)}</p>`;
+
+  const sections = [];
+  sections.push(`    <h1>${escapeHtml(subject.nameBn)}</h1>`);
+  sections.push(
+    `    <p>কোড ${code} — ${escapeHtml(subject.nameBn)}: মডেল উত্তর, গাইড ও বারবার আসা প্রশ্ন — সব এক জায়গায়।</p>`,
+  );
+  sections.push(
+    `    <p><a href="${SITE_URL}/">হোম</a> — <a href="${SITE_URL}/diploma">ডিআইবি পার্ট ১ ও পার্ট ২-এর সব আর্টিকেল</a></p>`,
+  );
+
+  sections.push('    <h2>মডেল উত্তর ও নোট (PDF)</h2>');
+  if (books.length > 0) sections.push(books.map(articleLink).join('\n'));
+  else sections.push(soon('শীঘ্রই আসছে — এই সাবজেক্টের বই এখনো তৈরি হয়নি।'));
+
+  sections.push('    <h2>বারবার আসা প্রশ্ন</h2>');
+  if (repeated.length > 0) {
+    sections.push(repeated.map(articleLink).join('\n'));
+  } else if (firstBook) {
+    sections.push(
+      soon('এই সাবজেক্টের আলাদা প্রশ্ন-বিশ্লেষণ নেই — তবে মডেল উত্তর বইয়েই বিগত বছরের প্রশ্নের বিশ্লেষণ আছে।'),
+    );
+    sections.push(articleLink(firstBook));
+  } else {
+    sections.push(soon('প্রশ্ন-বিশ্লেষণ শীঘ্রই যোগ হবে।'));
+  }
+
+  sections.push('    <h2>সিলেবাস ও সম্পূর্ণ গাইড</h2>');
+  const guideLinks = [];
+  if (guide) guideLinks.push(articleLink(guide));
+  if (diplomaGuide && (!guide || diplomaGuide.slug !== guide.slug)) {
+    guideLinks.push(articleLink(diplomaGuide));
+  }
+  if (guideLinks.length > 0) sections.push(guideLinks.join('\n'));
+  else sections.push(soon('শীঘ্রই আসছে।'));
+
+  sections.push('    <h2>PDF লাইব্রেরি</h2>');
+  sections.push(
+    `    <p><a href="${SITE_URL}/pdf-library">PDF লাইব্রেরি দেখুন</a> — <a href="${SITE_URL}/previous-questions">বিগত বছরের প্রশ্ন</a></p>`,
+  );
+
+  sections.push('    <h2>পরীক্ষার ধরন</h2>');
+  const rows = EXAM_PATTERN_ROWS.map(
+    ([label, value]) =>
+      `      <tr><td>${escapeHtml(label)}</td><td>${escapeHtml(value)}</td></tr>`,
+  ).join('\n');
+  sections.push(`    <table>\n      <tr><th>বিষয়</th><th>বিবরণ</th></tr>\n${rows}\n    </table>`);
+
+  if (faqs.length > 0) {
+    sections.push('    <h2>সচরাচর জিজ্ঞাসা</h2>');
+    sections.push(
+      faqs
+        .map(
+          (f) =>
+            `    <h3>${escapeHtml(f.question)}</h3>\n    <p>${escapeHtml(f.answer)}</p>`,
+        )
+        .join('\n'),
+    );
+  }
+
+  sections.push(
+    `    <p><a href="${pageUrl}">কোড ${code} — ${escapeHtml(subject.nameBn)} | ইসলামী ব্যাংকিং ডিপ্লোমা</a></p>`,
+  );
+  return sections.join('\n');
+}
+
 /**
  * Build the WebPage + BreadcrumbList JSON-LD for a static non-article
  * route, mirroring the client-side schema in src/utils/seo.ts (same
@@ -435,6 +631,52 @@ export default async function handler(req, res) {
   }
 
   const rawSlug = url.searchParams.get('slug') || '';
+
+  // Subject hub pages for search + social crawlers: each hub gets its own
+  // title, description, self-canonical, WebPage + BreadcrumbList + FAQPage
+  // JSON-LD (FAQs from the same subjectFaqs.ts data the SPA renders) and
+  // a visible body with the hub's real outbound links, built from the live
+  // articles with the SPA's own mapping helpers. Title and description
+  // match what SubjectHubPage sets for the same hub. An unknown code
+  // falls through to the article/site fallback below, so a bad value can
+  // never break the function.
+  const subjectCode = url.searchParams.get('subject') || '';
+  const subject = subjectCode ? getSubjectByCode(subjectCode) : undefined;
+  if (subject) {
+    const hubUrl = `${SITE_URL}/subject/${subjectCode}`;
+    const hubTitle = `কোড ${subjectCode} — ${subject.nameBn} | ইসলামী ব্যাংকিং ডিপ্লোমা`;
+    const hubDescription = `DIB Part ${subject.part} কোড ${subjectCode} (${subject.nameEn}) — মডেল উত্তর, গাইড ও বারবার আসা প্রশ্ন। পরীক্ষা ৩ ঘণ্টা, পূর্ণমান ১০০, পাস নম্বর ৪৫।`;
+    const hubFaqs = getSubjectFaqs(subjectCode);
+    const hubArticles = await fetchPublishedArticles();
+    const html = renderPage({
+      title: hubTitle,
+      description: trimDescription(hubDescription),
+      pageUrl: hubUrl,
+      ogType: 'website',
+      imageUrl: SITE_IMAGE,
+      imageWidth: SITE_IMAGE_WIDTH,
+      imageHeight: SITE_IMAGE_HEIGHT,
+      jsonLd: buildSubjectHubJsonLd({
+        title: hubTitle,
+        description: hubDescription,
+        pageUrl: hubUrl,
+        breadcrumbName: `কোড ${subjectCode} — ${subject.nameBn}`,
+        faqs: hubFaqs,
+      }),
+      bodyHtml: buildSubjectHubBody({
+        subject,
+        code: subjectCode,
+        pageUrl: hubUrl,
+        articles: hubArticles,
+        faqs: hubFaqs,
+      }),
+    });
+    res.status(200);
+    res.setHeader('Content-Type', 'text/html; charset=utf-8');
+    res.setHeader('Cache-Control', 'public, max-age=3600');
+    res.send(html);
+    return;
+  }
 
   // Static non-article routes for search crawlers: each gets its own
   // title, description, self-canonical and WebPage + BreadcrumbList

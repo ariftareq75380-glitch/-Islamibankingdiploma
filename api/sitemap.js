@@ -55,6 +55,18 @@ const STATIC_URLS = [
   { loc: `${SITE_URL}/zakat-calculator`, lastmod: '2026-11-02', changefreq: 'monthly', priority: '0.85' },
 ];
 
+// Subject hub pages (/subject/101 ... /subject/206) — the same static-page
+// treatment as the other routes: weekly, 0.85. They live in the SPA, so
+// they are listed here directly (they are not articles and Supabase has
+// no rows for them).
+const SUBJECT_CODES = ['101', '102', '103', '104', '105', '106', '201', '202', '203', '204', '205', '206'];
+const SUBJECT_URLS = SUBJECT_CODES.map((code) => ({
+  loc: `${SITE_URL}/subject/${code}`,
+  lastmod: '2026-11-30',
+  changefreq: 'weekly',
+  priority: '0.85',
+}));
+
 // Fallback article list, used only when Supabase cannot be reached.
 // Kept in sync with the published articles as of 2026-11-28 (31 articles:
 // every published row except the seed 'article-publish' test article).
@@ -66,7 +78,7 @@ const FALLBACK_ARTICLES = [
   { slug: 'mudaraba-definition', lastmod: '2024-06-01' },
   { slug: 'has-nominee-the-rights-to-know-account-holder-s-bank-balance-', lastmod: '2026-10-30' },
   { slug: 'bfiu-circular-26-summary', lastmod: '2026-10-31' },
-  { slug: 'bfiu-circuler-26', lastmod: '2026-11-01' },
+  { slug: 'bfiu-circular-26', lastmod: '2026-11-01' },
   { slug: 'zakat-nisab', lastmod: '2026-11-16' },
   { slug: 'dib-part-1-code-105-business-communication-model-answers-english', lastmod: '2026-11-18' },
   { slug: 'dib-part-1-code-106-model-answers', lastmod: '2026-11-18' },
@@ -167,6 +179,11 @@ export default async function handler(req, res) {
   const seen = new Set();
   const urls = [];
   for (const u of STATIC_URLS) {
+    if (seen.has(u.loc)) continue;
+    seen.add(u.loc);
+    urls.push(u);
+  }
+  for (const u of SUBJECT_URLS) {
     if (seen.has(u.loc)) continue;
     seen.add(u.loc);
     urls.push(u);
