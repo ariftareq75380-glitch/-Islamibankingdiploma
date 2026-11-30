@@ -19,6 +19,7 @@ import { HighlightedArticlesSection, RecentArticlesSection } from './components/
 import { SubjectCardsSection } from './components/SubjectCardsSection';
 import { CategoryArticleSection } from './components/CategoryArticleSection';
 import { PdfLibraryStrip } from './components/PdfLibraryStrip';
+import { HomeLinkBlock } from './components/HomeLinkBlock';
 import { SubjectHubPage } from './components/SubjectHubPage';
 import { getSubjectByCode, isSubjectCode } from './data/subjects';
 import { WriteForUsBanner } from './components/WriteForUsBanner';
@@ -1133,6 +1134,9 @@ export default function App() {
                   onNavigateUrl={handleNavigateUrl}
                   lang={lang}
                 />
+
+                {/* 7b. আরও দেখুন — internal links to unindexed pages (SEO) */}
+                <HomeLinkBlock lang={lang} />
 
                 {/* 8. Write for Us banner — guest-writing invite */}
                 <WriteForUsBanner

@@ -27,6 +27,7 @@ import {
 import { Article, PdfResource } from '../types';
 import { updateSEOMetadata } from '../utils/seo';
 import { isHtmlContent, sanitizeHtmlForRender } from '../utils/richText';
+import relatedLinksData from '../data/relatedLinks.json';
 import { PdfCoverPreview } from './PdfCoverPreview';
 import { ArticleReactions } from './ArticleReactions';
 import { StorageService } from '../services/storage';
@@ -810,6 +811,41 @@ export const ArticleDetailView: React.FC<ArticleDetailViewProps> = ({
           </div>
         </div>
       )}
+
+      {/* 9a. আরও পড়ুন — related reading links (internal linking for SEO).
+          Real <a href> anchors (not SPA navigation) so crawlers see them too;
+          the same links are served to Googlebot in api/og.js. Shown only for
+          articles that have entries in src/data/relatedLinks.json. */}
+      {(() => {
+        const links = (
+          relatedLinksData.articleLinks as Record<
+            string,
+            { url: string; labelBn: string; labelEn: string }[]
+          >
+        )[article.slug];
+        if (!links || links.length === 0) return null;
+        return (
+          <div className="mt-8 p-5 rounded-2xl border border-[#D4AF37]/50 bg-gradient-to-br from-emerald-50 via-white to-amber-50 shadow-xs">
+            <h3 className="text-base font-bold text-[#14532D] flex items-center gap-2 font-bengali">
+              <BookOpen className="w-5 h-5 text-[#D4AF37]" />
+              <span>{lang === 'bn' ? 'আরও পড়ুন' : 'Read more'}</span>
+            </h3>
+            <ul className="mt-3 space-y-2">
+              {links.map((link) => (
+                <li key={link.url}>
+                  <a
+                    href={link.url}
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-800 hover:text-emerald-600 hover:underline"
+                  >
+                    <ChevronRight className="w-3.5 h-3.5 text-[#D4AF37] shrink-0" />
+                    <span>{lang === 'bn' ? link.labelBn : link.labelEn}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        );
+      })()}
 
       {/* 9b. Write for Us — invite readers to contribute on this topic.
           Sits at the end of every article, above the back/share buttons. */}

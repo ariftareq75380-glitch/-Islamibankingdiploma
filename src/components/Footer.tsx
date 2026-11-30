@@ -367,6 +367,86 @@ export const Footer: React.FC<FooterProps> = ({
                 <span>যাকাত ক্যালকুলেটর</span>
               </a>
             </li>
+            <li>
+              <a
+                href="/about"
+                onClick={(e) => {
+                  e.preventDefault();
+                  if (typeof window !== 'undefined') {
+                    window.history.pushState(null, '', '/about');
+                    window.dispatchEvent(new PopStateEvent('popstate'));
+                  }
+                }}
+                className="text-stone-300 hover:text-white hover:underline transition-colors flex items-center gap-1.5"
+              >
+                <span className="text-[#D4AF37]">›</span>
+                <span>আমাদের সম্পর্কে</span>
+              </a>
+            </li>
+            <li>
+              <a
+                href="/contact"
+                onClick={(e) => {
+                  e.preventDefault();
+                  if (typeof window !== 'undefined') {
+                    window.history.pushState(null, '', '/contact');
+                    window.dispatchEvent(new PopStateEvent('popstate'));
+                  }
+                }}
+                className="text-stone-300 hover:text-white hover:underline transition-colors flex items-center gap-1.5"
+              >
+                <span className="text-[#D4AF37]">›</span>
+                <span>যোগাযোগ</span>
+              </a>
+            </li>
+            <li>
+              <a
+                href="/faq"
+                onClick={(e) => {
+                  e.preventDefault();
+                  if (typeof window !== 'undefined') {
+                    window.history.pushState(null, '', '/faq');
+                    window.dispatchEvent(new PopStateEvent('popstate'));
+                  }
+                }}
+                className="text-stone-300 hover:text-white hover:underline transition-colors flex items-center gap-1.5"
+              >
+                <span className="text-[#D4AF37]">›</span>
+                <span>জিজ্ঞাসা</span>
+              </a>
+            </li>
+            <li>
+              <a
+                href="/disclaimer"
+                onClick={(e) => {
+                  e.preventDefault();
+                  if (typeof window !== 'undefined') {
+                    window.history.pushState(null, '', '/disclaimer');
+                    window.dispatchEvent(new PopStateEvent('popstate'));
+                  }
+                }}
+                className="text-stone-300 hover:text-white hover:underline transition-colors flex items-center gap-1.5"
+              >
+                <span className="text-[#D4AF37]">›</span>
+                <span>দায়মুক্তি</span>
+              </a>
+            </li>
+            <li>
+              <a
+                href="/privacy"
+                onClick={(e) => {
+                  e.preventDefault();
+                  if (typeof window !== 'undefined') {
+                    window.history.pushState(null, '', '/privacy');
+                    window.dispatchEvent(new PopStateEvent('popstate'));
+                  }
+                }}
+                className="text-stone-300 hover:text-white hover:underline transition-colors flex items-center gap-1.5"
+              >
+                <span className="text-[#D4AF37]">›</span>
+                <span>গোপনীয়তা</span>
+              </a>
+            </li>
           </ul>
         </div>
 

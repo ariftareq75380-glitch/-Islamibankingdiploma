@@ -5,7 +5,11 @@
  * do not run JavaScript, so for this client-side React SPA they only ever see
  * index.html's generic OG tags. vercel.json rewrites /diploma/:slug requests
  * from those crawlers to this function, which returns a minimal HTML document
- * carrying the article's own title, description and cover image.
+ * carrying the article's own title, description and cover image. The article
+ * body also carries the same "আরও পড়ুন" related-reading links the SPA shows
+ * (from api/relatedLinks.js), and the home body carries the same "আরও দেখুন"
+ * links as the homepage block — so the internal links Googlebot sees match
+ * what visitors see.
  *
  * Search crawlers (Googlebot, Bingbot) are rewritten here too, for the same
  * reason: they must see the article's own title, canonical and Article +
@@ -49,6 +53,7 @@
  */
 
 import { faqData } from './faqData.js';
+import { relatedLinks } from './relatedLinks.js';
 
 const SITE_URL = 'https://islamibankingdiploma-4f7m.vercel.app';
 const SUPABASE_URL = 'https://cdgkjgjltlrihipnvpxb.supabase.co';
@@ -295,7 +300,34 @@ function buildHomeBody() {
     <h2>পিডিএফ পাঠাগার ও বিগত বছরের প্রশ্ন</h2>
     <p><a href="${SITE_URL}/pdf-library">পিডিএফ পাঠাগার</a> — <a href="${SITE_URL}/previous-questions">বিগত বছরের প্রশ্ন</a></p>
     <h2>আর্টিকেল ও লেখা পাঠান</h2>
-    <p><a href="${SITE_URL}/articles">আর্টিকেল ও কলাম</a> — <a href="${SITE_URL}/submit-article">লেখা পাঠান</a></p>`;
+    <p><a href="${SITE_URL}/articles">আর্টিকেল ও কলাম</a> — <a href="${SITE_URL}/submit-article">লেখা পাঠান</a></p>
+    <h2>আরও দেখুন</h2>
+${relatedLinks.homeLinks
+  .map(
+    (link) =>
+      `    <p><a href="${SITE_URL}${link.url}">${escapeHtml(link.labelBn)}</a></p>`,
+  )
+  .join('\n')}`;
+}
+
+/**
+ * Visible "আরও পড়ুন" body for an article page, so Googlebot sees the
+ * same related-reading links a human visitor sees in ArticleDetailView.
+ * The links come from api/relatedLinks.js (source of truth:
+ * src/data/relatedLinks.json). Articles with no entries keep the old
+ * self-link-only body.
+ */
+function buildArticleBody({ title, pageUrl, slug }) {
+  const links = (relatedLinks.articleLinks || {})[slug] || [];
+  const selfLink = `    <p><a href="${pageUrl}">${escapeHtml(title)}</a></p>`;
+  if (links.length === 0) return selfLink;
+  const linkLines = links
+    .map(
+      (link) =>
+        `    <p><a href="${SITE_URL}${link.url}">${escapeHtml(link.labelBn)}</a></p>`,
+    )
+    .join('\n');
+  return `${selfLink}\n    <h2>আরও পড়ুন</h2>\n${linkLines}`;
 }
 
 /**
@@ -503,6 +535,12 @@ export default async function handler(req, res) {
     imageWidth: image.width,
     imageHeight: image.height,
     jsonLd,
+    // Related-reading links for Googlebot (same links a visitor sees in
+    // the SPA's "আরও পড়ুন" block). Articles without entries keep the
+    // default self-link-only body.
+    bodyHtml: article
+      ? buildArticleBody({ title, pageUrl: articleUrl, slug })
+      : undefined,
   });
 
   res.status(200);
