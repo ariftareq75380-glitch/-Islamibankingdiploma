@@ -208,6 +208,7 @@ export const ArticlesSection: React.FC<ArticlesSectionProps> = ({
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder={lang === 'bn' ? 'আর্টিকেল খুঁজুন...' : 'Search articles...'}
+                aria-label={lang === 'bn' ? 'আর্টিকেল খুঁজুন...' : 'Search articles...'}
                 className="w-full pl-9 pr-8 py-2 text-xs rounded-xl border border-stone-200 bg-stone-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#047857] focus:border-transparent transition-all"
               />
               {searchQuery && (

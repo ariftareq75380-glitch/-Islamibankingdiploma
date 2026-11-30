@@ -82,6 +82,7 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ lang, onContactClick }) 
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder={lang === 'bn' ? 'যেকোনো প্রশ্ন বা বিষয় খুঁজুন...' : 'Search questions or keywords...'}
+              aria-label={lang === 'bn' ? 'যেকোনো প্রশ্ন বা বিষয় খুঁজুন...' : 'Search questions or keywords...'}
               className="w-full pl-9 pr-4 py-2 text-xs sm:text-sm bg-stone-50 border border-stone-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#047857] font-bengali"
             />
           </div>

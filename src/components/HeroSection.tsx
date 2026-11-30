@@ -255,7 +255,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           <div className="lg:col-span-7">
             {/* Subtle gold-accented kicker */}
             <div className="inline-flex items-center gap-2 text-[11px] sm:text-xs font-semibold tracking-wider text-[#D4AF37] uppercase mb-2 px-2.5 py-0.5 rounded-full bg-black/25 border border-[#D4AF37]/30 backdrop-blur-xs">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#D4AF37] animate-pulse"></span>
+              <span className="w-1.5 h-1.5 rounded-full bg-[#D4AF37] animate-pulse motion-reduce:animate-none"></span>
               <span>{lang === 'bn' ? 'বাংলাদেশের ব্যাংকার ও শিক্ষার্থীদের জন্য উন্মুক্ত পাঠাগার' : 'Open Educational Repository for Bangladesh'}</span>
             </div>
 
@@ -288,6 +288,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                     ref={inputRef}
                     type="text"
                     value={searchQuery}
+                    aria-label={lang === 'bn' ? 'খুঁজুন — মুদারাবা, সুকুক, ১০৬…' : 'Search — Mudaraba, Sukuk, 106…'}
                     onFocus={() => setIsFocused(true)}
                     onChange={(e) => {
                       setSearchQuery(e.target.value);
@@ -325,7 +326,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               {/* Real-time Autocomplete Dropdown */}
               {isFocused && (
                 autocompleteSuggestions.length > 0 ? (
-                  <div className="absolute left-0 right-0 top-full mt-2 bg-white rounded-xl shadow-2xl border border-stone-200 overflow-hidden z-50 text-stone-900 animate-in fade-in-50 duration-150">
+                  <div className="absolute left-0 right-0 top-full mt-2 bg-white rounded-xl shadow-2xl border border-stone-200 overflow-hidden z-50 text-stone-900 animate-in fade-in-50 duration-150 motion-reduce:animate-none">
                     <div className="px-4 py-2 bg-[#F8FAF5] border-b border-stone-200 text-[11px] font-bold text-stone-500 uppercase tracking-wider flex items-center justify-between">
                       <span>{lang === 'bn' ? 'পরামর্শ ও তাৎক্ষণিক ফলাফল' : 'Suggestions'}</span>
                       <span className="text-[10px] text-stone-400 font-normal">{lang === 'bn' ? 'ক্লিক করে ফিল্টার করুন' : 'Click to filter'}</span>
@@ -358,7 +359,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                     </div>
                   </div>
                 ) : (searchQuery.trim().length > 0 ? (
-                  <div className="absolute left-0 right-0 top-full mt-2 bg-white rounded-xl shadow-2xl border border-stone-200 p-4 z-50 text-stone-700 text-center text-xs sm:text-sm font-bengali animate-in fade-in-50 duration-150">
+                  <div className="absolute left-0 right-0 top-full mt-2 bg-white rounded-xl shadow-2xl border border-stone-200 p-4 z-50 text-stone-700 text-center text-xs sm:text-sm font-bengali animate-in fade-in-50 duration-150 motion-reduce:animate-none">
                     <div className="text-stone-800 font-medium">
                       {lang === 'bn' ? 'কোনো ফলাফল পাওয়া যায়নি' : 'No matching results found'}
                     </div>

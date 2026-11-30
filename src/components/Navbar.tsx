@@ -327,7 +327,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             {/* Logo & Brand Wordmark Area */}
             <button 
               onClick={() => setActiveTab('home')}
-              className="flex items-center gap-2 sm:gap-3 text-left shrink-0 group focus:outline-none"
+              className="flex items-center gap-2 sm:gap-3 text-left shrink-0 group focus:outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-[#047857] focus-visible:outline-offset-2"
             >
               {/* Brand mark: the site logo (open book + dome, deep green
                   and gold) — replaces the generic gradient box + icon. */}
@@ -374,7 +374,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
               {activeDropdown === 'dib-exam' && (
                 <div className="absolute left-0 top-full pt-1 z-50">
-                  <div className="w-80 rounded-xl bg-white shadow-xl border border-stone-200 py-1.5 animate-in fade-in zoom-in-95 font-bengali">
+                  <div className="w-80 rounded-xl bg-white shadow-xl border border-stone-200 py-1.5 animate-in fade-in zoom-in-95 font-bengali motion-reduce:animate-none">
                   <div className="px-1.5">
                     <button
                       onClick={() => toggleDibPart('dib-part-1')}
@@ -445,7 +445,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
               {activeDropdown === 'articles' && (
                 <div className="absolute left-0 top-full pt-1 z-50">
-                  <div className="w-60 rounded-xl bg-white shadow-xl border border-stone-200 py-1.5 animate-in fade-in zoom-in-95 font-bengali">
+                  <div className="w-60 rounded-xl bg-white shadow-xl border border-stone-200 py-1.5 animate-in fade-in zoom-in-95 font-bengali motion-reduce:animate-none">
                   <button
                     onClick={() => handleNavigate('/articles?menu=islamic-economics', 'articles')}
                     className="w-full text-left px-3.5 py-2 text-xs hover:bg-emerald-50 hover:text-[#14532D] flex items-center justify-between text-stone-700 transition-colors cursor-pointer"
@@ -640,7 +640,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             role="dialog"
             aria-modal="true"
             aria-label={lang === 'bn' ? 'প্রধান ন্যাভিগেশন মেনু' : 'Main Navigation'}
-            className="relative w-80 max-w-[85vw] bg-white h-screen shadow-2xl flex flex-col z-[10000] animate-in slide-in-from-left duration-250 border-r border-stone-200"
+            className="relative w-80 max-w-[85vw] bg-white h-screen shadow-2xl flex flex-col z-[10000] animate-in slide-in-from-left duration-250 border-r border-stone-200 motion-reduce:animate-none"
           >
             {/* Drawer Header */}
             <div className="px-5 py-4 bg-gradient-to-r from-[#14532D] to-[#047857] text-white flex items-center justify-between border-b border-emerald-900 shadow-xs shrink-0">

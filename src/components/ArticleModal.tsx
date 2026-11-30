@@ -214,27 +214,28 @@ export const ArticleModal: React.FC<ArticleModalProps> = ({
               </h4>
               <div className="space-y-2">
                 {relatedPdfs.map(res => (
-                  <div 
+                  <button
+                    type="button"
                     key={res.id}
                     onClick={() => {
                       onClose();
                       onOpenResource(res);
                     }}
-                    className="p-3 bg-white rounded-lg border border-stone-200 hover:border-emerald-600 flex items-center justify-between cursor-pointer transition-colors"
+                    className="w-full p-3 bg-white rounded-lg border border-stone-200 hover:border-emerald-600 flex items-center justify-between cursor-pointer transition-colors text-left focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-[#047857] focus-visible:outline-offset-2"
                   >
-                    <div>
-                      <div className="text-xs font-semibold text-emerald-800">
+                    <span className="block">
+                      <span className="block text-xs font-semibold text-emerald-800">
                         {res.examYear} · {res.subject}
-                      </div>
-                      <div className="text-sm font-bold text-stone-900">
+                      </span>
+                      <span className="block text-sm font-bold text-stone-900">
                         {articleLang === 'bn' ? res.titleBn : res.title}
-                      </div>
-                    </div>
+                      </span>
+                    </span>
                     <span className="text-xs text-emerald-800 font-semibold flex items-center gap-1 shrink-0">
                       <span>{articleLang === 'bn' ? 'পিডিএফ দেখুন' : 'View PDF'}</span>
                       <Download className="w-3.5 h-3.5" />
                     </span>
-                  </div>
+                  </button>
                 ))}
               </div>
             </div>

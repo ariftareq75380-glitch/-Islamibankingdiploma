@@ -209,7 +209,7 @@ export const PdfCard: React.FC<PdfCardProps> = ({
         )}
 
         {/* Secondary Title */}
-        <p className="text-[11px] text-stone-400 italic mb-2.5">
+        <p className="text-[11px] text-stone-500 italic mb-2.5">
           {lang === 'bn' ? resource.title : resource.titleBn}
         </p>
 
@@ -246,7 +246,7 @@ export const PdfCard: React.FC<PdfCardProps> = ({
 
       {/* Footer Actions */}
       <div className="pt-3 border-t border-stone-100 flex flex-col gap-2.5">
-        <div className="flex items-center justify-between text-[11px] text-stone-400">
+        <div className="flex items-center justify-between text-[11px] text-stone-500">
           {/* Real download count (hidden until counting is set up) */}
           {downloadCount !== null && downloadKey ? (
             <span className="flex items-center gap-1 text-stone-500">
@@ -262,7 +262,7 @@ export const PdfCard: React.FC<PdfCardProps> = ({
           )}
           <button
             onClick={handleCopyLink}
-            className="flex items-center gap-1 hover:text-[#047857] text-stone-400 transition-colors"
+            className="flex items-center gap-1 hover:text-[#047857] text-stone-500 transition-colors"
             title="Share or Copy Link"
           >
             {copied ? <Check className="w-3 h-3 text-[#047857]" /> : <Share2 className="w-3 h-3" />}
@@ -304,7 +304,7 @@ export const PdfCard: React.FC<PdfCardProps> = ({
 
         {/* Optional Google Drive indicator if a REAL Drive link is present */}
         {hasRealDriveLink(resource.googleDriveUrl) && (
-          <div className="flex items-center justify-end text-[10px] text-stone-400">
+          <div className="flex items-center justify-end text-[10px] text-stone-500">
             <a 
               href={resource.googleDriveUrl} 
               target="_blank" 

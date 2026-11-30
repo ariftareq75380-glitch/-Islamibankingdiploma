@@ -438,3 +438,19 @@
   pointer-events: none;
 }
 
+/* Respect users who asked the OS for reduced motion: kill CSS
+   animations and transitions site-wide (covers Tailwind animate-*,
+   transition-all, hover-scale, animate-pulse). Content stays visible
+   statically. Note: JS-driven `motion`-library animations are not
+   covered by this CSS rule. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+

@@ -334,18 +334,19 @@ export const PdfViewerModal: React.FC<PdfViewerModalProps> = ({
               </h4>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 {related.map(item => (
-                  <div
+                  <button
+                    type="button"
                     key={item.id}
                     onClick={() => onSelectRelated(item)}
-                    className="p-3 rounded-lg border border-stone-200 bg-stone-50 hover:bg-white hover:border-emerald-600 cursor-pointer transition-all text-left"
+                    className="w-full p-3 rounded-lg border border-stone-200 bg-stone-50 hover:bg-white hover:border-emerald-600 cursor-pointer transition-all text-left focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-[#047857] focus-visible:outline-offset-2"
                   >
-                    <div className="text-[11px] text-emerald-800 font-semibold mb-1 truncate">
+                    <span className="block text-[11px] text-emerald-800 font-semibold mb-1 truncate">
                       {item.examYear} · {item.course}
-                    </div>
-                    <div className="text-xs font-bold text-stone-900 line-clamp-2 leading-snug">
+                    </span>
+                    <span className="block text-xs font-bold text-stone-900 line-clamp-2 leading-snug">
                       {lang === 'bn' ? item.titleBn : item.title}
-                    </div>
-                  </div>
+                    </span>
+                  </button>
                 ))}
               </div>
             </div>
