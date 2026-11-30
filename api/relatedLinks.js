@@ -7,20 +7,8 @@
 // Kept as a plain JS module inside api/ so the serverless function can
 // import it without a JSON import, which Vercel's runtime rejects.
 export const relatedLinks = {
-  "_comment": "Internal-linking map (SEO): which pages link to the 17 'Discovered – currently not indexed' pages. Single source of truth — the SPA imports this JSON directly, and api/relatedLinks.js is generated from it by scripts/sync-related-links.mjs (runs as prebuild) for api/og.js. Slugs must match the stored article slugs exactly (note: bfiu-circuler-26 is the real stored slug — the typo is in the database, do not 'fix' it here).",
+  "_comment": "Internal-linking map (SEO): which pages link to the 17 Discovered – currently not indexed pages. Single source of truth — the SPA imports this JSON directly, and api/relatedLinks.js is generated from it by scripts/sync-related-links.mjs (runs as prebuild) for api/og.js. Slugs must match the stored article slugs exactly. (BFIU slug fixed 2026-11-30: bfiu-circuler-26 → bfiu-circular-26 via SQL; the cover file is still named bfiu-circuler-26.svg.)",
   "articleLinks": {
-    "bfiu-circuler-26": [
-      {
-        "labelBn": "ইসলামী ব্যাংকিং",
-        "labelEn": "Islamic Banking",
-        "url": "/banking"
-      },
-      {
-        "labelBn": "PDF পাঠাগার — সব বই এক জায়গায়",
-        "labelEn": "PDF library — all books in one place",
-        "url": "/pdf-library"
-      }
-    ],
     "dib-part-1-code-106-model-answers": [
       {
         "labelBn": "মুদারাবা: সংজ্ঞা, প্রকারভেদ ও শরিয়াহ ভিত্তি",
@@ -80,6 +68,18 @@ export const relatedLinks = {
         "labelBn": "ইসলামিক স্টাডিজ",
         "labelEn": "Islamic Studies",
         "url": "/islamic-studies"
+      }
+    ],
+    "bfiu-circular-26": [
+      {
+        "labelBn": "ইসলামী ব্যাংকিং",
+        "labelEn": "Islamic Banking",
+        "url": "/banking"
+      },
+      {
+        "labelBn": "PDF পাঠাগার — সব বই এক জায়গায়",
+        "labelEn": "PDF library — all books in one place",
+        "url": "/pdf-library"
       }
     ]
   },
