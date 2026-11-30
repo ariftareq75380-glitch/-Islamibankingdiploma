@@ -68,6 +68,8 @@ export const InformationalPages: React.FC<InformationalPagesProps> = ({
   const [subTitle, setSubTitle] = useState('');
   const [subCategory, setSubCategory] = useState('');
   const [subContent, setSubContent] = useState('');
+  const [subWhatsapp, setSubWhatsapp] = useState('');
+  const [subProfession, setSubProfession] = useState('');
   const [subSubmitted, setSubSubmitted] = useState(false);
   const [subSending, setSubSending] = useState(false);
   const [subError, setSubError] = useState<string | null>(null);
@@ -88,6 +90,8 @@ export const InformationalPages: React.FC<InformationalPagesProps> = ({
       email: subEmail.trim(),
       title: subTitle.trim(),
       category: subCategory || null,
+      whatsapp: subWhatsapp.trim() || null,
+      profession: subProfession.trim() || null,
       content: subContent.trim(),
       status: 'pending'
     });
@@ -105,6 +109,8 @@ export const InformationalPages: React.FC<InformationalPagesProps> = ({
     setSubEmail('');
     setSubTitle('');
     setSubCategory('');
+    setSubWhatsapp('');
+    setSubProfession('');
     setSubContent('');
   };
 
@@ -346,6 +352,38 @@ export const InformationalPages: React.FC<InformationalPagesProps> = ({
                     value={subEmail}
                     onChange={(e) => setSubEmail(e.target.value)}
                     placeholder="user@example.com"
+                    className="w-full p-2.5 bg-stone-50 border border-stone-200 rounded-lg text-stone-900 focus:outline-emerald-800"
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+                <div>
+                  <label className="block font-medium text-stone-700 mb-1">
+                    {lang === 'bn' ? 'WhatsApp নম্বর (ঐচ্ছিক)' : 'WhatsApp Number (optional)'}
+                  </label>
+                  <input
+                    type="tel"
+                    value={subWhatsapp}
+                    onChange={(e) => setSubWhatsapp(e.target.value)}
+                    placeholder={lang === 'bn' ? 'যেমন: 01XXXXXXXXX' : 'e.g. 01XXXXXXXXX'}
+                    className="w-full p-2.5 bg-stone-50 border border-stone-200 rounded-lg text-stone-900 focus:outline-emerald-800"
+                  />
+                  <p className="text-stone-500 mt-1">
+                    {lang === 'bn'
+                      ? 'লেখা প্রকাশিত হলে WhatsApp-এ জানানো হবে। নম্বরটি শুধু এডমিন দেখবেন, সাইটে প্রকাশ করা হবে না।'
+                      : 'We will let you know on WhatsApp when your article is published. Only the admin sees this number; it is never shown on the site.'}
+                  </p>
+                </div>
+                <div>
+                  <label className="block font-medium text-stone-700 mb-1">
+                    {lang === 'bn' ? 'আপনার পেশা (ঐচ্ছিক)' : 'Your Profession (optional)'}
+                  </label>
+                  <input
+                    type="text"
+                    value={subProfession}
+                    onChange={(e) => setSubProfession(e.target.value)}
+                    placeholder={lang === 'bn' ? 'যেমন: ব্যাংকার, শিক্ষক, ছাত্র' : 'e.g. Banker, Teacher, Student'}
                     className="w-full p-2.5 bg-stone-50 border border-stone-200 rounded-lg text-stone-900 focus:outline-emerald-800"
                   />
                 </div>

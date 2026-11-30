@@ -284,6 +284,8 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
     email: string;
     title: string;
     category: string | null;
+    whatsapp: string | null;
+    profession: string | null;
     content: string;
     status: 'pending' | 'approved' | 'published' | 'rejected';
     created_at: string;
@@ -305,7 +307,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
     setSubmissionsError(null);
     const { data, error } = await supabase
       .from('article_submissions')
-      .select('id, name, email, title, category, content, status, created_at')
+      .select('id, name, email, title, category, whatsapp, profession, content, status, created_at')
       .order('created_at', { ascending: false });
     setSubmissionsLoading(false);
     if (error) {
@@ -371,6 +373,17 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
     } catch {
       return iso;
     }
+  };
+
+  // Writer's WhatsApp number -> wa.me chat link (Bangladesh numbers:
+  // 01XXXXXXXXX becomes 8801XXXXXXXXX). Returns null when there is no
+  // usable number, so old rows without one simply show nothing.
+  const submissionWhatsappLink = (whatsapp: string | null): string | null => {
+    if (!whatsapp) return null;
+    const digits = whatsapp.replace(/\D/g, '');
+    if (!digits) return null;
+    const intl = digits.startsWith('880') ? digits : digits.startsWith('0') ? `880${digits.slice(1)}` : digits;
+    return `https://wa.me/${intl}`;
   };
 
   const submissionCategoryLabel = (category: string | null) => {
@@ -2958,6 +2971,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                   const isConfirmingDelete = confirmDeleteId === sub.id;
                   const isDeleting = deletingSubmissionId === sub.id;
                   const isUpdating = updatingSubmissionId === sub.id;
+                  const whatsappLink = submissionWhatsappLink(sub.whatsapp);
                   const previewLimit = 280;
                   const showToggle = sub.content.length > previewLimit;
                   const shownContent = !showToggle || isExpanded
@@ -2972,8 +2986,20 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                             <span className="font-semibold text-stone-700">{sub.name}</span>
                             {' • '}
                             <a href={`mailto:${sub.email}`} className="text-emerald-800 hover:underline break-all">{sub.email}</a>
+                            {whatsappLink && (
+                              <>
+                                {' • '}
+                                <a href={whatsappLink} target="_blank" rel="noreferrer" className="text-emerald-800 hover:underline break-all">WhatsApp: {sub.whatsapp}</a>
+                              </>
+                            )}
                             {' • '}
                             <span>{submissionCategoryLabel(sub.category)}</span>
+                            {sub.profession && (
+                              <>
+                                {' • '}
+                                <span>পেশা: {sub.profession}</span>
+                              </>
+                            )}
                             {' • '}
                             <span>{formatSubmissionDate(sub.created_at)}</span>
                           </p>
