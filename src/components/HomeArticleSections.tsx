@@ -185,6 +185,8 @@ export const RecentArticlesSection: React.FC<ArticleSectionProps> = ({
       .slice(0, 3);
   }, [articles]);
 
+  const viewCounts = useArticleViewCounts(recentArticles);
+
   const handleViewAll = (e: React.MouseEvent) => {
     e.preventDefault();
     if (onNavigateUrl) {
@@ -250,6 +252,12 @@ export const RecentArticlesSection: React.FC<ArticleSectionProps> = ({
                   <span className="block text-sm sm:text-base font-bold text-stone-900 group-hover:text-[#047857] transition-colors leading-snug">
                     {lang === 'bn' ? art.titleBn : art.title}
                   </span>
+                  {viewCounts !== null && (
+                    <span className="mt-1 flex items-center gap-1 text-[11px] text-stone-500">
+                      <Eye className="w-3.5 h-3.5 text-emerald-700" />
+                      <span>{viewCounts[art.slug] ?? 0} {lang === 'bn' ? 'বার পড়া' : 'reads'}</span>
+                    </span>
+                  )}
                 </span>
                 <ChevronRight className="w-5 h-5 text-stone-300 group-hover:text-[#047857] shrink-0 transition-colors" />
               </a>

@@ -1,7 +1,26 @@
-import React from 'react';
-import { ArrowRight, BookOpen, ChevronRight, PenLine } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { ArrowRight, BookOpen, ChevronRight, Eye, PenLine } from 'lucide-react';
 import { Article } from '../types';
+import { StorageService } from '../services/storage';
 import { gregorianDateParts } from '../utils/dateUtils';
+
+// Real per-article read counts from Supabase (null = analytics not set up yet).
+// Same hook as in HomeArticleSections / ArticlesSection — kept local so this
+// section stays self-contained.
+const useArticleViewCounts = (articles: Article[]): Record<string, number> | null => {
+  const [counts, setCounts] = useState<Record<string, number> | null>(null);
+  const slugKey = articles.map((a) => a.slug).filter(Boolean).join('|');
+  useEffect(() => {
+    let cancelled = false;
+    StorageService.getArticleViewCounts(slugKey.split('|').filter(Boolean)).then((map) => {
+      if (!cancelled) setCounts(map);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [slugKey]);
+  return counts;
+};
 
 export interface HubLink {
   code: string;
@@ -48,6 +67,8 @@ export const CategoryArticleSection: React.FC<CategoryArticleSectionProps> = ({
   showSubmitNote,
   lang
 }) => {
+  // Hook first — before the early return below, so the hook order never changes.
+  const viewCounts = useArticleViewCounts(articles);
   const hasContent = articles.length > 0 || (hubLinks && hubLinks.length > 0);
   if (!hasContent) return null;
 
@@ -127,7 +148,15 @@ export const CategoryArticleSection: React.FC<CategoryArticleSectionProps> = ({
                     </p>
                   </div>
                   <div className="pt-3 mt-3 border-t border-stone-100 flex items-center justify-between text-xs text-stone-500">
-                    <span className="truncate max-w-[70%]">{art.author}</span>
+                    <span className="flex items-center gap-2 truncate max-w-[70%]">
+                      <span className="truncate">{art.author}</span>
+                      {viewCounts !== null && (
+                        <span className="flex items-center gap-1 shrink-0">
+                          <Eye className="w-3.5 h-3.5 text-emerald-700" />
+                          <span>{viewCounts[art.slug] ?? 0} {lang === 'bn' ? 'বার পড়া' : 'reads'}</span>
+                        </span>
+                      )}
+                    </span>
                     <span className="inline-flex items-center gap-1 font-semibold text-[#047857]">
                       <span>{lang === 'bn' ? 'পড়ুন' : 'Read'}</span>
                       <ArrowRight className="w-3.5 h-3.5 transform group-hover:translate-x-1 transition-transform" />
@@ -169,6 +198,12 @@ export const CategoryArticleSection: React.FC<CategoryArticleSectionProps> = ({
                     <span className="block text-sm sm:text-base font-bold text-stone-900 group-hover:text-[#047857] transition-colors leading-snug">
                       {lang === 'bn' ? art.titleBn : art.title}
                     </span>
+                    {viewCounts !== null && (
+                      <span className="mt-1 flex items-center gap-1 text-[11px] text-stone-500">
+                        <Eye className="w-3.5 h-3.5 text-emerald-700" />
+                        <span>{viewCounts[art.slug] ?? 0} {lang === 'bn' ? 'বার পড়া' : 'reads'}</span>
+                      </span>
+                    )}
                   </span>
                   <ChevronRight className="w-5 h-5 text-stone-300 group-hover:text-[#047857] shrink-0 transition-colors" />
                 </a>
