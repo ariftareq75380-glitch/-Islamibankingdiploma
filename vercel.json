@@ -69,7 +69,7 @@
         {
           "type": "header",
           "key": "user-agent",
-          "value": ".*(Googlebot|googlebot|Bingbot|bingbot).*"
+          "value": ".*(Googlebot|googlebot|Bingbot|bingbot|GPTBot|gptbot|ClaudeBot|claudebot|PerplexityBot|perplexitybot).*"
         }
       ],
       "dest": "/api/og?page=home"
@@ -82,7 +82,7 @@
         {
           "type": "header",
           "key": "user-agent",
-          "value": ".*(WhatsApp|whatsapp|facebookexternalhit|FacebookExternalHit|Twitterbot|twitterbot|TelegramBot|telegrambot|LinkedInBot|linkedinbot|Slackbot|slackbot|Googlebot|googlebot|Bingbot|bingbot).*"
+          "value": ".*(WhatsApp|whatsapp|facebookexternalhit|FacebookExternalHit|Twitterbot|twitterbot|TelegramBot|telegrambot|LinkedInBot|linkedinbot|Slackbot|slackbot|Googlebot|googlebot|Bingbot|bingbot|GPTBot|gptbot|ClaudeBot|claudebot|PerplexityBot|perplexitybot).*"
         }
       ],
       "destination": "/api/og?slug=:slug"
@@ -93,7 +93,7 @@
         {
           "type": "header",
           "key": "user-agent",
-          "value": ".*(WhatsApp|whatsapp|facebookexternalhit|FacebookExternalHit|Twitterbot|twitterbot|TelegramBot|telegrambot|LinkedInBot|linkedinbot|Slackbot|slackbot|Googlebot|googlebot|Bingbot|bingbot).*"
+          "value": ".*(WhatsApp|whatsapp|facebookexternalhit|FacebookExternalHit|Twitterbot|twitterbot|TelegramBot|telegrambot|LinkedInBot|linkedinbot|Slackbot|slackbot|Googlebot|googlebot|Bingbot|bingbot|GPTBot|gptbot|ClaudeBot|claudebot|PerplexityBot|perplexitybot).*"
         }
       ],
       "destination": "/api/og?subject=:code"
@@ -104,7 +104,7 @@
         {
           "type": "header",
           "key": "user-agent",
-          "value": ".*(Googlebot|googlebot|Bingbot|bingbot).*"
+          "value": ".*(Googlebot|googlebot|Bingbot|bingbot|GPTBot|gptbot|ClaudeBot|claudebot|PerplexityBot|perplexitybot).*"
         }
       ],
       "destination": "/api/og?faq=1"
@@ -115,7 +115,7 @@
         {
           "type": "header",
           "key": "user-agent",
-          "value": ".*(Googlebot|googlebot|Bingbot|bingbot).*"
+          "value": ".*(Googlebot|googlebot|Bingbot|bingbot|GPTBot|gptbot|ClaudeBot|claudebot|PerplexityBot|perplexitybot).*"
         }
       ],
       "destination": "/api/og?faq=1"
@@ -126,7 +126,7 @@
         {
           "type": "header",
           "key": "user-agent",
-          "value": ".*(Googlebot|googlebot|Bingbot|bingbot).*"
+          "value": ".*(Googlebot|googlebot|Bingbot|bingbot|GPTBot|gptbot|ClaudeBot|claudebot|PerplexityBot|perplexitybot).*"
         }
       ],
       "destination": "/api/og?page=diploma"
@@ -137,7 +137,7 @@
         {
           "type": "header",
           "key": "user-agent",
-          "value": ".*(Googlebot|googlebot|Bingbot|bingbot).*"
+          "value": ".*(Googlebot|googlebot|Bingbot|bingbot|GPTBot|gptbot|ClaudeBot|claudebot|PerplexityBot|perplexitybot).*"
         }
       ],
       "destination": "/api/og?page=pdf-library"
@@ -148,7 +148,7 @@
         {
           "type": "header",
           "key": "user-agent",
-          "value": ".*(Googlebot|googlebot|Bingbot|bingbot).*"
+          "value": ".*(Googlebot|googlebot|Bingbot|bingbot|GPTBot|gptbot|ClaudeBot|claudebot|PerplexityBot|perplexitybot).*"
         }
       ],
       "destination": "/api/og?page=previous-questions"
@@ -159,7 +159,7 @@
         {
           "type": "header",
           "key": "user-agent",
-          "value": ".*(Googlebot|googlebot|Bingbot|bingbot).*"
+          "value": ".*(Googlebot|googlebot|Bingbot|bingbot|GPTBot|gptbot|ClaudeBot|claudebot|PerplexityBot|perplexitybot).*"
         }
       ],
       "destination": "/api/og?page=mock-test"
@@ -170,7 +170,7 @@
         {
           "type": "header",
           "key": "user-agent",
-          "value": ".*(Googlebot|googlebot|Bingbot|bingbot).*"
+          "value": ".*(Googlebot|googlebot|Bingbot|bingbot|GPTBot|gptbot|ClaudeBot|claudebot|PerplexityBot|perplexitybot).*"
         }
       ],
       "destination": "/api/og?page=articles"
@@ -181,7 +181,7 @@
         {
           "type": "header",
           "key": "user-agent",
-          "value": ".*(Googlebot|googlebot|Bingbot|bingbot).*"
+          "value": ".*(Googlebot|googlebot|Bingbot|bingbot|GPTBot|gptbot|ClaudeBot|claudebot|PerplexityBot|perplexitybot).*"
         }
       ],
       "destination": "/api/og?page=about"
@@ -192,7 +192,7 @@
         {
           "type": "header",
           "key": "user-agent",
-          "value": ".*(Googlebot|googlebot|Bingbot|bingbot).*"
+          "value": ".*(Googlebot|googlebot|Bingbot|bingbot|GPTBot|gptbot|ClaudeBot|claudebot|PerplexityBot|perplexitybot).*"
         }
       ],
       "destination": "/api/og?page=banking"
@@ -203,7 +203,7 @@
         {
           "type": "header",
           "key": "user-agent",
-          "value": ".*(Googlebot|googlebot|Bingbot|bingbot).*"
+          "value": ".*(Googlebot|googlebot|Bingbot|bingbot|GPTBot|gptbot|ClaudeBot|claudebot|PerplexityBot|perplexitybot).*"
         }
       ],
       "destination": "/api/og?page=contact"
@@ -214,7 +214,7 @@
         {
           "type": "header",
           "key": "user-agent",
-          "value": ".*(Googlebot|googlebot|Bingbot|bingbot).*"
+          "value": ".*(Googlebot|googlebot|Bingbot|bingbot|GPTBot|gptbot|ClaudeBot|claudebot|PerplexityBot|perplexitybot).*"
         }
       ],
       "destination": "/api/og?page=disclaimer"
@@ -225,7 +225,7 @@
         {
           "type": "header",
           "key": "user-agent",
-          "value": ".*(Googlebot|googlebot|Bingbot|bingbot).*"
+          "value": ".*(Googlebot|googlebot|Bingbot|bingbot|GPTBot|gptbot|ClaudeBot|claudebot|PerplexityBot|perplexitybot).*"
         }
       ],
       "destination": "/api/og?page=fiqh-fatwa"
@@ -236,7 +236,7 @@
         {
           "type": "header",
           "key": "user-agent",
-          "value": ".*(Googlebot|googlebot|Bingbot|bingbot).*"
+          "value": ".*(Googlebot|googlebot|Bingbot|bingbot|GPTBot|gptbot|ClaudeBot|claudebot|PerplexityBot|perplexitybot).*"
         }
       ],
       "destination": "/api/og?page=islamic-studies"
@@ -247,7 +247,7 @@
         {
           "type": "header",
           "key": "user-agent",
-          "value": ".*(Googlebot|googlebot|Bingbot|bingbot).*"
+          "value": ".*(Googlebot|googlebot|Bingbot|bingbot|GPTBot|gptbot|ClaudeBot|claudebot|PerplexityBot|perplexitybot).*"
         }
       ],
       "destination": "/api/og?page=privacy"
@@ -258,7 +258,7 @@
         {
           "type": "header",
           "key": "user-agent",
-          "value": ".*(Googlebot|googlebot|Bingbot|bingbot).*"
+          "value": ".*(Googlebot|googlebot|Bingbot|bingbot|GPTBot|gptbot|ClaudeBot|claudebot|PerplexityBot|perplexitybot).*"
         }
       ],
       "destination": "/api/og?page=quran-hadith"

@@ -11,7 +11,8 @@
  * links as the homepage block — so the internal links Googlebot sees match
  * what visitors see.
  *
- * Search crawlers (Googlebot, Bingbot) are rewritten here too, for the same
+ * Search crawlers (Googlebot, Bingbot) and AI answer-engine crawlers
+ * (GPTBot, ClaudeBot, PerplexityBot) are rewritten here too, for the same
  * reason: they must see the article's own title, canonical and Article +
  * BreadcrumbList JSON-LD in the raw HTML, instead of the identical homepage
  * shell every article would otherwise serve. Humans never reach this
@@ -26,14 +27,18 @@
  * the body so the markup matches what a visitor sees.
  *
  * It also serves the main non-article routes to search crawlers
- * (vercel.json rewrites them for Googlebot/Bingbot to /api/og?page=<route>).
+ * (vercel.json rewrites them for Googlebot/Bingbot and the AI crawlers
+ * to /api/og?page=<route>).
  * Those routes otherwise serve index.html with a hardcoded homepage
  * canonical and generic title — Google listed 17 of them as "Discovered –
  * currently not indexed" — so each gets its own title, description,
  * self-canonical and WebPage + BreadcrumbList JSON-LD here, from the
- * STATIC_PAGES table below. Titles match the Bengali titles the SPA sets
- * for the same routes (src/App.tsx), except where the SPA only has the
- * generic UPPERCASE fallback — those get a proper Bengali title here.
+ * STATIC_PAGES table below. The homepage and /about also carry the
+ * shared Organization entity node (organizationJsonLd — same block the
+ * Article publisher uses), with the real brand logo. Titles match the
+ * Bengali titles the SPA sets for the same routes (src/App.tsx), except
+ * where the SPA only has the generic UPPERCASE fallback — those get a
+ * proper Bengali title here.
  *
  * And it serves the subject hub pages (/subject/101 ... /subject/206) to
  * search + social crawlers (vercel.json rewrites /subject/:code for those
@@ -47,7 +52,7 @@
  * JSON-LD was client-side only, so the 12 hubs sat in "Discovered –
  * currently not indexed" with nothing to crawl.
  * The homepage itself is served the same way (vercel.json routes /
- * for Googlebot/Bingbot to /api/og?page=home): the 'home' entry carries
+ * for Googlebot/Bingbot and the AI crawlers to /api/og?page=home): the 'home' entry carries
  * the site title and the live meta description, plus a visible body
  * (buildHomeBody) with the hero's own H1, intro and links, so non-JS
  * crawlers see the heading and text a human visitor sees.
@@ -208,6 +213,27 @@ function pickImage(cover) {
 }
 
 /**
+ * The site's Organization entity — one shared block, used as the Article
+ * publisher and as a standalone node on the homepage and /about, so the
+ * entity data stays identical everywhere crawlers see it. Logo is the
+ * real brand mark (public/logo.svg — the Navbar logo and favicon).
+ * No sameAs: the site code links to no Facebook (or other social)
+ * profile, so none is claimed here rather than inventing one.
+ */
+function organizationJsonLd() {
+  return {
+    '@type': 'Organization',
+    '@id': `${SITE_URL}/#organization`,
+    name: 'Islami Banking Diploma',
+    url: `${SITE_URL}/`,
+    logo: {
+      '@type': 'ImageObject',
+      url: `${SITE_URL}/logo.svg`,
+    },
+  };
+}
+
+/**
  * Build the Article + BreadcrumbList JSON-LD for one article, mirroring the
  * client-side schema in src/utils/seo.ts (same breadcrumb trail, same
  * author default). datePublished comes only from the article's real date —
@@ -229,10 +255,7 @@ function buildArticleJsonLd({ title, description, pageUrl, imageUrl, author, dat
       '@type': 'Person',
       name: author || 'Admin',
     },
-    publisher: {
-      '@type': 'Organization',
-      name: 'Islami Banking Diploma',
-    },
+    publisher: organizationJsonLd(),
   };
   if (datePublished) {
     article.datePublished = datePublished;
@@ -532,29 +555,34 @@ function buildSubjectHubBody({ subject, code, pageUrl, articles, faqs }) {
  * WebPage shape the SPA emits for non-article tabs, same breadcrumb
  * trail). The JSON is escaped the same way as the Article JSON-LD.
  */
-function buildStaticPageJsonLd({ title, description, pageUrl, isHome }) {
+function buildStaticPageJsonLd({ title, description, pageUrl, isHome, includeOrganization }) {
   const breadcrumbItems = isHome
     ? [{ '@type': 'ListItem', position: 1, name: 'হোম', item: `${SITE_URL}/` }]
     : [
         { '@type': 'ListItem', position: 1, name: 'হোম', item: `${SITE_URL}/` },
         { '@type': 'ListItem', position: 2, name: title, item: pageUrl },
       ];
+  // The Organization node is included only on the homepage and /about —
+  // those are the entity pages; the other static routes keep WebPage +
+  // BreadcrumbList only, as before.
+  const graph = [
+    {
+      '@type': 'WebPage',
+      '@id': pageUrl,
+      name: title,
+      description,
+      url: pageUrl,
+      inLanguage: ['bn', 'en'],
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: breadcrumbItems,
+    },
+  ];
+  if (includeOrganization) graph.push(organizationJsonLd());
   const json = JSON.stringify({
     '@context': 'https://schema.org',
-    '@graph': [
-      {
-        '@type': 'WebPage',
-        '@id': pageUrl,
-        name: title,
-        description,
-        url: pageUrl,
-        inLanguage: ['bn', 'en'],
-      },
-      {
-        '@type': 'BreadcrumbList',
-        itemListElement: breadcrumbItems,
-      },
-    ],
+    '@graph': graph,
   }).replace(/<\//g, '<\\/');
   return json;
 }
@@ -704,6 +732,8 @@ export default async function handler(req, res) {
         description: meta.description.trim().replace(/\s+/g, ' '),
         pageUrl,
         isHome,
+        // Organization entity node on the homepage and /about only.
+        includeOrganization: isHome || page === 'about',
       }),
       bodyHtml: isHome ? buildHomeBody() : undefined,
     });
