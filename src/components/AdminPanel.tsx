@@ -180,6 +180,9 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
   const [selectedArticleIds, setSelectedArticleIds] = useState<string[]>([]);
   const [isBatchDeleting, setIsBatchDeleting] = useState<boolean>(false);
   const [fixingArticleId, setFixingArticleId] = useState<string | null>(null);
+  // In-app confirm for the auto-fix button (replaces native window.confirm(),
+  // which automated browsers auto-dismiss, so the button never ran there).
+  const [autoFixTarget, setAutoFixTarget] = useState<Article | null>(null);
 
   // File upload state & feedback
   const [uploadProgress, setUploadProgress] = useState<number | null>(null);
@@ -962,10 +965,8 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
   // what is actually missing; the wording is never touched.
   const handleAutoFixArticle = async (art: Article) => {
     if (!art.slug) return;
-    const confirmMsg = lang === 'bn'
-      ? `"${art.titleBn || art.title}" — ফরম্যাট ঠিক করবেন? শিরোনাম (##), তালিকা ও বোল্ড ঠিক হবে; কভার ছবি ও ক্যাটাগরি না থাকলে বসে যাবে। লেখার কথা বদলাবে না।`
-      : `Fix the formatting of "${art.title || art.titleBn}"? Headings, lists and bold will be fixed; cover image and category will be set if missing. The wording stays unchanged.`;
-    if (!confirm(confirmMsg)) return;
+    // Confirmation is handled by the in-app modal (autoFixTarget), not by
+    // native confirm() — see the wrench button onClick and the modal below.
     setFixingArticleId(art.id);
     try {
       const full = await StorageService.getArticleBySlug(art.slug);
@@ -2238,7 +2239,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                               <button
                                 type="button"
                                 disabled={fixingArticleId === art.id}
-                                onClick={() => handleAutoFixArticle(art)}
+                                onClick={() => setAutoFixTarget(art)}
                                 className="p-1.5 text-stone-600 hover:text-emerald-800 rounded hover:bg-stone-100 transition-colors cursor-pointer disabled:opacity-50"
                                 title="ফরম্যাট ঠিক করুন — শিরোনাম, তালিকা, কভার ও ক্যাটাগরি এক ক্লিকে (SQL ছাড়া)"
                               >
@@ -2267,6 +2268,55 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                     )}
                   </tbody>
                 </table>
+              </div>
+            </div>
+          )}
+
+          {/* AUTO-FIX CONFIRM MODAL — in-app (no native confirm(), so the
+              button works in automated browsers too). */}
+          {autoFixTarget && (
+            <div className="fixed inset-0 z-50 overflow-y-auto bg-stone-950/80 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 font-bengali">
+              <div
+                className="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-stone-200 animate-in fade-in zoom-in-95 duration-200"
+                onClick={(e) => e.stopPropagation()}
+              >
+                <div className="w-12 h-12 mx-auto mb-3 rounded-2xl bg-emerald-50 border border-emerald-100 flex items-center justify-center text-emerald-800">
+                  <Wrench className="w-6 h-6" />
+                </div>
+                <h3 className="text-lg font-bold text-stone-900 text-center mb-2">
+                  {lang === 'bn' ? 'ফরম্যাট ঠিক করবেন?' : 'Fix the formatting?'}
+                </h3>
+                <p className="text-sm text-stone-700 text-center mb-1 font-semibold">
+                  {autoFixTarget.titleBn || autoFixTarget.title}
+                </p>
+                <p className="text-sm text-stone-600 text-center mb-5">
+                  {lang === 'bn'
+                    ? 'শিরোনাম (##), তালিকা ও বোল্ড ঠিক হবে; কভার ছবি ও ক্যাটাগরি না থাকলে বসে যাবে। লেখার কথা বদলাবে না।'
+                    : 'Headings, lists and bold will be fixed; cover image and category will be set if missing. The wording stays unchanged.'}
+                </p>
+                <div className="flex gap-3 justify-center">
+                  <button
+                    type="button"
+                    disabled={fixingArticleId === autoFixTarget.id}
+                    onClick={async () => {
+                      const target = autoFixTarget;
+                      setAutoFixTarget(null);
+                      if (target) await handleAutoFixArticle(target);
+                    }}
+                    className="px-5 py-2.5 bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-bold rounded-lg transition-colors cursor-pointer disabled:opacity-50"
+                  >
+                    {fixingArticleId === autoFixTarget.id
+                      ? (lang === 'bn' ? 'ঠিক করা হচ্ছে...' : 'Fixing...')
+                      : (lang === 'bn' ? 'হ্যাঁ, ঠিক করুন' : 'Yes, fix it')}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setAutoFixTarget(null)}
+                    className="px-5 py-2.5 bg-stone-100 hover:bg-stone-200 text-stone-700 text-sm font-bold rounded-lg transition-colors cursor-pointer"
+                  >
+                    {lang === 'bn' ? 'বাতিল' : 'Cancel'}
+                  </button>
+                </div>
               </div>
             </div>
           )}
