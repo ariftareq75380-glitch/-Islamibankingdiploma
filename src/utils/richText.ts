@@ -124,6 +124,216 @@ export const markdownToHtml = (content: string): string => {
   return htmlParts.join('');
 };
 
+const MIXED_TABLE_STYLE = 'width:100%;border-collapse:collapse;font-size:14px;margin:12px 0;';
+const MIXED_TABLE_HEADER_ROW_STYLE = 'background:#14532D;color:#fff;';
+const MIXED_TABLE_TH_STYLE = 'border:1px solid #d6d3d1;padding:8px;text-align:left;';
+const MIXED_TABLE_TD_STYLE = 'border:1px solid #d6d3d1;padding:8px;';
+
+/**
+ * Inline Markdown conversion for mixed content: converts **bold**, *italic*
+ * and [label](url) while preserving HTML that is already there (real <a>
+ * links, <strong>, <u>, <br> ...) and existing entities (&gt; &amp; ...),
+ * which convertInlineMarkdown would otherwise escape. Also repairs the
+ * mangled pattern TipTap paste produces for markdown links:
+ *   [label](<a ... href="url">url</a>)  ->  <a href="url">label</a>
+ */
+const convertInlineMixed = (text: string): string => {
+  const tags: string[] = [];
+  const entities: string[] = [];
+
+  let protectedText = text.replace(
+    /\[([^\]]+)\]\(<a\b[^>]*href="([^"]+)"[^>]*>[\s\S]*?<\/a>\)/gi,
+    (_m, label: string, url: string) =>
+      `<a href="${url}" target="_blank" rel="noopener noreferrer">${label}</a>`,
+  );
+
+  protectedText = protectedText.replace(/<\/?[a-zA-Z][^>]*>/g, (m) => {
+    const idx = tags.length;
+    tags.push(m);
+    return `%%MIXED_TAG_${idx}%%`;
+  });
+
+  protectedText = protectedText.replace(/&[a-zA-Z#][a-zA-Z0-9]*;/g, (m) => {
+    const idx = entities.length;
+    entities.push(m);
+    return `%%MIXED_ENT_${idx}%%`;
+  });
+
+  let out = convertInlineMarkdown(protectedText);
+
+  out = out.replace(/%%MIXED_TAG_(\d+)%%/g, (_m, i: string) => tags[Number(i)] ?? '');
+  out = out.replace(/%%MIXED_ENT_(\d+)%%/g, (_m, i: string) => entities[Number(i)] ?? '');
+  return out;
+};
+
+/**
+ * Fixes mixed TipTap / admin-form output into clean article HTML.
+ *
+ * The admin form's WYSIWYG wraps each pasted line in <p>...</p> but leaves
+ * Markdown markers literal, so stored bodies look like:
+ *   <p>intro...</p><p>## heading</p><p>| a | b |</p><p>&gt; quote</p>
+ * with real <a> links inside some paragraphs. Plain markdownToHtml cannot
+ * handle that (isHtmlContent bails out on any tag), so this flattens the
+ * <p> wrappers first and converts block by block: ## / ### -> <h3>,
+ * pipe rows -> <table> (same green-header style as the publish-fix SQL),
+ * &gt; / > lines -> <blockquote>, - / 1. lines -> lists, the rest -> <p>.
+ * Returns the input unchanged when there is nothing to fix, so running the
+ * auto-fix twice is a no-op. Plain-Markdown bodies work too.
+ */
+export const fixMixedTipTapContent = (content: string): string => {
+  if (!content || !content.trim()) return '';
+
+  const hasFixableMarker =
+    /<p>\s*#{2,3}\s/.test(content) ||
+    /<p>\s*\|/.test(content) ||
+    /<p>\s*&gt;\s/.test(content) ||
+    /<p>\s*[-*]\s/.test(content) ||
+    /(^|\n)\s*#{2,3}\s/.test(content) ||
+    /(^|\n)\s*\|[^|\n]*\|/.test(content) ||
+    /(^|\n)\s*>\s/.test(content) ||
+    /(^|\n)\s*[-*]\s/.test(content) ||
+    content.includes('**');
+  if (!hasFixableMarker) return content;
+
+  // One <p> block per line: drop the wrappers, keep everything inside them.
+  const lines = content
+    .replace(/<\/p>/gi, '\n')
+    .replace(/<p>/gi, '')
+    .split('\n');
+
+  const blocks: string[] = [];
+  let tableLines: string[] = [];
+  let quoteLines: string[] = [];
+  let listItems: string[] = [];
+  let listOrdered = false;
+
+  const parsePipeRow = (row: string): string[] => {
+    const cells = row.split('|').map((c) => c.trim());
+    if (cells.length > 0 && cells[0] === '') cells.shift();
+    if (cells.length > 0 && cells[cells.length - 1] === '') cells.pop();
+    return cells;
+  };
+
+  const flushTable = () => {
+    if (tableLines.length === 0) return;
+    const raw = tableLines;
+    tableLines = [];
+    const dataLines = raw.filter(
+      (row) => !parsePipeRow(row).every((c) => /^:?-+:?$/.test(c)),
+    );
+    if (dataLines.length === 0) {
+      for (const row of raw) blocks.push(`<p>${convertInlineMixed(row)}</p>`);
+      return;
+    }
+    if (dataLines.length === 1) {
+      blocks.push(`<p>${convertInlineMixed(dataLines[0])}</p>`);
+      return;
+    }
+    const rows = dataLines.map(parsePipeRow);
+    const [header, ...body] = rows;
+    const th = header
+      .map((c) => `<th style="${MIXED_TABLE_TH_STYLE}">${convertInlineMixed(c)}</th>`)
+      .join('');
+    const trs = body
+      .map(
+        (cells) =>
+          `<tr>${cells
+            .map((c) => `<td style="${MIXED_TABLE_TD_STYLE}">${convertInlineMixed(c)}</td>`)
+            .join('')}</tr>`,
+      )
+      .join('');
+    blocks.push(
+      `<table style="${MIXED_TABLE_STYLE}"><tr style="${MIXED_TABLE_HEADER_ROW_STYLE}">${th}</tr>${trs}</table>`,
+    );
+  };
+
+  const flushQuote = () => {
+    if (quoteLines.length === 0) return;
+    const inner = quoteLines.map((l) => convertInlineMixed(l)).join('<br />');
+    quoteLines = [];
+    blocks.push(`<blockquote><p>${inner}</p></blockquote>`);
+  };
+
+  const flushList = () => {
+    if (listItems.length === 0) return;
+    const tag = listOrdered ? 'ol' : 'ul';
+    const items = listItems
+      .map((item) => `<li><p>${convertInlineMixed(item)}</p></li>`)
+      .join('');
+    listItems = [];
+    blocks.push(`<${tag}>${items}</${tag}>`);
+  };
+
+  const flushAll = () => {
+    flushTable();
+    flushQuote();
+    flushList();
+  };
+
+  for (const rawLine of lines) {
+    const line = rawLine.trim();
+    if (!line) {
+      flushAll();
+      continue;
+    }
+
+    if (line.startsWith('### ')) {
+      flushAll();
+      blocks.push(`<h3>${convertInlineMixed(line.slice(4).trim())}</h3>`);
+      continue;
+    }
+    if (line.startsWith('## ')) {
+      flushAll();
+      blocks.push(`<h3>${convertInlineMixed(line.slice(3).trim())}</h3>`);
+      continue;
+    }
+
+    if (line.startsWith('&gt; ') || line.startsWith('> ')) {
+      const text = line.startsWith('&gt; ') ? line.slice(5).trim() : line.slice(2).trim();
+      quoteLines.push(text);
+      continue;
+    }
+
+    if (/^\|.*\|/.test(line)) {
+      tableLines.push(line);
+      continue;
+    }
+
+    if (line === '---' || line === '***') {
+      flushAll();
+      blocks.push('<hr />');
+      continue;
+    }
+
+    if (line.startsWith('- ') || line.startsWith('* ')) {
+      if (listItems.length > 0 && listOrdered) flushList();
+      listOrdered = false;
+      listItems.push(line.slice(2).trim());
+      continue;
+    }
+    const orderedMatch = line.match(/^(\d+|[০-৯]+)\.\s+(.*)$/);
+    if (orderedMatch) {
+      if (listItems.length > 0 && !listOrdered) flushList();
+      listOrdered = true;
+      listItems.push(orderedMatch[2].trim());
+      continue;
+    }
+
+    // An already-converted block mixed in (h3, table, ...) passes through.
+    if (/^<(h[1-6]|table|ul|ol|blockquote|hr|div|pre)\b/i.test(line)) {
+      flushAll();
+      blocks.push(line);
+      continue;
+    }
+
+    flushAll();
+    blocks.push(`<p>${convertInlineMixed(line)}</p>`);
+  }
+  flushAll();
+
+  return blocks.join('');
+};
+
 export const ensureHtmlContent = (content: string): string => {
   if (!content || !content.trim()) return '';
   return isHtmlContent(content) ? content : markdownToHtml(content);

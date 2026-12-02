@@ -52,7 +52,7 @@ import DeleteArticleButton from './DeleteArticleButton';
 import { deleteSelectedArticles } from '../actions/article-actions';
 import { updateAppSettings } from '../actions/settings-actions';
 import { RichTextEditor } from './RichTextEditor';
-import { stripHtmlTags, markdownToHtml } from '../utils/richText';
+import { stripHtmlTags, fixMixedTipTapContent } from '../utils/richText';
 import type { Session } from '@supabase/supabase-js';
 
 interface AdminPanelProps {
@@ -963,6 +963,11 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
   // query (metadata only, no body text), so the full article is fetched
   // first; saving an empty body would wipe the article. Only changes
   // what is actually missing; the wording is never touched.
+  // The admin form always pre-fills this banner as the cover, so a
+  // form-created article never has an "empty" cover — the auto-fix treats
+  // the default banner as missing and replaces it with the thumbnail.
+  const DEFAULT_COVER_IMAGE = '/images/banner_bangladesh_banking_1793322325377.webp';
+
   const handleAutoFixArticle = async (art: Article) => {
     if (!art.slug) return;
     // Confirmation is handled by the in-app modal (autoFixTarget), not by
@@ -976,18 +981,22 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
       }
       const fixed: string[] = [];
       let next: Article = { ...full };
-      // (1) Content: plain-text form output -> proper HTML via the site's
-      // own markdown converter. Section headings become <h3> (house style).
+      // (1) Content: the form's WYSIWYG leaves mixed output — <p> wrappers
+      // around literal ## headings, pipe tables and &gt; quotes, with real
+      // <a> links inside. fixMixedTipTapContent converts that (and plain
+      // Markdown) into clean HTML; section headings become <h3> (house
+      // style). It returns the input unchanged when nothing needs fixing.
       const raw = full.contentMarkdownBn || '';
-      if (raw && !/<[a-z]+[\s>]/.test(raw)) {
-        const html = markdownToHtml(raw).replace(/<h2>/g, '<h3>').replace(/<\/h2>/g, '</h3>');
+      if (raw) {
+        const html = fixMixedTipTapContent(raw);
         if (html && html !== raw) {
           next = { ...next, contentMarkdownBn: html };
           fixed.push('লেখার ফরম্যাট');
         }
       }
-      // (2) Cover: conventional thumbnail path, only when missing and the file exists.
-      if (!full.coverImage && art.slug) {
+      // (2) Cover: conventional thumbnail path, when the cover is missing
+      // or still the form's default banner, and the file exists.
+      if ((!full.coverImage || full.coverImage === DEFAULT_COVER_IMAGE) && art.slug) {
         const coverPath = `/images/thumbs/${art.slug}.svg`;
         try {
           const res = await fetch(coverPath, { method: 'HEAD' });
