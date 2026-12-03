@@ -24,6 +24,8 @@ import { SubjectHubPage } from './components/SubjectHubPage';
 import { getSubjectByCode, isSubjectCode } from './data/subjects';
 import { WriteForUsBanner } from './components/WriteForUsBanner';
 import { DailyQuiz, QuizHomeCard } from './components/DailyQuiz';
+import { hasRealPdfFile } from './utils/pdfUtils';
+import { toBengaliNumerals } from './utils/dateUtils';
 import { FaqSection } from './components/FaqSection';
 import { ResourceFilters } from './components/ResourceFilters';
 import { PdfCard } from './components/PdfCard';
@@ -1029,13 +1031,7 @@ export default function App() {
             {/* 1. HOMEPAGE VIEW */}
             {activeTab === 'home' && (
               <>
-                {/* 0. Daily Quiz banner — first thing on the homepage, above the hero */}
-                <QuizHomeCard
-                  lang={lang}
-                  onOpenQuiz={() => handleNavigateUrl('/quiz')}
-                />
-
-                {/* 1. Compact Hero: Title, short description, search bar */}
+                {/* 1. Light hero: short title, search bar, quick chips */}
                 <HeroSection
                   searchQuery={searchQuery}
                   setSearchQuery={setSearchQuery}
@@ -1060,6 +1056,19 @@ export default function App() {
                   onOpenSubject={(code) => handleNavigateUrl(`/subject/${code}`)}
                   lang={lang}
                 />
+
+                {/* 2a. Daily Quiz card — moved below the subjects so the hero stays light */}
+                <QuizHomeCard
+                  lang={lang}
+                  onOpenQuiz={() => handleNavigateUrl('/quiz')}
+                />
+
+                {/* 2b. Slim live-stats strip — real counts, never hardcoded */}
+                <p className="text-center text-[11px] sm:text-xs text-stone-500 bg-white border-b border-stone-100 py-2.5 px-4 font-bengali">
+                  {lang === 'bn'
+                    ? `${toBengaliNumerals(12)} সাবজেক্ট · ${toBengaliNumerals(publishedArticles.length)}+ আর্টিকেল ও বই · ${toBengaliNumerals(publishedResources.filter((r) => hasRealPdfFile(r.pdfFileUrl)).length)}+ ফ্রি PDF · ১০০% ফ্রি`
+                    : `12 subjects · ${publishedArticles.length}+ articles & books · ${publishedResources.filter((r) => hasRealPdfFile(r.pdfFileUrl)).length}+ free PDFs · 100% free`}
+                </p>
 
                 {/* 3. Highlighted Section: up to six articles where featured is true; hidden if none */}
                 <HighlightedArticlesSection

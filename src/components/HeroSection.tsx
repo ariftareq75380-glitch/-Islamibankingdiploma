@@ -4,8 +4,6 @@ import { PdfResource, Article, ActiveTab } from '../types';
 import { normalizeSearchText, searchTextMatches } from '../utils/searchNormalize';
 import { searchArticleSlugs } from '../utils/articleSearch';
 import { SUBJECTS, TOPIC_TO_SUBJECT } from '../data/subjects';
-import { hasRealPdfFile } from '../utils/pdfUtils';
-import { toBengaliNumerals } from '../utils/dateUtils';
 
 type SuggestionType = 'subject' | 'topic' | 'section' | 'year' | 'paper' | 'article';
 
@@ -84,13 +82,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
     };
   }, [searchQuery]);
 
-  // Live hero stats — real counts from the loaded data, never hardcoded:
-  // 12 subjects (fixed catalogue), published articles, downloadable PDFs.
-  const realPdfCount = useMemo(
-    () => resources.filter((r) => hasRealPdfFile(r.pdfFileUrl)).length,
-    [resources]
-  );
-
   // Popular chips (demo): tapping one fills the search box and runs the
   // search — it does not jump away to the library.
   const quickSearches = [
@@ -98,7 +89,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
     { label: 'সুকুক', query: 'সুকুক' },
     { label: 'তাকাফুল', query: 'তাকাফুল' },
     { label: lang === 'bn' ? 'কোড ১০৬' : 'Code 106', query: '106' },
-    { label: 'রিবা', query: 'রিবা' },
   ];
 
   // Search Autocomplete Suggestions logic.
@@ -288,47 +278,21 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   };
 
   return (
-    <div className="relative bg-[#14532D] text-stone-100 overflow-hidden">
-      {/* Background with measured deep emerald and subtle gold gradient */}
-      <div className="absolute inset-0 z-0">
-        <div className="absolute inset-0 bg-gradient-to-br from-[#0b331b] via-[#14532D] to-[#047857]/90" />
-        <div className="absolute top-0 right-0 -mr-20 -mt-20 w-80 h-80 rounded-full bg-[#D4AF37]/10 blur-3xl pointer-events-none" />
-      </div>
+    <div className="relative bg-[#FDFBF6] text-stone-900 overflow-hidden">
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 lg:py-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
           
           {/* Main Hero Copy and Search Bar */}
           <div className="lg:col-span-7">
-            {/* Subtle gold-accented kicker */}
-            <div className="inline-flex items-center gap-2 text-[11px] sm:text-xs font-semibold tracking-wider text-[#D4AF37] uppercase mb-2 px-2.5 py-0.5 rounded-full bg-black/25 border border-[#D4AF37]/30 backdrop-blur-xs">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#D4AF37] animate-pulse motion-reduce:animate-none"></span>
-              <span>{lang === 'bn' ? 'বাংলাদেশের ব্যাংকার ও শিক্ষার্থীদের জন্য উন্মুক্ত পাঠাগার' : 'Open Educational Repository for Bangladesh'}</span>
-            </div>
-
-            {/* Title */}
-            <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-white mb-2 leading-snug">
-              {lang === 'bn' ? (
-                <>
-                  পরীক্ষার প্রস্তুতি শুরু হোক <span className="text-[#D4AF37]">নিজের সাবজেক্ট</span> থেকে
-                </>
-              ) : (
-                <>
-                  Start your exam prep from <span className="text-[#D4AF37]">your own subject</span>
-                </>
-              )}
+            {/* Title — short, one colour, no gold highlight */}
+            <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-[#123B22] mb-4 leading-snug">
+              {lang === 'bn' ? 'DIB প্রস্তুতি, এক জায়গায়' : 'DIB exam prep, all in one place'}
             </h1>
-
-            {/* Short Description */}
-            <p className="text-xs sm:text-sm text-stone-200/90 font-normal mb-4 leading-relaxed font-bengali">
-              {lang === 'bn'
-                ? 'DIB Part 1 ও Part 2-এর সব সাবজেক্টের মডেল উত্তর, নোট, বিগত বছরের প্রশ্ন আর PDF — এক জায়গায়, সাজানোভাবে। নিচে সাবজেক্টে ক্লিক করুন, অথবা টপিক লিখে খুঁজুন।'
-                : 'Model answers, notes, past questions and PDFs for every DIB Part 1 & Part 2 subject — in one place, neatly arranged. Pick a subject below, or search for a topic.'}
-            </p>
 
             {/* Compact Search Box with Autocomplete */}
             <div ref={containerRef} className="relative max-w-2xl">
-              <div className="bg-white p-1 sm:p-1.5 rounded-xl shadow-xl border-2 border-[#D4AF37]/50 focus-within:border-[#D4AF37] transition-all">
+              <div className="bg-white p-1 sm:p-1.5 rounded-full shadow-sm border border-stone-200 focus-within:border-[#166534] transition-all">
                 <div className="relative flex items-center">
                   <Search className="w-4 h-4 sm:w-5 sm:h-5 text-stone-400 ml-2.5 shrink-0" />
                   <input
@@ -362,9 +326,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                     onClick={() => {
                       handleSearchSubmit();
                     }}
-                    className="shrink-0 px-3.5 sm:px-5 py-2 sm:py-2.5 bg-[#047857] hover:bg-[#065f46] text-white text-xs sm:text-sm font-semibold rounded-lg transition-colors flex items-center gap-1 shadow-sm active:scale-95 cursor-pointer"
+                    className="shrink-0 px-3.5 sm:px-5 py-2 sm:py-2.5 bg-[#166534] hover:bg-[#14532D] text-white text-xs sm:text-sm font-semibold rounded-full transition-colors flex items-center gap-1 shadow-sm active:scale-95 cursor-pointer"
                   >
-                    <span>{lang === 'bn' ? 'অনুসন্ধান' : 'Search'}</span>
+                    <span>{lang === 'bn' ? 'খুঁজুন' : 'Search'}</span>
                     <ArrowRight className="w-3.5 h-3.5" />
                   </button>
                 </div>
@@ -424,9 +388,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
             {/* Quick Filter Tags — fill the search box and run the search */}
             <div className="mt-3 flex items-center gap-1.5 overflow-x-auto pb-1 text-xs scrollbar-none">
-              <span className="text-stone-300 font-medium shrink-0 text-[11px]">
-                {lang === 'bn' ? 'জনপ্রিয়:' : 'Popular:'}
-              </span>
               {quickSearches.map((item, idx) => (
                 <button
                   key={idx}
@@ -435,25 +396,18 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                     setIsFocused(true);
                     inputRef.current?.focus();
                   }}
-                  className="shrink-0 px-2.5 py-1 rounded-md bg-white/10 hover:bg-white/20 border border-white/20 text-stone-100 text-[11px] sm:text-xs transition-colors hover:border-[#D4AF37]/60 cursor-pointer"
+                  className="shrink-0 px-2.5 py-1 rounded-full bg-[#EFF5EF] hover:bg-[#E2EEE2] border border-[#DCE7DC] text-[#2F5238] text-[11px] sm:text-xs transition-colors cursor-pointer"
                 >
                   {item.label}
                 </button>
               ))}
             </div>
 
-            {/* Live stats — real counts, never hardcoded */}
-            <p className="mt-2 text-[11px] sm:text-xs text-stone-300 font-bengali">
-              {lang === 'bn'
-                ? `${toBengaliNumerals(12)} সাবজেক্ট · ${toBengaliNumerals(articles.length)}+ আর্টিকেল ও বই · ${toBengaliNumerals(realPdfCount)}+ ফ্রি PDF · ১০০% ফ্রি`
-                : `12 subjects · ${articles.length}+ articles & books · ${realPdfCount}+ free PDFs · 100% free`}
-            </p>
-
             {/* Guest-writing CTA — gold button under the search tags */}
             <div className="mt-3">
               <button
                 onClick={() => onNavigateTab?.('submit-article')}
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#D4AF37] hover:bg-[#c9a227] text-[#14532D] text-xs sm:text-sm font-bold shadow-lg transition-colors cursor-pointer"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-transparent border border-[#166534] text-[#166534] hover:bg-[#166534]/5 text-xs sm:text-sm font-bold transition-colors cursor-pointer"
               >
                 <PenLine className="w-4 h-4" />
                 <span>{lang === 'bn' ? 'আপনিও লিখুন — লেখা পাঠান' : 'Write for Us — Submit Your Article'}</span>
@@ -464,7 +418,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
           {/* Right Hero Visual */}
           <div className="hidden lg:block lg:col-span-5">
-            <div className="relative rounded-2xl overflow-hidden border-2 border-[#D4AF37]/40 shadow-2xl bg-emerald-950/40">
+            <div className="relative rounded-2xl overflow-hidden border border-stone-200 shadow-xl bg-emerald-950/40">
               <picture>
                 {/* Perf: this visual is hidden below the lg breakpoint, so the
                     source only applies at lg+ — on mobile nothing is
@@ -484,8 +438,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               </picture>
               <div className="absolute inset-0 bg-gradient-to-t from-stone-950/85 via-stone-950/20 to-transparent pointer-events-none" />
               <div className="absolute bottom-3 left-3 right-3 text-white font-bengali">
-                <div className="text-[#D4AF37] font-bold text-xs flex items-center gap-1.5">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#D4AF37]" />
+                <div className="text-white font-bold text-xs flex items-center gap-1.5">
+                  <span className="w-1.5 h-1.5 rounded-full bg-white" />
                   <span>{lang === 'bn' ? 'ডিআইবি ও ইসলামিক ফাইন্যান্স প্রামাণ্য পাঠাগার' : 'DIB & Islamic Finance Reference Library'}</span>
                 </div>
                 <div className="text-[11px] text-stone-300 mt-0.5">
