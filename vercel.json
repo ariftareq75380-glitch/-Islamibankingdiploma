@@ -286,7 +286,15 @@
       "destination": "/api/sitemap"
     },
     {
-      "source": "/((?!sitemap\\.xml|robots\\.txt|404\\.html|images/|assets/|api/).*)",
+      "source": "/(banking|diploma|previous-questions|islamic-studies|quran-hadith|fiqh-fatwa|pdf-library|articles|mock-test|quiz|faq|job-circulars|education-news|bookmarks-view|about|contact|submit-article|privacy|disclaimer|wp-blueprint|zakat-calculator|admin|login|subject)/?",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/(diploma|articles|questions)/[^/]+/?",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/subject/(101|102|103|104|105|106|201|202|203|204|205|206)/?",
       "destination": "/index.html"
     }
   ]

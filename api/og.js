@@ -75,6 +75,15 @@
  * rule there works. The other 14 static routes stay in `rewrites`
  * because no real file exists at those paths.
  *
+ * Unknown URLs are hard 404s here, never the generic site card: an
+ * unknown article slug (lookup completed, 0 rows), an unknown subject
+ * code, an unknown ?page= value, or a malformed slug returns status 404
+ * with a noindex page and no canonical (sendNotFound). A failed Supabase
+ * lookup still falls through to the generic 200, so a backend hiccup
+ * never 404s a real article for crawlers. Human browsers get their 404
+ * from Vercel itself: vercel.json no longer rewrites unknown paths to
+ * /index.html, so they serve the branded public/404.html with a 404.
+ *
  * Plain JavaScript on purpose: no TypeScript transpilation step is involved
  * in building this function.
  */
@@ -621,6 +630,17 @@ function renderPage(options) {
   const jsonLd = options.jsonLd
     ? `    <script type="application/ld+json">\n${options.jsonLd}\n    </script>\n`
     : '';
+  // A 404 page must never canonicalise itself or refresh to the SPA shell:
+  // both would hand the crawler a 200 page for a URL that does not exist.
+  const robotsMeta = options.noindex
+    ? '    <meta name="robots" content="noindex" />\n'
+    : '';
+  const canonical = options.noindex
+    ? ''
+    : `    <link rel="canonical" href="${u}" />\n`;
+  const refresh = options.noindex
+    ? ''
+    : `    <meta http-equiv="refresh" content="0; url=${u}" />\n`;
   const body = options.bodyHtml || `    <p><a href="${u}">${t}</a></p>`;
   return `<!doctype html>
 <html lang="bn">
@@ -628,8 +648,7 @@ function renderPage(options) {
     <meta charset="UTF-8" />
     <title>${t}</title>
     <meta name="description" content="${d}" />
-    <link rel="canonical" href="${u}" />
-${jsonLd}    <meta property="og:title" content="${t}" />
+${robotsMeta}${canonical}${jsonLd}    <meta property="og:title" content="${t}" />
     <meta property="og:description" content="${d}" />
     <meta property="og:type" content="${options.ogType}" />
     <meta property="og:url" content="${u}" />
@@ -639,13 +658,35 @@ ${dims}    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="${t}" />
     <meta name="twitter:description" content="${d}" />
     <meta name="twitter:image" content="${img}" />
-    <meta http-equiv="refresh" content="0; url=${u}" />
-  </head>
+${refresh}  </head>
   <body>
 ${body}
   </body>
 </html>
 `;
+}
+
+// Minimal 404 document for crawlers that request a URL that does not exist
+// (unknown article slug, unknown subject code, unknown static page).
+// Status 404 + noindex + no canonical + no refresh: a crawler must see a
+// hard 404, never the generic site card with a 200.
+function sendNotFound(res, pageUrl) {
+  const html = renderPage({
+    title: 'পৃষ্ঠাটি পাওয়া যায়নি (৪০৪) | ইসলামী ব্যাংকিং ডিপ্লোমা',
+    description:
+      'এই পৃষ্ঠাটি খুঁজে পাওয়া যায়নি — লিংকটি পরিবর্তিত হয়েছে, মুছে ফেলা হয়েছে, অথবা ঠিকানাটি সঠিকভাবে লেখা হয়নি।',
+    pageUrl,
+    ogType: 'website',
+    imageUrl: SITE_IMAGE,
+    imageWidth: SITE_IMAGE_WIDTH,
+    imageHeight: SITE_IMAGE_HEIGHT,
+    noindex: true,
+    bodyHtml: `    <h1>পৃষ্ঠাটি পাওয়া যায়নি</h1>\n    <p>এই ঠিকানায় কোনো পৃষ্ঠা নেই। <a href="${SITE_URL}/">হোমপেজে ফিরুন</a></p>`,
+  });
+  res.status(404);
+  res.setHeader('Content-Type', 'text/html; charset=utf-8');
+  res.setHeader('Cache-Control', 'no-store');
+  res.send(html);
 }
 
 export default async function handler(req, res) {
@@ -728,6 +769,13 @@ export default async function handler(req, res) {
     return;
   }
 
+  // Unknown subject code (e.g. /subject/999): a crawler must see a hard
+  // 404, not the generic site card with a 200.
+  if (subjectCode) {
+    sendNotFound(res, `${SITE_URL}/subject/${subjectCode}`);
+    return;
+  }
+
   // Static non-article routes for search crawlers: each gets its own
   // title, description, self-canonical and WebPage + BreadcrumbList
   // JSON-LD from STATIC_PAGES. An unknown ?page= value falls through to
@@ -766,6 +814,12 @@ export default async function handler(req, res) {
     return;
   }
 
+  // Unknown ?page= value: hard 404, not the generic site card.
+  if (page) {
+    sendNotFound(res, `${SITE_URL}/${page}`);
+    return;
+  }
+
   // The SPA serves article deep links at /articles/:slug as well as
   // /diploma/:slug (vercel.json rewrites the former for crawlers to
   // ?slug=<slug>&section=articles). The article's tags then use the
@@ -776,7 +830,17 @@ export default async function handler(req, res) {
   const slug = SLUG_RE.test(rawSlug) ? rawSlug : '';
   const articleUrl = slug ? `${SITE_URL}/${section}/${slug}` : SITE_URL;
 
+  // A slug that fails the format check can never be a real article.
+  if (rawSlug && !slug) {
+    sendNotFound(res, `${SITE_URL}/${section}/${rawSlug}`);
+    return;
+  }
+
   let article = null;
+  // True only when the Supabase lookup itself completed (response ok +
+  // rows parsed). A failed lookup must NOT 404: it falls through to the
+  // generic 200 below, so a backend hiccup never 404s a real article.
+  let lookupCompleted = false;
   if (slug) {
     try {
       const qs = new URLSearchParams();
@@ -791,6 +855,7 @@ export default async function handler(req, res) {
         signal: AbortSignal.timeout(5000),
       });
       if (response.ok) {
+        lookupCompleted = true;
         const rows = await response.json();
         if (rows.length > 0) {
           article = { ...(rows[0].data || {}) };
@@ -803,6 +868,12 @@ export default async function handler(req, res) {
       // Any fetch failure falls through to the site-wide tags below.
       article = null;
     }
+  }
+
+  // Unknown slug: the lookup ran and found nothing — hard 404.
+  if (slug && lookupCompleted && !article) {
+    sendNotFound(res, articleUrl);
+    return;
   }
 
   const title = (article && (article.titleBn || article.title)) || SITE_TITLE;
