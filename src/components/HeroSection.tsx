@@ -58,15 +58,26 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   // while it loads (or if it fails) the suggestions below fall back to
   // the old title/summary/tag substring match, so search never regresses.
   const [miniSlugs, setMiniSlugs] = useState<string[] | null>(null);
+  // True while a MiniSearch lookup for the current query is still
+  // running. On the very first search this covers the one-time index
+  // build (~3s); later lookups resolve in milliseconds. The dropdown
+  // shows "খুঁজছি…" instead of "no results" during this window, so a
+  // body-only word never flashes a false empty state.
+  const [isMiniSearching, setIsMiniSearching] = useState(false);
   useEffect(() => {
     const q = searchQuery.trim();
     if (q.length < 2) {
       setMiniSlugs(null);
+      setIsMiniSearching(false);
       return;
     }
     let cancelled = false;
+    setIsMiniSearching(true);
     searchArticleSlugs(q).then((slugs) => {
-      if (!cancelled) setMiniSlugs(slugs);
+      if (!cancelled) {
+        setMiniSlugs(slugs);
+        setIsMiniSearching(false);
+      }
     });
     return () => {
       cancelled = true;
@@ -397,10 +408,14 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 ) : (searchQuery.trim().length > 0 ? (
                   <div className="absolute left-0 right-0 top-full mt-2 bg-white rounded-xl shadow-2xl border border-stone-200 p-4 z-50 text-stone-700 text-center text-xs sm:text-sm font-bengali animate-in fade-in-50 duration-150 motion-reduce:animate-none">
                     <div className="text-stone-800 font-medium">
-                      {lang === 'bn' ? 'কোনো ফলাফল পাওয়া যায়নি' : 'No matching results found'}
+                      {isMiniSearching
+                        ? (lang === 'bn' ? 'খুঁজছি…' : 'Searching…')
+                        : (lang === 'bn' ? 'কোনো ফলাফল পাওয়া যায়নি' : 'No matching results found')}
                     </div>
                     <div className="text-[11px] sm:text-xs text-stone-400 mt-1">
-                      {lang === 'bn' ? 'অন্য কোনো বিষয় বা বছর লিখে চেষ্টা করুন (যেমন: মুদারাবা, ২০২৪, পার্ট-১)' : 'Try searching with another keyword or session'}
+                      {isMiniSearching
+                        ? (lang === 'bn' ? 'লেখার ভেতরেও খুঁজছি, একটু অপেক্ষা করুন' : 'Searching inside articles too, one moment')
+                        : (lang === 'bn' ? 'অন্য কোনো বিষয় বা বছর লিখে চেষ্টা করুন (যেমন: মুদারাবা, ২০২৪, পার্ট-১)' : 'Try searching with another keyword or session')}
                     </div>
                   </div>
                 ) : null)
