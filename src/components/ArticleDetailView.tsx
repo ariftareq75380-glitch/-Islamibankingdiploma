@@ -424,7 +424,8 @@ export const ArticleDetailView: React.FC<ArticleDetailViewProps> = ({
           <img 
             src={article.coverImage} 
             alt={article.titleBn} 
-            loading="lazy"
+            loading="eager"
+            fetchPriority="high"
             decoding="async"
             width={800}
             height={400}
