@@ -97,6 +97,23 @@ const mapLightArticleRow = (row: any): Article | null => {
   return article;
 };
 
+// One row of the full-text search query (getArticlesSearchText): the
+// fields MiniSearch indexes, and nothing else. Bodies are included but
+// coverImage is deliberately NOT selected — its key can carry a base64
+// data URI, which would bloat the payload for no search value.
+export interface ArticleSearchText {
+  slug: string;
+  title: string;
+  titleBn: string;
+  summary: string;
+  summaryBn: string;
+  categoryBn: string;
+  keywords: string[];
+  tags: string[];
+  contentMarkdownBn: string;
+  contentMarkdownEn: string;
+}
+
 export const StorageService = {
   // --- Public & Admin Reads from Supabase ---
 
@@ -230,6 +247,51 @@ export const StorageService = {
     } catch (err: any) {
       console.warn('[Data Source Fallback] Exception reading light article list, using fallback content.json:', err?.message);
       return this.getFallbackArticles();
+    }
+  },
+
+  // Search-text query for MiniSearch (homepage full-text search): titles,
+  // summaries, keywords/tags, category, and the full body text of every
+  // article — ~175 KB total (42 articles, measured 2026-12-03). Only the
+  // keys the index needs are selected: coverImage is excluded, so the
+  // base64 data URI on the `article-publish` test row never transfers
+  // (that row is excluded too, like the light query). No is_published
+  // filter here: results are mapped back to the visitor-visible light
+  // list before they can surface, so drafts can never appear. Returns
+  // [] on any error — callers fall back to the old substring search.
+  async getArticlesSearchText(): Promise<ArticleSearchText[]> {
+    try {
+      const { data, error } = await supabase
+        .from('articles')
+        .select(
+          'data->>slug, data->>title, data->>titleBn, data->>summary, data->>summaryBn, ' +
+          'data->>categoryBn, data->tags, data->keywords, ' +
+          'data->>contentMarkdownBn, data->>contentMarkdownEn'
+        )
+        .neq('data->>slug', 'article-publish');
+
+      if (error || !data) {
+        console.warn('[Search] Supabase search-text query failed, full-text search disabled:', error?.message);
+        return [];
+      }
+
+      return data
+        .filter((row: any) => row && row.slug)
+        .map((row: any): ArticleSearchText => ({
+          slug: row.slug,
+          title: row.title || '',
+          titleBn: row.titleBn || row.title || '',
+          summary: row.summary || '',
+          summaryBn: row.summaryBn || row.summary || '',
+          categoryBn: row.categoryBn || '',
+          keywords: Array.isArray(row.keywords) ? row.keywords : [],
+          tags: Array.isArray(row.tags) ? row.tags : [],
+          contentMarkdownBn: row.contentMarkdownBn || '',
+          contentMarkdownEn: row.contentMarkdownEn || '',
+        }));
+    } catch (err: any) {
+      console.warn('[Search] Exception reading search text, full-text search disabled:', err?.message);
+      return [];
     }
   },
 

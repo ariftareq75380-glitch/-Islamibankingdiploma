@@ -2,6 +2,7 @@ import React, { useState, useRef, useEffect, useMemo } from 'react';
 import { Search, X, GraduationCap, ArrowRight, FileText, PenLine } from 'lucide-react';
 import { PdfResource, Article, ActiveTab } from '../types';
 import { normalizeSearchText, searchTextMatches } from '../utils/searchNormalize';
+import { searchArticleSlugs } from '../utils/articleSearch';
 import { SUBJECTS, TOPIC_TO_SUBJECT } from '../data/subjects';
 import { hasRealPdfFile } from '../utils/pdfUtils';
 import { toBengaliNumerals } from '../utils/dateUtils';
@@ -50,6 +51,27 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   const [isFocused, setIsFocused] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+
+  // Full-text article results (MiniSearch slugs, relevance order), or
+  // null while the index has not run for this query yet. The index is
+  // built lazily on the first real search — never on homepage load — and
+  // while it loads (or if it fails) the suggestions below fall back to
+  // the old title/summary/tag substring match, so search never regresses.
+  const [miniSlugs, setMiniSlugs] = useState<string[] | null>(null);
+  useEffect(() => {
+    const q = searchQuery.trim();
+    if (q.length < 2) {
+      setMiniSlugs(null);
+      return;
+    }
+    let cancelled = false;
+    searchArticleSlugs(q).then((slugs) => {
+      if (!cancelled) setMiniSlugs(slugs);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [searchQuery]);
 
   // Live hero stats — real counts from the loaded data, never hardcoded:
   // 12 subjects (fixed catalogue), published articles, downloadable PDFs.
@@ -156,25 +178,39 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       }
     });
 
-    // Check actual articles (title / summary / tags / keywords)
-    articles.forEach(art => {
-      const titleMatch = searchTextMatches(art.title, q) || searchTextMatches(art.titleBn, q);
-      const summaryMatch = searchTextMatches(art.summary, q) || searchTextMatches(art.summaryBn, q);
-      const tagMatch = (art.tags || []).some(t => searchTextMatches(t, q));
-      const keywordMatch = (art.keywords || []).some(k => searchTextMatches(k, q));
-      if (titleMatch || summaryMatch || tagMatch || keywordMatch) {
-        const title = lang === 'bn' ? (art.titleBn || art.title) : (art.title || art.titleBn);
-        if (!suggestions.some(s => s.title === title)) {
-          suggestions.push({
-            title,
-            type: 'article',
-            queryToSet: title,
-            badge: lang === 'bn' ? 'আর্টিকেল' : 'Article',
-            article: art
-          });
-        }
+    // Check actual articles. MiniSearch full-text results first (whole
+    // body text, title-boosted, relevance order); while the index has
+    // not run for this query yet, the old title/summary/tag/keyword
+    // substring match. Either way, a result only surfaces if the article
+    // is in the visitor-visible list, so drafts can never appear.
+    const pushArticleSuggestion = (art: Article) => {
+      const title = lang === 'bn' ? (art.titleBn || art.title) : (art.title || art.titleBn);
+      if (!suggestions.some(s => s.title === title)) {
+        suggestions.push({
+          title,
+          type: 'article',
+          queryToSet: title,
+          badge: lang === 'bn' ? 'আর্টিকেল' : 'Article',
+          article: art
+        });
       }
-    });
+    };
+    if (miniSlugs !== null) {
+      miniSlugs.forEach((slug) => {
+        const art = articles.find((a) => a.slug === slug);
+        if (art) pushArticleSuggestion(art);
+      });
+    } else {
+      articles.forEach(art => {
+        const titleMatch = searchTextMatches(art.title, q) || searchTextMatches(art.titleBn, q);
+        const summaryMatch = searchTextMatches(art.summary, q) || searchTextMatches(art.summaryBn, q);
+        const tagMatch = (art.tags || []).some(t => searchTextMatches(t, q));
+        const keywordMatch = (art.keywords || []).some(k => searchTextMatches(k, q));
+        if (titleMatch || summaryMatch || tagMatch || keywordMatch) {
+          pushArticleSuggestion(art);
+        }
+      });
+    }
 
     // Check actual PDF resources
     resources.forEach(res => {
@@ -193,7 +229,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
     });
 
     return suggestions.slice(0, 8);
-  }, [searchQuery, lang, resources, articles]);
+  }, [searchQuery, lang, resources, articles, miniSlugs]);
 
   // Click outside listener for autocomplete dropdown
   useEffect(() => {
