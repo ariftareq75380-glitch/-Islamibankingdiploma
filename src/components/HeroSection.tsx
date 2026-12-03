@@ -415,9 +415,14 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           <div className="hidden lg:block lg:col-span-5">
             <div className="relative rounded-2xl overflow-hidden border-2 border-[#D4AF37]/40 shadow-2xl bg-emerald-950/40">
               <picture>
-                <source srcSet="/images/hero_islamic_library_1793322325013.webp" type="image/webp" />
+                {/* Perf: this visual is hidden below the lg breakpoint, so the
+                    source only applies at lg+ — on mobile nothing is
+                    downloaded (the preload scanner would otherwise fetch the
+                    194 kB image even though it is never shown). The img src
+                    is a 1x1 placeholder used only if no source matches. */}
+                <source media="(min-width: 1024px)" srcSet="/images/hero_islamic_library_1793322325013.webp" type="image/webp" />
                 <img
-                  src="/images/hero_islamic_library_1793322325013.webp"
+                  src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
                   alt={lang === 'bn' ? 'ইসলামিক ব্যাংকিং ডিপ্লোমা ও গবেষণা পাঠাগার' : 'Diploma in Islamic Banking Academic Reference Library'}
                   width={1200}
                   height={600}

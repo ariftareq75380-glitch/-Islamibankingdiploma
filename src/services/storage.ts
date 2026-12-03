@@ -13,6 +13,19 @@ const STORAGE_KEYS = {
   BOOKMARKS: 'ikl_bookmarked_ids_v1'
 };
 
+// Perf: non-critical analytics/counts must not compete with the page's first
+// paint for bandwidth and connections. View counts and the site-visit insert
+// are tiny numbers the visitor never waits on, so they run when the browser
+// is idle (requestIdleCallback, guaranteed within 3s) instead of on mount.
+const waitForIdle = (): Promise<void> =>
+  new Promise((resolve) => {
+    if (typeof window !== 'undefined' && 'requestIdleCallback' in window) {
+      (window as any).requestIdleCallback(() => resolve(), { timeout: 3000 });
+    } else {
+      setTimeout(() => resolve(), 1500);
+    }
+  });
+
 // Map one Supabase `articles` row to the Article the app renders.
 // Shared by getArticles (full list) and getArticleBySlug (single row)
 // so both paths apply the same column syncs.
@@ -899,6 +912,10 @@ export const StorageService = {
   // (e.g. 9 shown for an article with 74 real views).
   async getArticleViewCounts(slugs: string[]): Promise<Record<string, number> | null> {
     try {
+      // Perf: view counts are decorative card numbers — wait for idle so the
+      // ~20 parallel count queries do not crowd out the JS bundle, fonts
+      // and hero image in the critical first seconds.
+      await waitForIdle();
       const list = [...new Set((slugs ?? []).filter(Boolean))];
       if (list.length === 0) return {};
       const entries = await Promise.all(
@@ -918,6 +935,8 @@ export const StorageService = {
   // Record one site visit, at most once per browser session.
   async recordSiteVisit(): Promise<void> {
     try {
+      // Perf: analytics insert — wait for idle, like the view counts.
+      await waitForIdle();
       if (sessionStorage.getItem('ikl_site_visited_v1')) return;
       const { error } = await supabase
         .from('site_visits')

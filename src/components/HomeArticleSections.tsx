@@ -94,6 +94,8 @@ export const HighlightedArticlesSection: React.FC<ArticleSectionProps> = ({
                     <img
                       src={art.coverImage}
                       alt={lang === 'bn' ? art.titleBn : art.title}
+                      loading="lazy"
+                      decoding="async"
                       className="w-full h-full object-cover group-hover:scale-103 transition-transform duration-300"
                     />
                     <div className="absolute top-3 left-3">
