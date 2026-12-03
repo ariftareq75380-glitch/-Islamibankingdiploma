@@ -1,5 +1,12 @@
 {
   "version": 2,
+  "redirects": [
+    {
+      "source": "/diploma/bfiu-circuler-26",
+      "destination": "/diploma/bfiu-circular-26",
+      "permanent": true
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",
@@ -88,6 +95,17 @@
       "destination": "/api/og?slug=:slug"
     },
     {
+      "source": "/articles/:slug",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(WhatsApp|whatsapp|facebookexternalhit|FacebookExternalHit|Twitterbot|twitterbot|TelegramBot|telegrambot|LinkedInBot|linkedinbot|Slackbot|slackbot|Googlebot|googlebot|Bingbot|bingbot|GPTBot|gptbot|ClaudeBot|claudebot|PerplexityBot|perplexitybot).*"
+        }
+      ],
+      "destination": "/api/og?slug=:slug&section=articles"
+    },
+    {
       "source": "/subject/:code",
       "has": [
         {
@@ -126,7 +144,7 @@
         {
           "type": "header",
           "key": "user-agent",
-          "value": ".*(Googlebot|googlebot|Bingbot|bingbot|GPTBot|gptbot|ClaudeBot|claudebot|PerplexityBot|perplexitybot).*"
+          "value": ".*(WhatsApp|whatsapp|facebookexternalhit|FacebookExternalHit|Twitterbot|twitterbot|TelegramBot|telegrambot|LinkedInBot|linkedinbot|Slackbot|slackbot|Googlebot|googlebot|Bingbot|bingbot|GPTBot|gptbot|ClaudeBot|claudebot|PerplexityBot|perplexitybot).*"
         }
       ],
       "destination": "/api/og?page=diploma"
@@ -137,7 +155,7 @@
         {
           "type": "header",
           "key": "user-agent",
-          "value": ".*(Googlebot|googlebot|Bingbot|bingbot|GPTBot|gptbot|ClaudeBot|claudebot|PerplexityBot|perplexitybot).*"
+          "value": ".*(WhatsApp|whatsapp|facebookexternalhit|FacebookExternalHit|Twitterbot|twitterbot|TelegramBot|telegrambot|LinkedInBot|linkedinbot|Slackbot|slackbot|Googlebot|googlebot|Bingbot|bingbot|GPTBot|gptbot|ClaudeBot|claudebot|PerplexityBot|perplexitybot).*"
         }
       ],
       "destination": "/api/og?page=pdf-library"
@@ -148,7 +166,7 @@
         {
           "type": "header",
           "key": "user-agent",
-          "value": ".*(Googlebot|googlebot|Bingbot|bingbot|GPTBot|gptbot|ClaudeBot|claudebot|PerplexityBot|perplexitybot).*"
+          "value": ".*(WhatsApp|whatsapp|facebookexternalhit|FacebookExternalHit|Twitterbot|twitterbot|TelegramBot|telegrambot|LinkedInBot|linkedinbot|Slackbot|slackbot|Googlebot|googlebot|Bingbot|bingbot|GPTBot|gptbot|ClaudeBot|claudebot|PerplexityBot|perplexitybot).*"
         }
       ],
       "destination": "/api/og?page=previous-questions"
@@ -170,7 +188,7 @@
         {
           "type": "header",
           "key": "user-agent",
-          "value": ".*(Googlebot|googlebot|Bingbot|bingbot|GPTBot|gptbot|ClaudeBot|claudebot|PerplexityBot|perplexitybot).*"
+          "value": ".*(WhatsApp|whatsapp|facebookexternalhit|FacebookExternalHit|Twitterbot|twitterbot|TelegramBot|telegrambot|LinkedInBot|linkedinbot|Slackbot|slackbot|Googlebot|googlebot|Bingbot|bingbot|GPTBot|gptbot|ClaudeBot|claudebot|PerplexityBot|perplexitybot).*"
         }
       ],
       "destination": "/api/og?page=articles"

@@ -19,6 +19,16 @@
  * function: the rewrite only matches crawler User-Agents, and everyone else
  * gets the SPA shell.
  *
+ * Social crawlers sharing a /articles/:slug deep link (the SPA serves
+ * article deep links at /articles/:slug as well as /diploma/:slug) are
+ * rewritten to /api/og?slug=<slug>&section=articles: the article's own
+ * title, description and cover are returned with the /articles/<slug>
+ * URL, matching the SPA's own canonical for that path. The static routes
+ * /diploma, /pdf-library, /previous-questions and /articles are likewise
+ * rewritten for social crawlers (not just search crawlers), so shares of
+ * those pages get their STATIC_PAGES title/description instead of the
+ * generic site card.
+ *
  * The same function also serves /faq to search crawlers (vercel.json
  * rewrites /faq for Googlebot/Bingbot to /api/og?faq=1). It returns the
  * FAQ page's own title and FAQPage JSON-LD built from api/faqData.js —
@@ -241,7 +251,7 @@ function organizationJsonLd() {
  * The JSON is escaped so a `</script>` inside a title or description can
  * never break out of the script tag.
  */
-function buildArticleJsonLd({ title, description, pageUrl, imageUrl, author, datePublished }) {
+function buildArticleJsonLd({ title, description, pageUrl, imageUrl, author, datePublished, section }) {
   const article = {
     '@type': 'Article',
     mainEntityOfPage: {
@@ -261,16 +271,28 @@ function buildArticleJsonLd({ title, description, pageUrl, imageUrl, author, dat
     article.datePublished = datePublished;
     article.dateModified = datePublished;
   }
+  // Breadcrumb trail follows the section the article was requested
+  // under: /diploma/<slug> trails through the DIB hub, /articles/<slug>
+  // trails through the articles list.
+  const sectionCrumb =
+    section === 'articles'
+      ? {
+          '@type': 'ListItem',
+          position: 2,
+          name: 'আর্টিকেল ও কলাম',
+          item: `${SITE_URL}/articles`,
+        }
+      : {
+          '@type': 'ListItem',
+          position: 2,
+          name: 'ডিপ্লোমা ইন ইসলামিক ব্যাংকিং (DIB)',
+          item: `${SITE_URL}/diploma`,
+        };
   const breadcrumb = {
     '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'হোম', item: `${SITE_URL}/` },
-      {
-        '@type': 'ListItem',
-        position: 2,
-        name: 'ডিপ্লোমা ইন ইসলামিক ব্যাংকিং (DIB)',
-        item: `${SITE_URL}/diploma`,
-      },
+      sectionCrumb,
       { '@type': 'ListItem', position: 3, name: title, item: pageUrl },
     ],
   };
@@ -744,8 +766,15 @@ export default async function handler(req, res) {
     return;
   }
 
+  // The SPA serves article deep links at /articles/:slug as well as
+  // /diploma/:slug (vercel.json rewrites the former for crawlers to
+  // ?slug=<slug>&section=articles). The article's tags then use the
+  // /articles/<slug> URL, matching the SPA's own canonical for that
+  // path (src/utils/seo.ts canonicalises to the request pathname);
+  // without ?section= the /diploma/<slug> URL is used, as before.
+  const section = url.searchParams.get('section') === 'articles' ? 'articles' : 'diploma';
   const slug = SLUG_RE.test(rawSlug) ? rawSlug : '';
-  const articleUrl = slug ? `${SITE_URL}/diploma/${slug}` : SITE_URL;
+  const articleUrl = slug ? `${SITE_URL}/${section}/${slug}` : SITE_URL;
 
   let article = null;
   if (slug) {
@@ -795,6 +824,7 @@ export default async function handler(req, res) {
         imageUrl: image.url,
         author: article.author,
         datePublished: article.publishedDate || article.publishedAt || '',
+        section,
       })
     : '';
 

@@ -555,7 +555,7 @@ Exam questions follow structured patterns. Over 65% of the syllabus repeats acro
     id: 'art-bfiu-26',
     title: 'BFIU Circular 26: AML & CFT Compliance Framework for Islamic Banks in Bangladesh',
     titleBn: 'বিএফআইইউ সার্কুলার ২৬: মানি লন্ডারিং ও সন্ত্রাসী অর্থায়ন প্রতিরোধে ইসলামী ব্যাংকিং কমপ্লায়েন্স ও আইনি গাইডলাইন',
-    slug: 'bfiu-circuler-26',
+    slug: 'bfiu-circular-26',
     author: 'Admin',
     authorDesignation: '',
     publishedDate: '2026-11-01',
