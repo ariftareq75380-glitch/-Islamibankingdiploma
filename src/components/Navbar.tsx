@@ -518,7 +518,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 <span>{lang === 'bn' ? item.labelBn : item.labelEn}</span>
                 {item.isNew && (
                   <span className="px-1.5 py-0.2 rounded-full text-[10px] font-bold bg-[#D4AF37]/15 text-[#14532D] border border-[#D4AF37]/40">
-                    {lang === 'bn' ? 'কুইজ' : 'NEW'}
+                    {lang === 'bn' ? 'নতুন' : 'NEW'}
                   </span>
                 )}
               </button>

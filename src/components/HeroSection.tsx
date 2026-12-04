@@ -293,7 +293,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             {/* Compact Search Box with Autocomplete */}
             <div ref={containerRef} className="relative max-w-2xl">
               <div className="bg-white p-1 sm:p-1.5 rounded-full shadow-sm border border-stone-200 focus-within:border-[#166534] transition-all">
-                <div className="relative flex items-center">
+                <div className="relative flex min-w-0 items-center">
                   <Search className="w-4 h-4 sm:w-5 sm:h-5 text-stone-400 ml-2.5 shrink-0" />
                   <input
                     ref={inputRef}
@@ -311,7 +311,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                       }
                     }}
                     placeholder={lang === 'bn' ? 'খুঁজুন — মুদারাবা, সুকুক, ১০৬…' : 'Search — Mudaraba, Sukuk, 106…'}
-                    className="w-full pl-2.5 pr-2 py-2 sm:py-2.5 text-xs sm:text-base text-stone-900 placeholder:text-stone-400 focus:outline-none font-bengali"
+                    className="min-w-0 flex-1 pl-2.5 pr-2 py-2 sm:py-2.5 text-xs sm:text-base text-stone-900 placeholder:text-stone-400 focus:outline-none font-bengali"
                   />
                   {searchQuery && (
                     <button
