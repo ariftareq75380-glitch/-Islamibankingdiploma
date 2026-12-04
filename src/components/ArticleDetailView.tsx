@@ -423,77 +423,48 @@ export const ArticleDetailView: React.FC<ArticleDetailViewProps> = ({
         </div>
       )}
 
-      {/* 3. Hero / Cover Thumbnail Image */}
-      {article.coverImage && (
-        <div className="relative rounded-2xl overflow-hidden mb-6 shadow-md bg-stone-900 max-h-[380px]">
-          <img 
-            src={article.coverImage} 
-            alt={article.titleBn} 
-            loading="eager"
-            fetchPriority="high"
-            decoding="async"
-            width={800}
-            height={400}
-            className="w-full h-64 sm:h-80 object-cover opacity-90"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-stone-950/85 via-stone-950/30 to-transparent" />
-          
-          <div className="absolute bottom-5 left-5 right-5 text-white">
-            <div className="flex flex-wrap items-center gap-2 mb-2">
-              <span className="bg-emerald-800 text-amber-200 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">
-                {contentLang === 'bn' ? article.categoryBn : article.category}
-              </span>
-              {article.featured === true && (
-                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-[#D4AF37] text-[#0f3d20] shadow-sm">
-                  ★ {contentLang === 'bn' ? 'হাইলাইটেড' : 'Featured'}
-                </span>
-              )}
-              {(article.publishedAt || article.publishedDate) && (
-                <span className="flex items-center gap-1 text-stone-200 text-xs">
-                  <Calendar className="w-3.5 h-3.5" />
-                  <span>{article.publishedAt || article.publishedDate}</span>
-                </span>
-              )}
-              <span className="text-stone-300 text-xs font-mono">
-                /{article.slug}
-              </span>
-            </div>
-            <h1 className="text-xl sm:text-3xl font-bold leading-tight font-bengali">
-              {contentLang === 'bn' ? article.titleBn : article.title}
-            </h1>
-          </div>
-        </div>
-      )}
-
-      {/* 4. Article Header & Metadata (if no cover image, display title normally) */}
-      {!article.coverImage && (
-        <div className="border-b border-stone-200 pb-6 mb-6">
-          <div className="flex flex-wrap items-center gap-2 text-xs text-stone-500 mb-2">
-            <span className="font-semibold text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded">
+      {/* 3. Hero — CSS gradient panel (the cover image was removed 4 Dec 2026:
+          the SVG's header + category pill were clipped by object-cover on
+          narrow screens. Same green as the old covers, never clips, no image
+          to load. Shown for every article, with or without a cover file.) */}
+      <div className="relative rounded-2xl overflow-hidden mb-6 shadow-md max-h-[380px] h-64 sm:h-80 bg-[linear-gradient(135deg,#0B3D22_0%,#14532D_55%,#0A2E1B_100%)] ring-1 ring-[#D4AF37]/40">
+        <div className="absolute inset-0 bg-gradient-to-t from-stone-950/85 via-stone-950/30 to-transparent" />
+        
+        <div className="absolute bottom-5 left-5 right-5 text-white">
+          <div className="flex flex-wrap items-center gap-2 mb-2">
+            <span className="bg-emerald-800 text-amber-200 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">
               {contentLang === 'bn' ? article.categoryBn : article.category}
             </span>
             {article.featured === true && (
-              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#D4AF37] text-[#0f3d20]">
+              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-[#D4AF37] text-[#0f3d20] shadow-sm">
                 ★ {contentLang === 'bn' ? 'হাইলাইটেড' : 'Featured'}
               </span>
             )}
-            <span>·</span>
-            <span className="flex items-center gap-1">
-              <Calendar className="w-3.5 h-3.5" />
-              <span>{article.publishedAt || article.publishedDate}</span>
-            </span>
-            <span>·</span>
-            <span className="flex items-center gap-1">
-              <Clock className="w-3.5 h-3.5" />
-              <span>{article.readTime}</span>
+            {(article.publishedAt || article.publishedDate) && (
+              <span className="flex items-center gap-1 text-stone-200 text-xs">
+                <Calendar className="w-3.5 h-3.5" />
+                <span>{article.publishedAt || article.publishedDate}</span>
+              </span>
+            )}
+            {article.readTime && (
+              <span className="flex items-center gap-1 text-stone-200 text-xs">
+                <Clock className="w-3.5 h-3.5" />
+                <span>{article.readTime}</span>
+              </span>
+            )}
+            <span className="text-stone-300 text-xs font-mono">
+              /{article.slug}
             </span>
           </div>
-
-          <h1 className="text-2xl sm:text-3xl font-bold text-stone-900 leading-tight">
+          <h1 className="text-xl sm:text-3xl font-bold leading-tight font-bengali">
             {contentLang === 'bn' ? article.titleBn : article.title}
           </h1>
         </div>
-      )}
+      </div>
+
+      {/* (The old no-cover text header was removed with the image hero —
+          every article now gets the same gradient hero above, read time
+          included.) */}
 
       {/* 5. Author byline & Reading tools toolbar */}
       <div className="flex flex-wrap items-center justify-between gap-4 py-4 border-b border-stone-200 mb-6 bg-white p-4 rounded-xl border border-stone-100 shadow-2xs">
