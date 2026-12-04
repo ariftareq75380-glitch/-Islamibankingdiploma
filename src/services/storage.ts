@@ -975,11 +975,31 @@ export const StorageService = {
   async getArticleViewCounts(slugs: string[]): Promise<Record<string, number> | null> {
     try {
       // Perf: view counts are decorative card numbers — wait for idle so the
-      // ~20 parallel count queries do not crowd out the JS bundle, fonts
+      // count query does not crowd out the JS bundle, fonts
       // and hero image in the critical first seconds.
       await waitForIdle();
       const list = [...new Set((slugs ?? []).filter(Boolean))];
       if (list.length === 0) return {};
+      // PERF-3: one batched RPC call (public.article_view_counts) instead of
+      // one exact-count query per slug (~20 round trips -> 1). Falls back to
+      // per-slug queries if the RPC is unavailable for any reason.
+      try {
+        const { data, error } = await supabase.rpc('article_view_counts', {
+          p_slugs: list,
+        });
+        if (!error && Array.isArray(data)) {
+          const counts: Record<string, number> = {};
+          for (const row of data as { article_slug: string; view_count: number | string }[]) {
+            counts[row.article_slug] = Number(row.view_count) || 0;
+          }
+          for (const slug of list) {
+            if (!(slug in counts)) counts[slug] = 0;
+          }
+          return counts;
+        }
+      } catch {
+        // fall through to the per-slug queries below
+      }
       const entries = await Promise.all(
         list.map(async (slug) => [slug, await this.getArticleViewCount(slug)] as const),
       );
