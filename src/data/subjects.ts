@@ -99,16 +99,20 @@ export function subjectGuideArticles(articles: Article[], code: string): Article
   return getSubjectArticles(articles, code).filter(isGuideArticle);
 }
 
-// Chips for a subject card, derived only from the subject's live articles:
-// "মডেল উত্তর বই" (a model-answers book), "বারবার আসা প্রশ্ন" (a repeated
-// questions set), "গাইড" (a guide). Empty when the subject has no articles —
+// Chips for a subject card, derived only from the subject's live articles —
+// the same 4 items as the subject hub, each shown once and only when it
+// exists: "বিগত সালের প্রশ্ন" (question bank), "রিপিট প্রশ্নের উত্তর"
+// (model answers, Bengali + English together), "ফুল গাইড" (Bengali guide),
+// "ইংরেজি গাইড" (English guide). Empty when the subject has no articles —
 // the card then shows "শীঘ্রই আসছে" instead.
 export function getSubjectChips(articles: Article[], code: string): string[] {
   const subs = getSubjectArticles(articles, code);
   const chips: string[] = [];
-  if (subs.some((a) => a.slug.includes('model-answers'))) chips.push('মডেল উত্তর বই');
-  if (subs.some(isRepeatedArticle)) chips.push('বারবার আসা প্রশ্ন');
-  if (subs.some(isGuideArticle)) chips.push('গাইড');
+  if (subs.some(isQuestionBankArticle)) chips.push('বিগত সালের প্রশ্ন');
+  if (subs.some(isModelAnswerArticle)) chips.push('রিপিট প্রশ্নের উত্তর');
+  const guides = subs.filter(isGuideArticle);
+  if (guides.some((a) => !a.slug.includes('english'))) chips.push('ফুল গাইড');
+  if (guides.some((a) => a.slug.includes('english'))) chips.push('ইংরেজি গাইড');
   if (chips.length === 0 && subs.some(hasArticlePdf)) chips.push('নোট PDF');
   return chips;
 }
