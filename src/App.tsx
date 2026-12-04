@@ -1114,8 +1114,8 @@ export default function App() {
                 {/* 2b. Slim live-stats strip — real counts, never hardcoded */}
                 <p className="text-center text-[11px] sm:text-xs text-stone-500 bg-white border-b border-stone-100 py-2.5 px-4 font-bengali">
                   {lang === 'bn'
-                    ? `${toBengaliNumerals(12)} সাবজেক্ট · ${toBengaliNumerals(publishedArticles.length)}+ আর্টিকেল ও বই · ${toBengaliNumerals(publishedResources.filter((r) => hasRealPdfFile(r.pdfFileUrl)).length)}+ ফ্রি PDF · ১০০% ফ্রি`
-                    : `12 subjects · ${publishedArticles.length}+ articles & books · ${publishedResources.filter((r) => hasRealPdfFile(r.pdfFileUrl)).length}+ free PDFs · 100% free`}
+                    ? `${toBengaliNumerals(12)} সাবজেক্ট · ${toBengaliNumerals(publishedArticles.length)}+ আর্টিকেল ও বই · ${toBengaliNumerals(publishedResources.filter((r) => hasRealPdfFile(r.pdfFileUrl)).length)}+ ফ্রি PDF · পার্ট ১ সম্পূর্ণ ফ্রি`
+                    : `12 subjects · ${publishedArticles.length}+ articles & books · ${publishedResources.filter((r) => hasRealPdfFile(r.pdfFileUrl)).length}+ free PDFs · Part 1 completely free`}
                 </p>
 
                 {/* 3. Highlighted Section: up to six articles where featured is true; hidden if none */}
