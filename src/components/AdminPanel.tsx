@@ -5,48 +5,32 @@ import {
   Trash2, 
   Edit3, 
   Upload, 
-  Link as LinkIcon, 
   AlertTriangle, 
   Check, 
   FileText, 
   Inbox,
-  BookOpen, 
-  Database, 
   Download, 
   RefreshCw,
   Lock,
-  Unlock,
   ExternalLink,
   Sparkles,
   ShieldCheck,
-  KeyRound,
   Eye,
   EyeOff,
   LogOut,
   Search,
-  Bold,
-  Italic,
-  Underline as UnderlineIcon,
-  Heading2,
-  Heading3,
-  List,
-  Quote,
-  Minus,
-  Smartphone,
   Star,
   CheckCircle2,
   AlertCircle,
   Sliders,
-  Wrench,
-  Settings as SettingsIcon
+  Wrench
 } from 'lucide-react';
 import { PdfResource, Article, CourseType, ExamSession, ResourceCategory, SiteSettings } from '../types';
 import { StorageService } from '../services/storage';
-import { formatFileSize, isValidUrl } from '../utils/pdfUtils';
+import { formatFileSize } from '../utils/pdfUtils';
 import { subjectsList, examYearsList } from '../data/mockData';
 import { bundledQuizQuestions, type QuizQuestion } from '../data/quizQuestions';
 import { AdminSeoAuditTab } from './AdminSeoAuditTab';
-import contentData from '../data/content.json';
 import { supabase } from '../utils/supabase';
 import DeleteArticleButton from './DeleteArticleButton';
 import { deleteSelectedArticles } from '../actions/article-actions';
@@ -145,7 +129,6 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
 
       if (data.session) {
         setSession(data.session);
-        console.log('Admin login successful, session user ID:', data.session.user.id);
         onAuthChange?.(true);
       }
     } catch (err: any) {
@@ -926,21 +909,6 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
     showToast(msg, 'success');
   };
 
-  const handleDeleteArticle = async (id: string, title?: string) => {
-    const confirmMsg = lang === 'bn' 
-      ? `আপনি কি নিশ্চিতভাবে "${title || 'এই আর্টিকেলটি'}" মুছে ফেলতে চান? এটি Supabase থেকে স্থায়ীভাবে ডিলিট হবে।` 
-      : `Are you sure you want to delete "${title || 'this article'}" permanently?`;
-    if (confirm(confirmMsg)) {
-      const result = await StorageService.deleteArticleFromSupabase(id);
-      if (!result.success) {
-        showToast(result.message || 'আর্টিকেল মুছে ফেলা ব্যর্থ হয়েছে', 'error');
-        return;
-      }
-      await onRefreshData();
-      showToast('আর্টিকেল সফলভাবে মুছে ফেলা হয়েছে!', 'success');
-    }
-  };
-
   const handleToggleArticleStatus = async (art: Article) => {
     const newStatus: 'published' | 'draft' = (art.status === 'draft' || art.isDraft) ? 'published' : 'draft';
     const updatedArt: Article = {
@@ -1306,7 +1274,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
             <button
               type="button"
               onClick={() => setToast(null)}
-              className="p-1 text-white/70 hover:text-white rounded-md hover:bg-white/10 transition-colors cursor-pointer"
+              className="p-2 text-white/70 hover:text-white rounded-md hover:bg-white/10 transition-colors cursor-pointer"
               title="বন্ধ করুন"
             >
               <X className="w-4 h-4" />
@@ -1623,14 +1591,16 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                                 <button
                                   onClick={() => handleEditResource(res)}
                                   className="p-1.5 text-stone-600 hover:text-emerald-800 rounded hover:bg-stone-100 transition-colors"
-                                  title="Edit Resource"
+                                  title={lang === 'bn' ? 'রিসোর্স সম্পাদনা করুন' : 'Edit Resource'}
+                                  aria-label={lang === 'bn' ? 'রিসোর্স সম্পাদনা করুন' : 'Edit Resource'}
                                 >
                                   <Edit3 className="w-4 h-4" />
                                 </button>
                                 <button
                                   onClick={() => handleDeleteResource(res.id, res.titleBn || res.title)}
                                   className="p-1.5 text-stone-600 hover:text-red-700 rounded hover:bg-red-50 transition-colors"
-                                  title="Delete Resource"
+                                  title={lang === 'bn' ? 'রিসোর্স মুছুন' : 'Delete Resource'}
+                                  aria-label={lang === 'bn' ? 'রিসোর্স মুছুন' : 'Delete Resource'}
                                 >
                                   <Trash2 className="w-4 h-4" />
                                 </button>

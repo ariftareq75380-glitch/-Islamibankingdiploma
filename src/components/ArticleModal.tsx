@@ -4,10 +4,8 @@ import {
   Languages, 
   Clock, 
   Calendar, 
-  User, 
   Share2, 
   Check, 
-  BookOpen, 
   Download,
   FileText
 } from 'lucide-react';

@@ -20,6 +20,10 @@ export interface SeoMetadataOptions {
   // added to the JSON-LD graph (same shape as api/og.js buildFaqJsonLd for
   // /faq) so Google can show the hub FAQs as rich results.
   faq?: { question: string; answer: string }[];
+  // Robots directive, e.g. 'noindex, follow' for the in-app 404 page.
+  // When omitted, any robots meta left by a previous page is removed so
+  // a noindex never leaks onto the next (indexable) page.
+  robots?: string;
 }
 
 const DEFAULT_ORIGIN = 'https://islamibankingdiploma-4f7m.vercel.app';
@@ -67,6 +71,15 @@ export const updateSEOMetadata = (options: SeoMetadataOptions): void => {
   setMeta('name', 'description', description);
   setMeta('property', 'og:description', description);
   setMeta('name', 'twitter:description', description);
+
+  // Robots directive (404 pages use 'noindex, follow'). A page that does
+  // not ask for one must clear any robots meta left by the previous page.
+  if (options.robots) {
+    setMeta('name', 'robots', options.robots);
+  } else {
+    const staleRobots = document.querySelector('meta[name="robots"]');
+    if (staleRobots) staleRobots.remove();
+  }
 
   // Keywords
   const defaultKeywords = [

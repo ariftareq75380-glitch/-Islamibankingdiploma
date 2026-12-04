@@ -30,6 +30,30 @@ A free educational library for DIB candidates (Institute of Bankers, Bangladesh)
 - [Code 104 repeated questions and answers](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-104-repeated-model-answers)
 - [Code 103 repeated questions and answers](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-103-repeated-model-answers)
 
+## Code 101 & 102 — DIB Part 1
+
+- [Code 101 model answers (Alternative Financial System)](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-101-alternative-financial-system-model-answers)
+- [Code 101 complete guide](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-101-alternative-financial-system-guide)
+- [Code 102 repeated questions and answers (Principles of Economics)](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-102-repeated-model-answers)
+- [Code 102 complete guide](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-102-principles-of-economics-guide)
+- [Code 102 complete guide (English)](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-102-principles-of-economics-guide-english)
+- [Code 106 complete guide](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-106-theory-and-practice-of-banking-guide)
+
+## English model-answer books — DIB Part 1
+
+- [Code 103 repeated questions and answers (English)](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-103-repeated-model-answers-english)
+- [Code 104 repeated questions and answers (English)](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-104-repeated-model-answers-english)
+- [Code 105 repeated questions and answers (Bengali)](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-105-repeated-model-answers)
+
+## Past question banks (all codes 101–106, Sep 2016–May 2026)
+
+- [Code 101 past questions](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-101-question-bank)
+- [Code 102 past questions](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-102-question-bank)
+- [Code 103 past questions](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-103-question-bank)
+- [Code 104 past questions](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-104-question-bank)
+- [Code 105 past questions](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-105-question-bank)
+- [Code 106 past questions](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-106-question-bank)
+
 ## Other topics
 
 - [Mudaraba (definition)](https://islamibankingdiploma-4f7m.vercel.app/diploma/mudaraba-definition)

@@ -73,7 +73,47 @@ export const faqData = [
     "categoryEn": "Library & Resources",
     "questionBn": "এই ওয়েবসাইটের সব প্রশ্নপত্র ও হ্যান্ডনোটস কি সম্পূর্ণ ফ্রি?",
     "questionEn": "Are all past question papers and study guides on this site free to access?",
-    "answerBn": "হ্যাঁ, এই প্ল্যাটফর্মের সকল বিগত বছরের প্রশ্ন, সমাধানকৃত মডেল উত্তর, আন্তর্জাতিক এএওআইএফআই গাইডলাইন এবং স্টাডি হ্যান্ডনোটস সম্পূর্ণ উন্মুক্ত ও বিনামূল্যে ডাউনলোডের জন্য উন্মুক্ত। কোনো প্রকার সাইন-আপ বা সাবস্ক্রিপশন ফি নেই।",
-    "answerEn": "Yes, 100% of the past exam papers, solutions, and reference materials are free and openly accessible without paywalls or required logins."
+    "answerBn": "পার্ট-১ (১০১–১০৬)-এর সব প্রশ্নপত্র, হ্যান্ডনোট ও বই সম্পূর্ণ বিনামূল্যে — কোনো সাইন-আপ বা ফি নেই। পার্ট-২ (২০১–২০৬)-এর বই ও মক টেস্ট আসছে; সেগুলোর মূল্য ও কেনার নিয়ম পরে জানানো হবে।",
+    "answerEn": "All Part 1 (101–106) question papers, hand notes and books are completely free — no sign-up or fee. Part 2 (201–206) books and mock tests are coming; their price and how to buy them will be announced later."
+  },
+  {
+    "id": 8,
+    "category": "resources",
+    "categoryBn": "পাঠাগার ও রিসোর্স",
+    "categoryEn": "Library & Resources",
+    "questionBn": "পার্ট-২ কি পেইড হবে?",
+    "questionEn": "Will Part 2 be paid?",
+    "answerBn": "হ্যাঁ — পার্ট-২ (২০১–২০৬)-এর বই ও মক টেস্ট পেইড হবে বলে পরিকল্পনা আছে; মূল্য ও কেনার নিয়ম পরে জানানো হবে। পার্ট-১ (১০১–১০৬)-এর সব কিছু সম্পূর্ণ বিনামূল্যে থাকবে।",
+    "answerEn": "Yes — Part 2 (201–206) books and mock tests are planned to be paid; the price and how to buy them will be announced later. Everything in Part 1 (101–106) stays completely free."
+  },
+  {
+    "id": 9,
+    "category": "resources",
+    "categoryBn": "পাঠাগার ও রিসোর্স",
+    "categoryEn": "Library & Resources",
+    "questionBn": "লেখা কীভাবে পাঠাবো?",
+    "questionEn": "How do I submit an article?",
+    "answerBn": "‘লেখা পাঠান’ পেজের ফর্মে আপনার নাম, ইমেইল, শিরোনাম, বিষয় ও লেখাটি লিখুন — সাথে তথ্যসূত্র (বই + লেখক, বা বাংলাদেশ ব্যাংক সার্কুলার নম্বর, বা কুরআন-হাদীসের সূরা:আয়াত) অবশ্যই দিন। লেখা কমপক্ষে ৩০০ শব্দের হতে হবে। সম্পাদকীয় দল ৩–৭ কর্মদিবসের মধ্যে রিভিউ করে প্রকাশযোগ্য হলে সাইটে প্রকাশ করবে।",
+    "answerEn": "Use the form on the ‘Write for us’ page — your name, email, title, category and the article itself, plus references (book + author, or Bangladesh Bank circular number, or Quran-Hadith surah:ayah) which are required. The article must be at least 300 words. Our editorial team reviews it within 3–7 working days and publishes it on the site if it passes review."
+  },
+  {
+    "id": 10,
+    "category": "resources",
+    "categoryBn": "পাঠাগার ও রিসোর্স",
+    "categoryEn": "Library & Resources",
+    "questionBn": "PDF ডাউনলোড করতে সমস্যা হলে কী করবো?",
+    "questionEn": "What should I do if a PDF fails to download?",
+    "answerBn": "প্রথমে কার্ডের ‘প্রিভিউ’ বাটনে PDF-টি ব্রাউজারেই পড়ে দেখুন — প্রিভিউ খুললে ফাইলটি ঠিক আছে। ডাউনলোড না হলে কিছুক্ষণ পরে আবার চেষ্টা করুন, বা অন্য ব্রাউজার থেকে চেষ্টা করুন। তবুও না হলে যোগাযোগ পেজের ফর্ম থেকে কোন PDF-টিতে সমস্যা হচ্ছে জানান।",
+    "answerEn": "First try the card’s ‘Preview’ button — if the PDF opens in the browser, the file itself is fine. If the download still fails, try again after a while or from another browser. If it still does not work, tell us which PDF is affected through the contact page form."
+  },
+  {
+    "id": 11,
+    "category": "preparation",
+    "categoryBn": "প্রস্তুতি ও স্টাডি রুটিন",
+    "categoryEn": "Preparation & Study Routine",
+    "questionBn": "কুইজে অংশ নিতে কি অ্যাকাউন্ট লাগে?",
+    "questionEn": "Do I need an account to take the quizzes?",
+    "answerBn": "না — আজকের কুইজ ও মডেল টেস্টে অংশ নিতে কোনো অ্যাকাউন্ট বা সাইন-আপ লাগে না। আপনার উত্তর ও অগ্রগতি আপনার ডিভাইসেই সংরক্ষিত থাকে।",
+    "answerEn": "No — you can take the daily quiz and the model test without any account or sign-up. Your answers and progress are saved on your own device."
   }
 ];

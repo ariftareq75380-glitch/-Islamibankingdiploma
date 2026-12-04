@@ -4,26 +4,19 @@ import {
   BookOpen, 
   Menu, 
   X, 
-  FileText,
-  Search,
   Bookmark,
-  Calendar,
   Clock,
   Lock,
   EyeOff,
   GraduationCap,
-  Building2,
   Briefcase,
   Newspaper,
-  Scale,
-  CheckCircle2,
   HelpCircle,
   Info,
   Mail,
   PenLine,
   Sparkles,
   BookMarked,
-  FileCheck,
   ChevronRight,
   ChevronDown,
   Calculator
@@ -199,6 +192,17 @@ export const Navbar: React.FC<NavbarProps> = ({
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [mobileMenuOpen]);
 
+  // Return focus to the menu button when the drawer closes (Escape or a
+  // link tap) so keyboard users don't lose their place on the page.
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const wasMenuOpenRef = useRef(false);
+  useEffect(() => {
+    if (wasMenuOpenRef.current && !mobileMenuOpen) {
+      menuButtonRef.current?.focus();
+    }
+    wasMenuOpenRef.current = mobileMenuOpen;
+  }, [mobileMenuOpen]);
+
   interface DrawerMenuItem {
     tab: ActiveTab;
     labelBn: string;
@@ -296,6 +300,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           <div className="flex items-center gap-2 sm:gap-3">
             {/* Left Menu Button (Bringing menu bar to the left side as requested) */}
             <button
+              ref={menuButtonRef}
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               className="p-1.5 sm:p-2 text-stone-700 hover:text-[#14532D] rounded-lg border border-stone-200 hover:bg-emerald-50 transition-colors shrink-0 cursor-pointer"
               aria-label={lang === 'bn' ? (mobileMenuOpen ? 'মেনু বন্ধ করুন' : 'মেনু বার খুলুন') : (mobileMenuOpen ? 'Close Navigation Menu' : 'Open Navigation Menu')}

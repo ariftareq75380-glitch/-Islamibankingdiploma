@@ -76,7 +76,10 @@ export const HighlightedArticlesSection: React.FC<ArticleSectionProps> = ({
           </div>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {/* The last row centres itself when the featured count isn't a
+            multiple of 3 (5 items left 2 stranded on the left) — flex-wrap
+            with justify-center keeps 3+3 identical and centres a short row. */}
+        <div className="flex flex-wrap justify-center gap-6">
           {featuredArticles.map((art) => {
             const href = getArticleHref(art);
             return (
@@ -87,7 +90,7 @@ export const HighlightedArticlesSection: React.FC<ArticleSectionProps> = ({
                   e.preventDefault();
                   onOpenArticle(art);
                 }}
-                className="group flex flex-col justify-between bg-white rounded-2xl border-2 border-[#D4AF37]/50 hover:border-[#047857] shadow-sm hover:shadow-md transition-all overflow-hidden"
+                className="group flex flex-col justify-between bg-white rounded-2xl border-2 border-[#D4AF37]/50 hover:border-[#047857] shadow-sm hover:shadow-md transition-all overflow-hidden w-full sm:basis-[calc(50%-0.75rem)] lg:basis-[calc(33.333%-1rem)]"
               >
                 {/* No cover image on cards (removed 4 Dec 2026): the covers
                     lost their baked-in titles, so the green block sat empty
@@ -121,10 +124,10 @@ export const HighlightedArticlesSection: React.FC<ArticleSectionProps> = ({
                   </div>
 
                   <div className="pt-3 border-t border-stone-100 flex items-center justify-between text-xs text-stone-500">
-                    <span className="flex items-center gap-2 truncate max-w-[60%]">
-                      <span className="flex items-center gap-1.5 truncate">
+                    <span className="flex items-center gap-2 flex-wrap min-w-0 max-w-[60%]">
+                      <span className="flex items-center gap-1.5 min-w-0">
                         <User className="w-3.5 h-3.5 text-stone-400 shrink-0" />
-                        <span className="truncate">{art.author}</span>
+                        <span className="line-clamp-2">{art.author}</span>
                       </span>
                       {viewCounts !== null && (
                         <span className="flex items-center gap-1 shrink-0">
@@ -227,7 +230,7 @@ export const RecentArticlesSection: React.FC<ArticleSectionProps> = ({
                   </span>
                 )}
                 <span className="flex-1 min-w-0">
-                  <span className="block text-[11px] font-bold text-[#a97e14] mb-0.5">
+                  <span className="block text-[11px] font-bold text-[#047857] mb-0.5">
                     {lang === 'bn' ? art.categoryBn : art.category}
                   </span>
                   <span className="block text-sm sm:text-base font-bold text-stone-900 group-hover:text-[#047857] transition-colors leading-snug">

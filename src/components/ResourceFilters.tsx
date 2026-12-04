@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
-import { Filter, X, RotateCcw, ChevronDown, ChevronUp, SlidersHorizontal } from 'lucide-react';
-import { CourseType, ExamSession, ResourceCategory } from '../types';
-import { examYearsList, subjectsList } from '../data/mockData';
+import { RotateCcw, ChevronDown, ChevronUp, SlidersHorizontal } from 'lucide-react';
+import { examYearsList } from '../data/mockData';
 
 interface ResourceFiltersProps {
   selectedCourse: string;
@@ -18,6 +17,10 @@ interface ResourceFiltersProps {
   setSelectedCategory: (cat: string) => void;
   onReset: () => void;
   activeFilterCount: number;
+  // Subjects actually in the library (English value + Bengali label) —
+  // the dropdown shows the Bengali name in Bengali mode and the value
+  // stays the English subject so the filter matches the resource rows.
+  subjects: { en: string; bn: string }[];
   lang: 'bn' | 'en';
 }
 
@@ -36,6 +39,7 @@ export const ResourceFilters: React.FC<ResourceFiltersProps> = ({
   setSelectedCategory,
   onReset,
   activeFilterCount,
+  subjects,
   lang
 }) => {
   const [isMobileExpanded, setIsMobileExpanded] = useState(false);
@@ -85,7 +89,12 @@ export const ResourceFilters: React.FC<ResourceFiltersProps> = ({
       </div>
 
       {/* Quick Track Chips (Always accessible horizontally on mobile & desktop) */}
-      <div className="flex items-center gap-1.5 overflow-x-auto pb-2 mb-2 scrollbar-none">
+      {/* Right-edge fade mask so the last chip doesn't look cut off — the
+          row scrolls, and the fade signals that more chips lie to the right. */}
+      <div
+        className="flex items-center gap-1.5 overflow-x-auto pb-2 mb-2 scrollbar-none"
+        style={{ maskImage: 'linear-gradient(to right, black 88%, transparent 100%)', WebkitMaskImage: 'linear-gradient(to right, black 88%, transparent 100%)' }}
+      >
         {quickTracks.map((tr) => (
           <button
             key={tr.id}
@@ -133,9 +142,10 @@ export const ResourceFilters: React.FC<ResourceFiltersProps> = ({
             onChange={(e) => setSelectedSubject(e.target.value)}
             className="w-full bg-stone-50 border border-stone-200 rounded-lg p-2 text-stone-800 focus:outline-[#047857] truncate text-xs"
           >
-            {subjectsList.map((sub, i) => (
-              <option key={i} value={sub === 'All Subjects' ? 'ALL' : sub}>
-                {sub}
+            <option value="ALL">{lang === 'bn' ? 'সকল বিষয়' : 'All Subjects'}</option>
+            {subjects.map((sub) => (
+              <option key={sub.en} value={sub.en}>
+                {lang === 'bn' && sub.bn ? sub.bn : sub.en}
               </option>
             ))}
           </select>
@@ -151,7 +161,7 @@ export const ResourceFilters: React.FC<ResourceFiltersProps> = ({
             onChange={(e) => setSelectedYear(e.target.value)}
             className="w-full bg-stone-50 border border-stone-200 rounded-lg p-2 text-stone-800 focus:outline-[#047857] text-xs"
           >
-            <option value="ALL">{lang === 'bn' ? 'সকল সাল (2018–2024)' : 'All Years (2018–2024)'}</option>
+            <option value="ALL">{lang === 'bn' ? 'সকল সাল (2018–2026)' : 'All Years (2018–2026)'}</option>
             {examYearsList.map(y => (
               <option key={y} value={y}>{y}</option>
             ))}

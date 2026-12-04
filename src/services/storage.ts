@@ -4,6 +4,19 @@ import contentData from '../data/content.json';
 import { supabase } from '../utils/supabase';
 import { todayDateKey, type QuizQuestion } from '../data/quizQuestions';
 
+// Production console noise: the data-source diagnostics in this file
+// (fallback notices, load confirmations) go through devLog/devWarn so a
+// live visitor's console stays clean; developers still see the full
+// story in dev builds. Real failures keep console.error as-is.
+const devLog = (...args: unknown[]) => {
+  // eslint-disable-next-line no-console
+  if (import.meta.env.DEV) console.log(...args);
+};
+const devWarn = (...args: unknown[]) => {
+  // eslint-disable-next-line no-console
+  if (import.meta.env.DEV) console.warn(...args);
+};
+
 export interface QuizDayStats {
   participants: number;
   perQuestion: Record<string, { correct: number; total: number }>;
@@ -135,7 +148,7 @@ export const StorageService = {
         .limit(1);
 
       if (error) {
-        console.warn('[Data Source] getArticleBySlug query error:', error.message);
+        devWarn('[Data Source] getArticleBySlug query error:', error.message);
         return null;
       }
 
@@ -145,7 +158,7 @@ export const StorageService = {
       if (!article || article.slug === 'article-publish' || article.id === 'article-publish') return null;
       return article;
     } catch (err: any) {
-      console.warn('[Data Source] getArticleBySlug exception:', err?.message);
+      devWarn('[Data Source] getArticleBySlug exception:', err?.message);
       return null;
     }
   },
@@ -160,12 +173,12 @@ export const StorageService = {
         .neq('data->>slug', 'article-publish');
 
       if (error) {
-        console.warn('[Data Source Fallback] Supabase query error reading articles, using fallback content.json:', error.message);
+        devWarn('[Data Source Fallback] Supabase query error reading articles, using fallback content.json:', error.message);
         return this.getFallbackArticles();
       }
 
       if (!data || data.length === 0) {
-        console.warn('[Data Source Fallback] Supabase articles table returned 0 rows, using fallback content.json');
+        devWarn('[Data Source Fallback] Supabase articles table returned 0 rows, using fallback content.json');
         return this.getFallbackArticles();
       }
 
@@ -175,7 +188,7 @@ export const StorageService = {
         .filter((art: any) => art.slug !== 'article-publish' && art.id !== 'article-publish') as Article[];
 
       if (articles.length === 0) {
-        console.warn('[Data Source Fallback] Mapped articles array from Supabase is empty, using fallback content.json');
+        devWarn('[Data Source Fallback] Mapped articles array from Supabase is empty, using fallback content.json');
         return this.getFallbackArticles();
       }
 
@@ -186,10 +199,10 @@ export const StorageService = {
         return dateB.localeCompare(dateA);
       });
 
-      console.log(`[Data Source: Supabase] Articles loaded successfully (${articles.length} items)`);
+      devLog(`[Data Source: Supabase] Articles loaded successfully (${articles.length} items)`);
       return articles;
     } catch (err: any) {
-      console.warn('[Data Source Fallback] Exception reading articles from Supabase, using fallback content.json:', err?.message);
+      devWarn('[Data Source Fallback] Exception reading articles from Supabase, using fallback content.json:', err?.message);
       return this.getFallbackArticles();
     }
   },
@@ -218,12 +231,12 @@ export const StorageService = {
         .neq('data->>slug', 'article-publish');
 
       if (error) {
-        console.warn('[Data Source Fallback] Supabase light query error reading articles, using fallback content.json:', error.message);
+        devWarn('[Data Source Fallback] Supabase light query error reading articles, using fallback content.json:', error.message);
         return this.getFallbackArticles();
       }
 
       if (!data || data.length === 0) {
-        console.warn('[Data Source Fallback] Supabase articles table returned 0 rows, using fallback content.json');
+        devWarn('[Data Source Fallback] Supabase articles table returned 0 rows, using fallback content.json');
         return this.getFallbackArticles();
       }
 
@@ -232,7 +245,7 @@ export const StorageService = {
         .filter(Boolean) as Article[];
 
       if (articles.length === 0) {
-        console.warn('[Data Source Fallback] Mapped light articles array is empty, using fallback content.json');
+        devWarn('[Data Source Fallback] Mapped light articles array is empty, using fallback content.json');
         return this.getFallbackArticles();
       }
 
@@ -242,10 +255,10 @@ export const StorageService = {
         return dateB.localeCompare(dateA);
       });
 
-      console.log(`[Data Source: Supabase] Light article list loaded (${articles.length} items, no body text)`);
+      devLog(`[Data Source: Supabase] Light article list loaded (${articles.length} items, no body text)`);
       return articles;
     } catch (err: any) {
-      console.warn('[Data Source Fallback] Exception reading light article list, using fallback content.json:', err?.message);
+      devWarn('[Data Source Fallback] Exception reading light article list, using fallback content.json:', err?.message);
       return this.getFallbackArticles();
     }
   },
@@ -271,7 +284,7 @@ export const StorageService = {
         .neq('data->>slug', 'article-publish');
 
       if (error || !data) {
-        console.warn('[Search] Supabase search-text query failed, full-text search disabled:', error?.message);
+        devWarn('[Search] Supabase search-text query failed, full-text search disabled:', error?.message);
         return [];
       }
 
@@ -290,7 +303,7 @@ export const StorageService = {
           contentMarkdownEn: row.contentMarkdownEn || '',
         }));
     } catch (err: any) {
-      console.warn('[Search] Exception reading search text, full-text search disabled:', err?.message);
+      devWarn('[Search] Exception reading search text, full-text search disabled:', err?.message);
       return [];
     }
   },
@@ -302,25 +315,25 @@ export const StorageService = {
         .select('data');
 
       if (error) {
-        console.warn('[Data Source Fallback] Supabase query error reading resources, using fallback content.json:', error.message);
+        devWarn('[Data Source Fallback] Supabase query error reading resources, using fallback content.json:', error.message);
         return this.getFallbackResources();
       }
 
       if (!data || data.length === 0) {
-        console.warn('[Data Source Fallback] Supabase resources table returned 0 rows, using fallback content.json');
+        devWarn('[Data Source Fallback] Supabase resources table returned 0 rows, using fallback content.json');
         return this.getFallbackResources();
       }
 
       const resources = data.map((row: any) => row.data as PdfResource).filter(Boolean);
       if (resources.length === 0) {
-        console.warn('[Data Source Fallback] Mapped resources array from Supabase is empty, using fallback content.json');
+        devWarn('[Data Source Fallback] Mapped resources array from Supabase is empty, using fallback content.json');
         return this.getFallbackResources();
       }
 
-      console.log(`[Data Source: Supabase] PDF Resources loaded successfully (${resources.length} items)`);
+      devLog(`[Data Source: Supabase] PDF Resources loaded successfully (${resources.length} items)`);
       return resources;
     } catch (err: any) {
-      console.warn('[Data Source Fallback] Exception reading resources from Supabase, using fallback content.json:', err?.message);
+      devWarn('[Data Source Fallback] Exception reading resources from Supabase, using fallback content.json:', err?.message);
       return this.getFallbackResources();
     }
   },
@@ -338,14 +351,14 @@ export const StorageService = {
 
       if (error || !data || !data.data) {
         if (error) {
-          console.warn('[Data Source Fallback] Supabase site_settings query error, using fallback content.json:', error.message);
+          devWarn('[Data Source Fallback] Supabase site_settings query error, using fallback content.json:', error.message);
         } else {
-          console.warn('[Data Source Fallback] Supabase site_settings returned 0 rows, using fallback content.json');
+          devWarn('[Data Source Fallback] Supabase site_settings returned 0 rows, using fallback content.json');
         }
         return this.getFallbackSettings();
       }
 
-      console.log('[Data Source: Supabase] Site settings loaded successfully');
+      devLog('[Data Source: Supabase] Site settings loaded successfully');
       const loaded = data.data as SiteSettings;
       return {
         ...this.getFallbackSettings(),
@@ -356,7 +369,7 @@ export const StorageService = {
         silver_rate_per_gram: loaded.silver_rate_per_gram ?? defaultAppSettings.silver_rate_per_gram
       };
     } catch (err: any) {
-      console.warn('[Data Source Fallback] Exception reading site_settings from Supabase, using fallback content.json:', err?.message);
+      devWarn('[Data Source Fallback] Exception reading site_settings from Supabase, using fallback content.json:', err?.message);
       return this.getFallbackSettings();
     }
   },
@@ -391,7 +404,7 @@ export const StorageService = {
         silver_rate_per_gram: siteSettings.silver_rate_per_gram || defaultAppSettings.silver_rate_per_gram
       };
     } catch (err: any) {
-      console.warn('Error reading app_settings from Supabase:', err?.message);
+      devWarn('Error reading app_settings from Supabase:', err?.message);
       return defaultAppSettings;
     }
   },
@@ -413,7 +426,7 @@ export const StorageService = {
         .upsert(payload);
 
       if (appErr) {
-        console.warn('Notice saving to app_settings:', appErr.message);
+        devWarn('Notice saving to app_settings:', appErr.message);
       }
 
       // 2. Also sync to site_settings
@@ -433,7 +446,7 @@ export const StorageService = {
             updated_at: new Date().toISOString()
           });
       } catch (siteErr: any) {
-        console.warn('Notice syncing site_settings:', siteErr?.message);
+        devWarn('Notice syncing site_settings:', siteErr?.message);
       }
 
       return { success: true, message: 'সেটিংস সফলভাবে সংরক্ষিত হয়েছে' };
@@ -689,7 +702,7 @@ export const StorageService = {
           await supabase.storage.from('pdfs').remove([filePath]);
         }
       } catch (err: any) {
-        console.warn('[StorageService] Notice deleting PDF file:', err?.message);
+        devWarn('[StorageService] Notice deleting PDF file:', err?.message);
       }
     }
 
@@ -703,7 +716,7 @@ export const StorageService = {
           await supabase.storage.from('covers').remove([coverPath]);
         }
       } catch (err: any) {
-        console.warn('[StorageService] Notice deleting cover image:', err?.message);
+        devWarn('[StorageService] Notice deleting cover image:', err?.message);
       }
     }
 
@@ -750,7 +763,7 @@ export const StorageService = {
       try {
         await supabase.storage.from('pdfs').remove(pdfPaths);
       } catch (err: any) {
-        console.warn('[StorageService] Notice during batch PDF removal:', err?.message);
+        devWarn('[StorageService] Notice during batch PDF removal:', err?.message);
       }
     }
 
@@ -803,7 +816,7 @@ export const StorageService = {
     try {
       localStorage.setItem(STORAGE_KEYS.BOOKMARKS, JSON.stringify(updated));
     } catch (e) {
-      console.warn(e);
+      devWarn(e);
     }
     return isBookmarked;
   },
@@ -831,7 +844,7 @@ export const StorageService = {
     try {
       localStorage.setItem('ikl_completed_resources_v1', JSON.stringify(updated));
     } catch (e) {
-      console.warn(e);
+      devWarn(e);
     }
     return isCompleted;
   },
@@ -854,7 +867,7 @@ export const StorageService = {
         timestamp: Date.now()
       }));
     } catch (e) {
-      console.warn(e);
+      devWarn(e);
     }
   },
 
@@ -882,7 +895,7 @@ export const StorageService = {
         document.documentElement.classList.remove('dark');
       }
     } catch (e) {
-      console.warn(e);
+      devWarn(e);
     }
   },
 
@@ -900,7 +913,7 @@ export const StorageService = {
     try {
       localStorage.setItem('ikl_reader_font_size', size);
     } catch (e) {
-      console.warn(e);
+      devWarn(e);
     }
   },
 

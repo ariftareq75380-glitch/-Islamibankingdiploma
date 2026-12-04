@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
-import { PdfResource, CourseType } from '../types';
+import { PdfResource } from '../types';
 import { PdfCard } from './PdfCard';
-import { Calendar, GraduationCap, ArrowRight, Filter } from 'lucide-react';
+import { Calendar, GraduationCap } from 'lucide-react';
 import { examYearsList } from '../data/mockData';
 
 interface DiplomaExamSectionProps {
@@ -49,9 +49,11 @@ export const DiplomaExamSection: React.FC<DiplomaExamSectionProps> = ({
               <GraduationCap className="w-4 h-4 text-[#D4AF37]" />
               <span>{lang === 'bn' ? 'আইবিবি ডিপ্লোমা ইন ইসলামিক ব্যাংকিং' : 'IBB Diploma Examination Hub'}</span>
             </div>
-            <h2 className="text-xl sm:text-2xl lg:text-3xl font-bold tracking-tight text-stone-900">
+            {/* Sub-line, not a second heading: the page H1 above already
+                carries "বিগত বছরের প্রশ্নপত্র ও সমাধান (২০১৮–২০২৬)" */}
+            <p className="text-base sm:text-lg font-semibold text-stone-700 mt-1">
               {lang === 'bn' ? 'বিগত বছরের প্রশ্নপত্র ও সমাধান (সালভিত্তিক)' : 'Previous Year Questions & Solutions by Year'}
-            </h2>
+            </p>
             <p className="text-xs sm:text-sm text-stone-600 mt-1 max-w-2xl font-bengali">
               {lang === 'bn'
                 ? 'আইবিবি (IBB) ডিপ্লোমা ইন ইসলামিক ব্যাংকিং পরীক্ষার বিগত সেশনসমূহের অফিশিয়াল প্রশ্ন ও অভিজ্ঞ ব্যাংকারদের প্রস্তুতকৃত বিশদ উত্তর।'

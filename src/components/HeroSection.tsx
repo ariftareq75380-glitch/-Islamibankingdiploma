@@ -49,6 +49,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   const [isFocused, setIsFocused] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  // Keyboard navigation over the suggestion list: index of the active
+  // (highlighted) suggestion, -1 = none. ArrowDown/ArrowUp move it,
+  // Enter picks it, Escape closes the dropdown.
+  const [activeIndex, setActiveIndex] = useState(-1);
 
   // Full-text article results (MiniSearch slugs, relevance order), or
   // null while the index has not run for this query yet. The index is
@@ -232,6 +236,11 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
     return suggestions.slice(0, 8);
   }, [searchQuery, lang, resources, articles, miniSlugs]);
 
+  // Reset the keyboard highlight whenever the suggestion list changes.
+  useEffect(() => {
+    setActiveIndex(-1);
+  }, [searchQuery]);
+
   // Click outside listener for autocomplete dropdown
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
@@ -249,6 +258,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
     // opens the article directly; anything else sets the query and opens
     // the PDF library as before.
     setIsFocused(false);
+    setActiveIndex(-1);
     if (item.subjectCode && onOpenSubject) {
       onOpenSubject(item.subjectCode);
       return;
@@ -265,11 +275,36 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
     onExploreClick();
   };
 
-  // Enter / "অনুসন্ধান" button: open the first suggestion (a subject hub
-  // for "১০৪"/"104" or "মুদারাবা", an article for an exact article match);
-  // with no suggestion, open the PDF library with the query applied.
+  // Enter / "অনুসন্ধান" button. An exact article-title match wins over a
+  // subject hub (typing "মুদারাবা" should open the Mudaraba article, not
+  // the 106 hub) — except for a bare code ("১০৪"/"104"), where the hub
+  // stays first. With a keyboard highlight active, Enter picks it.
+  // With no suggestion, open the PDF library with the query applied.
   const handleSearchSubmit = () => {
     setIsFocused(false);
+    if (activeIndex >= 0 && autocompleteSuggestions[activeIndex]) {
+      handleSelectSuggestion(autocompleteSuggestions[activeIndex]);
+      return;
+    }
+    const q = normalizeSearchText(searchQuery.trim());
+    const isBareCode = /^\d{3}$/.test(q);
+    if (!isBareCode && q.length >= 2) {
+      const exactArticle = autocompleteSuggestions.find(
+        (s) => s.type === 'article' && s.article && normalizeSearchText(s.title) === q
+      );
+      if (exactArticle) {
+        handleSelectSuggestion(exactArticle);
+        return;
+      }
+      // A topic word whose article title merely contains the query still
+      // beats the hub: the reader typed the article's name, not the code.
+      const articleHit = autocompleteSuggestions.find((s) => s.type === 'article');
+      const hubHit = autocompleteSuggestions.find((s) => s.type === 'subject' || s.type === 'topic');
+      if (articleHit && hubHit && autocompleteSuggestions.indexOf(articleHit) > autocompleteSuggestions.indexOf(hubHit)) {
+        handleSelectSuggestion(articleHit);
+        return;
+      }
+    }
     if (autocompleteSuggestions.length > 0) {
       handleSelectSuggestion(autocompleteSuggestions[0]);
       return;
@@ -299,6 +334,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                     ref={inputRef}
                     type="text"
                     value={searchQuery}
+                    role="combobox"
+                    aria-expanded={isFocused && autocompleteSuggestions.length > 0}
+                    aria-controls="hero-search-listbox"
+                    aria-activedescendant={activeIndex >= 0 ? `hero-suggestion-${activeIndex}` : undefined}
                     aria-label={lang === 'bn' ? 'খুঁজুন — মুদারাবা, সুকুক, ১০৬…' : 'Search — Mudaraba, Sukuk, 106…'}
                     onFocus={() => setIsFocused(true)}
                     onChange={(e) => {
@@ -308,16 +347,32 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                     onKeyDown={(e) => {
                       if (e.key === 'Enter') {
                         handleSearchSubmit();
+                      } else if (e.key === 'ArrowDown') {
+                        e.preventDefault();
+                        if (autocompleteSuggestions.length > 0) {
+                          setIsFocused(true);
+                          setActiveIndex((prev) => (prev + 1) % autocompleteSuggestions.length);
+                        }
+                      } else if (e.key === 'ArrowUp') {
+                        e.preventDefault();
+                        if (autocompleteSuggestions.length > 0) {
+                          setIsFocused(true);
+                          setActiveIndex((prev) => (prev <= 0 ? autocompleteSuggestions.length - 1 : prev - 1));
+                        }
+                      } else if (e.key === 'Escape') {
+                        setIsFocused(false);
+                        setActiveIndex(-1);
                       }
                     }}
                     placeholder={lang === 'bn' ? 'খুঁজুন — মুদারাবা, সুকুক, ১০৬…' : 'Search — Mudaraba, Sukuk, 106…'}
-                    className="min-w-0 flex-1 pl-2.5 pr-2 py-2 sm:py-2.5 text-xs sm:text-base text-stone-900 placeholder:text-stone-400 focus:outline-none font-bengali"
+                    className="min-w-0 flex-1 pl-2.5 pr-2 py-2 sm:py-2.5 text-xs sm:text-base text-stone-900 placeholder:text-stone-400 font-bengali"
                   />
                   {searchQuery && (
                     <button
                       onClick={() => setSearchQuery('')}
-                      className="p-1 text-stone-400 hover:text-stone-700 mr-1"
-                      title="Clear search"
+                      className="p-2.5 text-stone-400 hover:text-stone-700 mr-1 shrink-0"
+                      aria-label={lang === 'bn' ? 'অনুসন্ধান মুছুন' : 'Clear search'}
+                      title={lang === 'bn' ? 'অনুসন্ধান মুছুন' : 'Clear search'}
                     >
                       <X className="w-3.5 h-3.5" />
                     </button>
@@ -340,17 +395,21 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                   <div className="absolute left-0 right-0 top-full mt-2 bg-white rounded-xl shadow-2xl border border-stone-200 overflow-hidden z-50 text-stone-900 animate-in fade-in-50 duration-150 motion-reduce:animate-none">
                     <div className="px-4 py-2 bg-[#F8FAF5] border-b border-stone-200 text-[11px] font-bold text-stone-500 uppercase tracking-wider flex items-center justify-between">
                       <span>{lang === 'bn' ? 'পরামর্শ ও তাৎক্ষণিক ফলাফল' : 'Suggestions'}</span>
-                      <span className="text-[10px] text-stone-400 font-normal">{lang === 'bn' ? 'ক্লিক করে ফিল্টার করুন' : 'Click to filter'}</span>
+                      <span className="text-[10px] text-stone-500 font-normal">{lang === 'bn' ? 'ক্লিক করে খুলুন' : 'Click to open'}</span>
                     </div>
-                    <div className="divide-y divide-stone-100 max-h-64 overflow-y-auto">
+                    <div id="hero-search-listbox" role="listbox" aria-label={lang === 'bn' ? 'অনুসন্ধানের পরামর্শ' : 'Search suggestions'} className="divide-y divide-stone-100 max-h-64 overflow-y-auto">
                       {autocompleteSuggestions.map((item, idx) => (
                         <div
                           key={idx}
+                          id={`hero-suggestion-${idx}`}
+                          role="option"
+                          aria-selected={idx === activeIndex}
                           onMouseDown={(e) => {
                             e.preventDefault();
                             handleSelectSuggestion(item);
                           }}
-                          className="px-4 py-2.5 hover:bg-emerald-50 cursor-pointer transition-colors flex items-center justify-between gap-3 text-left group"
+                          onMouseEnter={() => setActiveIndex(idx)}
+                          className={`px-4 py-2.5 hover:bg-emerald-50 cursor-pointer transition-colors flex items-center justify-between gap-3 text-left group ${idx === activeIndex ? 'bg-emerald-50' : ''}`}
                         >
                           <div className="flex items-center gap-2.5 truncate">
                             {item.type === 'article' || item.type === 'paper' ? (
@@ -376,7 +435,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                         ? (lang === 'bn' ? 'খুঁজছি…' : 'Searching…')
                         : (lang === 'bn' ? 'কোনো ফলাফল পাওয়া যায়নি' : 'No matching results found')}
                     </div>
-                    <div className="text-[11px] sm:text-xs text-stone-400 mt-1">
+                    <div className="text-[11px] sm:text-xs text-stone-500 mt-1">
                       {isMiniSearching
                         ? (lang === 'bn' ? 'লেখার ভেতরেও খুঁজছি, একটু অপেক্ষা করুন' : 'Searching inside articles too, one moment')
                         : (lang === 'bn' ? 'অন্য কোনো বিষয় বা বছর লিখে চেষ্টা করুন (যেমন: মুদারাবা, ২০২৪, পার্ট-১)' : 'Try searching with another keyword or session')}
@@ -396,7 +455,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                     setIsFocused(true);
                     inputRef.current?.focus();
                   }}
-                  className="shrink-0 px-2.5 py-1 rounded-full bg-[#EFF5EF] hover:bg-[#E2EEE2] border border-[#DCE7DC] text-[#2F5238] text-[11px] sm:text-xs transition-colors cursor-pointer"
+                  className="shrink-0 px-2.5 py-2 rounded-full bg-[#EFF5EF] hover:bg-[#E2EEE2] border border-[#DCE7DC] text-[#2F5238] text-[11px] sm:text-xs transition-colors cursor-pointer"
                 >
                   {item.label}
                 </button>
@@ -443,7 +502,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                   <span>{lang === 'bn' ? 'ডিআইবি ও ইসলামিক ফাইন্যান্স প্রামাণ্য পাঠাগার' : 'DIB & Islamic Finance Reference Library'}</span>
                 </div>
                 <div className="text-[11px] text-stone-300 mt-0.5">
-                  {lang === 'bn' ? 'আইবিবি অনুমোদিত সিলেবাস ও বিগত প্রশ্নাবলি সংবলিত উন্মুক্ত আর্কাইভ' : 'Verified Open Digital Archive for Banking Scholars'}
+                  {lang === 'bn' ? 'আইবিবি সিলেবাস অনুযায়ী সাজানো উন্মুক্ত আর্কাইভ' : 'Open digital archive organised by the IBB syllabus'}
                 </div>
               </div>
             </div>

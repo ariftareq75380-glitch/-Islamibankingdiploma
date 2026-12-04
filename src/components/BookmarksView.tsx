@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Bookmark, Trash2, ArrowLeft, BookOpen, Download, Eye, FileText, CheckCircle2 } from 'lucide-react';
+import { Bookmark, ArrowLeft } from 'lucide-react';
 import { PdfResource } from '../types';
 import { PdfCard } from './PdfCard';
 

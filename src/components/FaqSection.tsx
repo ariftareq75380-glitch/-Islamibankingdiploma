@@ -1,5 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import { HelpCircle, ChevronDown, ChevronUp, Search, BookOpen, GraduationCap, CheckCircle, Mail, ArrowRight } from 'lucide-react';
+import { HelpCircle, ChevronDown, ChevronUp, Search, Mail } from 'lucide-react';
 import faqDataJson from '../data/faq.json';
 
 interface FaqItem {

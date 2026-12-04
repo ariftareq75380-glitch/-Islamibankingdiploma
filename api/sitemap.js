@@ -154,12 +154,13 @@ async function fetchArticles() {
 }
 
 function renderSitemap(urls) {
+  // No <priority> / <changefreq>: Google ignores both, and stale values
+  // (a book marked 1.0 forever) mislead more than they help. Only loc +
+  // lastmod are emitted.
   const body = urls
     .map((u) => {
       const lastmod = u.lastmod ? `\n    <lastmod>${escapeXml(u.lastmod)}</lastmod>` : '';
-      const changefreq = u.changefreq ? `\n    <changefreq>${u.changefreq}</changefreq>` : '';
-      const priority = u.priority ? `\n    <priority>${u.priority}</priority>` : '';
-      return `  <url>\n    <loc>${escapeXml(u.loc)}</loc>${lastmod}${changefreq}${priority}\n  </url>`;
+      return `  <url>\n    <loc>${escapeXml(u.loc)}</loc>${lastmod}\n  </url>`;
     })
     .join('\n');
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${body}\n</urlset>\n`;

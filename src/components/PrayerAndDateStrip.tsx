@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { Moon, Sun, Clock, MapPin, Calendar, ArrowRightLeft, ChevronDown } from 'lucide-react';
+import { Moon, Sun, Clock, MapPin, ArrowRightLeft, ChevronDown } from 'lucide-react';
 import { getTriDate } from '../utils/dateUtils';
 import { BANGLADESH_DISTRICTS, calculatePrayerTimes } from '../utils/prayerTimes';
 
@@ -107,10 +107,12 @@ export const PrayerAndDateStrip: React.FC<PrayerAndDateStripProps> = ({
             <ChevronDown className="w-2.5 h-2.5 text-stone-400 absolute right-1.5 pointer-events-none" />
           </div>
 
-          {/* Date Converter Trigger */}
+          {/* Date Converter Trigger — hidden below sm: at 390px the row
+              wraps and this icon was half-cut off the right edge. The
+              calendar modal is still reachable from the Hijri date. */}
           <button
             onClick={onOpenCalendarModal}
-            className="text-stone-500 hover:text-[#047857] transition-colors flex items-center gap-1 px-1.5 py-1 rounded hover:bg-stone-200/50"
+            className="text-stone-500 hover:text-[#047857] transition-colors hidden sm:flex items-center gap-1 px-1.5 py-1 rounded hover:bg-stone-200/50"
             title={lang === 'bn' ? 'তারিখ রূপান্তরক' : 'Date Converter'}
           >
             <ArrowRightLeft className="w-3 h-3 text-[#047857]" />

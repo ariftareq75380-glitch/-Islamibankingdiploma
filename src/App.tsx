@@ -1,19 +1,16 @@
-import React, { useState, useEffect, useMemo, useRef, lazy, Suspense } from 'react';
+import { useState, useEffect, useMemo, useRef, lazy, Suspense } from 'react';
 import { 
   PdfResource, 
   Article, 
   ActiveTab, 
-  CourseType, 
   SiteSettings 
 } from './types';
 import { StorageService } from './services/storage';
-import { categoriesList } from './data/mockData';
 
 // Components
 import { Navbar } from './components/Navbar';
 import { PrayerAndDateStrip } from './components/PrayerAndDateStrip';
 import { HeroSection } from './components/HeroSection';
-import { ResumeStudyBanner } from './components/ResumeStudyBanner';
 import { DiplomaExamSection } from './components/DiplomaExamSection';
 import { HighlightedArticlesSection, RecentArticlesSection } from './components/HomeArticleSections';
 import { SubjectCardsSection } from './components/SubjectCardsSection';
@@ -34,7 +31,6 @@ import { JobCircularsPage, JobCircularsHomeSection } from './components/JobCircu
 import { EducationNewsPage, EducationNewsHomeSection } from './components/EducationNewsSection';
 import { ArticleDetailView } from './components/ArticleDetailView';
 import { ArticleDetailSkeleton } from './components/ArticleDetailSkeleton';
-import { AdPlacement } from './components/AdPlacement';
 import { Footer } from './components/Footer';
 
 // Lazily loaded: these are only shown on demand (admin panel, editor,
@@ -67,16 +63,9 @@ import { supabase } from './utils/supabase';
 import { normalizeSearchText, searchTextMatches } from './utils/searchNormalize';
 
 import { 
-  FileText, 
-  GraduationCap, 
   Search, 
-  RotateCcw, 
-  Sparkles, 
-  BookOpen, 
   Bookmark, 
-  ArrowRight,
-  X,
-  ShieldCheck
+  X
 } from 'lucide-react';
 
 export default function App() {
@@ -88,7 +77,6 @@ export default function App() {
   const [settings, setSettings] = useState<SiteSettings>(() => StorageService.getSyncSettings());
   const [bookmarks, setBookmarks] = useState<string[]>([]);
   const [completedIds, setCompletedIds] = useState<string[]>([]);
-  const [lastRead, setLastRead] = useState<{ id: string; title: string; titleBn: string; timestamp: number } | null>(null);
   // First paint is NOT blocked on the network: the bundled fallback
   // (content.json) is already in state, so the homepage renders at
   // once and the live load swaps in silently in the background.
@@ -351,7 +339,6 @@ export default function App() {
     }
     setBookmarks(StorageService.getBookmarks());
     setCompletedIds(StorageService.getCompletedResources());
-    setLastRead(StorageService.getLastReadResource());
   };
 
   // The article slug from a /diploma/:slug or /articles/:slug deep link,
@@ -434,27 +421,10 @@ export default function App() {
   const handlePreviewResource = (res: PdfResource) => {
     setSelectedPdfForPreview(res);
     StorageService.setLastReadResource(res.id, res.title, res.titleBn);
-    setLastRead(StorageService.getLastReadResource());
   };
 
-  const handleResumeLastRead = (resourceId: string) => {
-    const target = resources.find(r => r.id === resourceId);
-    if (target) {
-      setSelectedPdfForPreview(target);
-    } else {
-      setActiveTab('diploma');
-    }
-  };
-
-  // Scroll helper
-  const scrollToLibrary = () => {
-    handleNavigateUrl('/pdf-library');
-    setTimeout(() => {
-      librarySectionRef.current?.scrollIntoView({ behavior: 'smooth' });
-    }, 100);
-  };
-
-  // Active filter count calculation
+  // Active filter count calculation (the hero search query counts too:
+  // the library silently inherits it, so it must show in the count).
   const activeFilterCount = useMemo(() => {
     let count = 0;
     if (selectedCourse !== 'ALL') count++;
@@ -463,8 +433,9 @@ export default function App() {
     if (selectedSession !== 'ALL') count++;
     if (selectedLanguage !== 'ALL') count++;
     if (selectedCategory !== 'ALL') count++;
+    if (searchQuery.trim()) count++;
     return count;
-  }, [selectedCourse, selectedSubject, selectedYear, selectedSession, selectedLanguage, selectedCategory]);
+  }, [selectedCourse, selectedSubject, selectedYear, selectedSession, selectedLanguage, selectedCategory, searchQuery]);
 
   const handleResetFilters = () => {
     setSelectedCourse('ALL');
@@ -661,7 +632,7 @@ export default function App() {
     const validTabs: ActiveTab[] = [
       'home', 'banking', 'diploma', 'previous-questions', 'islamic-studies',
       'quran-hadith', 'fiqh-fatwa', 'pdf-library', 'articles', 'mock-test', 'quiz',
-      'faq', 'job-circulars', 'education-news', 'bookmarks-view', 'about', 'contact', 'submit-article', 'privacy', 'disclaimer', 'wp-blueprint',
+      'faq', 'job-circulars', 'education-news', 'bookmarks-view', 'about', 'contact', 'submit-article', 'privacy', 'disclaimer',
       'zakat-calculator', 'admin', 'login'
     ];
     if (validTabs.includes(pathname as ActiveTab)) {
@@ -679,9 +650,12 @@ export default function App() {
     } else {
       setActiveTab('not-found');
       setSelectedArticleForRead(null);
+      // The in-app 404 must not self-canonicalize or look indexable to
+      // JS-rendering crawlers: noindex + canonical back to the homepage.
       updateSEOMetadata({
         title: 'পৃষ্ঠাটি পাওয়া যায়নি (৪০৪) | ইসলামী ব্যাংকিং ডিপ্লোমা',
-        canonicalPath: `/${pathname}`
+        canonicalPath: '/',
+        robots: 'noindex, follow'
       });
     }
   };
@@ -948,6 +922,22 @@ export default function App() {
     return articles.filter(a => a.status !== 'draft' && !a.isDraft);
   }, [articles]);
 
+  // Subjects actually present in the library (English name + Bengali name,
+  // one entry per subject, sorted) — the filter must offer what the
+  // library really holds; the old static list named legacy subjects no
+  // live resource uses, so it could never match anything.
+  const librarySubjects = useMemo(() => {
+    const seen = new Map<string, string>();
+    for (const r of publishedResources) {
+      const en = (r.subject || '').trim();
+      if (!en || seen.has(en)) continue;
+      seen.set(en, (r.subjectBn || '').trim());
+    }
+    return [...seen.entries()]
+      .map(([en, bn]) => ({ en, bn }))
+      .sort((a, b) => a.en.localeCompare(b.en));
+  }, [publishedResources]);
+
   // Homepage category sections (live data only — never hardcoded lists).
   // Islamic Economics: menuCategory 'islamic-economics' OR the display
   // category 'Islamic Economics & Banking' (older posts carry no
@@ -1201,7 +1191,7 @@ export default function App() {
                   lang={lang}
                 />
 
-                {/* 9. Recent Job Circulars: up to 3 newest "নিয়োগ বিজ্ঞপ্তি" articles; honest empty-state line when none yet */}
+                {/* 9. Recent Job Circulars: up to 3 newest "নিয়োগ বিজ্ঞপ্তি" articles; hidden entirely when none yet */}
                 <JobCircularsHomeSection
                   articles={publishedArticles}
                   onOpenArticle={handleOpenArticle}
@@ -1312,7 +1302,7 @@ export default function App() {
                 <h1 className="text-2xl sm:text-3xl font-bold text-stone-900 mt-1">
                   {activeTab === 'diploma' && (lang === 'bn' ? 'ডিপ্লোমা ইন ইসলামিক ব্যাংকিং (DIB)' : 'Diploma in Islamic Banking')}
                   {activeTab === 'banking' && (lang === 'bn' ? 'ইসলামী ব্যাংকিং ও অর্থায়ন নীতিমালা' : 'Islamic Banking & Finance Principles')}
-                  {activeTab === 'previous-questions' && (lang === 'bn' ? 'বিগত বছরের প্রশ্নপত্র ও সমাধান (২০১৮–২০২৪)' : 'Previous Year Questions & Solutions')}
+                  {activeTab === 'previous-questions' && (lang === 'bn' ? 'বিগত বছরের প্রশ্নপত্র ও সমাধান (২০১৮–২০২৬)' : 'Previous Year Questions & Solutions')}
                   {activeTab === 'islamic-studies' && (lang === 'bn' ? 'ইসলামী শিক্ষা ও অর্থনীতি' : 'Islamic Studies & Economics')}
                   {activeTab === 'quran-hadith' && (lang === 'bn' ? 'কুরআন ও হাদিসে অর্থনৈতিক নীতিমালা' : 'Quran & Hadith on Commercial Integrity')}
                   {activeTab === 'fiqh-fatwa' && (lang === 'bn' ? 'ফিকহুল মুআমালাত ও ফতোয়া সংকলন' : 'Fiqh al-Muamalat & Shariah Resolutions')}
@@ -1363,9 +1353,25 @@ export default function App() {
                 setSelectedCategory={setSelectedCategory}
                 onReset={handleResetFilters}
                 activeFilterCount={activeFilterCount}
+                subjects={librarySubjects}
                 lang={lang}
               />
             </div>
+
+            {/* Active search-query chip — the library silently inherits
+                the hero search query, so show it with a way to clear it */}
+            {searchQuery.trim() && (
+              <div className="mb-4">
+                <button
+                  onClick={() => setSearchQuery('')}
+                  className="inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold hover:bg-emerald-100 cursor-pointer"
+                  aria-label={lang === 'bn' ? 'অনুসন্ধান মুছুন' : 'Clear search'}
+                >
+                  <span>{lang === 'bn' ? `খুঁজছেন: ${searchQuery.trim()}` : `Searching: ${searchQuery.trim()}`}</span>
+                  <span aria-hidden="true" className="text-sm leading-none">✕</span>
+                </button>
+              </div>
+            )}
 
             {/* Resources Grid */}
             {filteredResources.length > 0 ? (

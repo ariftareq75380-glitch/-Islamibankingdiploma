@@ -296,6 +296,5 @@ export function calculatePrayerTimes(
 export function formatTimeInBengali(timeStr: string): string {
   const parts = timeStr.split(' ');
   const digits = toBengaliNumerals(parts[0]);
-  const period = parts[1] === 'AM' ? 'ভোর/সকাল' : 'দুপুর/সন্ধ্যা';
   return `${digits} ${parts[1]}`;
 }

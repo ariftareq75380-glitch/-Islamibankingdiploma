@@ -148,7 +148,6 @@ export type ActiveTab =
   | 'submit-article'
   | 'privacy' 
   | 'disclaimer'
-  | 'wp-blueprint'
   | 'zakat-calculator'
   | 'admin'
   | 'login'

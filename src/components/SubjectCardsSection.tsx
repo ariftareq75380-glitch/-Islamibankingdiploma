@@ -24,7 +24,7 @@ export const SubjectCardsSection: React.FC<SubjectCardsSectionProps> = ({
   const shown = SUBJECTS.filter((s) => s.part === part);
 
   return (
-    <section className="py-8 sm:py-10 bg-white border-b border-stone-200 font-sans">
+    <section id="subjects" className="py-8 sm:py-10 bg-white border-b border-stone-200 font-sans">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="mb-5">
           <h2 className="text-xl sm:text-2xl lg:text-3xl font-bold tracking-tight text-stone-900 font-bengali">
@@ -85,10 +85,10 @@ export const SubjectCardsSection: React.FC<SubjectCardsSectionProps> = ({
                   <span className="block text-base font-bold text-stone-900 group-hover:text-[#047857] transition-colors leading-snug font-bengali">
                     {lang === 'bn' ? subject.nameBn : subject.nameEn}
                   </span>
-                  <span className="block text-xs text-stone-500 mt-0.5 leading-snug">
+                  <span className="block text-xs text-stone-500 mt-0.5 leading-snug line-clamp-1">
                     {lang === 'bn' ? subject.nameEn : subject.nameBn}
                   </span>
-                  <span className="flex flex-wrap gap-1.5 mt-2">
+                  <span className="flex flex-wrap gap-1.5 mt-2 min-h-[3.25rem] content-start">
                     {hasContent ? (
                       chips.map((chip) => (
                         <span key={chip} className="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200">

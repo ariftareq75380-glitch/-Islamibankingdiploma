@@ -6,8 +6,7 @@ import {
   auditResourceSeo, 
   auditEntireCatalog, 
   autoOptimizeResource, 
-  ResourceSeoAudit,
-  DIB_INTENT_PATTERNS
+  ResourceSeoAudit
 } from '../utils/seoAudit';
 import { StorageService } from '../services/storage';
 import { 
@@ -17,12 +16,7 @@ import {
   AlertCircle, 
   Zap, 
   Sparkles, 
-  ExternalLink, 
-  Eye, 
   Globe, 
-  BarChart2, 
-  RefreshCw,
-  Check,
   Smartphone,
   Monitor
 } from 'lucide-react';
@@ -324,7 +318,8 @@ export const AdminSeoAuditTab: React.FC<AdminSeoAuditTabProps> = ({
                   <button
                     onClick={() => handleOptimizeSingle(res)}
                     className="px-3 py-1.5 bg-emerald-800 hover:bg-emerald-700 text-white rounded-lg text-xs font-semibold flex items-center gap-1 transition-colors shadow-2xs"
-                    title="Run one-click auto optimization"
+                    title="এক ক্লিকে স্বয়ংক্রিয় অপ্টিমাইজেশন চালান"
+                    aria-label="এক ক্লিকে স্বয়ংক্রিয় অপ্টিমাইজেশন চালান"
                   >
                     <Zap className="w-3.5 h-3.5 text-emerald-300 fill-current" />
                     <span>{lang === 'bn' ? 'অটো ফিক্স' : 'Auto Fix'}</span>

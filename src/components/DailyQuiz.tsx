@@ -46,9 +46,35 @@ interface DailyQuizProps {
 export const DailyQuiz: React.FC<DailyQuizProps> = ({ lang, onBackToHome }) => {
   const dateKey = useMemo(() => todayDateKey(), []);
   const [questions, setQuestions] = useState<QuizQuestion[]>(bundledQuizQuestions);
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const [answers, setAnswers] = useState<Record<string, number>>({});
-  const [isFinished, setIsFinished] = useState(false);
+  // Resume (UX-16): answers/progress live in sessionStorage (per day), so
+  // a refresh mid-quiz continues instead of restarting from Q1.
+  const quizStorageKey = `daily-quiz-${dateKey}`;
+  const loadQuizProgress = (): { answers: Record<string, number>; currentIndex: number; isFinished: boolean } => {
+    try {
+      const raw = typeof window !== 'undefined' ? window.sessionStorage.getItem(quizStorageKey) : null;
+      if (!raw) return { answers: {}, currentIndex: 0, isFinished: false };
+      const parsed = JSON.parse(raw);
+      return {
+        answers: parsed.answers && typeof parsed.answers === 'object' ? parsed.answers : {},
+        currentIndex: typeof parsed.currentIndex === 'number' ? parsed.currentIndex : 0,
+        isFinished: Boolean(parsed.isFinished),
+      };
+    } catch {
+      return { answers: {}, currentIndex: 0, isFinished: false };
+    }
+  };
+  const [currentIndex, setCurrentIndex] = useState(() => loadQuizProgress().currentIndex);
+  const [answers, setAnswers] = useState<Record<string, number>>(() => loadQuizProgress().answers);
+  const [isFinished, setIsFinished] = useState(() => loadQuizProgress().isFinished);
+
+  // Persist progress on every change.
+  useEffect(() => {
+    try {
+      window.sessionStorage.setItem(quizStorageKey, JSON.stringify({ answers, currentIndex, isFinished }));
+    } catch {
+      // storage unavailable — the quiz still works in-memory
+    }
+  }, [answers, currentIndex, isFinished, quizStorageKey]);
   // undefined = stats not loaded yet, null = quiz tables not set up (hide counts).
   const [stats, setStats] = useState<QuizDayStats | null | undefined>(undefined);
   const [shareToast, setShareToast] = useState(false);
@@ -112,6 +138,11 @@ export const DailyQuiz: React.FC<DailyQuizProps> = ({ lang, onBackToHome }) => {
   const handleRestart = () => {
     // Restart only resets the local answers — recorded attempts are never
     // re-inserted (recordedRef + sessionStorage guard + UNIQUE constraint).
+    try {
+      window.sessionStorage.removeItem(quizStorageKey);
+    } catch {
+      // ignore
+    }
     setAnswers({});
     setCurrentIndex(0);
     setIsFinished(false);
@@ -275,9 +306,10 @@ export const DailyQuiz: React.FC<DailyQuizProps> = ({ lang, onBackToHome }) => {
             })}
           </div>
 
-          {/* Instant feedback */}
+          {/* Instant feedback (announced to screen readers) */}
           {answers[currentQ.id] !== undefined && (
             <div
+              aria-live="polite"
               className={`p-4 rounded-xl border mb-6 text-xs sm:text-sm ${
                 answers[currentQ.id] === currentQ.correctIndex
                   ? 'bg-emerald-50/60 border-emerald-200/80'
@@ -349,6 +381,41 @@ export const DailyQuiz: React.FC<DailyQuizProps> = ({ lang, onBackToHome }) => {
           <p className="text-emerald-800 font-bold text-base mb-6">
             {scoreMessage(score, todaySet.length, lang)}
           </p>
+
+          {/* Answer review — the learning is in seeing what went wrong */}
+          <div className="text-left mt-2 mb-6">
+            <h3 className="text-base sm:text-lg font-bold text-stone-900 mb-3 text-center">
+              {lang === 'bn' ? 'কোন প্রশ্নে কী হয়েছিল' : 'Review your answers'}
+            </h3>
+            <ol className="space-y-3">
+              {todaySet.map((q, qi) => {
+                const picked = answers[q.id];
+                const correct = picked === q.correctIndex;
+                return (
+                  <li key={q.id} className="rounded-xl border border-stone-200 p-4 text-left">
+                    <p className="text-sm font-bold text-stone-900 leading-relaxed">
+                      {lang === 'bn' ? `${toBengaliNumerals(qi + 1)}. ${q.question}` : `${qi + 1}. ${q.question}`}
+                    </p>
+                    <p className="text-xs sm:text-sm mt-2">
+                      <span className="font-semibold text-stone-600">{lang === 'bn' ? 'আপনার উত্তর: ' : 'Your answer: '}</span>
+                      <span className={picked === undefined ? 'text-stone-500' : correct ? 'text-emerald-800 font-semibold' : 'text-red-800 font-semibold'}>
+                        {picked === undefined
+                          ? (lang === 'bn' ? 'উত্তর দেননি' : 'Not answered')
+                          : q.options[picked]}
+                      </span>
+                    </p>
+                    <p className="text-xs sm:text-sm mt-1">
+                      <span className="font-semibold text-stone-600">{lang === 'bn' ? 'সঠিক উত্তর: ' : 'Correct answer: '}</span>
+                      <span className="text-emerald-800 font-semibold">{q.options[q.correctIndex]}</span>
+                    </p>
+                    {q.explanation && (
+                      <p className="text-xs sm:text-sm text-stone-600 mt-1 leading-relaxed">{q.explanation}</p>
+                    )}
+                  </li>
+                );
+              })}
+            </ol>
+          </div>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
             <button

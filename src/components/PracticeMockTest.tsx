@@ -2,16 +2,14 @@ import React, { useState, useEffect } from 'react';
 import { 
   CheckCircle2, 
   XCircle, 
-  HelpCircle, 
   Clock, 
   RotateCcw, 
   Award, 
-  BookOpen, 
-  ArrowRight,
   Sparkles,
   ChevronRight,
   ShieldCheck
 } from 'lucide-react';
+import { toBengaliNumerals } from '../utils/dateUtils';
 
 interface QuestionItem {
   id: number;
@@ -212,10 +210,14 @@ export const PracticeMockTest: React.FC<PracticeMockTestProps> = ({ lang, onBack
   const [selectedFilter, setSelectedFilter] = useState<'ALL' | 'DIB-1' | 'DIB-2'>('ALL');
   const [currentIndex, setCurrentIndex] = useState(0);
   const [userAnswers, setUserAnswers] = useState<Record<number, number>>({});
-  const [showExplanation, setShowExplanation] = useState<Record<number, boolean>>({});
   const [isTestFinished, setIsTestFinished] = useState(false);
   const [timerSeconds, setTimerSeconds] = useState(600); // 10 minutes
-  const [isTimerRunning, setIsTimerRunning] = useState(true);
+  // The timer must NOT run before the reader taps "start" — the old code
+  // started it on page load, so a slow load ate exam time. The start
+  // screen (below) shows the real question count for the chosen filter
+  // (ALL 8, Part 1 4, Part 2 4) and the 10-minute limit before starting.
+  const [hasStarted, setHasStarted] = useState(false);
+  const [isTimerRunning, setIsTimerRunning] = useState(false);
 
   const filteredQuestions = mockQuestionsData.filter(q => {
     if (selectedFilter === 'ALL') return true;
@@ -224,9 +226,9 @@ export const PracticeMockTest: React.FC<PracticeMockTestProps> = ({ lang, onBack
 
   const currentQ = filteredQuestions[currentIndex] || filteredQuestions[0];
 
-  // Timer countdown
+  // Timer countdown — only after the reader taps "start".
   useEffect(() => {
-    if (!isTimerRunning || isTestFinished) return;
+    if (!hasStarted || !isTimerRunning || isTestFinished) return;
     const interval = setInterval(() => {
       setTimerSeconds(prev => {
         if (prev <= 1) {
@@ -237,7 +239,7 @@ export const PracticeMockTest: React.FC<PracticeMockTestProps> = ({ lang, onBack
       });
     }, 1000);
     return () => clearInterval(interval);
-  }, [isTimerRunning, isTestFinished]);
+  }, [hasStarted, isTimerRunning, isTestFinished]);
 
   const formatTimer = (seconds: number) => {
     const mins = Math.floor(seconds / 60);
@@ -250,13 +252,6 @@ export const PracticeMockTest: React.FC<PracticeMockTestProps> = ({ lang, onBack
     setUserAnswers(prev => ({
       ...prev,
       [currentQ.id]: optIndex
-    }));
-  };
-
-  const toggleExplanation = (qId: number) => {
-    setShowExplanation(prev => ({
-      ...prev,
-      [qId]: !prev[qId]
     }));
   };
 
@@ -282,13 +277,22 @@ export const PracticeMockTest: React.FC<PracticeMockTestProps> = ({ lang, onBack
     return score;
   };
 
-  const handleRestart = () => {
+  const handleStart = () => {
     setUserAnswers({});
-    setShowExplanation({});
     setCurrentIndex(0);
     setIsTestFinished(false);
     setTimerSeconds(600);
+    setHasStarted(true);
     setIsTimerRunning(true);
+  };
+
+  const handleRestart = () => {
+    setUserAnswers({});
+    setCurrentIndex(0);
+    setIsTestFinished(false);
+    setTimerSeconds(600);
+    setHasStarted(false);
+    setIsTimerRunning(false);
   };
 
   const score = calculateScore();
@@ -360,15 +364,39 @@ export const PracticeMockTest: React.FC<PracticeMockTestProps> = ({ lang, onBack
           </div>
 
           <div className="text-xs text-stone-500">
-            {lang === 'bn' 
-              ? `প্রশ্ন ${currentIndex + 1} / ${filteredQuestions.length}` 
-              : `Question ${currentIndex + 1} of ${filteredQuestions.length}`}
+            {hasStarted && (lang === 'bn'
+              ? `প্রশ্ন ${currentIndex + 1} / ${filteredQuestions.length}`
+              : `Question ${currentIndex + 1} of ${filteredQuestions.length}`)}
           </div>
         </div>
       </div>
 
-      {/* Main Question Card or Final Score View */}
-      {!isTestFinished ? (
+      {/* Start screen — the timer starts only when the reader taps below */}
+      {!hasStarted && !isTestFinished ? (
+        <div className="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-xs mb-8 text-center">
+          <h2 className="text-xl sm:text-2xl font-bold text-stone-900 mb-3">
+            {lang === 'bn' ? 'মডেল টেস্ট' : 'Model Test'}
+          </h2>
+          <p className="text-sm text-stone-600 leading-relaxed mb-2">
+            {lang === 'bn'
+              ? `মডেল টেস্ট — ${toBengaliNumerals(filteredQuestions.length)}টি প্রশ্ন · সময় ১০ মিনিট।`
+              : `Model test — ${filteredQuestions.length} questions · 10 minutes.`}
+          </p>
+          <p className="text-sm text-stone-600 leading-relaxed mb-6">
+            {lang === 'bn'
+              ? 'প্রতিটি প্রশ্নের উত্তর দেওয়ার পর পরের প্রশ্নে যান। প্রস্তুত হলে নিচের বাটনে ট্যাপ করুন।'
+              : 'Answer each question, then move to the next. When you are ready, tap the button below.'}
+          </p>
+          <button
+            onClick={handleStart}
+            className="px-6 py-3 bg-emerald-800 hover:bg-emerald-700 text-white text-sm font-bold rounded-xl transition-colors shadow-xs"
+          >
+            {lang === 'bn' ? 'মডেল টেস্ট শুরু করুন' : 'Start the Model Test'}
+          </button>
+        </div>
+      ) : (
+      /* Main Question Card or Final Score View */
+      !isTestFinished ? (
         <div className="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-xs mb-8">
           {/* Question Tag */}
           <div className="flex items-center justify-between gap-2 text-xs text-stone-500 mb-3">
@@ -512,6 +540,7 @@ export const PracticeMockTest: React.FC<PracticeMockTestProps> = ({ lang, onBack
             </button>
           </div>
         </div>
+      )
       )}
     </div>
   );

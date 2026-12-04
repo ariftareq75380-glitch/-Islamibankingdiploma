@@ -1,6 +1,5 @@
 import React from 'react';
-import { PlayCircle, CheckCircle2, BookOpen, ArrowRight, RotateCcw } from 'lucide-react';
-import { PdfResource } from '../types';
+import { PlayCircle, CheckCircle2, BookOpen, ArrowRight } from 'lucide-react';
 
 interface ResumeStudyBannerProps {
   lastRead: { id: string; title: string; titleBn: string; timestamp: number } | null;

@@ -77,6 +77,16 @@ export const SubjectHubPage: React.FC<SubjectHubPageProps> = ({
   const modelAnswers = subjectModelAnswerArticles(articles, code);
   const guides = subjectGuideArticles(articles, code);
   const diplomaGuide = articles.find((a) => a.slug === DIPLOMA_GUIDE_SLUG);
+  // PDFs for THIS subject only (subject name or the code in the title) —
+  // the old library-wide count told a 102 student the library had 12 PDFs
+  // "for them" when 102 had none. When this subject has no PDF yet, say
+  // so plainly and give the honest library-wide total instead.
+  const subjectPdfCount = resources.filter((r) => {
+    if (!hasRealPdfFile(r.pdfFileUrl)) return false;
+    if (r.subject === subject.nameEn || r.subjectBn === subject.nameBn) return true;
+    const hay = `${r.subject} ${r.subjectBn} ${r.title} ${r.titleBn}`;
+    return hay.includes(code) || hay.includes(toBengaliNumerals(code));
+  }).length;
   const realPdfCount = resources.filter((r) => hasRealPdfFile(r.pdfFileUrl)).length;
   const returnPath = `/subject/${code}`;
 
@@ -86,9 +96,14 @@ export const SubjectHubPage: React.FC<SubjectHubPageProps> = ({
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 font-bengali">
-      {/* Back to all subjects */}
+      {/* Back to all subjects — and scroll to the subject cards, not the hero */}
       <button
-        onClick={() => onNavigateUrl('/')}
+        onClick={() => {
+          onNavigateUrl('/');
+          setTimeout(() => {
+            document.getElementById('subjects')?.scrollIntoView({ behavior: 'smooth' });
+          }, 150);
+        }}
         className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#047857] hover:text-[#14532D] mb-6 cursor-pointer"
       >
         <ArrowLeft className="w-4 h-4" />
@@ -227,9 +242,13 @@ export const SubjectHubPage: React.FC<SubjectHubPageProps> = ({
             <span>{lang === 'bn' ? 'PDF লাইব্রেরি' : 'PDF Library'}</span>
           </h2>
           <p className="text-xs sm:text-sm text-stone-600 leading-relaxed">
-            {lang === 'bn'
-              ? `লাইব্রেরিতে মোট ${toBengaliNumerals(realPdfCount)}টি ফ্রি PDF আছে — সব বই ও নোট এক জায়গায়।`
-              : `The library holds ${realPdfCount} free PDFs — all books and notes in one place.`}
+            {subjectPdfCount > 0
+              ? (lang === 'bn'
+                ? `এই সাবজেক্টের ${toBengaliNumerals(subjectPdfCount)}টি ফ্রি PDF আছে — বই ও নোট এক জায়গায়।`
+                : `This subject has ${subjectPdfCount} free PDFs — books and notes in one place.`)
+              : (lang === 'bn'
+                ? `এই সাবজেক্টের PDF এখনো আসেনি — পুরো লাইব্রেরিতে মোট ${toBengaliNumerals(realPdfCount)}টি ফ্রি PDF আছে।`
+                : `No PDF for this subject yet — the full library holds ${realPdfCount} free PDFs.`)}
           </p>
           <button
             onClick={() => onNavigateUrl('/pdf-library')}

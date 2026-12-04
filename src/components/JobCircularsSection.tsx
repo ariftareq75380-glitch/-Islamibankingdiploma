@@ -146,9 +146,9 @@ export const JobCircularsPage: React.FC<JobCircularsProps> = ({
 };
 
 /**
- * Compact homepage section. Always rendered so visitors discover the new
- * section; when no circular exists yet it shows a single honest line
- * instead of cards (never a fake circular).
+ * Compact homepage section. Hidden entirely when no circular exists —
+ * a heading plus an "empty" line is dead space on a long homepage.
+ * (The /job-circulars PAGE keeps its honest empty state.)
  */
 export const JobCircularsHomeSection: React.FC<JobCircularsProps> = ({
   articles,
@@ -157,6 +157,8 @@ export const JobCircularsHomeSection: React.FC<JobCircularsProps> = ({
   lang
 }) => {
   const circulars = React.useMemo(() => getJobCirculars(articles).slice(0, 3), [articles]);
+
+  if (circulars.length === 0) return null;
 
   const handleViewAll = (e: React.MouseEvent) => {
     e.preventDefault();

@@ -33,6 +33,15 @@
     direction: rtl;
   }
 
+  /* Global keyboard-focus ring: visible for keyboard users (Tab), never
+     for mouse clicks. This is the one place focus styling lives — no
+     component may strip its own outline with focus:outline-none. */
+  :focus-visible {
+    outline: 2px solid #047857;
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
   /* Subtle gold accent decoration */
   .border-gold {
     border-color: #d4af37;

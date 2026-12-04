@@ -15,7 +15,7 @@ export const HomeLinkBlock: React.FC<{ lang: 'bn' | 'en' }> = ({ lang }) => {
   }[];
   if (!links || links.length === 0) return null;
   return (
-    <section className="mt-8 p-5 rounded-2xl border border-[#D4AF37]/50 bg-gradient-to-br from-emerald-50 via-white to-amber-50 shadow-xs">
+    <section className="mt-6 p-4 rounded-2xl border border-[#D4AF37]/50 bg-gradient-to-br from-emerald-50 via-white to-amber-50 shadow-xs">
       <h2 className="text-base font-bold text-[#14532D] flex items-center gap-2 font-bengali">
         <Link2 className="w-5 h-5 text-[#D4AF37]" />
         <span>{lang === 'bn' ? 'আরও দেখুন' : 'See also'}</span>

@@ -8,11 +8,9 @@ import {
   Check, 
   ArrowRightLeft, 
   BookOpen, 
-  ShieldCheck, 
-  Clock,
-  Sparkles
+  Clock
 } from 'lucide-react';
-import { getTriDate, ISLAMIC_BANKING_CALENDAR_EVENTS, toBengaliNumerals } from '../utils/dateUtils';
+import { getTriDate, ISLAMIC_BANKING_CALENDAR_EVENTS } from '../utils/dateUtils';
 
 interface IslamicCalendarModalProps {
   onClose: () => void;
@@ -108,8 +106,9 @@ export const IslamicCalendarModal: React.FC<IslamicCalendarModalProps> = ({
                     </span>
                     <button
                       onClick={() => handleCopy(lang === 'bn' ? todayTriDate.hijri.formattedBn : todayTriDate.hijri.formattedEn, 'hijri-today')}
-                      className="text-stone-400 hover:text-emerald-800 transition-colors p-1"
-                      title="Copy Hijri date"
+                      className="text-stone-400 hover:text-emerald-800 transition-colors p-1.5"
+                      aria-label={lang === 'bn' ? 'হিজরি তারিখ কপি করুন' : 'Copy Hijri date'}
+                      title={lang === 'bn' ? 'হিজরি তারিখ কপি করুন' : 'Copy Hijri date'}
                     >
                       {copiedKey === 'hijri-today' ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
                     </button>
@@ -133,8 +132,9 @@ export const IslamicCalendarModal: React.FC<IslamicCalendarModalProps> = ({
                     </span>
                     <button
                       onClick={() => handleCopy(lang === 'bn' ? todayTriDate.bengali.formattedBn : todayTriDate.bengali.formattedEn, 'bengali-today')}
-                      className="text-stone-400 hover:text-amber-800 transition-colors p-1"
-                      title="Copy Bengali date"
+                      className="text-stone-400 hover:text-amber-800 transition-colors p-1.5"
+                      aria-label={lang === 'bn' ? 'বাংলা তারিখ কপি করুন' : 'Copy Bengali date'}
+                      title={lang === 'bn' ? 'বাংলা তারিখ কপি করুন' : 'Copy Bengali date'}
                     >
                       {copiedKey === 'bengali-today' ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
                     </button>
@@ -158,8 +158,9 @@ export const IslamicCalendarModal: React.FC<IslamicCalendarModalProps> = ({
                     </span>
                     <button
                       onClick={() => handleCopy(lang === 'bn' ? todayTriDate.gregorian.formattedBn : todayTriDate.gregorian.formattedEn, 'greg-today')}
-                      className="text-stone-400 hover:text-stone-800 transition-colors p-1"
-                      title="Copy Gregorian date"
+                      className="text-stone-400 hover:text-stone-800 transition-colors p-1.5"
+                      aria-label={lang === 'bn' ? 'ইংরেজি তারিখ কপি করুন' : 'Copy Gregorian date'}
+                      title={lang === 'bn' ? 'ইংরেজি তারিখ কপি করুন' : 'Copy Gregorian date'}
                     >
                       {copiedKey === 'greg-today' ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
                     </button>

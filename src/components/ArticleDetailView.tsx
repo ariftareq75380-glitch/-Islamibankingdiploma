@@ -5,7 +5,6 @@ import {
   Languages, 
   Clock, 
   Calendar, 
-  User, 
   Share2, 
   Check, 
   BookOpen, 
@@ -13,7 +12,6 @@ import {
   FileText,
   Copy,
   Globe,
-  Bookmark,
   Sparkles,
   ChevronDown,
   ChevronRight,
@@ -403,7 +401,8 @@ export const ArticleDetailView: React.FC<ArticleDetailViewProps> = ({
               <button
                 onClick={() => onEditArticle(article)}
                 className="flex items-center gap-1 px-2.5 py-1 bg-stone-100 hover:bg-stone-200 text-stone-700 rounded-lg text-xs font-semibold"
-                title="Edit Article"
+                title={lang === 'bn' ? 'লেখাটি সম্পাদনা করুন' : 'Edit Article'}
+                aria-label={lang === 'bn' ? 'লেখাটি সম্পাদনা করুন' : 'Edit Article'}
               >
                 <Edit3 className="w-3.5 h-3.5" />
                 <span>এডিট</span>
@@ -502,21 +501,24 @@ export const ArticleDetailView: React.FC<ArticleDetailViewProps> = ({
             <button
               onClick={() => setFontSize('sm')}
               className={`px-2 py-1 rounded cursor-pointer ${fontSize === 'sm' ? 'bg-white shadow-xs text-emerald-900' : 'hover:text-stone-900'}`}
-              title="Small text"
+              title={lang === 'bn' ? 'ছোট লেখা' : 'Small text'}
+              aria-label={lang === 'bn' ? 'ছোট লেখা' : 'Small text'}
             >
               A-
             </button>
             <button
               onClick={() => setFontSize('base')}
               className={`px-2 py-1 rounded cursor-pointer ${fontSize === 'base' ? 'bg-white shadow-xs text-emerald-900' : 'hover:text-stone-900'}`}
-              title="Normal text"
+              title={lang === 'bn' ? 'সাধারণ লেখা' : 'Normal text'}
+              aria-label={lang === 'bn' ? 'সাধারণ লেখা' : 'Normal text'}
             >
               A
             </button>
             <button
               onClick={() => setFontSize('lg')}
               className={`px-2 py-1 rounded cursor-pointer ${fontSize === 'lg' ? 'bg-white shadow-xs text-emerald-900' : 'hover:text-stone-900'}`}
-              title="Large text"
+              title={lang === 'bn' ? 'বড় লেখা' : 'Large text'}
+              aria-label={lang === 'bn' ? 'বড় লেখা' : 'Large text'}
             >
               A+
             </button>
@@ -546,6 +548,7 @@ export const ArticleDetailView: React.FC<ArticleDetailViewProps> = ({
             onClick={() => setTocOpen(!tocOpen)}
             className="w-full flex items-center justify-between px-4 py-3 hover:bg-stone-50/60 transition-colors cursor-pointer"
             aria-expanded={tocOpen}
+            aria-controls="article-toc"
           >
             <span className="flex items-center gap-2 font-bold text-sm text-stone-900">
               <ListTree className="w-4 h-4 text-[#047857]" />
@@ -554,7 +557,7 @@ export const ArticleDetailView: React.FC<ArticleDetailViewProps> = ({
             <ChevronDown className={`w-4 h-4 transition-transform ${tocOpen ? 'rotate-180 text-emerald-700' : 'text-stone-400'}`} />
           </button>
           {tocOpen && (
-            <ol className="px-4 pb-3 space-y-1">
+            <ol id="article-toc" className="px-4 pb-3 space-y-1">
               {tocItems.map((item, i) => (
                 <li key={item.id} className={item.level === 3 ? 'pl-5' : ''}>
                   <a

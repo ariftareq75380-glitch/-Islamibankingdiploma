@@ -97,16 +97,18 @@ export function ensureArticleSearchIndex(): Promise<MiniSearch<SearchDocument>> 
 
 /**
  * Article slugs matching `query` across the full body text, in relevance
- * order. [] when the query is too short, nothing matches, or the index
- * could not be built — never throws.
+ * order. [] when the query is too short or nothing matches; null when the
+ * index could not be built — never throws.
  */
-export async function searchArticleSlugs(query: string): Promise<string[]> {
+export async function searchArticleSlugs(query: string): Promise<string[] | null> {
   const q = normalizeSearchText(query.trim());
   if (!q || q.length < 2) return [];
   try {
     const mini = await ensureArticleSearchIndex();
     return mini.search(q).map((result) => result.id);
   } catch {
-    return [];
+    // Index unavailable (fetch/build failed) — return null so callers
+    // fall back to the substring search instead of showing zero results.
+    return null;
   }
 }

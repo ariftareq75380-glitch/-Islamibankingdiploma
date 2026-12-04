@@ -1,20 +1,12 @@
 import React, { useState } from 'react';
 import { 
   X, 
-  FileCode, 
   Check, 
   Copy, 
   Download, 
   Server, 
-  Layers, 
-  Database, 
   ExternalLink,
-  ShieldAlert,
-  Zap,
-  DollarSign,
-  Globe,
-  Link2,
-  UploadCloud
+  Globe
 } from 'lucide-react';
 import { StorageService } from '../services/storage';
 

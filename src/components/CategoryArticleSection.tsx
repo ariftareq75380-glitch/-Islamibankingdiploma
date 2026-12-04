@@ -128,8 +128,8 @@ export const CategoryArticleSection: React.FC<CategoryArticleSectionProps> = ({
                     </p>
                   </div>
                   <div className="pt-3 mt-3 border-t border-stone-100 flex items-center justify-between text-xs text-stone-500">
-                    <span className="flex items-center gap-2 truncate max-w-[70%]">
-                      <span className="truncate">{art.author}</span>
+                    <span className="flex items-center gap-2 flex-wrap min-w-0 max-w-[70%]">
+                      <span className="line-clamp-2">{art.author}</span>
                       {viewCounts !== null && (
                         <span className="flex items-center gap-1 shrink-0">
                           <Eye className="w-3.5 h-3.5 text-emerald-700" />
@@ -171,7 +171,7 @@ export const CategoryArticleSection: React.FC<CategoryArticleSectionProps> = ({
                     </span>
                   )}
                   <span className="flex-1 min-w-0">
-                    <span className="block text-[11px] font-bold text-[#a97e14] mb-0.5">
+                    <span className="block text-[11px] font-bold text-[#047857] mb-0.5">
                       {lang === 'bn' ? art.categoryBn : art.category}
                       {art.author && art.author !== 'Admin' ? ` · ${art.author}` : ''}
                     </span>
@@ -190,17 +190,26 @@ export const CategoryArticleSection: React.FC<CategoryArticleSectionProps> = ({
               );
             })}
 
+            {/* Hub rows use the SAME row layout as article rows: the কোড
+                pill becomes the eyebrow line (in place of the category),
+                the description becomes the title — one row component for
+                the whole list. */}
             {hubLinks?.map((link) => (
               <button
                 key={link.code}
                 onClick={() => onOpenSubject?.(link.code)}
-                className="w-full text-left flex items-center gap-3 sm:gap-4 px-4 sm:px-5 py-3.5 hover:bg-emerald-50/50 transition-colors cursor-pointer group"
+                className="w-full text-left group flex items-center gap-3 sm:gap-4 px-4 sm:px-5 py-3.5 hover:bg-emerald-50/50 transition-colors cursor-pointer"
               >
-                <span className="shrink-0 inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-bold bg-[#14532D] text-white whitespace-nowrap">
-                  {lang === 'bn' ? `কোড ${link.code} · টপিকভিত্তিক` : `Code ${link.code} · Topics`}
+                <span className="shrink-0 w-14 text-center rounded-xl bg-emerald-50 border border-emerald-100 px-2 py-1.5">
+                  <BookOpen className="w-5 h-5 text-[#047857] mx-auto" />
                 </span>
-                <span className="flex-1 min-w-0 text-sm text-stone-700 leading-snug group-hover:text-[#047857] transition-colors">
-                  {link.description}
+                <span className="flex-1 min-w-0">
+                  <span className="block text-[11px] font-bold text-[#047857] mb-0.5">
+                    {lang === 'bn' ? `কোড ${link.code} · টপিকভিত্তিক` : `Code ${link.code} · Topics`}
+                  </span>
+                  <span className="block text-sm sm:text-base font-bold text-stone-900 group-hover:text-[#047857] transition-colors leading-snug">
+                    {link.description}
+                  </span>
                 </span>
                 <ChevronRight className="w-5 h-5 text-stone-300 group-hover:text-[#047857] shrink-0 transition-colors" />
               </button>

@@ -2,17 +2,13 @@ import React, { useState, useMemo, useEffect } from 'react';
 import { Article, PdfResource } from '../types';
 import {
   BookOpen,
-  Clock,
   User,
   ArrowRight,
   Calendar,
-  Tag,
   Plus,
-  Sparkles,
   Search,
   X,
   FileText,
-  Filter,
   Eye
 } from 'lucide-react';
 import { StorageService } from '../services/storage';

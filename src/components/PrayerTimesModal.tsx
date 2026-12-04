@@ -1,12 +1,10 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useMemo } from 'react';
 import { 
   X, 
   MapPin, 
   Clock, 
   Sun, 
-  Moon, 
   Sunrise, 
-  Sunset, 
   AlertTriangle, 
   Copy, 
   Check, 
@@ -17,9 +15,7 @@ import {
 } from 'lucide-react';
 import { 
   BANGLADESH_DISTRICTS, 
-  DistrictLocation, 
-  calculatePrayerTimes, 
-  formatTimeInBengali 
+  calculatePrayerTimes 
 } from '../utils/prayerTimes';
 import { toBengaliNumerals } from '../utils/dateUtils';
 
@@ -242,7 +238,8 @@ Islamic Knowledge & Banking Library
               <button
                 onClick={handleCopyTimes}
                 className="px-3 py-2 bg-emerald-800 hover:bg-emerald-700 text-white rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-colors shrink-0"
-                title="Copy timetable"
+                aria-label={lang === 'bn' ? 'নামাজের সময়সূচি কপি করুন' : 'Copy timetable'}
+                title={lang === 'bn' ? 'নামাজের সময়সূচি কপি করুন' : 'Copy timetable'}
               >
                 {copied ? <Check className="w-4 h-4 text-emerald-300" /> : <Copy className="w-4 h-4" />}
                 <span className="hidden sm:inline">{copied ? (lang === 'bn' ? 'কপি হয়েছে!' : 'Copied!') : (lang === 'bn' ? 'কপি করুন' : 'Copy')}</span>

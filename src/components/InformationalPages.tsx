@@ -1,16 +1,17 @@
 import React, { useState } from 'react';
 import { 
-  ShieldCheck, 
   Send, 
   CheckCircle2, 
-  FileText, 
   AlertCircle,
-  HelpCircle,
-  Building,
   PenLine
 } from 'lucide-react';
 import { SiteSettings } from '../types';
 import { supabase } from '../utils/supabase';
+import { toBengaliNumerals } from '../utils/dateUtils';
+
+// Words in a text (Bengali/English — split on whitespace).
+const countWords = (text: string): number =>
+  text.trim().split(/\s+/).filter(Boolean).length;
 
 interface InformationalPagesProps {
   page: 'about' | 'contact' | 'submit-article' | 'privacy' | 'disclaimer';
@@ -70,13 +71,25 @@ export const InformationalPages: React.FC<InformationalPagesProps> = ({
   const [subContent, setSubContent] = useState('');
   const [subWhatsapp, setSubWhatsapp] = useState('');
   const [subProfession, setSubProfession] = useState('');
+  // Rule 7: references are mandatory (rule 8: minimum 300 words).
+  const [subReferences, setSubReferences] = useState('');
   const [subSubmitted, setSubSubmitted] = useState(false);
   const [subSending, setSubSending] = useState(false);
   const [subError, setSubError] = useState<string | null>(null);
+  const subWordCount = countWords(subContent);
 
   const handleSubmitArticle = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!subName || !subEmail || !subTitle || !subContent) return;
+    if (!subName || !subEmail || !subTitle || !subContent || !subReferences) return;
+    // Rule 8: block below 300 words with a plain Bengali message.
+    if (subWordCount < 300) {
+      setSubError(
+        lang === 'bn'
+          ? `লেখাটি কমপক্ষে ৩০০ শব্দের হতে হবে — এখন ${toBengaliNumerals(subWordCount)} শব্দ হয়েছে।`
+          : `Your article must be at least 300 words — currently ${subWordCount} words.`
+      );
+      return;
+    }
     setSubError(null);
     setSubSending(true);
     // Submissions are stored in the `article_submissions` table (see
@@ -85,6 +98,9 @@ export const InformationalPages: React.FC<InformationalPagesProps> = ({
     // A failure is shown honestly; success is only shown after the row
     // is actually saved. Nothing is published automatically — the admin
     // reviews every submission before it appears on the site.
+    // The table has no `references` column, so the references are appended
+    // to the body under a "তথ্যসূত্র:" heading — the admin sees them with
+    // the article instead of a separate field that would break the insert.
     const { error } = await supabase.from('article_submissions').insert({
       name: subName.trim(),
       email: subEmail.trim(),
@@ -92,7 +108,7 @@ export const InformationalPages: React.FC<InformationalPagesProps> = ({
       category: subCategory || null,
       whatsapp: subWhatsapp.trim() || null,
       profession: subProfession.trim() || null,
-      content: subContent.trim(),
+      content: `${subContent.trim()}\n\nতথ্যসূত্র:\n${subReferences.trim()}`,
       status: 'pending'
     });
     setSubSending(false);
@@ -111,6 +127,7 @@ export const InformationalPages: React.FC<InformationalPagesProps> = ({
     setSubCategory('');
     setSubWhatsapp('');
     setSubProfession('');
+    setSubReferences('');
     setSubContent('');
   };
 
@@ -196,10 +213,11 @@ export const InformationalPages: React.FC<InformationalPagesProps> = ({
             <form onSubmit={handleSubmitContact} className="space-y-4 pt-2">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
                 <div>
-                  <label className="block font-medium text-stone-700 mb-1">
+                  <label htmlFor="contact-name" className="block font-medium text-stone-700 mb-1">
                     {lang === 'bn' ? 'আপনার নাম *' : 'Your Full Name *'}
                   </label>
                   <input
+                    id="contact-name"
                     type="text"
                     required
                     value={formName}
@@ -209,10 +227,11 @@ export const InformationalPages: React.FC<InformationalPagesProps> = ({
                   />
                 </div>
                 <div>
-                  <label className="block font-medium text-stone-700 mb-1">
+                  <label htmlFor="contact-email" className="block font-medium text-stone-700 mb-1">
                     {lang === 'bn' ? 'ইমেইল অ্যাড্রেস *' : 'Email Address *'}
                   </label>
                   <input
+                    id="contact-email"
                     type="email"
                     required
                     value={formEmail}
@@ -224,10 +243,11 @@ export const InformationalPages: React.FC<InformationalPagesProps> = ({
               </div>
 
               <div className="text-xs">
-                <label className="block font-medium text-stone-700 mb-1">
+                <label htmlFor="contact-subject" className="block font-medium text-stone-700 mb-1">
                   {lang === 'bn' ? 'বিষয় (পরীক্ষা/রিসোর্স অনুরোধ/অন্যান্য)' : 'Inquiry Subject'}
                 </label>
                 <input
+                  id="contact-subject"
                   type="text"
                   value={formSubject}
                   onChange={(e) => setFormSubject(e.target.value)}
@@ -237,10 +257,11 @@ export const InformationalPages: React.FC<InformationalPagesProps> = ({
               </div>
 
               <div className="text-xs">
-                <label className="block font-medium text-stone-700 mb-1">
+                <label htmlFor="contact-message" className="block font-medium text-stone-700 mb-1">
                   {lang === 'bn' ? 'আপনার বার্তা বা প্রশ্ন লিখুন *' : 'Your Message / Resource Request *'}
                 </label>
                 <textarea
+                  id="contact-message"
                   rows={4}
                   required
                   value={formMessage}
@@ -316,8 +337,8 @@ export const InformationalPages: React.FC<InformationalPagesProps> = ({
               </h3>
               <p className="text-xs text-emerald-800">
                 {lang === 'bn'
-                  ? 'যাচাই শেষে প্রকাশযোগ্য হলে আপনার লেখাটি সাইটে প্রকাশ করা হবে। ধন্যবাদ!'
-                  : 'We will review it and publish it if it passes review. Thank you!'}
+                  ? 'যাচাই শেষে প্রকাশযোগ্য হলে আপনার লেখাটি সাইটে প্রকাশ করা হবে। ৩–৭ কর্মদিবসের মধ্যে রিভিউ করা হয়। ধন্যবাদ!'
+                  : 'We will review it and publish it if it passes review — usually within 3–7 working days. Thank you!'}
               </p>
               <button
                 onClick={() => setSubSubmitted(false)}
@@ -330,10 +351,11 @@ export const InformationalPages: React.FC<InformationalPagesProps> = ({
             <form onSubmit={handleSubmitArticle} className="space-y-4 pt-2">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
                 <div>
-                  <label className="block font-medium text-stone-700 mb-1">
+                  <label htmlFor="submit-name" className="block font-medium text-stone-700 mb-1">
                     {lang === 'bn' ? 'আপনার নাম *' : 'Your Full Name *'}
                   </label>
                   <input
+                    id="submit-name"
                     type="text"
                     required
                     value={subName}
@@ -343,10 +365,11 @@ export const InformationalPages: React.FC<InformationalPagesProps> = ({
                   />
                 </div>
                 <div>
-                  <label className="block font-medium text-stone-700 mb-1">
+                  <label htmlFor="submit-email" className="block font-medium text-stone-700 mb-1">
                     {lang === 'bn' ? 'ইমেইল অ্যাড্রেস *' : 'Email Address *'}
                   </label>
                   <input
+                    id="submit-email"
                     type="email"
                     required
                     value={subEmail}
@@ -359,10 +382,11 @@ export const InformationalPages: React.FC<InformationalPagesProps> = ({
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
                 <div>
-                  <label className="block font-medium text-stone-700 mb-1">
+                  <label htmlFor="submit-whatsapp" className="block font-medium text-stone-700 mb-1">
                     {lang === 'bn' ? 'WhatsApp নম্বর (ঐচ্ছিক)' : 'WhatsApp Number (optional)'}
                   </label>
                   <input
+                    id="submit-whatsapp"
                     type="tel"
                     value={subWhatsapp}
                     onChange={(e) => setSubWhatsapp(e.target.value)}
@@ -376,10 +400,11 @@ export const InformationalPages: React.FC<InformationalPagesProps> = ({
                   </p>
                 </div>
                 <div>
-                  <label className="block font-medium text-stone-700 mb-1">
+                  <label htmlFor="submit-profession" className="block font-medium text-stone-700 mb-1">
                     {lang === 'bn' ? 'আপনার পেশা (ঐচ্ছিক)' : 'Your Profession (optional)'}
                   </label>
                   <input
+                    id="submit-profession"
                     type="text"
                     value={subProfession}
                     onChange={(e) => setSubProfession(e.target.value)}
@@ -391,10 +416,11 @@ export const InformationalPages: React.FC<InformationalPagesProps> = ({
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
                 <div>
-                  <label className="block font-medium text-stone-700 mb-1">
+                  <label htmlFor="submit-title" className="block font-medium text-stone-700 mb-1">
                     {lang === 'bn' ? 'লেখার শিরোনাম *' : 'Article Title *'}
                   </label>
                   <input
+                    id="submit-title"
                     type="text"
                     required
                     value={subTitle}
@@ -404,10 +430,11 @@ export const InformationalPages: React.FC<InformationalPagesProps> = ({
                   />
                 </div>
                 <div>
-                  <label className="block font-medium text-stone-700 mb-1">
+                  <label htmlFor="submit-category" className="block font-medium text-stone-700 mb-1">
                     {lang === 'bn' ? 'বিষয় (ক্যাটাগরি)' : 'Category'}
                   </label>
                   <select
+                    id="submit-category"
                     value={subCategory}
                     onChange={(e) => setSubCategory(e.target.value)}
                     className="w-full p-2.5 bg-stone-50 border border-stone-200 rounded-lg text-stone-900 focus:outline-emerald-800"
@@ -424,10 +451,11 @@ export const InformationalPages: React.FC<InformationalPagesProps> = ({
               </div>
 
               <div className="text-xs">
-                <label className="block font-medium text-stone-700 mb-1">
+                <label htmlFor="submit-content" className="block font-medium text-stone-700 mb-1">
                   {lang === 'bn' ? 'আপনার লেখা *' : 'Your Article *'}
                 </label>
                 <textarea
+                  id="submit-content"
                   rows={12}
                   required
                   value={subContent}
@@ -435,6 +463,33 @@ export const InformationalPages: React.FC<InformationalPagesProps> = ({
                   placeholder={lang === 'bn' ? 'আপনার লেখাটি এখানে লিখুন। শিরোনাম, ভূমিকা, মূল আলোচনা ও উপসংহার — পয়েন্ট আকারে লিখতে পারেন। তথ্যের সূত্র থাকলে শেষে লিখে দিন।' : 'Write your article here, with headings and points. Add your sources at the end.'}
                   className="w-full p-2.5 bg-stone-50 border border-stone-200 rounded-lg text-stone-900 focus:outline-emerald-800"
                 />
+                {/* Live word counter (rule 8: minimum 300 words) */}
+                <p className={`mt-1 font-semibold ${subWordCount > 0 && subWordCount < 300 ? 'text-red-700' : 'text-stone-500'}`}>
+                  {lang === 'bn'
+                    ? `${toBengaliNumerals(subWordCount)} শব্দ${subWordCount < 300 ? ` — কমপক্ষে ৩০০ শব্দ লিখুন (আরও ${toBengaliNumerals(300 - subWordCount)} শব্দ বাকি)` : ' — ন্যূনতম শব্দসংখ্যা পূরণ হয়েছে'}`
+                    : `${subWordCount} words${subWordCount < 300 ? ` — at least 300 words required (${300 - subWordCount} more to go)` : ' — minimum word count met'}`}
+                </p>
+              </div>
+
+              {/* References (rule 7: mandatory) */}
+              <div className="text-xs">
+                <label htmlFor="submit-references" className="block font-medium text-stone-700 mb-1">
+                  {lang === 'bn' ? 'তথ্যসূত্র (আবশ্যক) *' : 'References (required) *'}
+                </label>
+                <textarea
+                  id="submit-references"
+                  rows={3}
+                  required
+                  value={subReferences}
+                  onChange={(e) => setSubReferences(e.target.value)}
+                  placeholder={lang === 'bn' ? 'যেমন: বইয়ের নাম ও লেখক, বা বাংলাদেশ ব্যাংক সার্কুলার নম্বর' : 'e.g. book name and author, or Bangladesh Bank circular number'}
+                  className="w-full p-2.5 bg-stone-50 border border-stone-200 rounded-lg text-stone-900 focus:outline-emerald-800"
+                />
+                <p className="text-stone-500 mt-1">
+                  {lang === 'bn'
+                    ? 'বই + লেখক, বা বাংলাদেশ ব্যাংক সার্কুলার নম্বর, বা কুরআন-হাদীসের সূরা:আয়াত / হাদীস গ্রন্থ + নম্বর লিখুন'
+                    : 'Write the book + author, or the Bangladesh Bank circular number, or the Quran-Hadith surah:ayah / hadith collection + number'}
+                </p>
               </div>
 
               <button

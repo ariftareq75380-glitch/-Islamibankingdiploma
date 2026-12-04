@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import { 
-  FileText, 
   Download, 
   Eye, 
   Bookmark, 
@@ -77,7 +76,7 @@ export const PdfCard: React.FC<PdfCardProps> = ({
     };
   }, [downloadKey]);
 
-  const handleDownload = (e: React.MouseEvent) => {
+  const handleDownload = async (e: React.MouseEvent) => {
     e.stopPropagation();
     setDownloadError(null);
 
@@ -100,17 +99,30 @@ export const PdfCard: React.FC<PdfCardProps> = ({
       StorageService.recordPdfDownload(downloadKey);
     }
 
-    // Download/open the REAL PDF file — never a generated substitute.
+    // Download the REAL PDF file — never a generated substitute.
+    // A plain <a download> to a cross-origin Supabase URL is ignored by
+    // browsers (the file just opens in a tab), so fetch it as a blob and
+    // download from an object URL; if the fetch fails, fall back to
+    // opening the file in a new tab so the reader still gets the PDF.
     if (hasRealPdfFile(resource.pdfFileUrl)) {
-      const a = document.createElement('a');
-      a.href = resource.pdfFileUrl;
-      a.target = '_blank';
-      a.rel = 'noopener,noreferrer';
-      a.download = `${resource.title.replace(/[^a-zA-Z0-9_-]/g, '_')}.pdf`;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      return;
+      const fileName = `${resource.title.replace(/[^a-zA-Z0-9_-]/g, '_')}.pdf`;
+      try {
+        const res = await fetch(resource.pdfFileUrl);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const blob = await res.blob();
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = fileName;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 5000);
+        return;
+      } catch {
+        window.open(resource.pdfFileUrl, '_blank', 'noopener,noreferrer');
+        return;
+      }
     }
 
     if (hasRealDriveLink(resource.googleDriveUrl)) {
@@ -127,7 +139,14 @@ export const PdfCard: React.FC<PdfCardProps> = ({
 
   const handleCopyLink = (e: React.MouseEvent) => {
     e.stopPropagation();
-    navigator.clipboard.writeText(window.location.href);
+    // Share the PDF file itself, not the library page — a copied library
+    // link opens the whole library; the PDF URL opens the book directly.
+    const link = hasRealPdfFile(resource.pdfFileUrl)
+      ? resource.pdfFileUrl
+      : hasRealDriveLink(resource.googleDriveUrl)
+        ? resource.googleDriveUrl!
+        : window.location.href;
+    navigator.clipboard.writeText(link);
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
@@ -163,6 +182,8 @@ export const PdfCard: React.FC<PdfCardProps> = ({
                   e.stopPropagation();
                   onToggleComplete(resource.id);
                 }}
+                aria-label={isCompleted ? (lang === 'bn' ? 'পড়া সম্পন্ন হয়েছে — আনমার্ক করুন' : 'Completed — click to unmark') : (lang === 'bn' ? 'পড়া সম্পন্ন হিসেবে চিহ্নিত করুন' : 'Mark as Read')}
+                aria-pressed={isCompleted}
                 title={isCompleted ? (lang === 'bn' ? 'পড়া সম্পন্ন হয়েছে (আনমার্ক করুন)' : 'Completed (Click to unmark)') : (lang === 'bn' ? 'পড়া সম্পন্ন হিসেবে চিহ্নিত করুন' : 'Mark as Read')}
                 className={`p-1.5 rounded-md transition-colors flex items-center gap-1 text-[11px] font-medium ${
                   isCompleted 
@@ -183,6 +204,8 @@ export const PdfCard: React.FC<PdfCardProps> = ({
                 e.stopPropagation();
                 onToggleBookmark(resource.id);
               }}
+              aria-label={isBookmarked ? (lang === 'bn' ? 'বুকমার্ক মুছুন' : 'Remove bookmark') : (lang === 'bn' ? 'বুকমার্ক করুন' : 'Bookmark this PDF')}
+              aria-pressed={isBookmarked}
               title={isBookmarked ? (lang === 'bn' ? 'বুকমার্ক মুছুন' : 'Remove bookmark') : (lang === 'bn' ? 'বুকমার্ক করুন' : 'Bookmark this PDF')}
               className={`p-1.5 rounded-md transition-colors ${
                 isBookmarked ? 'text-[#D4AF37] bg-amber-50/80 border border-[#D4AF37]/30' : 'text-stone-400 hover:text-stone-700 hover:bg-stone-100'
@@ -201,12 +224,19 @@ export const PdfCard: React.FC<PdfCardProps> = ({
           {lang === 'bn' ? resource.titleBn : resource.title}
         </h3>
 
-        {/* Coming-soon badge for entries whose PDF has not been uploaded yet */}
-        {isPlaceholder && (
-          <p className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-[11px] font-bold mb-2 w-fit">
-            {lang === 'bn' ? 'শীঘ্রই আসছে — PDF যোগ করা হবে' : 'Coming soon — PDF will be added'}
-          </p>
-        )}
+        {/* Badges: free for Part 1, coming-soon for entries without a file yet */}
+        <div className="flex flex-wrap items-center gap-1.5 mb-2">
+          {resource.course === 'DIB-1' && (
+            <p className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-[11px] font-bold w-fit">
+              {lang === 'bn' ? 'সম্পূর্ণ বিনামূল্যে' : 'Completely Free'}
+            </p>
+          )}
+          {isPlaceholder && (
+            <p className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-[11px] font-bold w-fit">
+              {lang === 'bn' ? 'শীঘ্রই আসছে — PDF যোগ করা হবে' : 'Coming soon — PDF will be added'}
+            </p>
+          )}
+        </div>
 
         {/* Secondary Title */}
         <p className="text-[11px] text-stone-500 italic mb-2.5">
@@ -262,8 +292,9 @@ export const PdfCard: React.FC<PdfCardProps> = ({
           )}
           <button
             onClick={handleCopyLink}
+            aria-label={lang === 'bn' ? 'PDF-এর লিংক কপি করুন' : 'Copy the PDF link'}
             className="flex items-center gap-1 hover:text-[#047857] text-stone-500 transition-colors"
-            title="Share or Copy Link"
+            title={lang === 'bn' ? 'PDF-এর লিংক কপি করুন' : 'Copy the PDF link'}
           >
             {copied ? <Check className="w-3 h-3 text-[#047857]" /> : <Share2 className="w-3 h-3" />}
             <span>{copied ? (lang === 'bn' ? 'কপি হয়েছে' : 'Copied') : (lang === 'bn' ? 'শেয়ার' : 'Share')}</span>

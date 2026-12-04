@@ -30,10 +30,10 @@ export const WriteForUsBanner: React.FC<WriteForUsBannerProps> = ({
   ];
 
   return (
-    <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+    <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
       <div className="relative overflow-hidden rounded-2xl border-2 border-[#D4AF37]/50 bg-gradient-to-br from-[#14532D] via-[#0b3d20] to-[#047857] text-white shadow-xl">
         <div className="absolute top-0 right-0 -mr-16 -mt-16 w-64 h-64 rounded-full bg-[#D4AF37]/10 blur-3xl pointer-events-none" />
-        <div className="relative z-10 px-5 py-6 sm:px-8 sm:py-8 flex flex-col md:flex-row md:items-center gap-5">
+        <div className="relative z-10 px-5 py-5 sm:px-8 sm:py-6 flex flex-col md:flex-row md:items-center gap-5">
           <div className="flex-1">
             <span className="text-[11px] font-semibold tracking-wider text-[#D4AF37] uppercase">
               {lang === 'bn' ? 'অতিথি লেখক' : 'Guest Writers'}

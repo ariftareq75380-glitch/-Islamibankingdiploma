@@ -1,5 +1,5 @@
 import React, { useMemo } from 'react';
-import { Moon, Calendar, Sun, ArrowRightLeft, Clock, Compass } from 'lucide-react';
+import { Moon, Sun, ArrowRightLeft, Clock, Compass } from 'lucide-react';
 import { getTriDate } from '../utils/dateUtils';
 import { BANGLADESH_DISTRICTS, calculatePrayerTimes } from '../utils/prayerTimes';
 

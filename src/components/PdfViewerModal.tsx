@@ -1,14 +1,14 @@
 import React, { useState } from 'react';
-import { 
-  X, 
-  ExternalLink, 
-  FileText, 
-  Calendar, 
-  Bookmark, 
-  Share2, 
-  Check, 
+import {
+  X,
+  ExternalLink,
+  FileText,
+  Bookmark,
+  Share2,
+  Check,
   AlertTriangle,
-  BookOpen
+  BookOpen,
+  Download
 } from 'lucide-react';
 import { PdfResource } from '../types';
 import {
@@ -60,7 +60,7 @@ export const PdfViewerModal: React.FC<PdfViewerModalProps> = ({
     ? resourceKeyForPdfUrl(resource.pdfFileUrl)
     : null;
 
-  const handleDownload = () => {
+  const handleDownload = async () => {
     if (isPlaceholder) {
       setDownloadError(
         lang === 'bn'
@@ -88,19 +88,29 @@ export const PdfViewerModal: React.FC<PdfViewerModalProps> = ({
       StorageService.recordPdfDownload(downloadKey);
     }
 
-    // Open the REAL PDF in a new tab (cross-origin `download` is ignored
-    // by browsers, so the button is labelled "read in a new tab", not
-    // "download"). Never generate a substitute document.
+    // Download the REAL PDF file — a plain cross-origin <a download>
+    // is ignored by browsers, so fetch it as a blob and download from
+    // an object URL; if the fetch fails, open it in a new tab instead
+    // so the reader still gets the PDF. Never generate a substitute.
     if (hasDirectPdf) {
-      const a = document.createElement('a');
-      a.href = resource.pdfFileUrl;
-      a.target = '_blank';
-      a.rel = 'noopener,noreferrer';
-      a.download = `${resource.title.replace(/[^a-zA-Z0-9_-]/g, '_')}.pdf`;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      return;
+      const fileName = `${resource.title.replace(/[^a-zA-Z0-9_-]/g, '_')}.pdf`;
+      try {
+        const res = await fetch(resource.pdfFileUrl);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const blob = await res.blob();
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = fileName;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 5000);
+        return;
+      } catch {
+        window.open(resource.pdfFileUrl, '_blank', 'noopener,noreferrer');
+        return;
+      }
     }
 
     if (hasDriveLink) {
@@ -110,7 +120,14 @@ export const PdfViewerModal: React.FC<PdfViewerModalProps> = ({
   };
 
   const handleCopyLink = () => {
-    navigator.clipboard.writeText(window.location.href);
+    // Share the PDF file itself, not the library page — the PDF URL
+    // opens the book directly for the recipient.
+    const link = hasDirectPdf
+      ? resource.pdfFileUrl
+      : hasDriveLink
+        ? resource.googleDriveUrl!
+        : window.location.href;
+    navigator.clipboard.writeText(link);
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
@@ -148,21 +165,25 @@ export const PdfViewerModal: React.FC<PdfViewerModalProps> = ({
               className={`p-2 rounded-lg transition-colors ${
                 isBookmarked ? 'bg-amber-500 text-stone-900' : 'bg-stone-800 text-stone-300 hover:text-white'
               }`}
-              title="Bookmark"
+              aria-label={isBookmarked ? (lang === 'bn' ? 'বুকমার্ক মুছুন' : 'Remove bookmark') : (lang === 'bn' ? 'বুকমার্ক করুন' : 'Bookmark this PDF')}
+              aria-pressed={isBookmarked}
+              title={isBookmarked ? (lang === 'bn' ? 'বুকমার্ক মুছুন' : 'Remove bookmark') : (lang === 'bn' ? 'বুকমার্ক করুন' : 'Bookmark this PDF')}
             >
               <Bookmark className={`w-4 h-4 ${isBookmarked ? 'fill-current' : ''}`} />
             </button>
             <button
               onClick={handleCopyLink}
               className="p-2 bg-stone-800 hover:bg-stone-700 text-stone-300 hover:text-white rounded-lg transition-colors"
-              title="Copy resource URL"
+              aria-label={lang === 'bn' ? 'PDF-এর লিংক কপি করুন' : 'Copy the PDF link'}
+              title={lang === 'bn' ? 'PDF-এর লিংক কপি করুন' : 'Copy the PDF link'}
             >
               {copied ? <Check className="w-4 h-4 text-emerald-400" /> : <Share2 className="w-4 h-4" />}
             </button>
             <button
               onClick={onClose}
               className="p-2 bg-stone-800 hover:bg-stone-700 text-stone-300 hover:text-white rounded-lg transition-colors"
-              title="Close modal"
+              aria-label={lang === 'bn' ? 'বন্ধ করুন' : 'Close'}
+              title={lang === 'bn' ? 'বন্ধ করুন' : 'Close'}
             >
               <X className="w-5 h-5" />
             </button>
@@ -269,8 +290,8 @@ export const PdfViewerModal: React.FC<PdfViewerModalProps> = ({
                 />
                 <p className="text-[11px] text-stone-500 mt-2 px-1">
                   {lang === 'bn'
-                    ? 'পুরো PDF পড়তে নিচের বাটনে ক্লিক করুন — নতুন ট্যাবে খুলবে।'
-                    : 'Use the button below to read the full PDF in a new tab.'}
+                    ? 'পুরো PDF ডাউনলোড করতে নিচের বাটনে ক্লিক করুন।'
+                    : 'Use the button below to download the full PDF.'}
                 </p>
               </div>
             ) : (
@@ -382,10 +403,10 @@ export const PdfViewerModal: React.FC<PdfViewerModalProps> = ({
                 onClick={handleDownload}
                 className="flex-1 sm:flex-none px-5 py-2.5 text-xs font-semibold text-white bg-emerald-800 hover:bg-emerald-700 rounded-lg transition-colors flex items-center justify-center gap-2 shadow-xs"
               >
-                <ExternalLink className="w-4 h-4" />
+                {hasDirectPdf ? <Download className="w-4 h-4" /> : <ExternalLink className="w-4 h-4" />}
                 <span>
                   {hasDirectPdf
-                    ? (lang === 'bn' ? 'নতুন ট্যাবে পড়ুন' : 'Read in New Tab')
+                    ? (lang === 'bn' ? 'ডাউনলোড' : 'Download')
                     : (lang === 'bn' ? 'গুগল ড্রাইভে খুলুন' : 'Open in Google Drive')}
                 </span>
               </button>
