@@ -6,7 +6,10 @@
  * index.html's generic OG tags. vercel.json rewrites /diploma/:slug requests
  * from those crawlers to this function, which returns a minimal HTML document
  * carrying the article's own title, description and cover image. The article
- * body also carries the same "আরও পড়ুন" related-reading links the SPA shows
+ * body also carries the first ~600 words of the article text with its
+ * headings (GEO fix, 5 Dec 2026 — AI crawlers that do not run JS must be
+ * able to quote the articles), a visible published/updated line, and the
+ * same "আরও পড়ুন" related-reading links the SPA shows
  * (from api/relatedLinks.js), and the home body carries the same "আরও দেখুন"
  * links as the homepage block — so the internal links Googlebot sees match
  * what visitors see.
@@ -437,24 +440,333 @@ ${relatedLinks.homeLinks
 }
 
 /**
- * Visible "আরও পড়ুন" body for an article page, so Googlebot sees the
- * same related-reading links a human visitor sees in ArticleDetailView.
- * The links come from api/relatedLinks.js (source of truth:
- * src/data/relatedLinks.json). Articles with no entries keep the old
- * self-link-only body.
+ * GEO fix (5 Dec 2026, audit fix #1): the article body in the crawler
+ * prerender. Until now a non-JS crawler saw only the article title
+ * (about 18 words) plus "আরও পড়ুন" links — the body below was links
+ * only, so AI engines literally could not quote the articles. The
+ * prerender now carries the first ~600 words of the article body with
+ * its H2/H3 headings, plus a visible published/updated line.
+ *
+ * What the stored body actually is: `contentMarkdownBn` is HTML for
+ * 46 of 54 live articles (the admin publish flow converts Markdown to
+ * HTML at save time), plain text for 3, empty for 5 — and Markdown for
+ * none (checked live 5 Dec 2026). So the converter handles HTML first
+ * (sanitized, see below) and Markdown as the legacy fallback, mirroring
+ * the SPA's own src/utils/richText.ts (isHtmlContent /
+ * markdownToHtml / sanitizeHtmlForRender) — but this file is plain JS
+ * for the serverless runtime, so the logic is duplicated here in a
+ * stricter form rather than imported.
+ *
+ * Safety: nothing from the database is ever injected raw. HTML bodies
+ * pass through sanitizePrerenderHtml (strict tag whitelist, all
+ * attributes stripped except a safe href on <a>, script/iframe/style
+ * blocks dropped whole, event handlers and javascript: links
+ * neutralised). Markdown bodies are escaped before any markup is
+ * applied. The word cap keeps the prerender small and fast.
  */
-function buildArticleBody({ title, pageUrl, slug }) {
+const PRERENDER_MAX_WORDS = 600;
+
+// Tags allowed in a stored article body when it is echoed into the
+// prerender. Anything else is stripped (its text is kept). <img> is
+// excluded on purpose — the og:image meta already carries the cover.
+const PRERENDER_ALLOWED_TAGS = new Set([
+  'p',
+  'h1',
+  'h2',
+  'h3',
+  'h4',
+  'h5',
+  'h6',
+  'ul',
+  'ol',
+  'li',
+  'strong',
+  'b',
+  'em',
+  'i',
+  'u',
+  'a',
+  'blockquote',
+  'br',
+  'hr',
+  'table',
+  'thead',
+  'tbody',
+  'tr',
+  'th',
+  'td',
+  'pre',
+  'code',
+]);
+const PRERENDER_VOID_TAGS = new Set(['br', 'hr']);
+
+// Same detection as src/utils/richText.ts isHtmlContent.
+function isHtmlContentPrerender(content) {
+  if (!content) return false;
+  return /<\/?(p|h1|h2|h3|h4|ul|ol|li|strong|em|u|a|blockquote|hr|br|div|span)\b[^>]*>/i.test(
+    content.trim(),
+  );
+}
+
+// Escape text, but leave already-valid HTML entities (&nbsp; &amp; …)
+// intact instead of double-escaping them into &amp;nbsp;.
+function escapeTextPrerender(str) {
+  return str
+    .replace(/&(?!(?:[a-zA-Z]+|#[0-9]+|#x[0-9a-fA-F]+);)/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+}
+
+// Inline Markdown on already-escaped text: **bold**, *italic*, `code`,
+// [label](https://url). Mirrors richText.ts convertInlineMarkdown.
+function convertInlineMarkdownPrerender(text) {
+  let out = escapeTextPrerender(text);
+  out = out.replace(
+    /\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,
+    (_m, label, url) => `<a href="${url}">${label}</a>`,
+  );
+  out = out.replace(/\*\*([\s\S]+?)\*\*/g, '<strong>$1</strong>');
+  out = out.replace(/(?<!\*)\*([^*]+?)\*(?!\*)/g, '<em>$1</em>');
+  out = out.replace(/`([^`]+?)`/g, '<code>$1</code>');
+  return out;
+}
+
+// Minimal Markdown → HTML for legacy plain-text bodies. Mirrors the
+// block rules of richText.ts markdownToHtml (## → h2, ### → h3,
+// blockquote, hr, bullet/ordered lists incl. Bengali digits, pipe
+// tables, paragraphs). A leading "# " is rendered as h2, never a
+// second h1 — the article title is already the page's h1.
+function markdownToHtmlPrerender(content) {
+  if (!content || !content.trim()) return '';
+  const blocks = content.split(/\n\s*\n/);
+  const htmlParts = [];
+  for (const rawBlock of blocks) {
+    const block = rawBlock.trim();
+    if (!block) continue;
+    if (block.startsWith('# ')) {
+      htmlParts.push(`<h2>${convertInlineMarkdownPrerender(block.slice(2).trim())}</h2>`);
+      continue;
+    }
+    if (block.startsWith('## ')) {
+      htmlParts.push(`<h2>${convertInlineMarkdownPrerender(block.slice(3).trim())}</h2>`);
+      continue;
+    }
+    if (block.startsWith('### ')) {
+      htmlParts.push(`<h3>${convertInlineMarkdownPrerender(block.slice(4).trim())}</h3>`);
+      continue;
+    }
+    if (block.startsWith('> ')) {
+      const quoteLines = block
+        .split('\n')
+        .map((line) => convertInlineMarkdownPrerender(line.replace(/^>\s?/, '')))
+        .join('<br />');
+      htmlParts.push(`<blockquote><p>${quoteLines}</p></blockquote>`);
+      continue;
+    }
+    if (/^---+$/.test(block)) {
+      htmlParts.push('<hr />');
+      continue;
+    }
+    const lines = block
+      .split('\n')
+      .map((l) => l.trim())
+      .filter(Boolean);
+    const isBulletList =
+      lines.length > 0 && lines.every((l) => l.startsWith('- ') || l.startsWith('* '));
+    if (isBulletList) {
+      const items = lines
+        .map((l) => `<li>${convertInlineMarkdownPrerender(l.slice(2).trim())}</li>`)
+        .join('');
+      htmlParts.push(`<ul>${items}</ul>`);
+      continue;
+    }
+    const isOrderedList =
+      lines.length > 0 && lines.every((l) => /^(\d+|[০-৯]+)\.\s+/.test(l));
+    if (isOrderedList) {
+      const items = lines
+        .map((l) =>
+          `<li>${convertInlineMarkdownPrerender(l.replace(/^(\d+|[০-৯]+)\.\s+/, '').trim())}</li>`,
+        )
+        .join('');
+      htmlParts.push(`<ol>${items}</ol>`);
+      continue;
+    }
+    // Pipe table: first row is the header when the second row is a
+    // separator (|---|---|). Same green-header tables the publish-fix
+    // SQL writes, without inline styles (the prerender has no CSS).
+    if (lines.length > 1 && lines.every((l) => /^\|.*\|$/.test(l))) {
+      const parseRow = (line) =>
+        line
+          .replace(/^\||\|$/g, '')
+          .split('|')
+          .map((cell) => convertInlineMarkdownPrerender(cell.trim()));
+      const separator = /^\|[\s:|-]+\|$/.test(lines[1]);
+      const headerCells = parseRow(lines[0]);
+      const bodyRows = lines.slice(separator ? 2 : 1).map(parseRow);
+      const thead = `<thead><tr>${headerCells.map((c) => `<th>${c}</th>`).join('')}</tr></thead>`;
+      const tbody = `<tbody>${bodyRows
+        .map((row) => `<tr>${row.map((c) => `<td>${c}</td>`).join('')}</tr>`)
+        .join('')}</tbody>`;
+      htmlParts.push(`<table>${thead}${tbody}</table>`);
+      continue;
+    }
+    const paragraphHtml = lines.map((l) => convertInlineMarkdownPrerender(l)).join('<br />');
+    htmlParts.push(`<p>${paragraphHtml}</p>`);
+  }
+  return htmlParts.join('\n');
+}
+
+// Sanitize a stored HTML body for the prerender: drop script/iframe/
+// style blocks whole, drop comments, keep only whitelisted tags with
+// no attributes (except a safe href on <a>), and escape every text
+// run. Unknown tags are unwrapped — their text survives, the tag does
+// not. Mirrors richText.ts sanitizeHtmlForRender, stricter: the SPA
+// keeps style attributes and div/span wrappers; the prerender does not.
+function sanitizePrerenderHtml(html) {
+  if (!html) return '';
+  let clean = html
+    .replace(/<!--[\s\S]*?-->/g, '')
+    .replace(/<script\b[^<]*(?:(?!<\/script>)<[^<]*)*<\/script>/gi, '')
+    .replace(/<iframe\b[^<]*(?:(?!<\/iframe>)<[^<]*)*<\/iframe>/gi, '')
+    .replace(/<style\b[^<]*(?:(?!<\/style>)<[^<]*)*<\/style>/gi, '');
+  const out = [];
+  const tokenRe = /(<\/?[a-zA-Z][a-zA-Z0-9]*(?:\s[^>]*)?\/?>|[^<]+)/g;
+  let m;
+  while ((m = tokenRe.exec(clean)) !== null) {
+    const token = m[0];
+    if (token[0] !== '<') {
+      out.push(escapeTextPrerender(token));
+      continue;
+    }
+    const tagMatch = token.match(/^<\/?([a-zA-Z][a-zA-Z0-9]*)/);
+    if (!tagMatch) continue;
+    const name = tagMatch[1].toLowerCase();
+    if (!PRERENDER_ALLOWED_TAGS.has(name)) continue;
+    const isClosing = token[1] === '/';
+    if (isClosing) {
+      if (!PRERENDER_VOID_TAGS.has(name)) out.push(`</${name}>`);
+      continue;
+    }
+    if (PRERENDER_VOID_TAGS.has(name)) {
+      out.push(`<${name} />`);
+      continue;
+    }
+    if (name === 'a') {
+      const hrefMatch = token.match(/href\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/i);
+      const href = hrefMatch ? hrefMatch[1] || hrefMatch[2] || hrefMatch[3] || '' : '';
+      if (/^(\/|https?:\/\/)/i.test(href.trim())) {
+        out.push(`<a href="${escapeTextPrerender(href.trim())}">`);
+      } else {
+        out.push('<a>');
+      }
+      continue;
+    }
+    out.push(`<${name}>`);
+  }
+  return out.join('');
+}
+
+// Count visible words in HTML (tags and entities excluded).
+function countPrerenderWords(html) {
+  const text = html
+    .replace(/<[^>]*>/g, ' ')
+    .replace(/&[a-zA-Z#][a-zA-Z0-9]*;/g, ' ');
+  return text.split(/\s+/).filter(Boolean).length;
+}
+
+// Cut sanitized HTML to a word budget at a word boundary, closing any
+// open tags so the fragment stays well-formed. Blocks after the cut
+// are dropped whole — a table is never left half-open.
+function truncatePrerenderHtml(html, maxWords) {
+  if (!html || countPrerenderWords(html) <= maxWords) return html;
+  const out = [];
+  const openStack = [];
+  let remaining = maxWords;
+  const tokenRe = /(<\/?[a-zA-Z][a-zA-Z0-9]*(?:\s[^>]*)?\/?>|[^<]+)/g;
+  let m;
+  while (remaining > 0 && (m = tokenRe.exec(html)) !== null) {
+    const token = m[0];
+    if (token[0] !== '<') {
+      const chunks = token.match(/\s*\S+/g) || [];
+      if (chunks.length <= remaining) {
+        out.push(token);
+        remaining -= chunks.length;
+      } else {
+        out.push(chunks.slice(0, remaining).join(''));
+        remaining = 0;
+      }
+      continue;
+    }
+    const tagMatch = token.match(/^<\/?([a-zA-Z][a-zA-Z0-9]*)/);
+    if (!tagMatch) continue;
+    const name = tagMatch[1].toLowerCase();
+    if (token[1] === '/') {
+      const idx = openStack.lastIndexOf(name);
+      if (idx !== -1) {
+        while (openStack.length > idx) out.push(`</${openStack.pop()}>`);
+      }
+      continue;
+    }
+    out.push(token);
+    if (!PRERENDER_VOID_TAGS.has(name)) openStack.push(name);
+  }
+  while (openStack.length > 0) out.push(`</${openStack.pop()}>`);
+  return out.join('');
+}
+
+// First ~600 words of the article body as safe prerender HTML, with
+// its headings. Empty body → '' (the caller falls back to the old
+// title + links body).
+function prerenderArticleBodyHtml(body, maxWords = PRERENDER_MAX_WORDS) {
+  if (!body || !String(body).trim()) return '';
+  const html = isHtmlContentPrerender(body)
+    ? sanitizePrerenderHtml(body)
+    : markdownToHtmlPrerender(body);
+  return truncatePrerenderHtml(html, maxWords);
+}
+
+// A stored date (ISO date or datetime) → its YYYY-MM-DD part for the
+// visible date line. Anything else is shown as-is, never invented.
+function formatPrerenderDate(value) {
+  if (!value) return '';
+  const s = String(value).trim();
+  const m = s.match(/^(\d{4}-\d{2}-\d{2})/);
+  return m ? m[1] : s.slice(0, 10);
+}
+
+/**
+ * Visible article body for a crawler page: the H1, a published/updated
+ * line (visible dates, not just JSON-LD — audit G-DATES), the first
+ * ~600 words of the article body with its headings, the self-link, and
+ * the same "আরও পড়ুন" related-reading links a human visitor sees in
+ * ArticleDetailView (from api/relatedLinks.js). Articles with no
+ * entries keep the old self-link-only tail.
+ */
+function buildArticleBody({ title, pageUrl, slug, body, publishedDate, updatedAt }) {
   const links = (relatedLinks.articleLinks || {})[slug] || [];
-  const h1 = `    <h1>${escapeHtml(title)}</h1>`;
-  const selfLink = `    <p><a href="${pageUrl}">${escapeHtml(title)}</a></p>`;
-  if (links.length === 0) return `${h1}\n${selfLink}`;
-  const linkLines = links
-    .map(
-      (link) =>
-        `    <p><a href="${SITE_URL}${link.url}">${escapeHtml(link.labelBn)}</a></p>`,
-    )
-    .join('\n');
-  return `${h1}\n${selfLink}\n    <h2>আরও পড়ুন</h2>\n${linkLines}`;
+  const parts = [`    <h1>${escapeHtml(title)}</h1>`];
+  const published = formatPrerenderDate(publishedDate);
+  const updated = formatPrerenderDate(updatedAt);
+  if (published || updated) {
+    const dateLine =
+      published && updated && updated !== published
+        ? `প্রকাশিত: ${published} • সর্বশেষ আপডেট: ${updated}`
+        : `প্রকাশিত: ${published || updated}`;
+    parts.push(`    <p>${escapeHtml(dateLine)}</p>`);
+  }
+  const bodyHtml = prerenderArticleBodyHtml(body);
+  if (bodyHtml) parts.push(bodyHtml);
+  parts.push(`    <p><a href="${pageUrl}">${escapeHtml(title)}</a></p>`);
+  if (links.length > 0) {
+    const linkLines = links
+      .map(
+        (link) =>
+          `    <p><a href="${SITE_URL}${link.url}">${escapeHtml(link.labelBn)}</a></p>`,
+      )
+      .join('\n');
+    parts.push('    <h2>আরও পড়ুন</h2>', linkLines);
+  }
+  return parts.join('\n');
 }
 
 // DIB exam pattern — the same for every paper (verified: Nov 2026 Code 106
@@ -691,6 +1003,7 @@ function renderPage(options) {
 <html lang="bn">
   <head>
     <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>${t}</title>
     <meta name="description" content="${d}" />
 ${robotsMeta}${canonical}${jsonLd}    <meta property="og:title" content="${t}" />
@@ -1032,10 +1345,18 @@ export default async function handler(req, res) {
     imageHeight: image.height,
     jsonLd,
     // Related-reading links for Googlebot (same links a visitor sees in
-    // the SPA's "আরও পড়ুন" block). Articles without entries keep the
-    // default self-link-only body.
+    // the SPA's "আরও পড়ুন" block), plus the first ~600 words of the
+    // article body and a visible published/updated line (GEO fix #1).
+    // Articles without entries keep the default self-link-only body.
     bodyHtml: article
-      ? buildArticleBody({ title, pageUrl: articleUrl, slug })
+      ? buildArticleBody({
+          title,
+          pageUrl: articleUrl,
+          slug,
+          body: article.contentMarkdownBn,
+          publishedDate: article.publishedDate || article.publishedAt || '',
+          updatedAt: article.updatedAt || '',
+        })
       : undefined,
   });
 
@@ -1044,3 +1365,14 @@ export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'public, max-age=3600');
   res.send(html);
 }
+
+// Named exports for local unit tests only (scripts that import this
+// module to check the prerender helpers). Vercel uses the default
+// export above as the handler and ignores these.
+export {
+  sanitizePrerenderHtml,
+  markdownToHtmlPrerender,
+  truncatePrerenderHtml,
+  prerenderArticleBodyHtml,
+  formatPrerenderDate,
+};

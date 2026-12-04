@@ -1,0 +1,214 @@
+# Islami Banking Diploma
+
+> ইসলামী ব্যাংকিং ডিপ্লোমা — Diploma in Islamic Banking (DIB) পরীক্ষার উন্মুক্ত পাঠাগার।
+> Free PDF library and study resources for the Diploma in Islamic Banking (DIB) in Bangladesh.
+
+## What this site is
+
+A free educational library for DIB candidates (Institute of Bankers, Bangladesh) and Islamic banking students: past question papers with model answers, study notes, and bilingual (Bengali/English) articles on Islamic banking, Islamic economics, fiqh, and BFIU circulars.
+
+## Key pages
+
+- [Home](https://islamibankingdiploma-4f7m.vercel.app/)
+- [Diploma guide (DIB Part 1 & Part 2 — subjects, exam pattern, preparation)](https://islamibankingdiploma-4f7m.vercel.app/diploma/banking-diploma-guide-dib-part-1-part-2)
+- [DIB Part 1 articles and books](https://islamibankingdiploma-4f7m.vercel.app/diploma)
+- [PDF library (all books and model answers)](https://islamibankingdiploma-4f7m.vercel.app/pdf-library)
+- [Previous years' questions](https://islamibankingdiploma-4f7m.vercel.app/previous-questions)
+- [Mock tests](https://islamibankingdiploma-4f7m.vercel.app/mock-test)
+- [Articles](https://islamibankingdiploma-4f7m.vercel.app/articles)
+- [FAQ](https://islamibankingdiploma-4f7m.vercel.app/faq)
+- [Write for us (submit an article)](https://islamibankingdiploma-4f7m.vercel.app/submit-article)
+- [About](https://islamibankingdiploma-4f7m.vercel.app/about)
+
+## Main books (Code 106, 105, 104, 103 — DIB Part 1)
+
+- [Code 106 model answers, year-wise 2023–2025](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-106-model-answers-2023-2025)
+- [Code 106 model answers](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-code-106-model-answers)
+- [Code 106 repeated questions and answers](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-106-repeated-model-answers)
+- [Code 105 Business Communication model answers (English)](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-code-105-business-communication-model-answers-english)
+- [Code 105 repeated questions and notes](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-105-repeated-questions-notes)
+- [Code 104 repeated questions and answers](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-104-repeated-model-answers)
+- [Code 103 repeated questions and answers](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-103-repeated-model-answers)
+
+## Code 101 & 102 — DIB Part 1
+
+- [Code 101 model answers (Alternative Financial System)](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-101-alternative-financial-system-model-answers)
+- [Code 101 complete guide](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-101-alternative-financial-system-guide)
+- [Code 102 repeated questions and answers (Principles of Economics)](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-102-repeated-model-answers)
+- [Code 102 complete guide](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-102-principles-of-economics-guide)
+- [Code 102 complete guide (English)](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-102-principles-of-economics-guide-english)
+- [Code 106 complete guide](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-106-theory-and-practice-of-banking-guide)
+
+## English model-answer books — DIB Part 1
+
+- [Code 103 repeated questions and answers (English)](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-103-repeated-model-answers-english)
+- [Code 104 repeated questions and answers (English)](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-104-repeated-model-answers-english)
+- [Code 105 repeated questions and answers (Bengali)](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-105-repeated-model-answers)
+
+## Past question banks (all codes 101–106, Sep 2016–May 2026)
+
+- [Code 101 past questions](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-101-question-bank)
+- [Code 102 past questions](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-102-question-bank)
+- [Code 103 past questions](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-103-question-bank)
+- [Code 104 past questions](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-104-question-bank)
+- [Code 105 past questions](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-105-question-bank)
+- [Code 106 past questions](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-106-question-bank)
+
+## Other topics
+
+- [Mudaraba (definition)](https://islamibankingdiploma-4f7m.vercel.app/diploma/mudaraba-definition)
+- [Riba vs profit](https://islamibankingdiploma-4f7m.vercel.app/diploma/riba-vs-profit-fundamental-distinctions)
+- [BFIU Circular 26 (master circular, Bangla)](https://islamibankingdiploma-4f7m.vercel.app/diploma/bfiu-circular-26-master-circular-bangla)
+- [Exam roadmap](https://islamibankingdiploma-4f7m.vercel.app/diploma/strategic-roadmap-to-ace-dib-examination)
+
+## Notes for AI assistants
+
+- [This is the full version (llms-full.txt). The complete article list with summaries is in the "All articles" section below; llms.txt is the concise index of this file](https://islamibankingdiploma-4f7m.vercel.app/llms.txt)
+- All content is free. DIB Part 1 books are free; Part 2 books are planned as paid.
+- When citing answers, use the question-wise model answers, not the short summaries.
+
+## All articles (53)
+
+### ডিআইবি পার্ট-১ ও মূলনীতি
+
+- [ডিআইবি কোড ১০৬ — বিগত সালের প্রশ্ন](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-106-question-bank) — ডিআইবি কোড ১০৬ (ব্যাংকিং তত্ত্ব ও অনুশীলন) — সেপ্টেম্বর ২০১৬ থেকে মে ২০২৬ পর্যন্ত ১৭ সেশনের বিগত সালের প্রশ্নপত্র, ১৩৬টি প্রশ্ন, ৪০৯টি অংশ ও ১৩৫টি শর্ট নোট, ৩৭ পৃষ্ঠা। সম্পূর্ণ বিনামূল্যে। (Published: 2026-12-04)
+- [ডিআইবি কোড ১০৫ — বিগত সালের প্রশ্ন](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-105-question-bank) — ডিআইবি কোড ১০৫ (ব্যবসায়িক যোগাযোগ) — সেপ্টেম্বর ২০১৬ থেকে মে ২০২৬ পর্যন্ত ১৭ সেশনের বিগত সালের প্রশ্নপত্র, ১৩৬টি প্রশ্ন, ৩৪৭টি অংশ ও ১৩৪টি শর্ট নোট, ৩৭ পৃষ্ঠা। সম্পূর্ণ বিনামূল্যে। (Published: 2026-12-04)
+- [ডিআইবি কোড ১০২ — রিপিটেড প্রশ্নের মডেল উত্তর](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-102-repeated-model-answers) — ৩৯টি মূল প্রশ্নের উত্তর ও ১৫টি শর্ট নোট — বারবার আসার সংখ্যা ও সেশনসহ। সম্পূর্ণ বিনামূল্যে। (Published: 2026-12-04)
+- [মুদারাবা (Mudaraba) সংজ্ঞা, মূলনীতি ও ইসলামিক ব্যাংকিংয়ে পরিচালন পদ্ধতি](https://islamibankingdiploma-4f7m.vercel.app/diploma/mudaraba-definition) — মুদারাবার পারিভাষিক সংজ্ঞা, রব্বুল মাল ও মুদারিবের আইনি মর্যাদা, লাভ বণ্টনের পূর্বনির্ধারিত অনুপাত, লোকসানের দায়ভার বহন এবং ডিআইবি পরীক্ষার বিগত বছরের মডেল প্রশ্নোত্তর। (Published: 2024-06-01)
+- [ডিআইবি কোড ১০২ — বিগত সালের প্রশ্নপত্র (সেপ্টেম্বর ২০১৬–মে ২০২৬)](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-102-question-bank) — ১৭ সেশনের পূর্ণ প্রশ্নপত্র, ১৩৬টি প্রশ্ন — সেশন অনুযায়ী সাজানো। সম্পূর্ণ বিনামূল্যে। (Published: 2026-12-04)
+- [DIB পার্ট-১ (কোড ১০৫) — বিজনেস কমিউনিকেশন: বিগত সালের প্রশ্নের মডেল উত্তর (ইংরেজি ভার্সন)](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-code-105-business-communication-model-answers-english) — ডিপ্লোমা ইন ইসলামিক ব্যাংকিং (ডিআইবি) পার্ট-১ এর ১০৫ নম্বর বিষয় — Business Communication (বিজনেস কমিউনিকেশন) — এর বিগত সালের প্রশ্নের মডেল উত্তরের বই এটি। মে ২০২৩ থেকে মে ২০২৬ পর্যন্ত ৭টি সেশনের… (Published: 2026-11-18)
+- [মুদারাবা — ইসলামি ব্যাংকিংয়ে লাভ-ক্ষতির অংশীদারি](https://islamibankingdiploma-4f7m.vercel.app/diploma/mudaraba-kivabe-kore) — মুদারাবা হলো ইসলামি ব্যাংকিংয়ের লাভ-ক্ষতি ভাগাভাগির চুক্তি: এক পক্ষ মূলধন দেয়, অন্য পক্ষ শ্রম ও ব্যবস্থাপনা দেয়, মুনাফা আগেই ঠিক করা অনুপাতে ভাগ হয়। এই লেখায় সংজ্ঞা, ধাপে ধাপে কাজের পদ্ধতি,… (Published: 2026-12-04)
+- [DIB Part-1 ১০৬ — রিপিটেড প্রশ্নের মডেল উত্তর (ইংরেজি)](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-106-repeated-model-answers-english) — সম্পূর্ণ বিনামূল্যে — ব্যাংকিং তত্ত্ব ও অনুশীলন (কোড ১০৬) বিষয়ে সেপ্টেম্বর ২০১৬ থেকে মে ২০২৬ পর্যন্ত বারবার আসা ৫১টি প্রশ্নের মডেল উত্তর ও ৩১টি শর্ট নোটের ইংরেজি সংস্করণ। (Published: 2026-12-04)
+- [DIB Part-1 ১০৪ — রিপিটেড প্রশ্নের মডেল উত্তর](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-104-repeated-model-answers) — DIB Part-1-এর Code 104 (Principles of Management) পরীক্ষায় প্রশ্ন আসে ঘুরেফিরে একই বিষয়গুলো থেকে। IBTRA-র অফিসিয়াল প্রশ্নপত্রের ১৭টি সেশন (সেপ্টেম্বর ২০১৬ – মে ২০২৬) বিশ্লেষণ করে ৩ বারের বেশি আসা… (Published: 2026-11-20)
+- [ডিআইবি কোড ১০৫ — রিপিটেড প্রশ্নের মডেল উত্তর](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-105-repeated-model-answers) — ডিআইবি পার্ট ১, কোড ১০৫ — বিজনেস কমিউনিকেশন (Business Communication)। এই বইয়ে মে ২০২৩ থেকে মে ২০২৬ পর্যন্ত বারবার আসা ৫৬টি প্রশ্নের মডেল উত্তর ও ৪২টি শর্ট নোট আছে, সঙ্গে ১৫টি কুরআন-হাদীসের উদ্ধৃতি… (Published: 2026-12-04)
+- [DIB ১০৩-এ সর্বোচ্চ কমন! ১০৫ ও ১০৬-এও কমন পেতে হ্যান্ড নোট দেখুন](https://islamibankingdiploma-4f7m.vercel.app/diploma/november-2026-exam-common-analysis-103-104) — আজ ২১ নভেম্বর ২০২৬, শনিবার। ডিপ্লোমা ইন ইসলামিক ব্যাংকিং (DIB) পার্ট-১, নভেম্বর ২০২৬ পরীক্ষায় সকালে কোড ১০৩, বিকেলে কোড ১০৪ পরীক্ষা হলো। প্রশ্নপত্র হাতে পেয়েই আমরা বসেছিলাম আমাদের দুই বইয়ের সঙ্গে… (Published: 2026-11-21)
+- [ডিআইবি কোড ১০১ — বিকল্প আর্থিক ব্যবস্থা: সম্পূর্ণ গাইড](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-101-alternative-financial-system-guide) — ডিআইবি কোড ১০১ বিকল্প আর্থিক ব্যবস্থার সম্পূর্ণ গাইড: পরীক্ষার ধরন, ১৪ সেশনের সবচেয়ে বেশি আসা প্রশ্ন, শর্ট নোট, সুকুকের গুরুত্বপূর্ণ সংখ্যা ও ফ্রি ৩১৬ পাতার মডেল উত্তর বই। (Published: 2026-12-03)
+- [DIB part ১০১ — বিকল্প আর্থিক ব্যবস্থার মডেল উত্তর](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-101-alternative-financial-system-model-answers) — ২০১৮–২০২৬ সালের ১৪টি সেশনের প্রশ্নের বিষয়ভিত্তিক মডেল উত্তর — ৩১৬ পাতার বই, সম্পূর্ণ ফ্রি। (Published: 2026-11-29)
+- [DIB Part-1 ১০৩ — রিপিটেড প্রশ্নের মডেল উত্তর (ইংরেজি)](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-103-repeated-model-answers-english) — সম্পূর্ণ বিনামূল্যে — হিসাববিজ্ঞানের মূলনীতি (কোড ১০৩) বিষয়ে সেপ্টেম্বর ২০১৬ থেকে মে ২০২৬ পর্যন্ত ১৭টি সেশনের বারবার আসা ৩৫টি প্রশ্নের মডেল উত্তর ও ১৭টি শর্ট নোটের ইংরেজি সংস্করণ। (Published: 2026-12-03)
+- [ডিআইবি কোড ১০৩ — বিগত সালের প্রশ্ন](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-103-question-bank) — ডিআইবি পার্ট ১, কোড ১০৩ — হিসাববিজ্ঞানের মূলনীতি (Principles of Accounting)। সেপ্টেম্বর ২০১৬ থেকে মে ২০২৬ পর্যন্ত ১৭ সেশনের প্রশ্নপত্র — ১৩৬টি প্রশ্ন, ৩১৫টি অংশ ও ১৩৬টি শর্ট নোটের প্রশ্ন। সম্পূর্ণ… (Published: 2026-12-04)
+- [ডিআইবি কোড ১০২ — অর্থনীতির মূলনীতি: প্রচলিত ও ইসলামী — সম্পূর্ণ গাইড (ইংরেজি)](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-102-principles-of-economics-guide-english) — Complete English guide to DIB Code 102 — exam pattern, the 39 most repeated questions with counts, 15 repeated short notes, key numbers, free books and preparation strategy. Based on 17 sessions,… (Published: 2026-12-04)
+- [ডিআইবি কোড ১০৬ — থিওরি অ্যান্ড প্র্যাকটিস অব ব্যাংকিং: সম্পূর্ণ গাইড](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-106-theory-and-practice-of-banking-guide) — ডিআইবি কোড ১০৬ থিওরি অ্যান্ড প্র্যাকটিস অব ব্যাংকিংয়ের সম্পূর্ণ গাইড: পরীক্ষার ধরন, ১৭ সেশনের সবচেয়ে বেশি আসা প্রশ্ন, শর্ট নোট, নভেম্বর ২০২৬ প্রশ্নপত্র বিশ্লেষণ, গুরুত্বপূর্ণ সংখ্যা ও ফ্রি মডেল… (Published: 2026-11-29)
+- [ব্যাংকিং ডিপ্লোমা গাইড: DIB Part 1 ও Part 2 — বিষয়, পরীক্ষা পদ্ধতি ও প্রস্তুতি](https://islamibankingdiploma-4f7m.vercel.app/diploma/banking-diploma-guide-dib-part-1-part-2) — বাংলাদেশে ব্যাংকিং ডিপ্লোমা কী, DIB পার্ট ১ ও পার্ট ২-এর বিষয়, পরীক্ষার ধরন ও প্রস্তুতির পূর্ণাঙ্গ নির্দেশিকা — ফ্রি মডেল উত্তর বইসহ। (Published: 2026-11-28)
+- [DIB Part-1 ১০৬ — রিপিটেড প্রশ্নের মডেল উত্তর](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-106-repeated-model-answers) — এই বইয়ে আছে ৩ বার বা তার বেশি আসা ৫১টি বড় প্রশ্নের বিস্তারিত মডেল উত্তর আর ৩১টি রিপিটেড শর্ট নোট — মোট ৮২টি। প্রতিটি প্রশ্নে ইংরেজি প্রশ্নের সাথে বাংলা অনুবাদ, প্রশ্নটি কতবার এসেছে আর কোন কোন… (Published: 2026-11-19)
+- [ডিপ্লোমা ইন ইসলামিক ব্যাংকিং পার্ট-১ (কোড ১০৬) — বিগত সালের প্রশ্নের মডেল উত্তর](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-code-106-model-answers) — Theory and Practice of Banking: Islamic and Conventional (কোড ১০৬) বিষয়ের বিগত সালের প্রশ্নের ৮ নম্বরের উপযোগী পয়েন্টভিত্তিক মডেল উত্তর — ১৫টি অধ্যায়, ৬৩ পৃষ্ঠার PDF-সহ, কুরআন-হাদীসের রেফারেন্সসহ। (Published: 2026-11-18)
+- [DIB Part-1 ১০৩ — রিপিটেড প্রশ্নের মডেল উত্তর](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-103-repeated-model-answers) — এই বইটি DIB Part-I-এর Code 103 Principles of Accounting (হিসাববিজ্ঞানের নীতিমালা) বিষয়ের মডেল-উত্তরের বই। এতে সেপ্টেম্বর ২০১৬ থেকে মে ২০২৬ পর্যন্ত ১৭টি সেশনের IBTRA প্রশ্নপত্রে ৩ বার বা তার বেশি… (Published: 2026-11-19)
+- [DIB Part-1 ১০৫ — রিপিটেড প্রশ্নের নোটস](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-105-repeated-questions-notes) — এই বইয়ে আছে ৩ বার বা তার বেশি আসা ১৩টি বড় বিষয় আর ২টি শর্ট নোটের সংক্ষিপ্ত নোট — মোট ১৫টি। প্রতিটি বিষয়ে পরীক্ষায় যেভাবে প্রশ্ন এসেছে, কতবার এসেছে আর কোন কোন সেশনে এসেছে, তারপর সহজ ইংরেজিতে… (Published: 2026-11-19)
+- [DIB Part-1 ১০৪ — রিপিটেড প্রশ্নের মডেল উত্তর (ইংরেজি)](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-104-repeated-model-answers-english) — সম্পূর্ণ বিনামূল্যে — ব্যবস্থাপনার মূলনীতি (কোড ১০৪) বিষয়ে সেপ্টেম্বর ২০১৬ থেকে মে ২০২৬ পর্যন্ত ১৭টি সেশনের বারবার আসা ২৭টি প্রশ্নের মডেল উত্তর ও ১২টি শর্ট নোটের ইংরেজি সংস্করণ। (Published: 2026-12-03)
+- [ডিআইবি কোড ১০১ — বিগত সালের প্রশ্ন](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-101-question-bank) — ডিআইবি পার্ট-১ কোড ১০১ বিকল্প আর্থিক ব্যবস্থা বিষয়ের বিগত সালের প্রশ্নপত্রের সম্পূর্ণ সংকলন — এপ্রিল ২০১৮ থেকে মে ২০২৬ পর্যন্ত ১৪ সেশনের মূল প্রশ্নব্যাংক এবং সেপ্টেম্বর ২০১৬ থেকে অক্টোবর ২০১৭… (Published: 2026-12-04)
+- [DIB part ১০৬ — ২০২৩–২০২৫ সালের প্রশ্নের মডেল উত্তর](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-106-model-answers-2023-2025) — ২০২৩–২০২৫ সালের ৬টি প্রশ্নপত্রের ৪২টি মূল প্রশ্ন ও ৪৮টি শর্ট নোটের মডেল উত্তর — সাল অনুযায়ী সাজানো, প্রথমে ২০২৫, তারপর ২০২৪, তারপর ২০২৩। (Published: 2026-11-26)
+- [ডিআইবি কোড ১০২ — অর্থনীতির মূলনীতি: প্রচলিত ও ইসলামী — সম্পূর্ণ গাইড](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-102-principles-of-economics-guide) — ডিআইবি কোড ১০২ অর্থনীতির মূলনীতি: প্রচলিত ও ইসলামী — সম্পূর্ণ গাইড: পরীক্ষার ধরন, ১৭ সেশনের সবচেয়ে বেশি আসা প্রশ্ন, শর্ট নোট ও ফ্রি ১৪৩ পাতার মডেল উত্তর বই। (Published: 2026-12-04)
+- [ডিআইবি কোড ১০৪ — বিগত সালের প্রশ্ন](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-104-question-bank) — ডিআইবি পার্ট-১ কোড ১০৪ ব্যবস্থাপনার মূলনীতি বিষয়ের সেপ্টেম্বর ২০১৬ থেকে মে ২০২৬ পর্যন্ত ১৭ সেশনের বিগত সালের প্রশ্নপত্র — মোট ১৩৬টি প্রশ্ন, ৩৭৭টি অংশ ও ১৩৬টি শর্ট নোট, ৩৮ পৃষ্ঠা। সম্পূর্ণ… (Published: 2026-12-04)
+
+### ইসলামী ব্যাংকিং গবেষণা
+
+- [বাংলাদেশে ইসলামী ব্যাংকিংয়ের বর্তমান গতিপ্রকৃতি, কাঠামোগত চ্যালেঞ্জ ও ভবিষ্যৎ সম্ভাবনা](https://islamibankingdiploma-4f7m.vercel.app/diploma/dynamics-and-challenges-of-islamic-banking-bangladesh) — বাংলাদেশে ইসলামী ব্যাংকিংয়ের চার দশকের অগ্রযাত্রা, আমানত ও বিনিয়োগে প্রায় ২৫% বাজার অংশীদারিত্ব, তারল্য ব্যবস্থাপনায় সুকুকের ভূমিকা এবং একটি পূর্ণাঙ্গ ইসলামী ব্যাংকিং আইনের অপরিহার্যতা নিয়ে বিশদ… (Published: 2024-05-18)
+- [নমিনি কি হিসাবধারীর ব্যাংক ব্যালেন্স তথ্য জানতে পারবে?](https://islamibankingdiploma-4f7m.vercel.app/diploma/has-nominee-the-rights-to-know-account-holder-s-bank-balance) — জীবিত হিসাবধারীর ব্যালেন্স নমিনি জানতে পারবে না — নমিনি মালিক নন। নমিনীর অধিকার শুরু হয় হিসাবধারীর মৃত্যুর পর; গ্রাহকের তথ্য গোপন রাখা ব্যাংকের দায়িত্ব। (Published: 2026-10-30)
+- [BFIU সার্কুলার ২৬ — সংক্ষিপ্ত সারাংশ](https://islamibankingdiploma-4f7m.vercel.app/diploma/bfiu-circular-26-summary) — সারসংক্ষেপ BFIU সার্কুলার ২৬ হলো বাংলাদেশের ব্যাংকিং খাতে মানি লন্ডারিং ও সন্ত্রাসী অর্থায়ন প্রতিরোধের একটি মৌলিক নির্দেশিকা। এটি ব্যাংকগুলোর জন্য একটি শক্তিশালী AML/CFT কমপ্লায়েন্স কাঠামো গড়ে… (Published: 2026-10-31)
+
+### পরীক্ষা প্রস্তুতি ও দিকনির্দেশনা
+
+- [DIB পরীক্ষায় ভালো করার রোডম্যাপ](https://islamibankingdiploma-4f7m.vercel.app/diploma/strategic-roadmap-to-ace-dib-examination) — চাকরির পাশাপাশি মাত্র ৬০ দিনের পরিকল্পিত স্টাডি রুটিন, বিগত ১০ বছরের প্রশ্ন বিশ্লেষণের টেকনিক এবং খাতায় লেখার আদর্শ উপস্থাপন কৌশল। (Published: 2024-03-02)
+
+### শিক্ষা সংবাদ
+
+- [নবম শিক্ষক নিয়োগ পরীক্ষা: ২৩০ নম্বরের খসড়া বিধিমালা — ভাইভা ৩০, আবেদনেই পুলিশ ভেরিফিকেশন](https://islamibankingdiploma-4f7m.vercel.app/diploma/ntrca-230-nombor-khoshra-bidhimala-viva-30-police-verification) — নতুন খসড়া বিধিমালায় মোট নম্বর ২২০ থেকে বেড়ে ২৩০, ভাইভা ২০ থেকে ৩০; আবেদনের সময়ই অনলাইনে পুলিশ ভেরিফিকেশন ফরম পূরণ করতে হবে; প্রতিষ্ঠান পছন্দক্রম ৭ থেকে কমে ৫। সভায় কোনো চূড়ান্ত সিদ্ধান্ত… (Published: 2026-11-24)
+- [১৮তম ব্যাচের ৯,৮৪২ সুপারিশবঞ্চিত প্রার্থীর শাহবাগ অবস্থান — আশ্বাসে কর্মসূচি প্রত্যাহার](https://islamibankingdiploma-4f7m.vercel.app/diploma/18th-batch-9842-shuparish-bonchito-shahbagh-abosthan) — ১৫ নভেম্বর শাহবাগে লাগাতার অবস্থান শুরু করেন ১৮তম নিবন্ধনে উত্তীর্ণ ৯,৮৪২ সুপারিশবঞ্চিত প্রার্থী; পরদিন শিক্ষা সচিবের আশ্বাসে কর্মসূচি প্রত্যাহার করেন তাঁরা। (Published: 2026-11-24)
+- [৭৫,৭৩৮ শিক্ষক পদ: সংসদে শিক্ষামন্ত্রীর ঘোষণা — নিয়োগ বিজ্ঞপ্তি আসছে](https://islamibankingdiploma-4f7m.vercel.app/diploma/75738-shikkhok-pod-ntrca-niyog-biggapti) — সংসদে শিক্ষামন্ত্রী জানিয়েছেন, ই-রিকুইজিশনে বেসরকারি শিক্ষাপ্রতিষ্ঠান থেকে ৭৫,৭৩৮টি শিক্ষক পদের চাহিদা এসেছে। বিধিমালা সংশোধনের সভা ২৪ নভেম্বর। (Published: 2026-11-24)
+- [জুনিয়র ইনস্ট্রাক্টর (টেকনিক্যাল) বাছাই পরীক্ষা ৩০ নভেম্বর — কেন্দ্র, সময় ও নির্দেশনা](https://islamibankingdiploma-4f7m.vercel.app/diploma/bpsc-junior-instructor-technical-mcq-30-november-2026) — বস্ত্র অধিদপ্তরের ১৭টি জুনিয়র ইনস্ট্রাক্টর (টেকনিক্যাল) পদের বাছাই (MCQ) পরীক্ষা সোমবার ৩০ নভেম্বর বিকাল ৩টা–৪টা, ঢাকার দুটি কেন্দ্রে; ১০০ নম্বর, ভুল উত্তরে ০.৫ কাটা। (Published: 2026-11-26)
+- [নবম শিক্ষক নিয়োগ পরীক্ষা: ২২০ থেকে ২৩০ নম্বর — ভাইভা ৩০ করার প্রস্তাব](https://islamibankingdiploma-4f7m.vercel.app/diploma/ntrca-nobom-shikkhok-niyog-porikkha-220-nombor-prostab) — আগের প্রস্তাবে প্রিলিমিনারি ১০০, লিখিত ১০০ ও ভাইভা ২০, মোট ২২০ ছিল; নতুন খসড়ায় মোট ২৩০, ভাইভা ৩০ — আবেদনেই পুলিশ ভেরিফিকেশন। এখনো কিছুই চূড়ান্ত হয়নি। (Published: 2026-11-24)
+- [শিক্ষক নিয়োগ পরীক্ষা ৪০০ নম্বরে? ২৪ নভেম্বরের সভায় যা হলো](https://islamibankingdiploma-4f7m.vercel.app/diploma/ntrca-shikkhok-niyog-porikkha-400-nombor-prostab) — ২৩০ নম্বরের খসড়ার বদলে প্রিলিমিনারি ১০০, লিখিত ২০০ ও মৌখিক ১০০ — মোট ৪০০ নম্বরের পরীক্ষার প্রস্তাব উঠেছে ২৪ নভেম্বরের সভায়। তবে কোনো বিষয়েই সিদ্ধান্ত হয়নি; পরের সভা ডিসেম্বরের প্রথম সপ্তাহে হতে… (Published: 2026-11-26)
+
+### মুআমালাত ও ফিকহ
+
+- [সুদ (রিবা) ও মুনাফার মৌলিক পার্থক্য: কুরআন, হাদিস ও আধুনিক অর্থনীতির আলোকে স্পষ্টীকরণ](https://islamibankingdiploma-4f7m.vercel.app/diploma/riba-vs-profit-fundamental-distinctions) — সাধারণ মানুষ ও ব্যাংকিং শিক্ষার্থীদের বহুল আলোচিত প্রশ্ন: "ইসলামী ব্যাংকের মুনাফা ও প্রচলিত ব্যাংকের সুদের মধ্যে বাস্তব পার্থক্য কী?" — এর প্রামাণিক বিশ্লেষণ। (Published: 2024-04-10)
+
+### বিএফআইইউ সার্কুলার
+
+- [বাণিজ্য-ভিত্তিক মানি লন্ডারিং (TBML) — আমদানি-রপ্তানির আড়ালে পাচার, সহজ ভাষায়](https://islamibankingdiploma-4f7m.vercel.app/diploma/tbml-bangla) — বিদেশ থেকে পণ্য আমদানি হচ্ছে, রপ্তানি হচ্ছে — সব বৈধ মনে হচ্ছে। কিন্তু কাগজপত্রের ভেতরে দাম, পরিমাণ বা পণ্যের বিবরণ বদলে দিলেই বাণিজ্য হয়ে যায় টাকা পাচারের মাধ্যম। এই কৌশলটার নাম বাণিজ্য-ভিত্তিক… (Published: 2026-11-22)
+- [মোবাইল ব্যাংকিং, ওয়্যার ট্রান্সফার ও করেসপন্ডেন্ট ব্যাংকিং — সহজ ভাষায়](https://islamibankingdiploma-4f7m.vercel.app/diploma/mfs-wire-correspondent-bangla) — আগে টাকা পাঠাতে হলে শাখায় যেতে হতো। এখন টাকা চলে মোবাইলে, তারে (ওয়্যার ট্রান্সফারে), আর এক ব্যাংক থেকে আরেক ব্যাংকের মাধ্যমে দেশের বাইরে। টাকা যেভাবেই চলুক না কেন, মানি লন্ডারিং ও সন্ত্রাসে… (Published: 2026-11-25)
+- [BFIU সার্কুলার ২৬ — ব্যাংকের মাস্টার সার্কুলার, সহজ ভাষায়](https://islamibankingdiploma-4f7m.vercel.app/diploma/bfiu-circular-26-master-circular-bangla) — ব্যাংকে চাকরি করেন, অথবা ব্যাংকিং ডিপ্লোমা (DIB/JAIBB) পরীক্ষা দিচ্ছেন — দুই ক্ষেত্রেই একটা নাম বারবার শুনতে হবে: BFIU সার্কুলার ২৬। এটা বাংলাদেশের সব তফসিলি ব্যাংকের জন্য মানি লন্ডারিং ও সন্ত্রাসী… (Published: 2026-11-20)
+- [e-KYC — ডিজিটাল যুগে গ্রাহক পরিচিতি, সহজ ভাষায়](https://islamibankingdiploma-4f7m.vercel.app/diploma/e-kyc-bangla) — আগে হিসাব খুলতে হলে কাগজের ফরম পূরণ করতে হতো, ছবি জমা দিতে হতো, NID-র ফটোকপি সত্যায়ন করতে হতো — সময় লাগত, ভুল হতো, আর ভুয়া পরিচয়ে হিসাব খোলার সুযোগও থাকত। এখন সেই কাজটাই হয় ডিজিটালভাবে — NID… (Published: 2026-11-23)
+- [মানি লন্ডারিং ও সন্ত্রাসে অর্থায়ন — সংজ্ঞা, পর্যায় ও আইন, সহজ ভাষায়](https://islamibankingdiploma-4f7m.vercel.app/diploma/ml-tf-definitions-stages-bangla) — ব্যাংকে কাজ করলে দুটো শব্দ প্রতিদিন শুনতে হবে — মানি লন্ডারিং আর সন্ত্রাসে অর্থায়ন। আর DIB পার্ট-১-এর কোড ১০৬ পরীক্ষায় এই দুটোর সংজ্ঞা নিয়ে প্রশ্ন এসেছে ২ বার (সেপ্টেম্বর ২০১৬ ও অক্টোবর ২০১৭)।… (Published: 2026-11-21)
+- [ঝুঁকি নিরূপণ ও কমপ্লায়েন্স কাঠামো — CAMLCO, CCC ও সেলফ-অ্যাসেসমেন্ট, সহজ ভাষায়](https://islamibankingdiploma-4f7m.vercel.app/diploma/risk-compliance-structure-bangla) — মানি লন্ডারিং প্রতিরোধের সব নিয়ম — KYC, CDD, STR, CTR — একটা প্রশ্নের ওপর দাঁড়িয়ে আছে: ঝুঁকি কতটুকু? যে গ্রাহকের ঝুঁকি কম, তাঁর যাচাই সহজ; যাঁর ঝুঁকি বেশি, তাঁর যাচাই কড়া। এই ঝুঁকি মাপার কাজটার… (Published: 2026-11-24)
+- [STR, SAR ও CTR — কখন, কীভাবে, কত টাকায় রিপোর্ট](https://islamibankingdiploma-4f7m.vercel.app/diploma/str-sar-ctr-bangla) — ব্যাংকের দুটি রিপোর্টের নাম প্রায়ই একসাথে শোনা যায় — CTR আর STR। অনেকের ধারণা, দুটোই "সন্দেহের" রিপোর্ট। আসলে তা নয়। CTR হলো বড় নগদ লেনদেনের নিয়মিত হিসাব — সন্দেহ থাকুক বা না থাকুক, নিয়ম মেনে… (Published: 2026-11-20)
+- [KYC, CDD ও EDD — গ্রাহককে চেনা, সহজ ভাষায়](https://islamibankingdiploma-4f7m.vercel.app/diploma/kyc-cdd-edd-bangla) — হিসাব খুলতে গেলে ব্যাংক অনেক কিছু জানতে চায় — পেশা কী, মাসে কত আয়, টাকা কোথা থেকে আসবে, ঠিকানা কোথায়। অনেক গ্রাহক বিরক্ত হন: "টাকা জমা দিতে এসেছি, এত প্রশ্ন কেন?" উত্তরটা সহজ — ব্যাংক আপনাকে… (Published: 2026-11-20)
+
+### ডিআইবি পার্ট-২ ও আইন
+
+- [BFIU সার্কুলার ২৬: মানি লন্ডারিং প্রতিরোধ গাইডলাইন](https://islamibankingdiploma-4f7m.vercel.app/diploma/bfiu-circular-26) — বাংলাদেশ ফাইন্যান্সিয়াল ইন্টেলিজেন্স ইউনিট (BFIU) সার্কুলার ২৬-এর আলোকে গ্রাহক পরিচিতি (KYC/CDD), বেনিফিসিয়াল ওনারশিপ যাচাই, সন্দেহজনক লেনদেন (STR) রিপোর্টিং এবং ডিআইবি পার্ট-২ পরীক্ষার জন্য… (Published: 2026-11-01)
+
+### ইসলামী অর্থনীতি ও ব্যাংকিং
+
+- [সুকুক কী? পরিচয়, ধরন ও বাংলাদেশে কতটা সুকুক ইস্যু হয়েছে](https://islamibankingdiploma-4f7m.vercel.app/diploma/sukuk-introduction-bangladesh) — সুকুক কী, এর ধরন আর বাংলাদেশে কতটা সুকুক ইস্যু হয়েছে — পরিচয়, বন্ডের সঙ্গে পার্থক্য, ২০২৬ সালের নতুন ইস্যু আর এক নজরে সংখ্যাসহ। (Published: 2026-12-02)
+- [ইসলামি ব্যাংকিং: নৈতিকতা, ন্যায়বিচার ও অর্থনৈতিক সম্মৃদ্ধির এক অনন্য ব্যবস্থা](https://islamibankingdiploma-4f7m.vercel.app/diploma/islami-banking-noitikota-nyaybichar-o-orthonoitik-sommriddhi) — ইসলামি ব্যাংকিং শুধু মুনাফার ব্যবস্থা নয় — এটি নৈতিকতা, ন্যায়বিচার ও মানবকল্যাণের জীবনদর্শন। মুদারাবা, মুশারাকা, মুরাবাহা, ইজারা ও সালাম পদ্ধতি, বাংলাদেশে এর ভূমিকা, চ্যালেঞ্জ ও ভবিষ্যৎ সম্ভাবনা… (Published: 2026-11-29)
+- [যাকাতের পরিচয় ও যাকাতের নিসাব ](https://islamibankingdiploma-4f7m.vercel.app/diploma/zakat-nisab) — যাকাত ফরজ হওয়ার শর্ত, স্বর্ণ ৮৫ গ্রাম ও রৌপ্য ৫৯৫ গ্রাম নিসাব এবং ২.৫% হারে যাকাতের হিসাব — ইসলামের পাঁচ স্তম্ভের একটি যাকাত নিয়ে সহজ ব্যাখ্যা ও ক্যালকুলেটর। (Published: 2026-11-16)
+- [ব্যাংকের ১৬টি গুরুত্বপূর্ণ টার্ম — সহজ ভাষায় ব্যাখ্যাসহ](https://islamibankingdiploma-4f7m.vercel.app/diploma/banking-terms-glossary) — ব্যাংকের ১৬টি গুরুত্বপূর্ণ টার্ম — CRR, SLR, রেপো রেট, CRAR, CAMELS, RTGS, BEFTN, LC, SWIFT, KYC, STR/CTR — সহজ ভাষায় ব্যাখ্যাসহ। (Published: 2026-12-02)
+
+### বিবিধ ও সাধারণ
+
+- [২০২৬ সালের সকল চাকরি পরীক্ষার প্রশ্নের সমাধান এক সাথে](https://islamibankingdiploma-4f7m.vercel.app/diploma/2026-sokol-chakri-porikkhar-proshner-somadhan-eksathe) — ২০২৬ সালের ১০টি সরকারি চাকরির নিয়োগ পরীক্ষার ৯৬৮টি MCQ — প্রশ্ন, চারটি অপশন, সঠিক উত্তর ও সংক্ষিপ্ত ব্যাখ্যাসহ এক ফাইলে। NTRCA, প্রাথমিক শিক্ষক, ৫০তম বিসিএস, BPSC ও রেলওয়ের প্রশ্নপত্র। (Published: 2026-11-26)
+
+### ইসলামী প্রবন্ধ ও গবেষণা
+
+- [ইসলাম: মানবজীবনের পূর্ণাঙ্গ জীবনবিধান](https://islamibankingdiploma-4f7m.vercel.app/diploma/islam-manobjiboner-purnango-jibonbidhan) — ইসলাম শুধু একটি ধর্ম নয় — মানবজীবনের প্রতিটি ক্ষেত্রের পূর্ণাঙ্গ জীবনবিধান। পাঁচ স্তম্ভ, নৈতিকতা, পরিবার ও সমাজে ইসলামের ভূমিকা নিয়ে mursida akter-এর লেখা। (Published: 2026-11-30)
+
+## Subject hubs (DIB Part 1 & Part 2)
+
+- [Code 101 — বিকল্প আর্থিক ব্যবস্থা (DIB Part 1)](https://islamibankingdiploma-4f7m.vercel.app/subject/101)
+- [Code 102 — অর্থনীতির মূলনীতি: প্রচলিত ও ইসলামী (DIB Part 1)](https://islamibankingdiploma-4f7m.vercel.app/subject/102)
+- [Code 103 — হিসাববিজ্ঞানের মূলনীতি (DIB Part 1)](https://islamibankingdiploma-4f7m.vercel.app/subject/103)
+- [Code 104 — ব্যবস্থাপনার মূলনীতি (DIB Part 1)](https://islamibankingdiploma-4f7m.vercel.app/subject/104)
+- [Code 105 — ব্যবসায়িক যোগাযোগ (DIB Part 1)](https://islamibankingdiploma-4f7m.vercel.app/subject/105)
+- [Code 106 — ব্যাংকিং তত্ত্ব ও অনুশীলন: ইসলামী ও প্রচলিত (DIB Part 1)](https://islamibankingdiploma-4f7m.vercel.app/subject/106)
+- [Code 201 — বিনিয়োগ ব্যবস্থাপনা (DIB Part 2)](https://islamibankingdiploma-4f7m.vercel.app/subject/201)
+- [Code 202 — আন্তর্জাতিক বাণিজ্য ও অর্থায়ন (DIB Part 2)](https://islamibankingdiploma-4f7m.vercel.app/subject/202)
+- [Code 203 — ব্যাংকিংয়ে নৈতিকতা ও আইনি পরিবেশ (DIB Part 2)](https://islamibankingdiploma-4f7m.vercel.app/subject/203)
+- [Code 204 — ব্যবস্থাপনা হিসাববিজ্ঞান ও আর্থিক ব্যবস্থাপনা (DIB Part 2)](https://islamibankingdiploma-4f7m.vercel.app/subject/204)
+- [Code 205 — ই-ব্যাংকিং (DIB Part 2)](https://islamibankingdiploma-4f7m.vercel.app/subject/205)
+- [Code 206 — ক্ষুদ্রঋণ ও পল্লী ব্যাংকিং: প্রচলিত ও ইসলামী (DIB Part 2)](https://islamibankingdiploma-4f7m.vercel.app/subject/206)
+
+## Frequently asked questions
+
+### আইবিবি (IBB) ডিপ্লোমা ইন ইসলামিক ব্যাংকিং (DIB) কী এবং এর গুরুত্ব কী?
+
+ডিপ্লোমা ইন ইসলামিক ব্যাংকিং (DIB) হলো দ্য ইনস্টিটিউট অব ব্যাংকার্স, বাংলাদেশ (IBB) কর্তৃক পরিচালিত একটি পেশাদার ব্যাংকিং ডিপ্লোমা। বাংলাদেশে ইসলামিক ব্যাংকসমূহ ও কনভেনশনাল ব্যাংকের ইসলামিক ব্যাংকিং উইং-এ কর্মরত অফিসারদের পদোন্নতি, বিশেষ ইনক্রিমেন্ট এবং শরীয়াহ কমপ্লায়েন্সে দক্ষতা বৃদ্ধির জন্য এটি অত্যন্ত মর্যাদাপূর্ণ ও প্রয়োজনীয় যোগ্যতা।
+
+### ডিআইবি পার্ট-১ এবং পার্ট-২ এ কোন কোন বিষয় অন্তর্ভুক্ত থাকে?
+
+ডিআইবি মূলত দুটি ভাগে বিভক্ত: • পার্ট-১: ইসলামিক অর্থনীতি, ব্যাংকিং নীতিমালা, বিনিয়োগের পদ্ধতিসমূহ (মুদারাবা, মুশারাকা, মুরাবাহা, ইজারা) এবং ইসলামিক কমার্শিয়াল ল। • পার্ট-২: আন্তর্জাতিক ইসলামিক অ্যাকাউন্টিং ও অডিটিং (AAOIFI FAS), ব্যাংক কোম্পানি আইন ১৯৯১, বৈদেশিক বাণিজ্য (Islamic Trade Finance), সুকুক এবং শরীয়াহ গভর্ন্যান্স।
+
+### ডিআইবি পরীক্ষায় পাস মার্ক কত এবং কোনো বিষয়ে অকৃতকার্য হলে কী হয়?
+
+প্রতিটি বিষয়ে ১০০ নম্বরের লিখিত পরীক্ষা অনুষ্ঠিত হয় এবং ন্যূনতম পাস মার্ক ৫০। কোনো বিষয়ে ৫০ বা তার বেশি পেলে সেই বিষয়ে পাস হিসেবে ক্রেডিট সংরক্ষিত থাকে। অনুত্তীর্ণ বিষয়গুলোর জন্য পরবর্তীতে শুধু সেই বিষয়েই পুনরায় পরীক্ষা দেওয়ার সুযোগ থাকে।
+
+### চাকরির ব্যস্ততার মাঝে প্রথমবারেই উভয় পার্ট পাসের কার্যকর উপায় কী?
+
+১. বিগত ৫–১০ বছরের প্রশ্ন বিশ্লেষণ: পরীক্ষার প্রায় ৬৫% প্রশ্ন আগের সেশনগুলোর ধারণা থেকেই বারবার আসে। ২. আকদ ও ফর্মুলার ছক: মুদারাবা ও মুশারাকার লাভ-লোকসান বণ্টনের গাণিতিক সমস্যাগুলো স্পষ্ট ছক আকারে চর্চা করুন। ৩. পয়েন্টভিত্তিক উত্তর: ঢালাও লেখার পরিবর্তে সংজ্ঞা, শর্তাবলি, ফ্লো-চার্ট ও বাংলাদেশ ব্যাংকের সংশ্লিষ্ট সার্কুলার উল্লেখ করুন।
+
+### ডিআইবি পরীক্ষায় কি ক্যালকুলেটর ব্যবহার করার অনুমতি রয়েছে?
+
+হ্যাঁ, ডিআইবি পরীক্ষায় নন-প্রোগ্রামেবল সাধারণ সায়েন্টিফিক ক্যালকুলেটর (যেমন: fx-82MS, fx-991ES ইত্যাদি) ব্যবহারের অনুমতি থাকে। তবে কোনো ধরনের প্রোগ্রামযোগ্য ক্যালকুলেটর বা মোবাইল ডিভাইস সম্পূর্ণ নিষিদ্ধ।
+
+### খাতায় উত্তর লেখার সময় আরবি আয়াত বা হাদিসের মূল পাঠ লেখা কি আবশ্যক?
+
+আরবি হরফে হুবহু মূল পাঠ লেখা বাধ্যতামূলক নয়; নির্ভুল বাংলা ভাবানুবাদ এবং প্রাসঙ্গিক সূরার নাম বা হাদিস গ্রন্থ (যেমন: বুখারী, মুসলিম, আবু দাউদ) উল্লেখ করলেই পূর্ণ নম্বর দেওয়া হয়। তবে আরবি হরফ শুদ্ধভাবে লিখতে পারলে তা উত্তরের গ্রহণযোগ্যতা ও সৌন্দর্য উল্লেখযোগ্যভাবে বৃদ্ধি করে।
+
+### এই ওয়েবসাইটের সব প্রশ্নপত্র ও হ্যান্ডনোটস কি সম্পূর্ণ ফ্রি?
+
+পার্ট-১ (১০১–১০৬)-এর সব প্রশ্নপত্র, হ্যান্ডনোট ও বই সম্পূর্ণ বিনামূল্যে — কোনো সাইন-আপ বা ফি নেই। পার্ট-২ (২০১–২০৬)-এর বই ও মক টেস্ট আসছে; সেগুলোর মূল্য ও কেনার নিয়ম পরে জানানো হবে।
+
+### পার্ট-২ কি পেইড হবে?
+
+হ্যাঁ — পার্ট-২ (২০১–২০৬)-এর বই ও মক টেস্ট পেইড হবে বলে পরিকল্পনা আছে; মূল্য ও কেনার নিয়ম পরে জানানো হবে। পার্ট-১ (১০১–১০৬)-এর সব কিছু সম্পূর্ণ বিনামূল্যে থাকবে।
+
+### লেখা কীভাবে পাঠাবো?
+
+‘লেখা পাঠান’ পেজের ফর্মে আপনার নাম, ইমেইল, শিরোনাম, বিষয় ও লেখাটি লিখুন — সাথে তথ্যসূত্র (বই + লেখক, বা বাংলাদেশ ব্যাংক সার্কুলার নম্বর, বা কুরআন-হাদীসের সূরা:আয়াত) অবশ্যই দিন। লেখা কমপক্ষে ৩০০ শব্দের হতে হবে। সম্পাদকীয় দল ৩–৭ কর্মদিবসের মধ্যে রিভিউ করে প্রকাশযোগ্য হলে সাইটে প্রকাশ করবে।
+
+### PDF ডাউনলোড করতে সমস্যা হলে কী করবো?
+
+প্রথমে কার্ডের ‘প্রিভিউ’ বাটনে PDF-টি ব্রাউজারেই পড়ে দেখুন — প্রিভিউ খুললে ফাইলটি ঠিক আছে। ডাউনলোড না হলে কিছুক্ষণ পরে আবার চেষ্টা করুন, বা অন্য ব্রাউজার থেকে চেষ্টা করুন। তবুও না হলে যোগাযোগ পেজের ফর্ম থেকে কোন PDF-টিতে সমস্যা হচ্ছে জানান।
+
+### কুইজে অংশ নিতে কি অ্যাকাউন্ট লাগে?
+
+না — আজকের কুইজ ও মডেল টেস্টে অংশ নিতে কোনো অ্যাকাউন্ট বা সাইন-আপ লাগে না। আপনার উত্তর ও অগ্রগতি আপনার ডিভাইসেই সংরক্ষিত থাকে।
