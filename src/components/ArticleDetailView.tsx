@@ -11,7 +11,6 @@ import {
   BookOpen, 
   Download,
   FileText,
-  Tag,
   Copy,
   Globe,
   Bookmark,
@@ -757,25 +756,12 @@ export const ArticleDetailView: React.FC<ArticleDetailViewProps> = ({
         </div>
       )}
 
-      {/* 8. Keywords & Tags Section ("কি-ওয়ার্ড যোগ করার অপশন") */}
-      {(article.keywords || article.tags) && (
-        <div className="mt-8 p-4 bg-stone-100 rounded-xl border border-stone-200">
-          <div className="text-xs font-bold text-stone-700 mb-2 flex items-center gap-1.5">
-            <Tag className="w-4 h-4 text-emerald-800" />
-            <span>এসইও কি-ওয়ার্ড ও বিষয়ভিত্তিক ট্যাগসমূহ:</span>
-          </div>
-          <div className="flex flex-wrap gap-1.5">
-            {Array.from(new Set([...(article.keywords || []), ...(article.tags || [])])).map((kw, idx) => (
-              <span
-                key={idx}
-                className="inline-flex items-center px-3 py-1 bg-white text-emerald-900 font-semibold rounded-lg text-xs border border-stone-200 shadow-2xs hover:border-emerald-600 transition-colors"
-              >
-                #{kw}
-              </span>
-            ))}
-          </div>
-        </div>
-      )}
+      {/* 8. Keywords & Tags — REMOVED 4 Dec 2026: the visible "এসইও কি-ওয়ার্ড"
+          list showed the SEO machinery to readers and looked like keyword
+          stuffing (Google has ignored visible keyword lists for years —
+          keywords work in the title, headings and body, not in a pill box).
+          The keywords/tags still live in the article data and in the
+          Article JSON-LD (see keywords at the top of this file). */}
 
       {/* 9. Related Downloadable Past Exam PDF Materials */}
       {relatedPdfs.length > 0 && (
