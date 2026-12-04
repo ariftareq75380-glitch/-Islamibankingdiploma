@@ -89,29 +89,10 @@ export const HighlightedArticlesSection: React.FC<ArticleSectionProps> = ({
                 }}
                 className="group flex flex-col justify-between bg-white rounded-2xl border-2 border-[#D4AF37]/50 hover:border-[#047857] shadow-sm hover:shadow-md transition-all overflow-hidden"
               >
-                {art.coverImage ? (
-                  <div className="relative h-48 w-full overflow-hidden bg-stone-100">
-                    <img
-                      src={art.coverImage}
-                      alt={lang === 'bn' ? art.titleBn : art.title}
-                      loading="lazy"
-                      decoding="async"
-                      className="w-full h-full object-cover group-hover:scale-103 transition-transform duration-300"
-                    />
-                    {/* No "হাইলাইটেড" badge overlay here (removed 4 Dec 2026):
-                        the section heading already says it, and the badge sat
-                        on top of the cover's own header. */}
-                  </div>
-                ) : (
-                  <div className="p-4 bg-gradient-to-r from-emerald-900 to-teal-900 text-white flex items-center justify-between">
-                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#D4AF37] text-[#0f3d20]">
-                      ★ {lang === 'bn' ? 'হাইলাইটেড' : 'Featured'}
-                    </span>
-                    <span className="text-xs text-emerald-200">
-                      {lang === 'bn' ? art.categoryBn : art.category}
-                    </span>
-                  </div>
-                )}
+                {/* No cover image on cards (removed 4 Dec 2026): the covers
+                    lost their baked-in titles, so the green block sat empty
+                    on every card. Text-only cards — the article hero still
+                    shows the cover with the title over it. */}
 
                 <div className="p-5 flex-1 flex flex-col justify-between">
                   <div>

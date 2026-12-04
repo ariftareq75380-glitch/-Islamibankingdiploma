@@ -7,7 +7,6 @@ import {
   ArrowRight,
   Calendar,
   Tag,
-  Globe,
   Plus,
   Sparkles,
   Search,
@@ -334,35 +333,10 @@ export const ArticlesSection: React.FC<ArticlesSectionProps> = ({
                   className="group rounded-xl border border-stone-200 bg-white hover:border-[#047857]/60 hover:shadow-md transition-all duration-200 flex flex-col justify-between overflow-hidden cursor-pointer no-underline text-inherit"
                 >
                   <div>
-                    {/* Cover Image / Thumbnail */}
-                    {art.coverImage && (
-                      <div className="relative h-44 sm:h-48 overflow-hidden bg-stone-200">
-                        <img
-                          src={art.coverImage}
-                          alt={art.titleBn || art.title}
-                          loading="lazy"
-                          decoding="async"
-                          width={400}
-                          height={200}
-                          referrerPolicy="no-referrer"
-                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                        />
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-70" />
-                        <div className="absolute top-2.5 right-2.5">
-                          <span className="text-[10px] font-semibold bg-black/60 backdrop-blur-xs text-white px-2 py-0.5 rounded">
-                            {art.readTime}
-                          </span>
-                        </div>
-
-                        {/* Distinct URL Slug badge showing existing permanent URL */}
-                        <div className="absolute bottom-2 left-2 right-2">
-                          <span className="inline-flex items-center gap-1 text-[10px] font-mono text-[#D4AF37] bg-stone-900/90 backdrop-blur-xs px-2 py-0.5 rounded truncate max-w-full">
-                            <Globe className="w-3 h-3 text-[#D4AF37] shrink-0" />
-                            <span className="truncate">{articleHref}</span>
-                          </span>
-                        </div>
-                      </div>
-                    )}
+                    {/* No cover image on cards (removed 4 Dec 2026): the covers
+                        lost their baked-in titles, so the green block sat empty
+                        on every card. The read-time + URL badges lived on the
+                        cover and go with it. */}
 
                     <div className="p-4 sm:p-5">
                       {/* Category and Date */}

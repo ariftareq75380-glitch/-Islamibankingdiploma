@@ -115,29 +115,9 @@ export const CategoryArticleSection: React.FC<CategoryArticleSectionProps> = ({
                 }}
                 className="group flex flex-col justify-between bg-white rounded-2xl border border-stone-200 hover:border-[#047857]/60 hover:shadow-md transition-all overflow-hidden cursor-pointer"
               >
-                {art.coverImage ? (
-                  <div className="relative h-44 w-full overflow-hidden bg-stone-100">
-                    <img
-                      src={art.coverImage}
-                      alt={lang === 'bn' ? art.titleBn : art.title}
-                      loading="lazy"
-                      decoding="async"
-                      className="w-full h-full object-cover group-hover:scale-103 transition-transform duration-300"
-                    />
-                    <div className="absolute top-3 left-3">
-                      <span className="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-black/60 text-white backdrop-blur-xs">
-                        {lang === 'bn' ? art.categoryBn : art.category}
-                      </span>
-                    </div>
-                  </div>
-                ) : (
-                  <div className="p-4 bg-gradient-to-br from-emerald-950 via-[#14532D] to-teal-900 text-white flex items-center justify-between">
-                    <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-200">
-                      <BookOpen className="w-3.5 h-3.5 text-[#D4AF37]" />
-                      <span>{lang === 'bn' ? art.categoryBn : art.category}</span>
-                    </span>
-                  </div>
-                )}
+                {/* No cover image on cards (removed 4 Dec 2026): the covers
+                    lost their baked-in titles, so the green block sat empty
+                    on every card. Text-only cards. */}
                 <div className="p-5 flex-1 flex flex-col justify-between">
                   <div>
                     <h3 className="font-bold text-stone-900 text-base group-hover:text-[#047857] transition-colors leading-snug mb-2 font-bengali">
