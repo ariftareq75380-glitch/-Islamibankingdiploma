@@ -191,6 +191,34 @@ const STATIC_PAGES = {
     description:
       'কুরআন ও হাদীসের আয়াত ও বাণী — বিষয়ভিত্তিক সংকলন, অনুবাদ ও ব্যাখ্যাসহ।',
   },
+  // Added 4 Dec 2026 (audit SEO-2): the 5 sitemap pages that had no
+  // prerender — crawlers got the generic shell + homepage canonical.
+  // Titles/descriptions match the SPA's own updateSEOMetadata calls.
+  quiz: {
+    title: 'আজকের কুইজ | ইসলামী ব্যাংকিং ডিপ্লোমা',
+    description:
+      'প্রতিদিন ৩টি সহজ প্রশ্ন — ইসলাম, যাকাত ও ইসলামী ব্যাংকিং নিয়ে। সঠিক হলে অভিনন্দন, ভুল হলে সঠিক উত্তরটাই শিখে নিন।',
+  },
+  'job-circulars': {
+    title: 'নিয়োগ বিজ্ঞপ্তি | ইসলামী ব্যাংকিং ডিপ্লোমা',
+    description:
+      'ইসলামী ব্যাংক ও বাংলাদেশ ব্যাংকের চলমান নিয়োগ বিজ্ঞপ্তি — পদ, পদসংখ্যা, আবেদনের শেষ তারিখ ও অফিসিয়াল আবেদনের লিংকসহ এক নজরে।',
+  },
+  'education-news': {
+    title: 'শিক্ষা সংবাদ | ইসলামী ব্যাংকিং ডিপ্লোমা',
+    description:
+      'এনটিআরসিএ শিক্ষক নিবন্ধন ও নিয়োগ, পরীক্ষার তারিখ, ফলাফল, বিজ্ঞপ্তি এবং শিক্ষা বিষয়ক যাচাই করা খবর — সহজ বাংলায়, উৎসসহ।',
+  },
+  'zakat-calculator': {
+    title: 'যাকাত ক্যালকুলেটর (Zakat Calculator) | ইসলামী ব্যাংকিং ডিপ্লোমা',
+    description:
+      'আপনার সম্পদের পরিমাণ লিখে নিসাব অনুযায়ী যাকাতের আনুমানিক হিসাব জানুন। নিসাবের টাকার মূল্য আপনার দেওয়া দামের ভিত্তিতে হিসাব হয়।',
+  },
+  'submit-article': {
+    title: 'লেখা পাঠান | ইসলামী ব্যাংকিং ডিপ্লোমা',
+    description:
+      'ইসলামী ব্যাংকিং, ইসলামী অর্থনীতি ও ফিকহ নিয়ে আপনার লেখা পাঠান — এডিটোরিয়াল টিম রিভিউ করে সাইটে প্রকাশ করবে।',
+  },
 };
 
 const SLUG_RE = /^[a-z0-9][a-z0-9-]{0,119}$/;
@@ -203,7 +231,7 @@ function escapeAttr(value) {
     .replace(/"/g, '&quot;');
 }
 
-function trimDescription(text, max = 125) {
+function trimDescription(text, max = 155) {
   const chars = Array.from(text.trim().replace(/\s+/g, ' '));
   if (chars.length <= max) return chars.join('');
   const cut = chars.slice(0, max - 1).join('');
@@ -260,7 +288,7 @@ function organizationJsonLd() {
  * The JSON is escaped so a `</script>` inside a title or description can
  * never break out of the script tag.
  */
-function buildArticleJsonLd({ title, description, pageUrl, imageUrl, author, datePublished, section }) {
+function buildArticleJsonLd({ title, description, pageUrl, imageUrl, author, datePublished, dateModified, section }) {
   const article = {
     '@type': 'Article',
     mainEntityOfPage: {
@@ -278,7 +306,7 @@ function buildArticleJsonLd({ title, description, pageUrl, imageUrl, author, dat
   };
   if (datePublished) {
     article.datePublished = datePublished;
-    article.dateModified = datePublished;
+    article.dateModified = dateModified || datePublished;
   }
   // Breadcrumb trail follows the section the article was requested
   // under: /diploma/<slug> trails through the DIB hub, /articles/<slug>
@@ -393,15 +421,16 @@ ${relatedLinks.homeLinks
  */
 function buildArticleBody({ title, pageUrl, slug }) {
   const links = (relatedLinks.articleLinks || {})[slug] || [];
+  const h1 = `    <h1>${escapeHtml(title)}</h1>`;
   const selfLink = `    <p><a href="${pageUrl}">${escapeHtml(title)}</a></p>`;
-  if (links.length === 0) return selfLink;
+  if (links.length === 0) return `${h1}\n${selfLink}`;
   const linkLines = links
     .map(
       (link) =>
         `    <p><a href="${SITE_URL}${link.url}">${escapeHtml(link.labelBn)}</a></p>`,
     )
     .join('\n');
-  return `${selfLink}\n    <h2>আরও পড়ুন</h2>\n${linkLines}`;
+  return `${h1}\n${selfLink}\n    <h2>আরও পড়ুন</h2>\n${linkLines}`;
 }
 
 // DIB exam pattern — the same for every paper (verified: Nov 2026 Code 106
@@ -623,6 +652,7 @@ function renderPage(options) {
   const d = escapeAttr(options.description);
   const u = escapeAttr(options.pageUrl);
   const img = escapeAttr(options.imageUrl);
+  const alt = escapeAttr(options.imageAlt || options.title);
   const dims =
     options.imageWidth && options.imageHeight
       ? `    <meta property="og:image:width" content="${options.imageWidth}" />\n    <meta property="og:image:height" content="${options.imageHeight}" />\n    <meta property="og:image:type" content="image/jpeg" />\n`
@@ -638,10 +668,10 @@ function renderPage(options) {
   const canonical = options.noindex
     ? ''
     : `    <link rel="canonical" href="${u}" />\n`;
-  const refresh = options.noindex
-    ? ''
-    : `    <meta http-equiv="refresh" content="0; url=${u}" />\n`;
-  const body = options.bodyHtml || `    <p><a href="${u}">${t}</a></p>`;
+  // No meta refresh: the prerender is served only to crawlers, at the same
+  // URL the visitor would load the SPA from, so a 0s refresh was a
+  // redirect signal with no purpose (audit SEO-10).
+  const body = options.bodyHtml || `    <h1>${t}</h1>\n    <p><a href="${u}">${t}</a></p>`;
   return `<!doctype html>
 <html lang="bn">
   <head>
@@ -654,11 +684,12 @@ ${robotsMeta}${canonical}${jsonLd}    <meta property="og:title" content="${t}" /
     <meta property="og:url" content="${u}" />
     <meta property="og:site_name" content="Islami Banking Diploma" />
     <meta property="og:image" content="${img}" />
+    <meta property="og:image:alt" content="${alt}" />
 ${dims}    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="${t}" />
     <meta name="twitter:description" content="${d}" />
     <meta name="twitter:image" content="${img}" />
-${refresh}  </head>
+  </head>
   <body>
 ${body}
   </body>
@@ -820,6 +851,79 @@ export default async function handler(req, res) {
     return;
   }
 
+  // Resource deep links (/questions/<resource-id>) for crawlers (audit
+  // SEO-1): a known resource gets its own title, description,
+  // self-canonical and WebPage + BreadcrumbList JSON-LD; an unknown id
+  // gets a hard 404. The SPA matches by resource id or by the slug
+  // inside data, so both are tried. A failed lookup falls through to
+  // the generic 200 below, so a backend hiccup never 404s a real file.
+  const rawResource = url.searchParams.get('resource') || '';
+  if (rawResource) {
+    let resource = null;
+    let resourceLookupCompleted = false;
+    try {
+      const lookups = [
+        { key: 'id', value: `eq.${rawResource}` },
+        { key: 'data->>slug', value: `eq.${rawResource}` },
+      ];
+      for (const lookup of lookups) {
+        const qs = new URLSearchParams();
+        qs.set('select', 'data');
+        qs.set(lookup.key, lookup.value);
+        qs.set('limit', '1');
+        const response = await fetch(`${SUPABASE_URL}/rest/v1/resources?${qs.toString()}`, {
+          headers: {
+            apikey: SUPABASE_KEY,
+            Authorization: `Bearer ${SUPABASE_KEY}`,
+          },
+          signal: AbortSignal.timeout(5000),
+        });
+        if (!response.ok) continue;
+        resourceLookupCompleted = true;
+        const rows = await response.json();
+        if (Array.isArray(rows) && rows.length > 0) {
+          resource = rows[0].data || {};
+          break;
+        }
+      }
+    } catch {
+      resource = null;
+    }
+    const resourceUrl = `${SITE_URL}/questions/${encodeURIComponent(rawResource)}`;
+    if (resourceLookupCompleted && !resource) {
+      sendNotFound(res, resourceUrl);
+      return;
+    }
+    const resourceTitle = (resource && (resource.titleBn || resource.title)) || SITE_TITLE;
+    const resourceDescription = trimDescription(
+      (resource && (resource.descriptionBn || resource.description)) || SITE_DESCRIPTION,
+    );
+    const html = renderPage({
+      title: resourceTitle,
+      description: resourceDescription,
+      pageUrl: resourceUrl,
+      ogType: 'website',
+      imageUrl: SITE_IMAGE,
+      imageWidth: SITE_IMAGE_WIDTH,
+      imageHeight: SITE_IMAGE_HEIGHT,
+      jsonLd: resource
+        ? buildStaticPageJsonLd({
+            title: resourceTitle,
+            description: resourceDescription,
+            pageUrl: resourceUrl,
+            isHome: false,
+            includeOrganization: false,
+          })
+        : '',
+      bodyHtml: `    <h1>${escapeHtml(resourceTitle)}</h1>\n    <p><a href="${SITE_URL}/pdf-library">PDF লাইব্রেরি</a></p>\n    <p><a href="${resourceUrl}">${escapeHtml(resourceTitle)}</a></p>`,
+    });
+    res.status(200);
+    res.setHeader('Content-Type', 'text/html; charset=utf-8');
+    res.setHeader('Cache-Control', 'public, max-age=3600');
+    res.send(html);
+    return;
+  }
+
   // The SPA serves article deep links at /articles/:slug as well as
   // /diploma/:slug (vercel.json rewrites the former for crawlers to
   // ?slug=<slug>&section=articles). The article's tags then use the
@@ -844,7 +948,7 @@ export default async function handler(req, res) {
   if (slug) {
     try {
       const qs = new URLSearchParams();
-      qs.set('select', 'data,cover_image');
+      qs.set('select', 'data,cover_image,updated_at');
       qs.set('data->>slug', `eq.${slug}`);
       qs.set('limit', '1');
       const response = await fetch(`${SUPABASE_URL}/rest/v1/articles?${qs.toString()}`, {
@@ -862,6 +966,9 @@ export default async function handler(req, res) {
           if (!article.coverImage && rows[0].cover_image) {
             article.coverImage = rows[0].cover_image;
           }
+          // Real last-modified for the Article JSON-LD (audit SEO-11);
+          // the row's updated_at is what the sitemap uses as lastmod.
+          if (rows[0].updated_at) article.updatedAt = rows[0].updated_at;
         }
       }
     } catch {
@@ -895,6 +1002,7 @@ export default async function handler(req, res) {
         imageUrl: image.url,
         author: article.author,
         datePublished: article.publishedDate || article.publishedAt || '',
+        dateModified: article.updatedAt || '',
         section,
       })
     : '';

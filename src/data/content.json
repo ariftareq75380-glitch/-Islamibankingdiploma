@@ -518,7 +518,7 @@
         "লাভ-ক্ষতি বণ্টন",
         "AAOIFI Shariah Standard"
       ],
-      "coverImage": "/src/assets/images/banner_bangladesh_banking_1793322325377.jpg",
+      "coverImage": "/images/banner_bangladesh_banking_1793322325377.webp",
       "featured": true,
       "relatedResourceIds": [
         "dib-2023-nov-q2",
@@ -572,7 +572,7 @@
         "Sukuk",
         "Bank Company Act"
       ],
-      "coverImage": "/src/assets/images/banner_bangladesh_banking_1793322325377.jpg",
+      "coverImage": "/images/banner_bangladesh_banking_1793322325377.webp",
       "featured": true,
       "relatedResourceIds": [
         "dib-2024-may-q1",
@@ -604,7 +604,7 @@
         "DIB Questions",
         "Islamic Economics"
       ],
-      "coverImage": "/src/assets/images/category_diploma_banking_1793322326189.jpg",
+      "coverImage": "/images/category_diploma_banking_1793322326189.webp",
       "featured": false,
       "relatedResourceIds": [
         "dib-2024-may-q1",
@@ -635,7 +635,7 @@
         "IBB Guidelines",
         "Study Routine"
       ],
-      "coverImage": "/src/assets/images/category_quran_hadith_1793322326327.jpg",
+      "coverImage": "/images/category_quran_hadith_1793322326327.webp",
       "featured": false,
       "relatedResourceIds": [
         "dib-study-guide-complete"

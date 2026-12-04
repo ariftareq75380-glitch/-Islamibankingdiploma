@@ -273,16 +273,15 @@ export const Navbar: React.FC<NavbarProps> = ({
     }
   ];
 
-  // Primary desktop bar links (duplicates removed: DIB Hub & Library now handled by DIB Exam & PDF Corner)
+  // Primary desktop bar links — kept to 6 so the bar fits at 1280px
+  // (DES-1: 9 links overflowed, clipping FAQ / "লেখা পাঠান" / tools).
+  // job-circulars, education-news and faq live in the drawer instead.
   const primaryDesktopLinks = [
     { tab: 'home' as ActiveTab, labelBn: 'হোম', labelEn: 'Home' },
     { tab: 'previous-questions' as ActiveTab, labelBn: 'বিগত প্রশ্ন', labelEn: 'Past Papers' },
-    { tab: 'job-circulars' as ActiveTab, labelBn: 'নিয়োগ বিজ্ঞপ্তি', labelEn: 'Job Circulars' },
-    { tab: 'education-news' as ActiveTab, labelBn: 'শিক্ষা সংবাদ', labelEn: 'Education News' },
     { tab: 'mock-test' as ActiveTab, labelBn: 'মডেল টেস্ট', labelEn: 'Mock Test', isNew: true },
     { tab: 'quiz' as ActiveTab, labelBn: 'কুইজ', labelEn: 'Quiz', isNew: true },
     { tab: 'zakat-calculator' as ActiveTab, labelBn: 'যাকাত ক্যালকুলেটর', labelEn: 'Zakat Calculator' },
-    { tab: 'faq' as ActiveTab, labelBn: 'এফএকিউ', labelEn: 'FAQ' },
     // Guest-writing CTA — gold button, always visible (no dropdown needed).
     { tab: 'submit-article' as ActiveTab, labelBn: 'লেখা পাঠান', labelEn: 'Write for Us', isGoldButton: true },
   ];
@@ -353,7 +352,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           {/* Desktop Primary Nav */}
           <nav 
             ref={dropdownRef}
-            className="hidden xl:flex items-center gap-3 xl:gap-4 text-xs xl:text-sm font-medium text-stone-600"
+            className="hidden xl:flex items-center gap-2 xl:gap-3 text-xs xl:text-sm font-medium text-stone-600"
             aria-label="Main Navigation"
           >
             {/* 1. DIB Exam Dropdown */}

@@ -30,6 +30,7 @@ import { isHtmlContent, sanitizeHtmlForRender } from '../utils/richText';
 import relatedLinksData from '../data/relatedLinks.json';
 import { PdfCoverPreview } from './PdfCoverPreview';
 import { ArticleReactions } from './ArticleReactions';
+import { ArticleBodySkeleton } from './ArticleDetailSkeleton';
 import { StorageService } from '../services/storage';
 import { hasRealPdfFile, resourceKeyForPdfUrl } from '../utils/pdfUtils';
 import { toBengaliNumerals } from '../utils/dateUtils';
@@ -50,6 +51,10 @@ interface ArticleDetailViewProps {
   allArticles?: Article[];
   // Opens another article (used by the "পরের লেখা" card).
   onOpenArticle?: (article: Article) => void;
+  // True while the full body is being fetched for an in-app open from a
+  // light list row; the body card shows skeleton lines until it lands,
+  // instead of the summary-as-body, so the footer does not jump (PERF-2).
+  bodyLoading?: boolean;
 }
 
 export const ArticleDetailView: React.FC<ArticleDetailViewProps> = ({
@@ -62,7 +67,8 @@ export const ArticleDetailView: React.FC<ArticleDetailViewProps> = ({
   lang,
   onNavigateUrl,
   allArticles,
-  onOpenArticle
+  onOpenArticle,
+  bodyLoading
 }) => {
   const [contentLang, setContentLang] = useState<'bn' | 'en'>(lang);
   const [fontSize, setFontSize] = useState<'sm' | 'base' | 'lg'>('base');
@@ -604,7 +610,9 @@ export const ArticleDetailView: React.FC<ArticleDetailViewProps> = ({
 
       {/* 7. Full Article Text with HTML WYSIWYG & Legacy Markdown support */}
       <div className={`text-stone-800 ${fontSizeClasses[fontSize]} font-bengali bg-white p-6 sm:p-8 rounded-2xl border border-stone-200 shadow-xs`}>
-        {(() => {
+        {bodyLoading ? (
+          <ArticleBodySkeleton />
+        ) : (() => {
           let headingIdx = -1;
 
           if (isHtmlContent(rawContent)) {

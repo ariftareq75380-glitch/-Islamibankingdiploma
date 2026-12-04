@@ -33,26 +33,26 @@ const EXCLUDED_SLUGS = new Set(['article-publish']);
 
 // Static (non-article) pages, carried over from the old static sitemap.xml.
 const STATIC_URLS = [
-  { loc: `${SITE_URL}/`, lastmod: '2026-11-28', changefreq: 'daily', priority: '1.0' },
-  { loc: `${SITE_URL}/diploma`, lastmod: '2026-11-28', changefreq: 'weekly', priority: '0.9' },
-  { loc: `${SITE_URL}/previous-questions`, lastmod: '2026-10-31', changefreq: 'weekly', priority: '0.9' },
-  { loc: `${SITE_URL}/pdf-library`, lastmod: '2026-11-26', changefreq: 'daily', priority: '0.9' },
-  { loc: `${SITE_URL}/mock-test`, lastmod: '2026-10-31', changefreq: 'weekly', priority: '0.85' },
-  { loc: `${SITE_URL}/quiz`, lastmod: '2026-11-26', changefreq: 'daily', priority: '0.85' },
-  { loc: `${SITE_URL}/banking`, lastmod: '2026-10-31', changefreq: 'weekly', priority: '0.85' },
-  { loc: `${SITE_URL}/islamic-studies`, lastmod: '2026-10-31', changefreq: 'weekly', priority: '0.8' },
-  { loc: `${SITE_URL}/quran-hadith`, lastmod: '2026-10-31', changefreq: 'weekly', priority: '0.8' },
-  { loc: `${SITE_URL}/fiqh-fatwa`, lastmod: '2026-10-31', changefreq: 'weekly', priority: '0.8' },
-  { loc: `${SITE_URL}/articles`, lastmod: '2026-11-26', changefreq: 'daily', priority: '0.85' },
-  { loc: `${SITE_URL}/job-circulars`, lastmod: '2026-11-20', changefreq: 'daily', priority: '0.85' },
-  { loc: `${SITE_URL}/education-news`, lastmod: '2026-11-26', changefreq: 'daily', priority: '0.85' },
-  { loc: `${SITE_URL}/faq`, lastmod: '2026-10-31', changefreq: 'monthly', priority: '0.7' },
-  { loc: `${SITE_URL}/submit-article`, lastmod: '2026-11-28', changefreq: 'monthly', priority: '0.6' },
-  { loc: `${SITE_URL}/about`, lastmod: '2026-10-31', changefreq: 'monthly', priority: '0.6' },
-  { loc: `${SITE_URL}/contact`, lastmod: '2026-10-31', changefreq: 'monthly', priority: '0.6' },
-  { loc: `${SITE_URL}/privacy`, lastmod: '2026-10-31', changefreq: 'yearly', priority: '0.4' },
-  { loc: `${SITE_URL}/disclaimer`, lastmod: '2026-10-31', changefreq: 'yearly', priority: '0.4' },
-  { loc: `${SITE_URL}/zakat-calculator`, lastmod: '2026-11-02', changefreq: 'monthly', priority: '0.85' },
+  { loc: `${SITE_URL}/`, lastmod: '2026-11-28' },
+  { loc: `${SITE_URL}/diploma`, lastmod: '2026-11-28' },
+  { loc: `${SITE_URL}/previous-questions`, lastmod: '2026-10-31' },
+  { loc: `${SITE_URL}/pdf-library`, lastmod: '2026-11-26' },
+  { loc: `${SITE_URL}/mock-test`, lastmod: '2026-10-31' },
+  { loc: `${SITE_URL}/quiz`, lastmod: '2026-11-26' },
+  { loc: `${SITE_URL}/banking`, lastmod: '2026-10-31' },
+  { loc: `${SITE_URL}/islamic-studies`, lastmod: '2026-10-31' },
+  { loc: `${SITE_URL}/quran-hadith`, lastmod: '2026-10-31' },
+  { loc: `${SITE_URL}/fiqh-fatwa`, lastmod: '2026-10-31' },
+  { loc: `${SITE_URL}/articles`, lastmod: '2026-11-26' },
+  { loc: `${SITE_URL}/job-circulars`, lastmod: '2026-11-20' },
+  { loc: `${SITE_URL}/education-news`, lastmod: '2026-11-26' },
+  { loc: `${SITE_URL}/faq`, lastmod: '2026-10-31' },
+  { loc: `${SITE_URL}/submit-article`, lastmod: '2026-11-28' },
+  { loc: `${SITE_URL}/about`, lastmod: '2026-10-31' },
+  { loc: `${SITE_URL}/contact`, lastmod: '2026-10-31' },
+  { loc: `${SITE_URL}/privacy`, lastmod: '2026-10-31' },
+  { loc: `${SITE_URL}/disclaimer`, lastmod: '2026-10-31' },
+  { loc: `${SITE_URL}/zakat-calculator`, lastmod: '2026-11-02' },
 ];
 
 // Subject hub pages (/subject/101 ... /subject/206) — the same static-page
@@ -63,8 +63,6 @@ const SUBJECT_CODES = ['101', '102', '103', '104', '105', '106', '201', '202', '
 const SUBJECT_URLS = SUBJECT_CODES.map((code) => ({
   loc: `${SITE_URL}/subject/${code}`,
   lastmod: '2026-11-30',
-  changefreq: 'weekly',
-  priority: '0.85',
 }));
 
 // Fallback article list, used only when Supabase cannot be reached.
@@ -192,7 +190,7 @@ export default async function handler(req, res) {
     const loc = `${SITE_URL}/diploma/${a.slug}`;
     if (seen.has(loc)) continue;
     seen.add(loc);
-    urls.push({ loc, lastmod: a.lastmod, changefreq: 'monthly', priority: '0.85' });
+    urls.push({ loc, lastmod: a.lastmod });
   }
 
   const xml = renderSitemap(urls);

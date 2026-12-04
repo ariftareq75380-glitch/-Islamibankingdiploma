@@ -5,6 +5,26 @@
       "source": "/diploma/bfiu-circuler-26",
       "destination": "/diploma/bfiu-circular-26",
       "permanent": true
+    },
+    {
+      "source": "/articles/:slug",
+      "destination": "/diploma/:slug",
+      "permanent": true
+    },
+    {
+      "source": "/(banking|diploma|previous-questions|islamic-studies|quran-hadith|fiqh-fatwa|pdf-library|articles|mock-test|quiz|faq|job-circulars|education-news|bookmarks-view|about|contact|submit-article|privacy|disclaimer|zakat-calculator|admin|login|subject)/",
+      "destination": "/$1",
+      "permanent": true
+    },
+    {
+      "source": "/(diploma|articles|questions)/:slug/",
+      "destination": "/$1/:slug",
+      "permanent": true
+    },
+    {
+      "source": "/subject/(101|102|103|104|105|106|201|202|203|204|205|206)/",
+      "destination": "/subject/$1",
+      "permanent": true
     }
   ],
   "headers": [
@@ -76,7 +96,7 @@
         {
           "type": "header",
           "key": "user-agent",
-          "value": ".*(Googlebot|googlebot|Bingbot|bingbot|GPTBot|gptbot|ClaudeBot|claudebot|PerplexityBot|perplexitybot).*"
+          "value": ".*(Googlebot|googlebot|Bingbot|bingbot|GPTBot|gptbot|ClaudeBot|claudebot|PerplexityBot|perplexitybot|YandexBot|yandexbot|Applebot|applebot|Baiduspider|baiduspider|DuckDuckBot|duckduckbot|CCBot|ccbot).*"
         }
       ],
       "dest": "/api/og?page=home"
@@ -89,7 +109,7 @@
         {
           "type": "header",
           "key": "user-agent",
-          "value": ".*(WhatsApp|whatsapp|facebookexternalhit|FacebookExternalHit|Twitterbot|twitterbot|TelegramBot|telegrambot|LinkedInBot|linkedinbot|Slackbot|slackbot|Googlebot|googlebot|Bingbot|bingbot|GPTBot|gptbot|ClaudeBot|claudebot|PerplexityBot|perplexitybot).*"
+          "value": ".*(WhatsApp|whatsapp|facebookexternalhit|FacebookExternalHit|Twitterbot|twitterbot|TelegramBot|telegrambot|LinkedInBot|linkedinbot|Slackbot|slackbot|Googlebot|googlebot|Bingbot|bingbot|GPTBot|gptbot|ClaudeBot|claudebot|PerplexityBot|perplexitybot|YandexBot|yandexbot|Applebot|applebot|Baiduspider|baiduspider|DuckDuckBot|duckduckbot|CCBot|ccbot).*"
         }
       ],
       "destination": "/api/og?slug=:slug"
@@ -100,10 +120,21 @@
         {
           "type": "header",
           "key": "user-agent",
-          "value": ".*(WhatsApp|whatsapp|facebookexternalhit|FacebookExternalHit|Twitterbot|twitterbot|TelegramBot|telegrambot|LinkedInBot|linkedinbot|Slackbot|slackbot|Googlebot|googlebot|Bingbot|bingbot|GPTBot|gptbot|ClaudeBot|claudebot|PerplexityBot|perplexitybot).*"
+          "value": ".*(WhatsApp|whatsapp|facebookexternalhit|FacebookExternalHit|Twitterbot|twitterbot|TelegramBot|telegrambot|LinkedInBot|linkedinbot|Slackbot|slackbot|Googlebot|googlebot|Bingbot|bingbot|GPTBot|gptbot|ClaudeBot|claudebot|PerplexityBot|perplexitybot|YandexBot|yandexbot|Applebot|applebot|Baiduspider|baiduspider|DuckDuckBot|duckduckbot|CCBot|ccbot).*"
         }
       ],
       "destination": "/api/og?slug=:slug&section=articles"
+    },
+    {
+      "source": "/questions/:slug",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(WhatsApp|whatsapp|facebookexternalhit|FacebookExternalHit|Twitterbot|twitterbot|TelegramBot|telegrambot|LinkedInBot|linkedinbot|Slackbot|slackbot|Googlebot|googlebot|Bingbot|bingbot|GPTBot|gptbot|ClaudeBot|claudebot|PerplexityBot|perplexitybot|YandexBot|yandexbot|Applebot|applebot|Baiduspider|baiduspider|DuckDuckBot|duckduckbot|CCBot|ccbot).*"
+        }
+      ],
+      "destination": "/api/og?resource=:slug"
     },
     {
       "source": "/subject/:code",
@@ -111,7 +142,7 @@
         {
           "type": "header",
           "key": "user-agent",
-          "value": ".*(WhatsApp|whatsapp|facebookexternalhit|FacebookExternalHit|Twitterbot|twitterbot|TelegramBot|telegrambot|LinkedInBot|linkedinbot|Slackbot|slackbot|Googlebot|googlebot|Bingbot|bingbot|GPTBot|gptbot|ClaudeBot|claudebot|PerplexityBot|perplexitybot).*"
+          "value": ".*(WhatsApp|whatsapp|facebookexternalhit|FacebookExternalHit|Twitterbot|twitterbot|TelegramBot|telegrambot|LinkedInBot|linkedinbot|Slackbot|slackbot|Googlebot|googlebot|Bingbot|bingbot|GPTBot|gptbot|ClaudeBot|claudebot|PerplexityBot|perplexitybot|YandexBot|yandexbot|Applebot|applebot|Baiduspider|baiduspider|DuckDuckBot|duckduckbot|CCBot|ccbot).*"
         }
       ],
       "destination": "/api/og?subject=:code"
@@ -122,7 +153,7 @@
         {
           "type": "header",
           "key": "user-agent",
-          "value": ".*(Googlebot|googlebot|Bingbot|bingbot|GPTBot|gptbot|ClaudeBot|claudebot|PerplexityBot|perplexitybot).*"
+          "value": ".*(Googlebot|googlebot|Bingbot|bingbot|GPTBot|gptbot|ClaudeBot|claudebot|PerplexityBot|perplexitybot|YandexBot|yandexbot|Applebot|applebot|Baiduspider|baiduspider|DuckDuckBot|duckduckbot|CCBot|ccbot).*"
         }
       ],
       "destination": "/api/og?faq=1"
@@ -133,7 +164,7 @@
         {
           "type": "header",
           "key": "user-agent",
-          "value": ".*(Googlebot|googlebot|Bingbot|bingbot|GPTBot|gptbot|ClaudeBot|claudebot|PerplexityBot|perplexitybot).*"
+          "value": ".*(Googlebot|googlebot|Bingbot|bingbot|GPTBot|gptbot|ClaudeBot|claudebot|PerplexityBot|perplexitybot|YandexBot|yandexbot|Applebot|applebot|Baiduspider|baiduspider|DuckDuckBot|duckduckbot|CCBot|ccbot).*"
         }
       ],
       "destination": "/api/og?faq=1"
@@ -144,7 +175,7 @@
         {
           "type": "header",
           "key": "user-agent",
-          "value": ".*(WhatsApp|whatsapp|facebookexternalhit|FacebookExternalHit|Twitterbot|twitterbot|TelegramBot|telegrambot|LinkedInBot|linkedinbot|Slackbot|slackbot|Googlebot|googlebot|Bingbot|bingbot|GPTBot|gptbot|ClaudeBot|claudebot|PerplexityBot|perplexitybot).*"
+          "value": ".*(WhatsApp|whatsapp|facebookexternalhit|FacebookExternalHit|Twitterbot|twitterbot|TelegramBot|telegrambot|LinkedInBot|linkedinbot|Slackbot|slackbot|Googlebot|googlebot|Bingbot|bingbot|GPTBot|gptbot|ClaudeBot|claudebot|PerplexityBot|perplexitybot|YandexBot|yandexbot|Applebot|applebot|Baiduspider|baiduspider|DuckDuckBot|duckduckbot|CCBot|ccbot).*"
         }
       ],
       "destination": "/api/og?page=diploma"
@@ -155,7 +186,7 @@
         {
           "type": "header",
           "key": "user-agent",
-          "value": ".*(WhatsApp|whatsapp|facebookexternalhit|FacebookExternalHit|Twitterbot|twitterbot|TelegramBot|telegrambot|LinkedInBot|linkedinbot|Slackbot|slackbot|Googlebot|googlebot|Bingbot|bingbot|GPTBot|gptbot|ClaudeBot|claudebot|PerplexityBot|perplexitybot).*"
+          "value": ".*(WhatsApp|whatsapp|facebookexternalhit|FacebookExternalHit|Twitterbot|twitterbot|TelegramBot|telegrambot|LinkedInBot|linkedinbot|Slackbot|slackbot|Googlebot|googlebot|Bingbot|bingbot|GPTBot|gptbot|ClaudeBot|claudebot|PerplexityBot|perplexitybot|YandexBot|yandexbot|Applebot|applebot|Baiduspider|baiduspider|DuckDuckBot|duckduckbot|CCBot|ccbot).*"
         }
       ],
       "destination": "/api/og?page=pdf-library"
@@ -166,7 +197,7 @@
         {
           "type": "header",
           "key": "user-agent",
-          "value": ".*(WhatsApp|whatsapp|facebookexternalhit|FacebookExternalHit|Twitterbot|twitterbot|TelegramBot|telegrambot|LinkedInBot|linkedinbot|Slackbot|slackbot|Googlebot|googlebot|Bingbot|bingbot|GPTBot|gptbot|ClaudeBot|claudebot|PerplexityBot|perplexitybot).*"
+          "value": ".*(WhatsApp|whatsapp|facebookexternalhit|FacebookExternalHit|Twitterbot|twitterbot|TelegramBot|telegrambot|LinkedInBot|linkedinbot|Slackbot|slackbot|Googlebot|googlebot|Bingbot|bingbot|GPTBot|gptbot|ClaudeBot|claudebot|PerplexityBot|perplexitybot|YandexBot|yandexbot|Applebot|applebot|Baiduspider|baiduspider|DuckDuckBot|duckduckbot|CCBot|ccbot).*"
         }
       ],
       "destination": "/api/og?page=previous-questions"
@@ -177,7 +208,7 @@
         {
           "type": "header",
           "key": "user-agent",
-          "value": ".*(Googlebot|googlebot|Bingbot|bingbot|GPTBot|gptbot|ClaudeBot|claudebot|PerplexityBot|perplexitybot).*"
+          "value": ".*(Googlebot|googlebot|Bingbot|bingbot|GPTBot|gptbot|ClaudeBot|claudebot|PerplexityBot|perplexitybot|YandexBot|yandexbot|Applebot|applebot|Baiduspider|baiduspider|DuckDuckBot|duckduckbot|CCBot|ccbot).*"
         }
       ],
       "destination": "/api/og?page=mock-test"
@@ -188,7 +219,7 @@
         {
           "type": "header",
           "key": "user-agent",
-          "value": ".*(WhatsApp|whatsapp|facebookexternalhit|FacebookExternalHit|Twitterbot|twitterbot|TelegramBot|telegrambot|LinkedInBot|linkedinbot|Slackbot|slackbot|Googlebot|googlebot|Bingbot|bingbot|GPTBot|gptbot|ClaudeBot|claudebot|PerplexityBot|perplexitybot).*"
+          "value": ".*(WhatsApp|whatsapp|facebookexternalhit|FacebookExternalHit|Twitterbot|twitterbot|TelegramBot|telegrambot|LinkedInBot|linkedinbot|Slackbot|slackbot|Googlebot|googlebot|Bingbot|bingbot|GPTBot|gptbot|ClaudeBot|claudebot|PerplexityBot|perplexitybot|YandexBot|yandexbot|Applebot|applebot|Baiduspider|baiduspider|DuckDuckBot|duckduckbot|CCBot|ccbot).*"
         }
       ],
       "destination": "/api/og?page=articles"
@@ -199,7 +230,7 @@
         {
           "type": "header",
           "key": "user-agent",
-          "value": ".*(Googlebot|googlebot|Bingbot|bingbot|GPTBot|gptbot|ClaudeBot|claudebot|PerplexityBot|perplexitybot).*"
+          "value": ".*(Googlebot|googlebot|Bingbot|bingbot|GPTBot|gptbot|ClaudeBot|claudebot|PerplexityBot|perplexitybot|YandexBot|yandexbot|Applebot|applebot|Baiduspider|baiduspider|DuckDuckBot|duckduckbot|CCBot|ccbot).*"
         }
       ],
       "destination": "/api/og?page=about"
@@ -210,7 +241,7 @@
         {
           "type": "header",
           "key": "user-agent",
-          "value": ".*(Googlebot|googlebot|Bingbot|bingbot|GPTBot|gptbot|ClaudeBot|claudebot|PerplexityBot|perplexitybot).*"
+          "value": ".*(Googlebot|googlebot|Bingbot|bingbot|GPTBot|gptbot|ClaudeBot|claudebot|PerplexityBot|perplexitybot|YandexBot|yandexbot|Applebot|applebot|Baiduspider|baiduspider|DuckDuckBot|duckduckbot|CCBot|ccbot).*"
         }
       ],
       "destination": "/api/og?page=banking"
@@ -221,7 +252,7 @@
         {
           "type": "header",
           "key": "user-agent",
-          "value": ".*(Googlebot|googlebot|Bingbot|bingbot|GPTBot|gptbot|ClaudeBot|claudebot|PerplexityBot|perplexitybot).*"
+          "value": ".*(Googlebot|googlebot|Bingbot|bingbot|GPTBot|gptbot|ClaudeBot|claudebot|PerplexityBot|perplexitybot|YandexBot|yandexbot|Applebot|applebot|Baiduspider|baiduspider|DuckDuckBot|duckduckbot|CCBot|ccbot).*"
         }
       ],
       "destination": "/api/og?page=contact"
@@ -232,7 +263,7 @@
         {
           "type": "header",
           "key": "user-agent",
-          "value": ".*(Googlebot|googlebot|Bingbot|bingbot|GPTBot|gptbot|ClaudeBot|claudebot|PerplexityBot|perplexitybot).*"
+          "value": ".*(Googlebot|googlebot|Bingbot|bingbot|GPTBot|gptbot|ClaudeBot|claudebot|PerplexityBot|perplexitybot|YandexBot|yandexbot|Applebot|applebot|Baiduspider|baiduspider|DuckDuckBot|duckduckbot|CCBot|ccbot).*"
         }
       ],
       "destination": "/api/og?page=disclaimer"
@@ -243,7 +274,7 @@
         {
           "type": "header",
           "key": "user-agent",
-          "value": ".*(Googlebot|googlebot|Bingbot|bingbot|GPTBot|gptbot|ClaudeBot|claudebot|PerplexityBot|perplexitybot).*"
+          "value": ".*(Googlebot|googlebot|Bingbot|bingbot|GPTBot|gptbot|ClaudeBot|claudebot|PerplexityBot|perplexitybot|YandexBot|yandexbot|Applebot|applebot|Baiduspider|baiduspider|DuckDuckBot|duckduckbot|CCBot|ccbot).*"
         }
       ],
       "destination": "/api/og?page=fiqh-fatwa"
@@ -254,7 +285,7 @@
         {
           "type": "header",
           "key": "user-agent",
-          "value": ".*(Googlebot|googlebot|Bingbot|bingbot|GPTBot|gptbot|ClaudeBot|claudebot|PerplexityBot|perplexitybot).*"
+          "value": ".*(Googlebot|googlebot|Bingbot|bingbot|GPTBot|gptbot|ClaudeBot|claudebot|PerplexityBot|perplexitybot|YandexBot|yandexbot|Applebot|applebot|Baiduspider|baiduspider|DuckDuckBot|duckduckbot|CCBot|ccbot).*"
         }
       ],
       "destination": "/api/og?page=islamic-studies"
@@ -265,7 +296,7 @@
         {
           "type": "header",
           "key": "user-agent",
-          "value": ".*(Googlebot|googlebot|Bingbot|bingbot|GPTBot|gptbot|ClaudeBot|claudebot|PerplexityBot|perplexitybot).*"
+          "value": ".*(Googlebot|googlebot|Bingbot|bingbot|GPTBot|gptbot|ClaudeBot|claudebot|PerplexityBot|perplexitybot|YandexBot|yandexbot|Applebot|applebot|Baiduspider|baiduspider|DuckDuckBot|duckduckbot|CCBot|ccbot).*"
         }
       ],
       "destination": "/api/og?page=privacy"
@@ -276,17 +307,72 @@
         {
           "type": "header",
           "key": "user-agent",
-          "value": ".*(Googlebot|googlebot|Bingbot|bingbot|GPTBot|gptbot|ClaudeBot|claudebot|PerplexityBot|perplexitybot).*"
+          "value": ".*(Googlebot|googlebot|Bingbot|bingbot|GPTBot|gptbot|ClaudeBot|claudebot|PerplexityBot|perplexitybot|YandexBot|yandexbot|Applebot|applebot|Baiduspider|baiduspider|DuckDuckBot|duckduckbot|CCBot|ccbot).*"
         }
       ],
       "destination": "/api/og?page=quran-hadith"
+    },
+    {
+      "source": "/quiz",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(Googlebot|googlebot|Bingbot|bingbot|GPTBot|gptbot|ClaudeBot|claudebot|PerplexityBot|perplexitybot|YandexBot|yandexbot|Applebot|applebot|Baiduspider|baiduspider|DuckDuckBot|duckduckbot|CCBot|ccbot).*"
+        }
+      ],
+      "destination": "/api/og?page=quiz"
+    },
+    {
+      "source": "/job-circulars",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(Googlebot|googlebot|Bingbot|bingbot|GPTBot|gptbot|ClaudeBot|claudebot|PerplexityBot|perplexitybot|YandexBot|yandexbot|Applebot|applebot|Baiduspider|baiduspider|DuckDuckBot|duckduckbot|CCBot|ccbot).*"
+        }
+      ],
+      "destination": "/api/og?page=job-circulars"
+    },
+    {
+      "source": "/education-news",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(Googlebot|googlebot|Bingbot|bingbot|GPTBot|gptbot|ClaudeBot|claudebot|PerplexityBot|perplexitybot|YandexBot|yandexbot|Applebot|applebot|Baiduspider|baiduspider|DuckDuckBot|duckduckbot|CCBot|ccbot).*"
+        }
+      ],
+      "destination": "/api/og?page=education-news"
+    },
+    {
+      "source": "/zakat-calculator",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(Googlebot|googlebot|Bingbot|bingbot|GPTBot|gptbot|ClaudeBot|claudebot|PerplexityBot|perplexitybot|YandexBot|yandexbot|Applebot|applebot|Baiduspider|baiduspider|DuckDuckBot|duckduckbot|CCBot|ccbot).*"
+        }
+      ],
+      "destination": "/api/og?page=zakat-calculator"
+    },
+    {
+      "source": "/submit-article",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(Googlebot|googlebot|Bingbot|bingbot|GPTBot|gptbot|ClaudeBot|claudebot|PerplexityBot|perplexitybot|YandexBot|yandexbot|Applebot|applebot|Baiduspider|baiduspider|DuckDuckBot|duckduckbot|CCBot|ccbot).*"
+        }
+      ],
+      "destination": "/api/og?page=submit-article"
     },
     {
       "source": "/sitemap.xml",
       "destination": "/api/sitemap"
     },
     {
-      "source": "/(banking|diploma|previous-questions|islamic-studies|quran-hadith|fiqh-fatwa|pdf-library|articles|mock-test|quiz|faq|job-circulars|education-news|bookmarks-view|about|contact|submit-article|privacy|disclaimer|wp-blueprint|zakat-calculator|admin|login|subject)",
+      "source": "/(banking|diploma|previous-questions|islamic-studies|quran-hadith|fiqh-fatwa|pdf-library|articles|mock-test|quiz|faq|job-circulars|education-news|bookmarks-view|about|contact|submit-article|privacy|disclaimer|zakat-calculator|admin|login|subject)",
       "destination": "/index.html"
     },
     {
@@ -298,7 +384,7 @@
       "destination": "/index.html"
     },
     {
-      "source": "/(banking|diploma|previous-questions|islamic-studies|quran-hadith|fiqh-fatwa|pdf-library|articles|mock-test|quiz|faq|job-circulars|education-news|bookmarks-view|about|contact|submit-article|privacy|disclaimer|wp-blueprint|zakat-calculator|admin|login|subject)/",
+      "source": "/(banking|diploma|previous-questions|islamic-studies|quran-hadith|fiqh-fatwa|pdf-library|articles|mock-test|quiz|faq|job-circulars|education-news|bookmarks-view|about|contact|submit-article|privacy|disclaimer|zakat-calculator|admin|login|subject)/",
       "destination": "/index.html"
     },
     {

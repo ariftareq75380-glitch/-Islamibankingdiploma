@@ -1,5 +1,16 @@
 User-agent: *
 Allow: /
 
+# AI search & answer-engine crawlers (served prerendered pages via api/og.js)
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: PerplexityBot
+User-agent: YandexBot
+User-agent: Applebot
+User-agent: Baiduspider
+User-agent: DuckDuckBot
+User-agent: CCBot
+Allow: /
+
 # Sitemap Index for Islamic Banking Diploma
 Sitemap: https://islamibankingdiploma-4f7m.vercel.app/sitemap.xml

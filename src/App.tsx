@@ -33,6 +33,7 @@ import { ArticlesSection } from './components/ArticlesSection';
 import { JobCircularsPage, JobCircularsHomeSection } from './components/JobCircularsSection';
 import { EducationNewsPage, EducationNewsHomeSection } from './components/EducationNewsSection';
 import { ArticleDetailView } from './components/ArticleDetailView';
+import { ArticleDetailSkeleton } from './components/ArticleDetailSkeleton';
 import { AdPlacement } from './components/AdPlacement';
 import { Footer } from './components/Footer';
 
@@ -124,6 +125,11 @@ export default function App() {
   // Modals & Reader state
   const [selectedPdfForPreview, setSelectedPdfForPreview] = useState<PdfResource | null>(null);
   const [selectedArticleForRead, setSelectedArticleForRead] = useState<Article | null>(null);
+  // Slug of the article whose full body is being fetched right now (an
+  // in-app open from a light list row). While set, the article view
+  // shows body skeleton lines instead of the summary-as-body, so the
+  // footer does not jump when the body lands (PERF-2).
+  const [bodyLoadingSlug, setBodyLoadingSlug] = useState<string | null>(null);
   // Subject hub state: the code of the open hub (/subject/101 ... /subject/206).
   const [subjectCode, setSubjectCode] = useState<string | null>(null);
   // Where the article reader returns to on back: a subject hub path when the
@@ -200,22 +206,34 @@ export default function App() {
   // ~10s: a 5s window, one retry, then the fallback). The watchdog is
   // not armed for the background load — it only guards visible loads.
   useEffect(() => {
-    loadAllData({ background: true }).catch(() => {});
-    // Deep-link fast path: if the URL points straight at an article,
-    // fetch just that article in parallel with the full load so the
-    // page can render without waiting for the whole table on a cold
-    // start. resolveDeepLinkArticle opens the gate early when it lands.
     const deepLink = getDeepLinkArticleSlug();
-    if (deepLink) resolveDeepLinkArticle(deepLink.slug, deepLink.section);
+    if (deepLink) {
+      // Deep-link fast path: fetch ONLY this article first. The full
+      // lists/resources/settings load is deferred until the article has
+      // landed, so five parallel Supabase queries do not compete with
+      // the one query the visitor is waiting on (PERF-1). The article
+      // skeleton is already on screen while it loads.
+      resolveDeepLinkArticle(deepLink.slug, deepLink.section, () => {
+        deferAfterFirstRender(() => {
+          loadAllData({ background: true }).catch(() => {});
+        });
+      });
+    } else {
+      loadAllData({ background: true }).catch(() => {});
+    }
     return () => clearLoadingWatchdog();
   }, []);
 
   // Record one site visit per browser session and load the total visitor count.
+  // On an article deep link this waits until the article has rendered:
+  // the visit insert + count must not compete with the single article
+  // query for the network (PERF-1).
   useEffect(() => {
+    if (isResolvingDeepLink) return;
     StorageService.recordSiteVisit().then(() => {
       StorageService.getSiteVisitCount().then((count) => setTotalVisitors(count));
     });
-  }, []);
+  }, [isResolvingDeepLink]);
 
   // Live data normally arrives in ~1s, but a Supabase cold start can take
   // several seconds. Past the timeout, stop waiting: keep the bundled
@@ -248,6 +266,18 @@ export default function App() {
     loadingWatchdogRef.current = window.setTimeout(() => {
       setIsLoadingData(false);
     }, DATA_LOAD_TIMEOUT_MS);
+  };
+
+  // Run a non-critical job after the first paint: requestIdleCallback
+  // when available, else a 0ms timer (lets React commit first). Used to
+  // defer the full lists/resources/settings load on article deep links
+  // until the single article has landed (PERF-1).
+  const deferAfterFirstRender = (fn: () => void) => {
+    if (typeof window !== 'undefined' && 'requestIdleCallback' in window) {
+      (window as any).requestIdleCallback(fn, { timeout: 2000 });
+    } else {
+      setTimeout(fn, 0);
+    }
   };
 
   const loadAllData = async (opts?: { silent?: boolean; background?: boolean }) => {
@@ -342,7 +372,9 @@ export default function App() {
   // On success the article is merged into the list and shown at once,
   // and the loading gate opens early — the visitor does not wait for the
   // full table when the one article they asked for is already here.
-  const resolveDeepLinkArticle = (slug: string, section: 'diploma' | 'articles'): boolean => {
+  // onSettled runs once the fetch (or its timeout) has settled, so the
+  // caller can start the deferred full load after the article (PERF-1).
+  const resolveDeepLinkArticle = (slug: string, section: 'diploma' | 'articles', onSettled?: () => void): boolean => {
     if (deepLinkSlugAttemptedRef.current.has(slug)) return false;
     deepLinkSlugAttemptedRef.current.add(slug);
     setIsResolvingDeepLink(true);
@@ -368,6 +400,7 @@ export default function App() {
       })
       .finally(() => {
         setIsResolvingDeepLink(false);
+        onSettled?.();
       });
     return true;
   };
@@ -450,13 +483,17 @@ export default function App() {
   // (title, cover, summary) and the body fills in when it arrives.
   const ensureFullArticleContent = (art: Article) => {
     if (art.contentMarkdownBn || art.contentMarkdownEn) return;
+    setBodyLoadingSlug(art.slug);
     StorageService.getArticleBySlug(art.slug)
       .then((full) => {
         if (!full) return;
         setArticles((prev) => prev.map((a) => (a.slug === full.slug || a.id === full.id ? full : a)));
         setSelectedArticleForRead((prev) => (prev && (prev.slug === full.slug || prev.id === full.id) ? full : prev));
       })
-      .catch(() => {});
+      .catch(() => {})
+      .finally(() => {
+        setBodyLoadingSlug((prev) => (prev === art.slug ? null : prev));
+      });
   };
 
   // URL routing synchronization (HTML5 History API)
@@ -975,13 +1012,19 @@ export default function App() {
 
       {/* Main View Router */}
       <main className="flex-1">
-        {isLoadingData || isResolvingDeepLink ? (
+        {isResolvingDeepLink ? (
+          /* Article skeleton — a deep link renders the article shell at
+             once (cover + title + body space reserved) instead of a
+             spinner, so the footer starts below the fold and does not
+             jump when the article lands (PERF-2). The 404 verdict still
+             waits for the single-article fetch to settle, and the fetch
+             itself still has its 5s timeout race. */
+          <ArticleDetailSkeleton />
+        ) : isLoadingData ? (
           /* Loading screen — shown instead of the homepage while the live
              data is still arriving, so a deep link never looks like the
              wrong page for the first ~5 seconds. An independent watchdog
-             guarantees this screen can never stay up forever. It also
-             stays up while a deep-link single-article fetch is in flight,
-             so the 404 verdict never flashes before Supabase answers. */
+             guarantees this screen can never stay up forever. */
           <div className="max-w-2xl mx-auto px-4 py-24 text-center font-bengali">
             <div className="mx-auto mb-4 h-10 w-10 animate-spin rounded-full border-4 border-emerald-200 border-t-emerald-700" />
             <p className="text-base font-bold text-stone-900">লোড হচ্ছে…</p>
@@ -1025,6 +1068,9 @@ export default function App() {
             } : undefined}
             isAdmin={isAdminAuthenticated}
             lang={lang}
+            // True while this article's full body is being fetched for
+            // an in-app open from a light list row (PERF-2).
+            bodyLoading={bodyLoadingSlug === selectedArticleForRead.slug}
           />
         ) : (
           <>
