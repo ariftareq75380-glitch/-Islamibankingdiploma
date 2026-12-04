@@ -80,19 +80,23 @@ export const hasArticlePdf = (a: Article): boolean =>
 export const isGuideArticle = (a: Article): boolean => a.slug.includes('guide');
 export const isRepeatedArticle = (a: Article): boolean => a.slug.includes('repeated');
 
-/** The subject's model-answer / notes articles that carry a PDF. */
-export function subjectBookArticles(articles: Article[], code: string): Article[] {
-  return getSubjectArticles(articles, code).filter(hasArticlePdf);
+export const isQuestionBankArticle = (a: Article): boolean => a.slug.includes('question-bank');
+export const isModelAnswerArticle = (a: Article): boolean =>
+  a.slug.includes('repeated') || a.slug.includes('model-answers');
+
+/** The subject's past-years question-bank articles (each carries its PDF). Shown once, in box 1 only — never also in the model-answers box. */
+export function subjectQuestionBankArticles(articles: Article[], code: string): Article[] {
+  return getSubjectArticles(articles, code).filter((a) => isQuestionBankArticle(a) && hasArticlePdf(a));
 }
 
-/** The subject's repeated-questions articles (their slugs contain 'repeated'). */
-export function subjectRepeatedArticles(articles: Article[], code: string): Article[] {
-  return getSubjectArticles(articles, code).filter(isRepeatedArticle);
+/** The subject's repeated-question model-answer articles, Bengali and English versions together (their slugs contain 'repeated' or 'model-answers'). Shown once, in box 2 only. */
+export function subjectModelAnswerArticles(articles: Article[], code: string): Article[] {
+  return getSubjectArticles(articles, code).filter(isModelAnswerArticle);
 }
 
-/** The subject's guide article, if one is published. */
-export function subjectGuideArticle(articles: Article[], code: string): Article | undefined {
-  return getSubjectArticles(articles, code).find(isGuideArticle);
+/** The subject's guide articles, Bengali and English versions together. */
+export function subjectGuideArticles(articles: Article[], code: string): Article[] {
+  return getSubjectArticles(articles, code).filter(isGuideArticle);
 }
 
 // Chips for a subject card, derived only from the subject's live articles:
