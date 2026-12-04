@@ -4,13 +4,9 @@ import {
   BookOpen, 
   Menu, 
   X, 
-  Languages, 
   FileText,
   Search,
   Bookmark,
-  Moon,
-  Sun,
-  Coffee,
   Calendar,
   Clock,
   Lock,
@@ -28,7 +24,6 @@ import {
   Sparkles,
   BookMarked,
   FileCheck,
-  Type,
   ChevronRight,
   ChevronDown,
   Calculator
@@ -286,21 +281,9 @@ export const Navbar: React.FC<NavbarProps> = ({
     { tab: 'submit-article' as ActiveTab, labelBn: 'লেখা পাঠান', labelEn: 'Write for Us', isGoldButton: true },
   ];
 
-  // Dark first: the button is read as a dark-mode toggle, so the first
-  // click must reach dark (previously light -> sepia -> dark, so the
-  // first click only reached the cream theme and dark felt broken).
-  const cycleTheme = () => {
-    if (theme === 'light') onThemeChange('dark');
-    else if (theme === 'dark') onThemeChange('sepia');
-    else onThemeChange('light');
-  };
-
-  const cycleFontSize = () => {
-    if (fontSize === 'sm') onFontSizeChange('base');
-    else if (fontSize === 'base') onFontSizeChange('lg');
-    else if (fontSize === 'lg') onFontSizeChange('xl');
-    else onFontSizeChange('sm');
-  };
+  // (Theme / font-size helpers removed 4 Dec 2026 with the navbar tool
+  // buttons — the site stays on the default light theme, base font,
+  // Bengali UI. Theme + font size state still lives in App.)
 
   return (
     <>
@@ -525,70 +508,12 @@ export const Navbar: React.FC<NavbarProps> = ({
             ))}
           </nav>
 
-          {/* Quick Reading Tools & Action Bar */}
+          {/* Quick Reading Tools & Action Bar — the 4 tool buttons (font
+              size, theme, bookmarks, language) were removed 4 Dec 2026:
+              the navbar stays clean; bookmarks still live in the drawer,
+              and the site stays on the default light theme / base font /
+              Bengali UI. */}
           <div className="flex items-center gap-1 sm:gap-2 shrink-0">
-            {/* Font Size Adjuster (A-, A, A+) */}
-            <button
-              onClick={cycleFontSize}
-              title={
-                lang === 'bn' 
-                  ? `ফন্ট সাইজ পরিবর্তন করুন (বর্তমান: ${fontSize.toUpperCase()})` 
-                  : `Change reading text size (Current: ${fontSize.toUpperCase()})`
-              }
-              className="p-1.5 sm:px-2.5 sm:py-1 rounded-lg text-stone-600 hover:text-[#14532D] hover:bg-emerald-50 text-xs font-semibold flex items-center gap-1 border border-stone-200 transition-colors"
-            >
-              <Type className="w-3.5 h-3.5 text-stone-500" />
-              <span className="hidden sm:inline uppercase text-[11px]">{fontSize}</span>
-            </button>
-
-            {/* Theme Toggle (Light / Sepia Cream / Dark) */}
-            <button
-              onClick={cycleTheme}
-              title={
-                lang === 'bn' 
-                  ? `থিম পরিবর্তন (বর্তমান: ${theme === 'sepia' ? 'আই-কেয়ার ক্রিম' : theme === 'dark' ? 'নাইট ডার্ক' : 'লাইট'})` 
-                  : `Toggle theme (Current: ${theme})`
-              }
-              className="p-1.5 sm:px-2.5 sm:py-1 rounded-lg text-stone-600 hover:text-[#14532D] hover:bg-emerald-50 text-xs font-semibold flex items-center gap-1 border border-stone-200 transition-colors"
-            >
-              {theme === 'light' && <Sun className="w-3.5 h-3.5 text-[#D4AF37]" />}
-              {theme === 'sepia' && <Coffee className="w-3.5 h-3.5 text-amber-700" />}
-              {theme === 'dark' && <Moon className="w-3.5 h-3.5 text-indigo-400" />}
-              <span className="hidden sm:inline text-[11px]">
-                {theme === 'light' ? (lang === 'bn' ? 'লাইট' : 'Light') : 
-                 theme === 'sepia' ? (lang === 'bn' ? 'ক্রিম' : 'Sepia') : 
-                 (lang === 'bn' ? 'ডার্ক' : 'Dark')}
-              </span>
-            </button>
-
-            {/* Bookmarks Page Trigger */}
-            <button
-              onClick={() => setActiveTab('bookmarks-view')}
-              title={lang === 'bn' ? 'সংরক্ষিত প্রশ্ন ও বই' : 'Bookmarks'}
-              className={`relative p-2 rounded-lg transition-colors border ${
-                activeTab === 'bookmarks-view' 
-                  ? 'bg-emerald-50 text-[#047857] border-emerald-300' 
-                  : 'text-stone-600 hover:text-[#047857] hover:bg-emerald-50 border-stone-200'
-              }`}
-            >
-              <Bookmark className="w-4 h-4" />
-              {bookmarkedCount > 0 && (
-                <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-[#047857] text-white text-[10px] font-bold flex items-center justify-center shadow-xs">
-                  {bookmarkedCount}
-                </span>
-              )}
-            </button>
-
-            {/* Language Switcher */}
-            <button
-              onClick={() => setLang(lang === 'bn' ? 'en' : 'bn')}
-              title={lang === 'bn' ? 'Switch to English' : 'বাংলা ভাষায় পরিবর্তন করুন'}
-              className="px-2 py-1.5 sm:px-2.5 sm:py-1.5 rounded-lg text-xs font-semibold text-stone-700 hover:text-[#047857] bg-stone-100 hover:bg-emerald-50 transition-colors flex items-center gap-1 border border-stone-200"
-            >
-              <Languages className="w-3.5 h-3.5 text-[#047857]" />
-              <span className="font-semibold">{lang === 'bn' ? 'EN' : 'বাং'}</span>
-            </button>
-
             {/* Admin Management Button */}
             {isAdminVisible && (
               <div className="flex items-center gap-1 bg-emerald-950/20 p-0.5 rounded-md border border-emerald-800/40">

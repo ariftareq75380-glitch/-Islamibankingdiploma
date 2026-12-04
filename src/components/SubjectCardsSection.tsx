@@ -108,18 +108,10 @@ export const SubjectCardsSection: React.FC<SubjectCardsSectionProps> = ({
           })}
         </div>
 
-        {/* Exam pattern — one line, not a table. The old 12-row table
-            repeated the same two numbers for every subject (full marks
-            100, pass mark 45 — verified: Nov 2026 Code 106 paper
-            header), so it only duplicated the cards above and took a
-            whole phone screen. The pattern now lives in one line. */}
-        <div className="mt-8 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-center">
-          <p className="text-xs sm:text-sm text-stone-700 font-bengali leading-relaxed">
-            {lang === 'bn'
-              ? 'পরীক্ষার ধরন: প্রতিটি বিষয় ১০০ নম্বর · পাস ৪৫ · সময় ৩ ঘণ্টা — ৮ প্রশ্নের মধ্যে ৫টির উত্তর + সংক্ষিপ্ত টীকা।'
-              : 'Exam pattern: every paper 100 marks · pass 45 · 3 hours — answer 5 of 8 questions + short notes.'}
-          </p>
-        </div>
+        {/* Exam-pattern line REMOVED 4 Dec 2026 (his call): the homepage
+            stays clean — the pattern (100 marks, pass 45, 3 hours, 5 of 8)
+            already lives in every subject hub's exam-pattern table and in
+            the guides. */}
       </div>
     </section>
   );
