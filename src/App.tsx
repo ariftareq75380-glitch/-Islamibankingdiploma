@@ -23,7 +23,7 @@ import { HomeLinkBlock } from './components/HomeLinkBlock';
 import { SubjectHubPage } from './components/SubjectHubPage';
 import { getSubjectByCode, isSubjectCode } from './data/subjects';
 import { WriteForUsBanner } from './components/WriteForUsBanner';
-import { DailyQuiz, QuizHomeCard } from './components/DailyQuiz';
+import { DailyQuiz } from './components/DailyQuiz';
 import { hasRealPdfFile } from './utils/pdfUtils';
 import { toBengaliNumerals } from './utils/dateUtils';
 import { FaqSection } from './components/FaqSection';
@@ -1103,11 +1103,13 @@ export default function App() {
                   lang={lang}
                 />
 
-                {/* 2a. Daily Quiz card — moved below the subjects so the hero stays light */}
-                <QuizHomeCard
+                {/* 2a. Daily Quiz card — HIDDEN 4 Dec 2026 (quiz paused for now).
+                    To restore: re-import QuizHomeCard from './components/DailyQuiz'
+                    and uncomment the block below. The /quiz route itself still works. */}
+                {/* <QuizHomeCard
                   lang={lang}
                   onOpenQuiz={() => handleNavigateUrl('/quiz')}
-                />
+                /> */}
 
                 {/* 2b. Slim live-stats strip — real counts, never hardcoded */}
                 <p className="text-center text-[11px] sm:text-xs text-stone-500 bg-white border-b border-stone-100 py-2.5 px-4 font-bengali">

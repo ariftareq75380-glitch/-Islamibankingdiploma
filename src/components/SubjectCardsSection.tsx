@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { ChevronRight } from 'lucide-react';
 import { Article } from '../types';
 import { SUBJECTS, getSubjectArticles, getSubjectChips } from '../data/subjects';
@@ -108,55 +108,17 @@ export const SubjectCardsSection: React.FC<SubjectCardsSectionProps> = ({
           })}
         </div>
 
-        {/* Full DIB subjects table — all 12 codes, one place. Every paper
-            carries the same marks: full marks 100, pass mark 45 (verified:
-            Nov 2026 Code 106 paper header). */}
-        <div className="mt-10">
-          <h3 className="text-lg sm:text-xl font-bold text-stone-900 font-bengali mb-3">
-            {lang === 'bn' ? 'DIB Part 1 ও Part 2 — সব সাবজেক্ট এক নজরে' : 'DIB Part 1 & Part 2 — All Subjects at a Glance'}
-          </h3>
-          <div className="overflow-x-auto rounded-xl border border-stone-200">
-            <table className="w-full border-collapse text-sm bg-white">
-              <thead>
-                <tr className="bg-[#14532D] text-white">
-                  <th className="border border-stone-300 px-3 py-2 text-left font-bold">{lang === 'bn' ? 'কোড' : 'Code'}</th>
-                  <th className="border border-stone-300 px-3 py-2 text-left font-bold">{lang === 'bn' ? 'বিষয়' : 'Subject'}</th>
-                  <th className="border border-stone-300 px-3 py-2 text-left font-bold">{lang === 'bn' ? 'পূর্ণমান' : 'Full Marks'}</th>
-                  <th className="border border-stone-300 px-3 py-2 text-left font-bold">{lang === 'bn' ? 'পাস নম্বর' : 'Pass Mark'}</th>
-                </tr>
-              </thead>
-              <tbody>
-                {([1, 2] as const).map((p) => (
-                  <React.Fragment key={p}>
-                    <tr className="bg-emerald-50">
-                      <td colSpan={4} className="border border-stone-300 px-3 py-2 font-bold text-[#14532D]">
-                        {lang === 'bn'
-                          ? `DIB Part ${toBengaliNumerals(p)} (${p === 1 ? '১০১–১০৬' : '২০১–২০৬'})`
-                          : `DIB Part ${p} (${p === 1 ? '101–106' : '201–206'})`}
-                      </td>
-                    </tr>
-                    {SUBJECTS.filter((s) => s.part === p).map((s) => (
-                      <tr key={s.code} className="even:bg-stone-50">
-                        <td className="border border-stone-300 px-3 py-2 font-bold text-stone-900 whitespace-nowrap">
-                          {toBengaliNumerals(s.code)}
-                        </td>
-                        <td className="border border-stone-300 px-3 py-2 text-stone-800">
-                          <span className="block font-semibold">{lang === 'bn' ? s.nameBn : s.nameEn}</span>
-                          <span className="block text-xs text-stone-500">{lang === 'bn' ? s.nameEn : s.nameBn}</span>
-                        </td>
-                        <td className="border border-stone-300 px-3 py-2 text-stone-700 whitespace-nowrap">
-                          {toBengaliNumerals(100)}
-                        </td>
-                        <td className="border border-stone-300 px-3 py-2 text-stone-700 whitespace-nowrap">
-                          {toBengaliNumerals(45)}
-                        </td>
-                      </tr>
-                    ))}
-                  </React.Fragment>
-                ))}
-              </tbody>
-            </table>
-          </div>
+        {/* Exam pattern — one line, not a table. The old 12-row table
+            repeated the same two numbers for every subject (full marks
+            100, pass mark 45 — verified: Nov 2026 Code 106 paper
+            header), so it only duplicated the cards above and took a
+            whole phone screen. The pattern now lives in one line. */}
+        <div className="mt-8 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-center">
+          <p className="text-xs sm:text-sm text-stone-700 font-bengali leading-relaxed">
+            {lang === 'bn'
+              ? 'পরীক্ষার ধরন: প্রতিটি বিষয় ১০০ নম্বর · পাস ৪৫ · সময় ৩ ঘণ্টা — ৮ প্রশ্নের মধ্যে ৫টির উত্তর + সংক্ষিপ্ত টীকা।'
+              : 'Exam pattern: every paper 100 marks · pass 45 · 3 hours — answer 5 of 8 questions + short notes.'}
+          </p>
         </div>
       </div>
     </section>

@@ -273,14 +273,14 @@ export const Navbar: React.FC<NavbarProps> = ({
     }
   ];
 
-  // Primary desktop bar links — kept to 6 so the bar fits at 1280px
+  // Primary desktop bar links — kept to 5 so the bar fits at 1280px
   // (DES-1: 9 links overflowed, clipping FAQ / "লেখা পাঠান" / tools).
   // job-circulars, education-news and faq live in the drawer instead.
+  // Quiz hidden 4 Dec 2026 (paused for now — restore the line below to bring it back).
   const primaryDesktopLinks = [
     { tab: 'home' as ActiveTab, labelBn: 'হোম', labelEn: 'Home' },
     { tab: 'previous-questions' as ActiveTab, labelBn: 'বিগত প্রশ্ন', labelEn: 'Past Papers' },
     { tab: 'mock-test' as ActiveTab, labelBn: 'মডেল টেস্ট', labelEn: 'Mock Test', isNew: true },
-    { tab: 'quiz' as ActiveTab, labelBn: 'কুইজ', labelEn: 'Quiz', isNew: true },
     { tab: 'zakat-calculator' as ActiveTab, labelBn: 'যাকাত ক্যালকুলেটর', labelEn: 'Zakat Calculator' },
     // Guest-writing CTA — gold button, always visible (no dropdown needed).
     { tab: 'submit-article' as ActiveTab, labelBn: 'লেখা পাঠান', labelEn: 'Write for Us', isGoldButton: true },
