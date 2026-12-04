@@ -321,7 +321,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
               <div className="flex flex-col">
                 <div className="flex items-center gap-1.5">
-                  <span className="text-xs sm:text-base md:text-lg font-bold tracking-tight text-[#14532D] group-hover:text-[#047857] transition-colors whitespace-nowrap font-bengali">
+                  <span className="text-lg sm:text-xl md:text-2xl font-bold tracking-tight text-[#14532D] group-hover:text-[#047857] transition-colors whitespace-nowrap font-bengali">
                     {lang === 'bn' ? siteNameBn : siteName}
                   </span>
                 </div>
