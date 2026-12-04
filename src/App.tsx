@@ -1297,7 +1297,7 @@ export default function App() {
             <div className="mb-6 border-b border-stone-200 pb-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
               <div>
                 <span className="text-xs font-semibold text-emerald-800 uppercase tracking-wider">
-                  {lang === 'bn' ? 'নির্দিষ্ট বিভাগ ব্রাউজ করছেন' : 'Category Archive'}
+                  {lang === 'bn' ? 'বিভাগ অনুযায়ী ব্রাউজ করুন' : 'Category Archive'}
                 </span>
                 <h1 className="text-2xl sm:text-3xl font-bold text-stone-900 mt-1">
                   {activeTab === 'diploma' && (lang === 'bn' ? 'ডিপ্লোমা ইন ইসলামিক ব্যাংকিং (DIB)' : 'Diploma in Islamic Banking')}
