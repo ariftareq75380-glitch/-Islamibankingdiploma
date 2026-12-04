@@ -24,9 +24,9 @@
   <text x="946" y="95" font-family="Hind Siliguri, 'Noto Sans Bengali', sans-serif" font-size="26" font-weight="700" fill="#3A2503" text-anchor="middle">বিএফআইইউ সার্কুলার</text>
   <!-- title -->
   
-  <text x="64" y="277" font-family="Hind Siliguri, 'Noto Sans Bengali', sans-serif" font-size="56" font-weight="700" fill="#FFFFFF">e-KYC — ডিজিটাল যুগে গ্রাহক</text>
-  <text x="64" y="356" font-family="Hind Siliguri, 'Noto Sans Bengali', sans-serif" font-size="56" font-weight="700" fill="#FFFFFF">পরিচিতি, সহজ ভাষায়</text>
+  
+  
   <!-- footer -->
-  <rect x="64" y="540" width="72" height="4" fill="#D4AF37"/>
-  <text x="64" y="580" font-family="Plus Jakarta Sans, sans-serif" font-size="24" font-weight="600" fill="#E7E5E4" opacity="0.85">islamibankingdiploma-4f7m.vercel.app</text>
+  
+  
 </svg>

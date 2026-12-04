@@ -24,10 +24,10 @@
   <text x="1002" y="95" font-family="Hind Siliguri, 'Noto Sans Bengali', sans-serif" font-size="26" font-weight="700" fill="#0B2A3A" text-anchor="middle">শিক্ষা সংবাদ</text>
   <!-- title -->
   
-  <text x="64" y="246" font-family="Hind Siliguri, 'Noto Sans Bengali', sans-serif" font-size="48" font-weight="700" fill="#FFFFFF">জুনিয়র ইনস্ট্রাক্টর (টেকনিক্যাল)</text>
-  <text x="64" y="314" font-family="Hind Siliguri, 'Noto Sans Bengali', sans-serif" font-size="48" font-weight="700" fill="#FFFFFF">বাছাই পরীক্ষা ৩০ নভেম্বর — কেন্দ্র,</text>
-  <text x="64" y="382" font-family="Hind Siliguri, 'Noto Sans Bengali', sans-serif" font-size="48" font-weight="700" fill="#FFFFFF">সময় ও নির্দেশনা</text>
+  
+  
+  
   <!-- footer -->
-  <rect x="64" y="540" width="72" height="4" fill="#D4AF37"/>
-  <text x="64" y="580" font-family="Plus Jakarta Sans, sans-serif" font-size="24" font-weight="600" fill="#E7E5E4" opacity="0.85">islamibankingdiploma-4f7m.vercel.app</text>
+  
+  
 </svg>

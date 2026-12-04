@@ -98,11 +98,9 @@ export const HighlightedArticlesSection: React.FC<ArticleSectionProps> = ({
                       decoding="async"
                       className="w-full h-full object-cover group-hover:scale-103 transition-transform duration-300"
                     />
-                    <div className="absolute top-3 left-3">
-                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-[#D4AF37] text-[#0f3d20] shadow-sm">
-                        ★ {lang === 'bn' ? 'হাইলাইটেড' : 'Featured'}
-                      </span>
-                    </div>
+                    {/* No "হাইলাইটেড" badge overlay here (removed 4 Dec 2026):
+                        the section heading already says it, and the badge sat
+                        on top of the cover's own header. */}
                   </div>
                 ) : (
                   <div className="p-4 bg-gradient-to-r from-emerald-900 to-teal-900 text-white flex items-center justify-between">
