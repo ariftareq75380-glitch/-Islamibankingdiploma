@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="DIB পার্ট-১ (কোড ১০৫) — বিজনেস কমিউনিকেশন: বিগত সালের প্রশ্নের মডেল উত্তর (ইংরেজি ভার্সন)">
+  <title>DIB পার্ট-১ (কোড ১০৫) — বিজনেস কমিউনিকেশন: বিগত সালের প্রশ্নের মডেল উত্তর (ইংরেজি ভার্সন)</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0B3D22"/>
+      <stop offset="0.55" stop-color="#14532D"/>
+      <stop offset="1" stop-color="#0A2E1B"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <!-- faint dome arches, echoing the logo -->
+  <g fill="none" stroke="#D4AF37" stroke-width="2" opacity="0.13">
+    <path d="M980 630 C980 430 1060 340 1200 340 L1200 630 Z"/>
+    <path d="M1030 630 C1030 470 1090 400 1200 400 L1200 630 Z"/>
+    <path d="M1080 630 C1080 510 1120 460 1200 460 L1200 630 Z"/>
+  </g>
+  <!-- gold frame -->
+  <rect x="26" y="26" width="1148" height="578" rx="18" fill="none" stroke="#D4AF37" stroke-width="2" opacity="0.45"/>
+  <!-- header: logo mark + site name -->
+  <g transform="translate(64 52) scale(0.42)"><path d="M60 40 L60 31" stroke="#D4AF37" stroke-width="4" stroke-linecap="round"/><circle cx="60" cy="27" r="4.5" fill="#D4AF37"/><path d="M31 78 C31 52 44 39 60 39 C76 39 89 52 89 78 L89 80 L31 80 Z" fill="#D4AF37"/><path d="M58 82 L58 106 Q34 98 10 106 L10 84 Q34 76 58 82 Z" fill="none" stroke="#D4AF37" stroke-width="3" stroke-linejoin="round"/><path d="M62 82 L62 106 Q86 98 110 106 L110 84 Q86 76 62 82 Z" fill="none" stroke="#D4AF37" stroke-width="3" stroke-linejoin="round"/><path d="M60 80 L60 106" stroke="#D4AF37" stroke-width="3" stroke-linecap="round"/></g>
+  <text x="126" y="98" font-family="Hind Siliguri, 'Noto Sans Bengali', sans-serif" font-size="30" font-weight="700" fill="#D4AF37">ইসলামী ব্যাংকিং ডিপ্লোমা</text>
+  <!-- category chip -->
+  <rect x="830" y="64" width="306" height="46" rx="23" fill="#D4AF37"/>
+  <text x="983" y="95" font-family="Hind Siliguri, 'Noto Sans Bengali', sans-serif" font-size="26" font-weight="700" fill="#14532D" text-anchor="middle">ডিআইবি পার্ট ১</text>
+  <!-- title -->
+  
+  
+  
+  
+  <!-- footer -->
+  
+  
+</svg>
