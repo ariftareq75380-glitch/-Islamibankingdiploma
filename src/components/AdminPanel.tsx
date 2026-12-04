@@ -397,6 +397,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
       case 'DIB Part 2': return 'ডিআইবি পার্ট ২';
       case 'JAIBB/DAIBB': return 'JAIBB / DAIBB';
       case 'Islamic Economics': return 'ইসলামী অর্থনীতি';
+      case 'Islamic Topics': return 'ইসলামিক বিষয়';
       case 'Other': return 'অন্যান্য';
       default: return 'উল্লেখ করা হয়নি';
     }
@@ -1015,6 +1016,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
           'Diploma in Islamic Banking (Part 2)': 'dib-part-2',
           'Islamic Economics & Banking': 'islamic-economics',
           'Islamic Essays & Research': 'islamic-essays',
+          'Islamic Topics': 'islamic-essays',
         };
         const mapped = menuByCategory[full.category || ''];
         if (mapped) {
