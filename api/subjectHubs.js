@@ -51,14 +51,16 @@ function getSubjectArticles(articles, code) {
 var hasArticlePdf = (a) => Boolean(a.pdfUrl || a.pdf_url);
 var isGuideArticle = (a) => a.slug.includes("guide");
 var isRepeatedArticle = (a) => a.slug.includes("repeated");
-function subjectBookArticles(articles, code) {
-  return getSubjectArticles(articles, code).filter(hasArticlePdf);
+var isQuestionBankArticle = (a) => a.slug.includes("question-bank");
+var isModelAnswerArticle = (a) => a.slug.includes("repeated") || a.slug.includes("model-answers");
+function subjectQuestionBankArticles(articles, code) {
+  return getSubjectArticles(articles, code).filter((a) => isQuestionBankArticle(a) && hasArticlePdf(a));
 }
-function subjectRepeatedArticles(articles, code) {
-  return getSubjectArticles(articles, code).filter(isRepeatedArticle);
+function subjectModelAnswerArticles(articles, code) {
+  return getSubjectArticles(articles, code).filter(isModelAnswerArticle);
 }
-function subjectGuideArticle(articles, code) {
-  return getSubjectArticles(articles, code).find(isGuideArticle);
+function subjectGuideArticles(articles, code) {
+  return getSubjectArticles(articles, code).filter(isGuideArticle);
 }
 var DIPLOMA_GUIDE_SLUG = "banking-diploma-guide-dib-part-1-part-2";
 
@@ -169,7 +171,7 @@ export {
   isGuideArticle,
   isRepeatedArticle,
   isSubjectCode,
-  subjectBookArticles,
-  subjectGuideArticle,
-  subjectRepeatedArticles
+  subjectGuideArticles,
+  subjectModelAnswerArticles,
+  subjectQuestionBankArticles
 };

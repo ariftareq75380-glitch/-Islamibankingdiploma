@@ -32,8 +32,8 @@ export const SubjectCardsSection: React.FC<SubjectCardsSectionProps> = ({
           </h2>
           <p className="text-xs sm:text-sm text-stone-600 mt-1.5 leading-relaxed font-bengali">
             {lang === 'bn'
-              ? 'নিজের সাবজেক্টে ক্লিক করুন — মডেল উত্তর, গাইড ও বারবার আসা প্রশ্ন এক জায়গায়।'
-              : 'Pick your subject — model answers, guides and repeated questions in one place.'}
+              ? 'নিজের সাবজেক্টে ক্লিক করুন — বিগত সালের প্রশ্ন, রিপিট প্রশ্নের উত্তর ও সম্পূর্ণ গাইড এক জায়গায়।'
+              : 'Pick your subject — past question papers, repeated-question answers and the complete guide in one place.'}
           </p>
         </div>
 

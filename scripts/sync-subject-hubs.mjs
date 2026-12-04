@@ -24,9 +24,9 @@ const ENTRY = `export {
   hasArticlePdf,
   isGuideArticle,
   isRepeatedArticle,
-  subjectBookArticles,
-  subjectRepeatedArticles,
-  subjectGuideArticle,
+  subjectQuestionBankArticles,
+  subjectModelAnswerArticles,
+  subjectGuideArticles,
   DIPLOMA_GUIDE_SLUG,
 } from '../src/data/subjects.ts';
 export { SUBJECT_FAQS, getSubjectFaqs } from '../src/data/subjectFaqs.ts';

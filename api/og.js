@@ -93,9 +93,9 @@ import { relatedLinks } from './relatedLinks.js';
 import {
   getSubjectByCode,
   getSubjectFaqs,
-  subjectBookArticles,
-  subjectRepeatedArticles,
-  subjectGuideArticle,
+  subjectQuestionBankArticles,
+  subjectModelAnswerArticles,
+  subjectGuideArticles,
   DIPLOMA_GUIDE_SLUG,
 } from './subjectHubs.js';
 
@@ -536,11 +536,10 @@ function buildSubjectHubJsonLd({ title, description, pageUrl, breadcrumbName, fa
  * present, so the hub is never a dead end even if the article fetch fails.
  */
 function buildSubjectHubBody({ subject, code, pageUrl, articles, faqs }) {
-  const books = subjectBookArticles(articles, code);
-  const repeated = subjectRepeatedArticles(articles, code);
-  const guide = subjectGuideArticle(articles, code);
+  const questionBanks = subjectQuestionBankArticles(articles, code);
+  const modelAnswers = subjectModelAnswerArticles(articles, code);
+  const guides = subjectGuideArticles(articles, code);
   const diplomaGuide = articles.find((a) => a.slug === DIPLOMA_GUIDE_SLUG);
-  const firstBook = books[0];
   const articleLink = (art) =>
     `    <p><a href="${SITE_URL}/diploma/${art.slug}">${escapeHtml(art.titleBn || art.title || art.slug)}</a></p>`;
   const soon = (text) => `    <p>${escapeHtml(text)}</p>`;
@@ -548,32 +547,24 @@ function buildSubjectHubBody({ subject, code, pageUrl, articles, faqs }) {
   const sections = [];
   sections.push(`    <h1>${escapeHtml(subject.nameBn)}</h1>`);
   sections.push(
-    `    <p>কোড ${code} — ${escapeHtml(subject.nameBn)}: মডেল উত্তর, গাইড ও বারবার আসা প্রশ্ন — সব এক জায়গায়।</p>`,
+    `    <p>কোড ${code} — ${escapeHtml(subject.nameBn)}: বিগত সালের প্রশ্ন, রিপিট প্রশ্নের উত্তর ও সম্পূর্ণ গাইড — সব এক জায়গায়।</p>`,
   );
   sections.push(
     `    <p><a href="${SITE_URL}/">হোম</a> — <a href="${SITE_URL}/diploma">ডিআইবি পার্ট ১ ও পার্ট ২-এর সব আর্টিকেল</a></p>`,
   );
 
-  sections.push('    <h2>মডেল উত্তর ও নোট (PDF)</h2>');
-  if (books.length > 0) sections.push(books.map(articleLink).join('\n'));
-  else sections.push(soon('শীঘ্রই আসছে — এই সাবজেক্টের বই এখনো তৈরি হয়নি।'));
+  sections.push('    <h2>বিগত সালের প্রশ্ন</h2>');
+  if (questionBanks.length > 0) sections.push(questionBanks.map(articleLink).join('\n'));
+  else sections.push(soon('শীঘ্রই আসছে — এই সাবজেক্টের বিগত সালের প্রশ্নপত্র এখনো তৈরি হয়নি।'));
 
-  sections.push('    <h2>বারবার আসা প্রশ্ন</h2>');
-  if (repeated.length > 0) {
-    sections.push(repeated.map(articleLink).join('\n'));
-  } else if (firstBook) {
-    sections.push(
-      soon('এই সাবজেক্টের আলাদা প্রশ্ন-বিশ্লেষণ নেই — তবে মডেল উত্তর বইয়েই বিগত বছরের প্রশ্নের বিশ্লেষণ আছে।'),
-    );
-    sections.push(articleLink(firstBook));
-  } else {
-    sections.push(soon('প্রশ্ন-বিশ্লেষণ শীঘ্রই যোগ হবে।'));
-  }
+  sections.push('    <h2>রিপিট প্রশ্নের উত্তর</h2>');
+  if (modelAnswers.length > 0) sections.push(modelAnswers.map(articleLink).join('\n'));
+  else sections.push(soon('শীঘ্রই আসছে — রিপিট প্রশ্নের উত্তর এখনো তৈরি হয়নি।'));
 
   sections.push('    <h2>সিলেবাস ও সম্পূর্ণ গাইড</h2>');
   const guideLinks = [];
-  if (guide) guideLinks.push(articleLink(guide));
-  if (diplomaGuide && (!guide || diplomaGuide.slug !== guide.slug)) {
+  guides.forEach((g) => guideLinks.push(articleLink(g)));
+  if (diplomaGuide && !guides.some((g) => g.slug === diplomaGuide.slug)) {
     guideLinks.push(articleLink(diplomaGuide));
   }
   if (guideLinks.length > 0) sections.push(guideLinks.join('\n'));
@@ -767,7 +758,7 @@ export default async function handler(req, res) {
   if (subject) {
     const hubUrl = `${SITE_URL}/subject/${subjectCode}`;
     const hubTitle = `কোড ${subjectCode} — ${subject.nameBn} | ইসলামী ব্যাংকিং ডিপ্লোমা`;
-    const hubDescription = `DIB Part ${subject.part} কোড ${subjectCode} (${subject.nameEn}) — মডেল উত্তর, গাইড ও বারবার আসা প্রশ্ন। পরীক্ষা ৩ ঘণ্টা, পূর্ণমান ১০০, পাস নম্বর ৪৫।`;
+    const hubDescription = `DIB Part ${subject.part} কোড ${subjectCode} (${subject.nameEn}) — বিগত সালের প্রশ্ন, রিপিট প্রশ্নের উত্তর ও সম্পূর্ণ গাইড। পরীক্ষা ৩ ঘণ্টা, পূর্ণমান ১০০, পাস নম্বর ৪৫।`;
     const hubFaqs = getSubjectFaqs(subjectCode);
     const hubArticles = await fetchPublishedArticles();
     const html = renderPage({

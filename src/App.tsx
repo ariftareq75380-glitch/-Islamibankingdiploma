@@ -526,7 +526,7 @@ export default function App() {
         const subj = getSubjectByCode(code);
         updateSEOMetadata({
           title: `কোড ${code} — ${subj?.nameBn} | ইসলামী ব্যাংকিং ডিপ্লোমা`,
-          description: `DIB Part ${subj?.part} কোড ${code} (${subj?.nameEn}) — মডেল উত্তর, গাইড ও বারবার আসা প্রশ্ন।`,
+          description: `DIB Part ${subj?.part} কোড ${code} (${subj?.nameEn}) — বিগত সালের প্রশ্ন, রিপিট প্রশ্নের উত্তর ও সম্পূর্ণ গাইড।`,
           canonicalPath: `/subject/${code}`
         });
         return;
@@ -840,7 +840,7 @@ export default function App() {
         const subj = getSubjectByCode(code);
         updateSEOMetadata({
           title: `কোড ${code} — ${subj?.nameBn} | ইসলামী ব্যাংকিং ডিপ্লোমা`,
-          description: `DIB Part ${subj?.part} কোড ${code} (${subj?.nameEn}) — মডেল উত্তর, গাইড ও বারবার আসা প্রশ্ন।`,
+          description: `DIB Part ${subj?.part} কোড ${code} (${subj?.nameEn}) — বিগত সালের প্রশ্ন, রিপিট প্রশ্নের উত্তর ও সম্পূর্ণ গাইড।`,
           canonicalPath: `/subject/${code}`
         });
       } else {
