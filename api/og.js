@@ -243,7 +243,19 @@ function trimDescription(text, max = 155) {
  * Pick a crawler-safe cover image. WhatsApp does not reliably render base64
  * data URIs or .webp images, so those fall back to the site JPG. Relative
  * paths are absolutized first; unknown formats fall back too.
+ *
+ * Local thumbs ship as both .svg (in-repo source, what the SPA uses) and
+ * .jpg (generated 1200x630, Facebook/WhatsApp-safe). Social crawlers do
+ * not render SVG, so an .svg og:image shows the generic card — the .jpg
+ * is always preferred for a /images/thumbs/ cover, with the SVG kept as
+ * the stored cover / fallback source in the repo. Every
+ * /images/thumbs/*.svg has a same-name .jpg (38/38 as of Dec 2026);
+ * keep them in sync when adding a cover, or the og:image will 404 —
+ * this function cannot check the file at runtime (serverless).
  */
+const THUMB_IMAGE_WIDTH = 1200;
+const THUMB_IMAGE_HEIGHT = 630;
+
 function pickImage(cover) {
   let candidate = (cover || '').trim();
   if (!candidate || candidate.startsWith('data:')) {
@@ -253,7 +265,19 @@ function pickImage(cover) {
     candidate = SITE_URL + candidate;
   }
   const clean = candidate.split(/[?#]/)[0];
+  if (/^https?:\/\/.+\/images\/thumbs\/[^/]+\.svg$/i.test(clean)) {
+    return {
+      url: candidate.replace(/\.svg(?=[?#]|$)/i, '.jpg'),
+      width: THUMB_IMAGE_WIDTH,
+      height: THUMB_IMAGE_HEIGHT,
+    };
+  }
   if (/^https?:\/\/.+\.(jpe?g|png)$/i.test(clean)) {
+    // A generated thumb JPG has known 1200x630 dims; any other JPG/PNG
+    // keeps the old behaviour (no dims rather than wrong dims).
+    if (/\/images\/thumbs\/[^/]+\.jpe?g$/i.test(clean)) {
+      return { url: candidate, width: THUMB_IMAGE_WIDTH, height: THUMB_IMAGE_HEIGHT };
+    }
     return { url: candidate };
   }
   return { url: SITE_IMAGE, width: SITE_IMAGE_WIDTH, height: SITE_IMAGE_HEIGHT };
