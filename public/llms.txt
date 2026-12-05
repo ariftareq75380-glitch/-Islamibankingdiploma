@@ -35,8 +35,9 @@ A free educational library for DIB candidates (Institute of Bankers, Bangladesh)
 - [DIB Part-1 ১০৬ — রিপিটেড প্রশ্নের মডেল উত্তর](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-106-repeated-model-answers)
 - [ডিপ্লোমা ইন ইসলামিক ব্যাংকিং পার্ট-১ (কোড ১০৬) — বিগত সালের প্রশ্নের মডেল উত্তর](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-code-106-model-answers)
 
-## Model-answer books (English) — DIB Part 1 (5)
+## Model-answer books (English) — DIB Part 1 (6)
 
+- [DIB Part-1 ১০১ — রিপিটেড প্রশ্নের মডেল উত্তর (ইংরেজি)](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-101-repeated-model-answers-english)
 - [DIB Part-1 ১০২ — রিপিটেড প্রশ্নের মডেল উত্তর (ইংরেজি)](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-102-repeated-model-answers-english)
 - [DIB Part-1 ১০৩ — রিপিটেড প্রশ্নের মডেল উত্তর (ইংরেজি)](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-103-repeated-model-answers-english)
 - [DIB Part-1 ১০৪ — রিপিটেড প্রশ্নের মডেল উত্তর (ইংরেজি)](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-104-repeated-model-answers-english)
