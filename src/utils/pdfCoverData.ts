@@ -83,6 +83,15 @@ const PDF_COVER_LOADERS: {
     match: 'dib-part-1-101-alternative-financial-system-model-answers-v1.pdf',
     load: () => import('./pdfCovers/101-model-answers'),
   },
+  {
+// Code 102 topic-wise complete guide, Bengali version (316 pages:
+// 40 topics in 12 chapters + 69 short-note units, 17 sessions
+// Sep 2016 - May 2026). Attached to the article
+// dib-part-1-102-topic-wise-guide; the match is the distinctive
+// file name, so it covers both the article and library copies.
+    match: 'dib-part-1-102-topic-wise-guide.pdf',
+    load: () => import('./pdfCovers/102-topic-wise-guide'),
+  },
 ];
 
 // Cover/first-page images for a PDF, or [] when none was generated.
