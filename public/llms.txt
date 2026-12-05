@@ -35,23 +35,20 @@ A free educational library for DIB candidates (Institute of Bankers, Bangladesh)
 - [DIB Part-1 ১০৬ — রিপিটেড প্রশ্নের মডেল উত্তর](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-106-repeated-model-answers)
 - [ডিপ্লোমা ইন ইসলামিক ব্যাংকিং পার্ট-১ (কোড ১০৬) — বিগত সালের প্রশ্নের মডেল উত্তর](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-code-106-model-answers)
 
-## Model-answer books (English) — DIB Part 1 (4)
+## Model-answer books (English) — DIB Part 1 (5)
 
+- [DIB Part-1 ১০২ — রিপিটেড প্রশ্নের মডেল উত্তর (ইংরেজি)](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-102-repeated-model-answers-english)
 - [DIB Part-1 ১০৩ — রিপিটেড প্রশ্নের মডেল উত্তর (ইংরেজি)](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-103-repeated-model-answers-english)
 - [DIB Part-1 ১০৪ — রিপিটেড প্রশ্নের মডেল উত্তর (ইংরেজি)](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-104-repeated-model-answers-english)
 - [DIB পার্ট-১ (কোড ১০৫) — বিজনেস কমিউনিকেশন: বিগত সালের প্রশ্নের মডেল উত্তর (ইংরেজি ভার্সন)](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-code-105-business-communication-model-answers-english)
 - [DIB Part-1 ১০৬ — রিপিটেড প্রশ্নের মডেল উত্তর (ইংরেজি)](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-106-repeated-model-answers-english)
 
-## Complete guides (Bengali) — DIB Part 1 (4)
+## Complete guides (Bengali) — DIB Part 1 (1)
 
-- [ডিআইবি কোড ১০১ — বিকল্প আর্থিক ব্যবস্থা: সম্পূর্ণ গাইড](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-101-alternative-financial-system-guide)
-- [ডিআইবি কোড ১০২ — অর্থনীতির মূলনীতি: প্রচলিত ও ইসলামী — সম্পূর্ণ গাইড](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-102-principles-of-economics-guide)
-- [ডিআইবি কোড ১০৬ — থিওরি অ্যান্ড প্র্যাকটিস অব ব্যাংকিং: সম্পূর্ণ গাইড](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-106-theory-and-practice-of-banking-guide)
 - [ব্যাংকিং ডিপ্লোমা গাইড: DIB Part 1 ও Part 2 — বিষয়, পরীক্ষা পদ্ধতি ও প্রস্তুতি](https://islamibankingdiploma-4f7m.vercel.app/diploma/banking-diploma-guide-dib-part-1-part-2)
 
-## Complete guides (English) — DIB Part 1 (1)
+## Complete guides (English) — DIB Part 1 (0)
 
-- [ডিআইবি কোড ১০২ — অর্থনীতির মূলনীতি: প্রচলিত ও ইসলামী — সম্পূর্ণ গাইড (ইংরেজি)](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-102-principles-of-economics-guide-english)
 
 ## Past question banks (all codes 101–106, Sep 2016–May 2026) (6)
 
@@ -77,10 +74,11 @@ A free educational library for DIB candidates (Institute of Bankers, Bangladesh)
 - [Code 205 — ই-ব্যাংকিং (DIB Part 2)](https://islamibankingdiploma-4f7m.vercel.app/subject/205)
 - [Code 206 — ক্ষুদ্রঋণ ও পল্লী ব্যাংকিং: প্রচলিত ও ইসলামী (DIB Part 2)](https://islamibankingdiploma-4f7m.vercel.app/subject/206)
 
-## Other articles (29)
+## Other articles (30)
 
 ### ডিআইবি পার্ট-১ ও মূলনীতি
 
+- [মুশারাকা — কীভাবে করে (কুরআন-হাদীস-ফিকহ)](https://islamibankingdiploma-4f7m.vercel.app/diploma/musharaka-kivabe-kore)
 - [মুদারাবা — ইসলামি ব্যাংকিংয়ে লাভ-ক্ষতির অংশীদারি](https://islamibankingdiploma-4f7m.vercel.app/diploma/mudaraba-kivabe-kore)
 - [DIB ১০৩-এ সর্বোচ্চ কমন! ১০৫ ও ১০৬-এও কমন পেতে হ্যান্ড নোট দেখুন](https://islamibankingdiploma-4f7m.vercel.app/diploma/november-2026-exam-common-analysis-103-104)
 - [মুদারাবা (Mudaraba) সংজ্ঞা, মূলনীতি ও ইসলামিক ব্যাংকিংয়ে পরিচালন পদ্ধতি](https://islamibankingdiploma-4f7m.vercel.app/diploma/mudaraba-definition)
