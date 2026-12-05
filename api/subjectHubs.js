@@ -61,7 +61,9 @@ function subjectModelAnswerArticles(articles, code) {
   return getSubjectArticles(articles, code).filter(isModelAnswerArticle);
 }
 function subjectGuideArticles(articles, code) {
-  return getSubjectArticles(articles, code).filter(isGuideArticle);
+  return getSubjectArticles(articles, code).filter(
+    (a) => isGuideArticle(a) && a.slug !== DIPLOMA_GUIDE_SLUG
+  );
 }
 var DIPLOMA_GUIDE_SLUG = "banking-diploma-guide-dib-part-1-part-2";
 
@@ -207,9 +209,9 @@ var BOOK_DESCRIPTORS = {
     en: "17 sessions \xB7 136 questions \xB7 409 parts \xB7 135 short notes \xB7 37 pages"
   },
   // --- Repeated-question model answers ---
-  "dib-part-1-101-alternative-financial-system-model-answers": {
-    bn: "\u09E8\u09E6\u09E7\u09EE\u2013\u09E8\u09E6\u09E8\u09EC \u09B8\u09BE\u09B2\u09C7\u09B0 \u09E7\u09EA\u099F\u09BF \u09B8\u09C7\u09B6\u09A8\u09C7\u09B0 \u09AE\u09A1\u09C7\u09B2 \u0989\u09A4\u09CD\u09A4\u09B0 \xB7 \u09E9\u09E7\u09EC \u09AA\u09C3\u09B7\u09CD\u09A0\u09BE",
-    en: "Model answers for 14 sessions (2018\u20132026) \xB7 316 pages"
+  "dib-part-1-101-topic-wise-guide": {
+    bn: "\u09E8\u09E6\u09E7\u09EE\u2013\u09E8\u09E6\u09E8\u09EC \u09B8\u09BE\u09B2\u09C7\u09B0 \u09E7\u09EA\u099F\u09BF \u09B8\u09C7\u09B6\u09A8\u09C7\u09B0 \u09AE\u09A1\u09C7\u09B2 \u0989\u09A4\u09CD\u09A4\u09B0 \xB7 \u09E8\u09EC \u099F\u09AA\u09BF\u0995 \xB7 \u09E7\u09E7 \u0985\u09A7\u09CD\u09AF\u09BE\u09AF\u09BC \xB7 \u09E9\u09E7\u09EC \u09AA\u09C3\u09B7\u09CD\u09A0\u09BE",
+    en: "Model answers for 14 sessions (2018\u20132026) \xB7 26 topics \xB7 11 chapters \xB7 316 pages"
   },
   "dib-part-1-101-alternative-financial-system-model-answers-english": {
     bn: "\u09E8\u09EC\u099F\u09BF \u09AE\u09C2\u09B2 \u09AA\u09CD\u09B0\u09B6\u09CD\u09A8\u09C7\u09B0 \u09AE\u09A1\u09C7\u09B2 \u0989\u09A4\u09CD\u09A4\u09B0 \xB7 \u09E7\u09ED\u099F\u09BF \u09B6\u09B0\u09CD\u099F \u09A8\u09CB\u099F \xB7 \u09E8\u09EB\u09EE \u09AA\u09C3\u09B7\u09CD\u09A0\u09BE",
@@ -279,6 +281,10 @@ var BOOK_DESCRIPTORS = {
   "dib-part-1-102-principles-of-economics-guide-english": {
     bn: "\u09AA\u09B0\u09C0\u0995\u09CD\u09B7\u09BE\u09B0 \u09A7\u09B0\u09A8 \xB7 \u09E9\u09EF\u099F\u09BF \u09B8\u09AC\u099A\u09C7\u09AF\u09BC\u09C7 \u09AC\u09C7\u09B6\u09BF \u0986\u09B8\u09BE \u09AA\u09CD\u09B0\u09B6\u09CD\u09A8 \xB7 \u09E7\u09EB\u099F\u09BF \u09B6\u09B0\u09CD\u099F \u09A8\u09CB\u099F",
     en: "Exam pattern \xB7 39 most repeated questions \xB7 15 short notes"
+  },
+  "dib-part-1-102-topic-wise-guide": {
+    bn: "\u09E7\u09E8 \u0985\u09A7\u09CD\u09AF\u09BE\u09AF\u09BC \xB7 \u09EA\u09E6 \u099F\u09AA\u09BF\u0995 \xB7 \u09EC\u09EF \u09B6\u09B0\u09CD\u099F \u09A8\u09CB\u099F \xB7 \u09EA\u09EC\u09E9\u099F\u09BF \u0989\u09A4\u09CD\u09A4\u09B0 \xB7 \u09E9\u09E7\u09EC \u09AA\u09C3\u09B7\u09CD\u09A0\u09BE",
+    en: "12 chapters \xB7 40 topics \xB7 69 short notes \xB7 463 answers \xB7 316 pages"
   },
   "dib-part-1-106-theory-and-practice-of-banking-guide": {
     bn: "\u09AA\u09B0\u09C0\u0995\u09CD\u09B7\u09BE\u09B0 \u09A7\u09B0\u09A8 \xB7 \u09E7\u09ED \u09B8\u09C7\u09B6\u09A8\u09C7\u09B0 \u09B8\u09AC\u099A\u09C7\u09AF\u09BC\u09C7 \u09AC\u09C7\u09B6\u09BF \u0986\u09B8\u09BE \u09AA\u09CD\u09B0\u09B6\u09CD\u09A8 \xB7 \u09B6\u09B0\u09CD\u099F \u09A8\u09CB\u099F \xB7 \u09A8\u09AD\u09C7\u09AE\u09CD\u09AC\u09B0 \u09E8\u09E6\u09E8\u09EC \u09AC\u09BF\u09B6\u09CD\u09B2\u09C7\u09B7\u09A3",

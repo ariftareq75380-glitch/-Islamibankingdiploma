@@ -94,16 +94,19 @@ export function subjectModelAnswerArticles(articles: Article[], code: string): A
   return getSubjectArticles(articles, code).filter(isModelAnswerArticle);
 }
 
-/** The subject's guide articles, Bengali and English versions together. */
+/** The subject's topic-wise guide articles (their slugs contain 'guide'), NOT the site-wide Diploma Guide — that lives in the Syllabus box only. Shown once, in the Guide box only. Topic-wise guides are Bengali-only (decided 5 Dec 2026), so there is no English guide here. */
 export function subjectGuideArticles(articles: Article[], code: string): Article[] {
-  return getSubjectArticles(articles, code).filter(isGuideArticle);
+  return getSubjectArticles(articles, code).filter(
+    (a) => isGuideArticle(a) && a.slug !== DIPLOMA_GUIDE_SLUG,
+  );
 }
 
 // Chips for a subject card, derived only from the subject's live articles —
-// the same 4 items as the subject hub, each shown once and only when it
+// the same items as the subject hub, each shown once and only when it
 // exists: "বিগত সালের প্রশ্ন" (question bank), "রিপিট প্রশ্নের উত্তর"
-// (model answers, Bengali + English together), "ফুল গাইড" (Bengali guide),
-// "ইংরেজি গাইড" (English guide). Empty when the subject has no articles —
+// (model answers, Bengali + English together), "গাইড" (Bengali topic-wise
+// guide), "ইংরেজি গাইড" (English guide — topic-wise guides are Bengali-only,
+// so this never fires for them). Empty when the subject has no articles —
 // the card then shows "শীঘ্রই আসছে" instead.
 export function getSubjectChips(articles: Article[], code: string): string[] {
   const subs = getSubjectArticles(articles, code);
@@ -111,7 +114,7 @@ export function getSubjectChips(articles: Article[], code: string): string[] {
   if (subs.some(isQuestionBankArticle)) chips.push('বিগত সালের প্রশ্ন');
   if (subs.some(isModelAnswerArticle)) chips.push('রিপিট প্রশ্নের উত্তর');
   const guides = subs.filter(isGuideArticle);
-  if (guides.some((a) => !a.slug.includes('english'))) chips.push('ফুল গাইড');
+  if (guides.some((a) => !a.slug.includes('english'))) chips.push('গাইড');
   if (guides.some((a) => a.slug.includes('english'))) chips.push('ইংরেজি গাইড');
   if (chips.length === 0 && subs.some(hasArticlePdf)) chips.push('নোট PDF');
   return chips;

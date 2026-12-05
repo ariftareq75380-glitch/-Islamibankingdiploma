@@ -97,9 +97,9 @@ const BOOK_DESCRIPTORS: Record<string, Descriptor> = {
     en: '17 sessions · 136 questions · 409 parts · 135 short notes · 37 pages',
   },
   // --- Repeated-question model answers ---
-  'dib-part-1-101-alternative-financial-system-model-answers': {
-    bn: '২০১৮–২০২৬ সালের ১৪টি সেশনের মডেল উত্তর · ৩১৬ পৃষ্ঠা',
-    en: 'Model answers for 14 sessions (2018–2026) · 316 pages',
+  'dib-part-1-101-topic-wise-guide': {
+    bn: '২০১৮–২০২৬ সালের ১৪টি সেশনের মডেল উত্তর · ২৬ টপিক · ১১ অধ্যায় · ৩১৬ পৃষ্ঠা',
+    en: 'Model answers for 14 sessions (2018–2026) · 26 topics · 11 chapters · 316 pages',
   },
   'dib-part-1-101-alternative-financial-system-model-answers-english': {
     bn: '২৬টি মূল প্রশ্নের মডেল উত্তর · ১৭টি শর্ট নোট · ২৫৮ পৃষ্ঠা',
@@ -169,6 +169,10 @@ const BOOK_DESCRIPTORS: Record<string, Descriptor> = {
   'dib-part-1-102-principles-of-economics-guide-english': {
     bn: 'পরীক্ষার ধরন · ৩৯টি সবচেয়ে বেশি আসা প্রশ্ন · ১৫টি শর্ট নোট',
     en: 'Exam pattern · 39 most repeated questions · 15 short notes',
+  },
+  'dib-part-1-102-topic-wise-guide': {
+    bn: '১২ অধ্যায় · ৪০ টপিক · ৬৯ শর্ট নোট · ৪৬৩টি উত্তর · ৩১৬ পৃষ্ঠা',
+    en: '12 chapters · 40 topics · 69 short notes · 463 answers · 316 pages',
   },
   'dib-part-1-106-theory-and-practice-of-banking-guide': {
     bn: 'পরীক্ষার ধরন · ১৭ সেশনের সবচেয়ে বেশি আসা প্রশ্ন · শর্ট নোট · নভেম্বর ২০২৬ বিশ্লেষণ',

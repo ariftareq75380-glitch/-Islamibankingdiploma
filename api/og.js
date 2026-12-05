@@ -865,7 +865,7 @@ function buildSubjectHubJsonLd({ title, description, pageUrl, breadcrumbName, fa
 }
 
 /**
- * Visible body for a subject hub page, so Googlebot sees the same 4 boxes,
+ * Visible body for a subject hub page, so Googlebot sees the same 5 boxes,
  * exam-pattern table and FAQs a human visitor sees in SubjectHubPage.
  * The box links are derived from the live articles with the same
  * slug/tag mapping helpers the SPA uses (api/subjectHubs.js, bundled
@@ -895,7 +895,7 @@ function buildSubjectHubBody({ subject, code, pageUrl, articles, faqs }) {
   const sections = [];
   sections.push(`    <h1>${escapeHtml(subject.nameBn)}</h1>`);
   sections.push(
-    `    <p>কোড ${code} — ${escapeHtml(subject.nameBn)}: বিগত সালের প্রশ্ন, রিপিট প্রশ্নের উত্তর ও সম্পূর্ণ গাইড — সব এক জায়গায়।</p>`,
+    `    <p>কোড ${code} — ${escapeHtml(subject.nameBn)}: বিগত সালের প্রশ্ন, রিপিট প্রশ্নের উত্তর, সিলেবাস ও টপিক-ভিত্তিক গাইড — সব এক জায়গায়।</p>`,
   );
   sections.push(
     `    <p><a href="${SITE_URL}/">হোম</a> — <a href="${SITE_URL}/diploma">ডিআইবি পার্ট ১ ও পার্ট ২-এর সব আর্টিকেল</a></p>`,
@@ -909,14 +909,13 @@ function buildSubjectHubBody({ subject, code, pageUrl, articles, faqs }) {
   if (modelAnswers.length > 0) sections.push(modelAnswers.map(articleLink).join('\n'));
   else sections.push(soon('শীঘ্রই আসছে — রিপিট প্রশ্নের উত্তর এখনো তৈরি হয়নি।'));
 
-  sections.push('    <h2>সিলেবাস ও সম্পূর্ণ গাইড</h2>');
-  const guideLinks = [];
-  guides.forEach((g) => guideLinks.push(articleLink(g)));
-  if (diplomaGuide && !guides.some((g) => g.slug === diplomaGuide.slug)) {
-    guideLinks.push(articleLink(diplomaGuide));
-  }
-  if (guideLinks.length > 0) sections.push(guideLinks.join('\n'));
+  sections.push('    <h2>সিলেবাস</h2>');
+  if (diplomaGuide) sections.push(articleLink(diplomaGuide));
   else sections.push(soon('শীঘ্রই আসছে।'));
+
+  sections.push('    <h2>গাইড</h2>');
+  if (guides.length > 0) sections.push(guides.map(articleLink).join('\n'));
+  else sections.push(soon('শীঘ্রই আসছে — এই সাবজেক্টের টপিক-ভিত্তিক গাইড এখনো তৈরি হয়নি।'));
 
   sections.push('    <h2>PDF লাইব্রেরি</h2>');
   sections.push(

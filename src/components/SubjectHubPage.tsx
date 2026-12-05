@@ -42,7 +42,7 @@ const EXAM_PATTERN_ROWS: [string, string][] = [
 // One hub book row: title + language/type badges + one-line contents.
 // The language badge is the most prominent differentiator — solid gold
 // for English, solid green for Bengali — so the Bn + En versions sitting
-// side by side in boxes 2 and 3 can never be mistaken for each other.
+// side by side in box 2 can never be mistaken for each other.
 // Badges derive from the slug (getBookBadges), never from title text.
 const HubBookItem: React.FC<{
   art: Article;
@@ -93,9 +93,10 @@ const HubBookItem: React.FC<{
 };
 
 // Subject hub page: /subject/101 ... /subject/206. Lists the subject's
-// four items, each exactly once — (1) past years' question papers,
-// (2) repeated-question model answers (Bengali + English), (3) the complete
-// guide in Bengali, (4) the guide in English — then the exam-pattern table
+// five items, each exactly once — (1) past years' question papers,
+// (2) repeated-question model answers (Bengali + English), (3) the syllabus
+// (the site-wide Diploma Guide), (4) the topic-wise complete guide in
+// Bengali, (5) the PDF library — then the exam-pattern table
 // FAQs are also injected as FAQPage JSON-LD (via updateSEOMetadata, the
 // same mechanism as the /faq page) so Google can show them as rich
 // results. Subjects with no published content show the "শীঘ্রই আসছে"
@@ -119,7 +120,7 @@ export const SubjectHubPage: React.FC<SubjectHubPageProps> = ({
     if (!subject) return;
     updateSEOMetadata({
       title: `কোড ${code} — ${subject.nameBn} | ইসলামী ব্যাংকিং ডিপ্লোমা`,
-      description: `DIB Part ${subject.part} কোড ${code} (${subject.nameEn}) — বিগত সালের প্রশ্ন, রিপিট প্রশ্নের উত্তর ও সম্পূর্ণ গাইড। পরীক্ষা ৩ ঘণ্টা, পূর্ণমান ১০০, পাস নম্বর ৪৫।`,
+      description: `DIB Part ${subject.part} কোড ${code} (${subject.nameEn}) — বিগত সালের প্রশ্ন, রিপিট প্রশ্নের উত্তর, সিলেবাস ও টপিক-ভিত্তিক গাইড। পরীক্ষা ৩ ঘণ্টা, পূর্ণমান ১০০, পাস নম্বর ৪৫।`,
       canonicalPath: `/subject/${code}`,
       breadcrumbs: [
         { name: 'হোম', url: '/' },
@@ -187,11 +188,11 @@ export const SubjectHubPage: React.FC<SubjectHubPageProps> = ({
       </div>
       <p className="text-xs sm:text-sm text-stone-600 leading-relaxed mb-8">
         {lang === 'bn'
-          ? `কোড ${toBengaliNumerals(subject.code)} — ${subject.nameBn}: বিগত সালের প্রশ্ন, রিপিট প্রশ্নের উত্তর ও সম্পূর্ণ গাইড — সব এক জায়গায়।`
-          : `Code ${subject.code} — ${subject.nameEn}: past question papers, repeated-question answers and the complete guide — all in one place.`}
+          ? `কোড ${toBengaliNumerals(subject.code)} — ${subject.nameBn}: বিগত সালের প্রশ্ন, রিপিট প্রশ্নের উত্তর, সিলেবাস ও টপিক-ভিত্তিক গাইড — সব এক জায়গায়।`
+          : `Code ${subject.code} — ${subject.nameEn}: past question papers, repeated-question answers, syllabus and the topic-wise guide — all in one place.`}
       </p>
 
-      {/* 4 boxes */}
+      {/* 5 boxes */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-10">
         {/* 1. Past years' question papers — one item, shown here only */}
         <section className="bg-white rounded-2xl border border-stone-200 p-5 shadow-xs">
@@ -242,13 +243,35 @@ export const SubjectHubPage: React.FC<SubjectHubPageProps> = ({
           )}
         </section>
 
-        {/* 3. Syllabus & complete guide */}
+        {/* 3. Syllabus — the site-wide Diploma Guide only (it lists every subject's syllabus and exam pattern) */}
         <section className="bg-white rounded-2xl border border-stone-200 p-5 shadow-xs">
           <h2 className="text-base font-bold text-stone-900 flex items-center gap-2 mb-3">
             <span className="w-2 h-2 rounded-full bg-[#D4AF37] shrink-0" />
-            <span>{lang === 'bn' ? 'সিলেবাস ও সম্পূর্ণ গাইড' : 'Syllabus & Complete Guide'}</span>
+            <span>{lang === 'bn' ? 'সিলেবাস' : 'Syllabus'}</span>
           </h2>
-          {guides.length > 0 || diplomaGuide ? (
+          {diplomaGuide ? (
+            <ul className="space-y-2.5">
+              <HubBookItem
+                key={diplomaGuide.id}
+                art={diplomaGuide}
+                icon={<GraduationCap className="w-4 h-4 text-[#047857]" />}
+                lang={lang}
+                onOpenArticle={onOpenArticle}
+                returnPath={returnPath}
+              />
+            </ul>
+          ) : (
+            soonNote(lang === 'bn' ? 'শীঘ্রই আসছে।' : 'Coming soon.')
+          )}
+        </section>
+
+        {/* 4. Guide — the subject's topic-wise complete guide (Bengali only), shown here only */}
+        <section className="bg-white rounded-2xl border border-stone-200 p-5 shadow-xs">
+          <h2 className="text-base font-bold text-stone-900 flex items-center gap-2 mb-3">
+            <span className="w-2 h-2 rounded-full bg-[#D4AF37] shrink-0" />
+            <span>{lang === 'bn' ? 'গাইড' : 'Guide'}</span>
+          </h2>
+          {guides.length > 0 ? (
             <ul className="space-y-2.5">
               {guides.map((g) => (
                 <HubBookItem
@@ -260,23 +283,13 @@ export const SubjectHubPage: React.FC<SubjectHubPageProps> = ({
                   returnPath={returnPath}
                 />
               ))}
-              {diplomaGuide && !guides.some((g) => g.slug === diplomaGuide.slug) && (
-                <HubBookItem
-                  key={diplomaGuide.id}
-                  art={diplomaGuide}
-                  icon={<GraduationCap className="w-4 h-4 text-[#047857]" />}
-                  lang={lang}
-                  onOpenArticle={onOpenArticle}
-                  returnPath={returnPath}
-                />
-              )}
             </ul>
           ) : (
-            soonNote(lang === 'bn' ? 'শীঘ্রই আসছে।' : 'Coming soon.')
+            soonNote(lang === 'bn' ? 'শীঘ্রই আসছে — এই সাবজেক্টের টপিক-ভিত্তিক গাইড এখনো তৈরি হয়নি।' : 'Coming soon — the topic-wise guide for this subject is not ready yet.')
           )}
         </section>
 
-        {/* 4. PDF library */}
+        {/* 5. PDF library */}
         <section className="bg-white rounded-2xl border border-stone-200 p-5 shadow-xs">
           <h2 className="text-base font-bold text-stone-900 flex items-center gap-2 mb-3">
             <span className="w-2 h-2 rounded-full bg-[#D4AF37] shrink-0" />

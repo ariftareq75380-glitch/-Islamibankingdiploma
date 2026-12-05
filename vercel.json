@@ -2,7 +2,12 @@
   "version": 2,
   "redirects": [
     {
-      "source": "/diploma/bfiu-circuler-26",
+      "source": "/diploma/dib-part-1-101-alternative-financial-system-model-answers",
+      "destination": "/diploma/dib-part-1-101-topic-wise-guide",
+      "permanent": true
+    },
+    {
+      "source": "/bfiu-circuler-26",
       "destination": "/diploma/bfiu-circular-26",
       "permanent": true
     },
