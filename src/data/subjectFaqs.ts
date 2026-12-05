@@ -47,7 +47,7 @@ export const SUBJECT_FAQS: Record<string, SubjectFaq[]> = {
     { question: '১০২-এ পাস নম্বর কত?', answer: '৪৫। পূর্ণমান ১০০।' },
     { question: 'পরীক্ষার ধরন কেমন?', answer: PATTERN_ANSWER },
     { question: 'DIB পরীক্ষা কে পরিচালনা করে?', answer: CONDUCTED_BY },
-    { question: '১০২-এর প্রস্তুতির বই কোথায় পাব?', answer: comingSoon() },
+    { question: '১০২-এর প্রস্তুতির বই কোথায় পাব?', answer: 'এই হাবেই ১০২-এর টপিক-ভিত্তিক পূর্ণাঙ্গ গাইড (৩১৬ পাতা) ও রিপিটেড প্রশ্নের মডেল উত্তর বই আছে — PDF সহ।' },
   ],
   '103': [
     { question: '১০৩-এ পাস নম্বর কত?', answer: '৪৫। পূর্ণমান ১০০।' },
