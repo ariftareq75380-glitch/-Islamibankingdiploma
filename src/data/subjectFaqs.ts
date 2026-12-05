@@ -54,7 +54,7 @@ export const SUBJECT_FAQS: Record<string, SubjectFaq[]> = {
     { question: 'পরীক্ষার ধরন কেমন?', answer: PATTERN_ANSWER },
     { question: 'সবচেয়ে বেশি আসা প্রশ্ন কোনটি?', answer: 'Trial Balance থেকে Income Statement ও Balance Sheet তৈরি (কোম্পানি) এবং ব্যাংকের Trial Balance থেকে Profit and Loss Account ও Balance Sheet — দুটিই ১৭ বার করে এসেছে (সেপ্টেম্বর ২০১৬–মে ২০২৬)।' },
     { question: 'DIB পরীক্ষা কে পরিচালনা করে?', answer: CONDUCTED_BY },
-    { question: '১০৩-এর প্রস্তুতির বই কোথায় পাব?', answer: 'এই হাবেই ১০৩-এর রিপিটেড প্রশ্নের মডেল উত্তর বই আছে — PDF সহ।' },
+    { question: '১০৩-এর প্রস্তুতির বই কোথায় পাব?', answer: 'এই হাবেই ১০৩-এর টপিক-ভিত্তিক পূর্ণাঙ্গ গাইড (৫৮০ পাতা) ও রিপিটেড প্রশ্নের মডেল উত্তর বই আছে — PDF সহ।' },
   ],
   '104': [
     { question: '১০৪-এ পাস নম্বর কত?', answer: '৪৫। পূর্ণমান ১০০।' },

@@ -43,10 +43,11 @@ A free educational library for DIB candidates (Institute of Bankers, Bangladesh)
 - [DIB পার্ট-১ (কোড ১০৫) — বিজনেস কমিউনিকেশন: বিগত সালের প্রশ্নের মডেল উত্তর (ইংরেজি ভার্সন)](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-code-105-business-communication-model-answers-english)
 - [DIB Part-1 ১০৬ — রিপিটেড প্রশ্নের মডেল উত্তর (ইংরেজি)](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-106-repeated-model-answers-english)
 
-## Complete guides (Bengali) — DIB Part 1 (3)
+## Complete guides (Bengali) — DIB Part 1 (4)
 
 - [DIB part ১০১ — বিকল্প আর্থিক ব্যবস্থার মডেল উত্তর](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-101-topic-wise-guide)
 - [ডিআইবি পার্ট-১ ১০২ — টপিক-ভিত্তিক পূর্ণাঙ্গ গাইড](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-102-topic-wise-guide)
+- [ডিআইবি পার্ট-১ ১০৩ — টপিক-ভিত্তিক পূর্ণাঙ্গ গাইড](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-103-topic-wise-guide)
 - [ব্যাংকিং ডিপ্লোমা গাইড: DIB Part 1 ও Part 2 — বিষয়, পরীক্ষা পদ্ধতি ও প্রস্তুতি](https://islamibankingdiploma-4f7m.vercel.app/diploma/banking-diploma-guide-dib-part-1-part-2)
 
 ## Complete guides (English) — DIB Part 1 (0)

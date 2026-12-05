@@ -92,6 +92,15 @@ const PDF_COVER_LOADERS: {
     match: 'dib-part-1-102-topic-wise-guide.pdf',
     load: () => import('./pdfCovers/102-topic-wise-guide'),
   },
+  {
+    // Code 103 topic-wise complete guide, Bengali version (580 pages:
+    // 40 topics in 10 chapters + 29 short-note units, 17 sessions
+    // Sep 2016 - May 2026). Attached to the article
+    // dib-part-1-103-topic-wise-guide; the match is the distinctive
+    // file name, so it covers both the article and library copies.
+    match: 'dib-part-1-103-topic-wise-guide.pdf',
+    load: () => import('./pdfCovers/103-topic-wise-guide'),
+  },
 ];
 
 // Cover/first-page images for a PDF, or [] when none was generated.
