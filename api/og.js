@@ -100,6 +100,9 @@ import {
   subjectModelAnswerArticles,
   subjectGuideArticles,
   DIPLOMA_GUIDE_SLUG,
+  getBookBadges,
+  getBookDescriptor,
+  bookTypeLabel,
 } from './subjectHubs.js';
 
 const SITE_URL = 'https://islamibankingdiploma-4f7m.vercel.app';
@@ -876,8 +879,17 @@ function buildSubjectHubBody({ subject, code, pageUrl, articles, faqs }) {
   const modelAnswers = subjectModelAnswerArticles(articles, code);
   const guides = subjectGuideArticles(articles, code);
   const diplomaGuide = articles.find((a) => a.slug === DIPLOMA_GUIDE_SLUG);
-  const articleLink = (art) =>
-    `    <p><a href="${SITE_URL}/diploma/${art.slug}">${escapeHtml(art.titleBn || art.title || art.slug)}</a></p>`;
+  // Same badges + contents line as the SPA hub cards (src/data/
+  // bookDescriptors.ts): language + type from the slug, one-line contents
+  // from the verified per-slug map (or the article's own summary) — so
+  // Googlebot and AI crawlers see exactly which book is which, too.
+  const articleLink = (art) => {
+    const badges = getBookBadges(art.slug);
+    const descriptor = getBookDescriptor(art, 'bn');
+    const label = `[${badges.language === 'en' ? 'English' : 'বাংলা'} · ${bookTypeLabel(badges.type, 'bn')}]`;
+    const desc = descriptor ? ` — ${descriptor}` : '';
+    return `    <p><a href="${SITE_URL}/diploma/${art.slug}">${escapeHtml(art.titleBn || art.title || art.slug)}</a> ${escapeHtml(label)}${escapeHtml(desc)}</p>`;
+  };
   const soon = (text) => `    <p>${escapeHtml(text)}</p>`;
 
   const sections = [];

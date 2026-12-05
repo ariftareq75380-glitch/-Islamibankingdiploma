@@ -1,8 +1,9 @@
-// Regenerates api/subjectHubs.js from src/data/subjects.ts and
-// src/data/subjectFaqs.ts (the single source of truth for the DIB subject
-// catalogue, the slug/tag -> subject mapping helpers and the per-subject
-// FAQs — also imported by src/components/SubjectHubPage.tsx and the
-// homepage subject cards). The TS sources are bundled with esbuild (a
+// Regenerates api/subjectHubs.js from src/data/subjects.ts,
+// src/data/subjectFaqs.ts and src/data/bookDescriptors.ts (the single
+// source of truth for the DIB subject catalogue, the slug/tag -> subject
+// mapping helpers, the per-subject FAQs, and the hub book badges +
+// descriptors — also imported by src/components/SubjectHubPage.tsx and
+// the homepage subject cards). The TS sources are bundled with esbuild (a
 // devDependency already in the repo), so the mapping code and the 60 FAQs
 // in api/ are always the exact code/data the SPA renders — never a
 // hand-maintained copy. Runs automatically as `prebuild` before
@@ -30,6 +31,12 @@ const ENTRY = `export {
   DIPLOMA_GUIDE_SLUG,
 } from '../src/data/subjects.ts';
 export { SUBJECT_FAQS, getSubjectFaqs } from '../src/data/subjectFaqs.ts';
+export {
+  getBookBadges,
+  getBookDescriptor,
+  bookLanguageLabel,
+  bookTypeLabel,
+} from '../src/data/bookDescriptors.ts';
 `;
 
 const result = await build({
@@ -43,6 +50,7 @@ const result = await build({
 const bundled = result.outputFiles[0].text;
 const out = `// GENERATED FILE — do not edit by hand.
 // Source of truth: src/data/subjects.ts + src/data/subjectFaqs.ts
+// + src/data/bookDescriptors.ts
 // (also imported by src/components/SubjectHubPage.tsx).
 // Bundled with esbuild from the TS sources, so the slug/tag mapping
 // helpers and the 60 FAQs in api/ are always the exact code/data the

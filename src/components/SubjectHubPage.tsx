@@ -8,6 +8,12 @@ import {
   subjectGuideArticles,
   DIPLOMA_GUIDE_SLUG,
 } from '../data/subjects';
+import {
+  getBookBadges,
+  getBookDescriptor,
+  bookLanguageLabel,
+  bookTypeLabel,
+} from '../data/bookDescriptors';
 import { getSubjectFaqs } from '../data/subjectFaqs';
 import { hasRealPdfFile } from '../utils/pdfUtils';
 import { toBengaliNumerals } from '../utils/dateUtils';
@@ -32,6 +38,59 @@ const EXAM_PATTERN_ROWS: [string, string][] = [
   ['বড় প্রশ্ন', '৮টির মধ্যে যেকোনো ৫টি'],
   ['শর্ট নোট', '৮টির মধ্যে যেকোনো ৫টি, প্রতিটি ৪ নম্বর'],
 ];
+
+// One hub book row: title + language/type badges + one-line contents.
+// The language badge is the most prominent differentiator — solid gold
+// for English, solid green for Bengali — so the Bn + En versions sitting
+// side by side in boxes 2 and 3 can never be mistaken for each other.
+// Badges derive from the slug (getBookBadges), never from title text.
+const HubBookItem: React.FC<{
+  art: Article;
+  icon: React.ReactNode;
+  lang: 'bn' | 'en';
+  showDate?: boolean;
+  onOpenArticle: (article: Article, returnPath?: string) => void;
+  returnPath: string;
+}> = ({ art, icon, lang, showDate, onOpenArticle, returnPath }) => {
+  const badges = getBookBadges(art.slug);
+  const descriptor = getBookDescriptor(art, lang);
+  const title = lang === 'bn' ? art.titleBn || art.title : art.title || art.titleBn;
+  const langBadgeClass =
+    badges.language === 'en' ? 'bg-[#D4AF37] text-[#14532D]' : 'bg-[#14532D] text-white';
+  return (
+    <li>
+      <button
+        onClick={() => onOpenArticle(art, returnPath)}
+        className="w-full text-left flex items-start gap-2.5 group cursor-pointer"
+      >
+        <span className="shrink-0 mt-0.5">{icon}</span>
+        <span className="min-w-0">
+          <span className="block text-sm font-semibold text-stone-900 group-hover:text-[#047857] leading-snug">
+            {title}
+          </span>
+          <span className="flex flex-wrap gap-1 mt-1">
+            <span
+              className={`inline-block text-[10px] sm:text-[11px] font-bold px-2 py-0.5 rounded-full ${langBadgeClass}`}
+            >
+              {bookLanguageLabel(badges.language, lang)}
+            </span>
+            <span className="inline-block text-[10px] sm:text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">
+              {bookTypeLabel(badges.type, lang)}
+            </span>
+          </span>
+          {descriptor && (
+            <span className="block text-[11px] text-stone-500 mt-1 leading-relaxed">{descriptor}</span>
+          )}
+          {showDate && (art.publishedAt || art.publishedDate) && (
+            <span className="block text-[11px] text-stone-500 mt-0.5">
+              {art.publishedAt || art.publishedDate}
+            </span>
+          )}
+        </span>
+      </button>
+    </li>
+  );
+};
 
 // Subject hub page: /subject/101 ... /subject/206. Lists the subject's
 // four items, each exactly once — (1) past years' question papers,
@@ -143,24 +202,15 @@ export const SubjectHubPage: React.FC<SubjectHubPageProps> = ({
           {questionBanks.length > 0 ? (
             <ul className="space-y-2.5">
               {questionBanks.map((art) => (
-                <li key={art.id}>
-                  <button
-                    onClick={() => onOpenArticle(art, returnPath)}
-                    className="w-full text-left flex items-start gap-2.5 group cursor-pointer"
-                  >
-                    <FileText className="w-4 h-4 text-[#b3402e] shrink-0 mt-0.5" />
-                    <span>
-                      <span className="block text-sm font-semibold text-stone-900 group-hover:text-[#047857] leading-snug">
-                        {lang === 'bn' ? (art.titleBn || art.title) : (art.title || art.titleBn)}
-                      </span>
-                      {(art.publishedAt || art.publishedDate) && (
-                        <span className="block text-[11px] text-stone-500 mt-0.5">
-                          {art.publishedAt || art.publishedDate}
-                        </span>
-                      )}
-                    </span>
-                  </button>
-                </li>
+                <HubBookItem
+                  key={art.id}
+                  art={art}
+                  icon={<FileText className="w-4 h-4 text-[#b3402e]" />}
+                  lang={lang}
+                  showDate
+                  onOpenArticle={onOpenArticle}
+                  returnPath={returnPath}
+                />
               ))}
             </ul>
           ) : (
@@ -177,17 +227,14 @@ export const SubjectHubPage: React.FC<SubjectHubPageProps> = ({
           {modelAnswers.length > 0 ? (
             <ul className="space-y-2.5">
               {modelAnswers.map((art) => (
-                <li key={art.id}>
-                  <button
-                    onClick={() => onOpenArticle(art, returnPath)}
-                    className="w-full text-left flex items-start gap-2.5 group cursor-pointer"
-                  >
-                    <ListChecks className="w-4 h-4 text-[#047857] shrink-0 mt-0.5" />
-                    <span className="block text-sm font-semibold text-stone-900 group-hover:text-[#047857] leading-snug">
-                      {lang === 'bn' ? (art.titleBn || art.title) : (art.title || art.titleBn)}
-                    </span>
-                  </button>
-                </li>
+                <HubBookItem
+                  key={art.id}
+                  art={art}
+                  icon={<ListChecks className="w-4 h-4 text-[#047857]" />}
+                  lang={lang}
+                  onOpenArticle={onOpenArticle}
+                  returnPath={returnPath}
+                />
               ))}
             </ul>
           ) : (
@@ -204,30 +251,24 @@ export const SubjectHubPage: React.FC<SubjectHubPageProps> = ({
           {guides.length > 0 || diplomaGuide ? (
             <ul className="space-y-2.5">
               {guides.map((g) => (
-                <li key={g.id}>
-                  <button
-                    onClick={() => onOpenArticle(g, returnPath)}
-                    className="w-full text-left flex items-start gap-2.5 group cursor-pointer"
-                  >
-                    <GraduationCap className="w-4 h-4 text-[#047857] shrink-0 mt-0.5" />
-                    <span className="block text-sm font-semibold text-stone-900 group-hover:text-[#047857] leading-snug">
-                      {lang === 'bn' ? (g.titleBn || g.title) : (g.title || g.titleBn)}
-                    </span>
-                  </button>
-                </li>
+                <HubBookItem
+                  key={g.id}
+                  art={g}
+                  icon={<GraduationCap className="w-4 h-4 text-[#047857]" />}
+                  lang={lang}
+                  onOpenArticle={onOpenArticle}
+                  returnPath={returnPath}
+                />
               ))}
               {diplomaGuide && !guides.some((g) => g.slug === diplomaGuide.slug) && (
-                <li>
-                  <button
-                    onClick={() => onOpenArticle(diplomaGuide, returnPath)}
-                    className="w-full text-left flex items-start gap-2.5 group cursor-pointer"
-                  >
-                    <GraduationCap className="w-4 h-4 text-[#047857] shrink-0 mt-0.5" />
-                    <span className="block text-sm font-semibold text-stone-900 group-hover:text-[#047857] leading-snug">
-                      {lang === 'bn' ? (diplomaGuide.titleBn || diplomaGuide.title) : (diplomaGuide.title || diplomaGuide.titleBn)}
-                    </span>
-                  </button>
-                </li>
+                <HubBookItem
+                  key={diplomaGuide.id}
+                  art={diplomaGuide}
+                  icon={<GraduationCap className="w-4 h-4 text-[#047857]" />}
+                  lang={lang}
+                  onOpenArticle={onOpenArticle}
+                  returnPath={returnPath}
+                />
               )}
             </ul>
           ) : (

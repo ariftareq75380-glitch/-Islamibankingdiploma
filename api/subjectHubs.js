@@ -1,5 +1,6 @@
 // GENERATED FILE — do not edit by hand.
 // Source of truth: src/data/subjects.ts + src/data/subjectFaqs.ts
+// + src/data/bookDescriptors.ts
 // (also imported by src/components/SubjectHubPage.tsx).
 // Bundled with esbuild from the TS sources, so the slug/tag mapping
 // helpers and the 60 FAQs in api/ are always the exact code/data the
@@ -159,11 +160,158 @@ var SUBJECT_FAQS = {
 function getSubjectFaqs(code) {
   return SUBJECT_FAQS[code] || [];
 }
+
+// src/data/bookDescriptors.ts
+var ENGLISH_BY_CONTENT = /* @__PURE__ */ new Set(["dib-part-1-105-repeated-questions-notes"]);
+function getBookBadges(slug) {
+  const language = slug.includes("english") || ENGLISH_BY_CONTENT.has(slug) ? "en" : "bn";
+  let type = "model-answers";
+  if (slug.includes("question-bank")) type = "question-bank";
+  else if (slug.includes("guide")) type = "guide";
+  return { language, type };
+}
+function bookLanguageLabel(language, lang) {
+  if (language === "en") return "English";
+  return lang === "bn" ? "\u09AC\u09BE\u0982\u09B2\u09BE" : "Bengali";
+}
+function bookTypeLabel(type, lang) {
+  if (lang === "en") {
+    return type === "question-bank" ? "Question Bank" : type === "guide" ? "Guide" : "Model Answers";
+  }
+  return type === "question-bank" ? "\u09AA\u09CD\u09B0\u09B6\u09CD\u09A8\u09AC\u09CD\u09AF\u09BE\u0982\u0995" : type === "guide" ? "\u0997\u09BE\u0987\u09A1" : "\u09AE\u09A1\u09C7\u09B2 \u0989\u09A4\u09CD\u09A4\u09B0";
+}
+var BOOK_DESCRIPTORS = {
+  // --- Question banks: 17 sessions, 136 questions each ---
+  "dib-part-1-101-question-bank": {
+    bn: "\u09E7\u09ED \u09B8\u09C7\u09B6\u09A8\u09C7\u09B0 \u09AA\u09C2\u09B0\u09CD\u09A3 \u09AA\u09CD\u09B0\u09B6\u09CD\u09A8\u09AA\u09A4\u09CD\u09B0 \xB7 \u09E7\u09E9\u09EC\u099F\u09BF \u09AA\u09CD\u09B0\u09B6\u09CD\u09A8 \xB7 \u09E9\u09E8\u09EC\u099F\u09BF \u0985\u0982\u09B6 \xB7 \u09E7\u09E9\u09EC\u099F\u09BF \u09B6\u09B0\u09CD\u099F \u09A8\u09CB\u099F \xB7 \u09EA\u09E6 \u09AA\u09C3\u09B7\u09CD\u09A0\u09BE",
+    en: "17 sessions \xB7 136 questions \xB7 326 parts \xB7 136 short notes \xB7 40 pages"
+  },
+  "dib-part-1-102-question-bank": {
+    bn: "\u09E7\u09ED \u09B8\u09C7\u09B6\u09A8\u09C7\u09B0 \u09AA\u09C2\u09B0\u09CD\u09A3 \u09AA\u09CD\u09B0\u09B6\u09CD\u09A8\u09AA\u09A4\u09CD\u09B0 \xB7 \u09E7\u09E9\u09EC\u099F\u09BF \u09AA\u09CD\u09B0\u09B6\u09CD\u09A8",
+    en: "17 sessions \xB7 136 questions"
+  },
+  "dib-part-1-103-question-bank": {
+    bn: "\u09E7\u09ED \u09B8\u09C7\u09B6\u09A8 \xB7 \u09E7\u09E9\u09EC\u099F\u09BF \u09AA\u09CD\u09B0\u09B6\u09CD\u09A8 \xB7 \u09E9\u09E7\u09EB\u099F\u09BF \u0985\u0982\u09B6 \xB7 \u09E7\u09E9\u09EC\u099F\u09BF \u09B6\u09B0\u09CD\u099F \u09A8\u09CB\u099F \xB7 \u09EB\u09ED \u09AA\u09C3\u09B7\u09CD\u09A0\u09BE",
+    en: "17 sessions \xB7 136 questions \xB7 315 parts \xB7 136 short notes \xB7 57 pages"
+  },
+  "dib-part-1-104-question-bank": {
+    bn: "\u09E7\u09ED \u09B8\u09C7\u09B6\u09A8 \xB7 \u09E7\u09E9\u09EC\u099F\u09BF \u09AA\u09CD\u09B0\u09B6\u09CD\u09A8 \xB7 \u09E9\u09ED\u09ED\u099F\u09BF \u0985\u0982\u09B6 \xB7 \u09E7\u09E9\u09EC\u099F\u09BF \u09B6\u09B0\u09CD\u099F \u09A8\u09CB\u099F \xB7 \u09E9\u09EE \u09AA\u09C3\u09B7\u09CD\u09A0\u09BE",
+    en: "17 sessions \xB7 136 questions \xB7 377 parts \xB7 136 short notes \xB7 38 pages"
+  },
+  "dib-part-1-105-question-bank": {
+    bn: "\u09E7\u09ED \u09B8\u09C7\u09B6\u09A8 \xB7 \u09E7\u09E9\u09EC\u099F\u09BF \u09AA\u09CD\u09B0\u09B6\u09CD\u09A8 \xB7 \u09E9\u09EA\u09ED\u099F\u09BF \u0985\u0982\u09B6 \xB7 \u09E7\u09E9\u09EA\u099F\u09BF \u09B6\u09B0\u09CD\u099F \u09A8\u09CB\u099F \xB7 \u09E9\u09ED \u09AA\u09C3\u09B7\u09CD\u09A0\u09BE",
+    en: "17 sessions \xB7 136 questions \xB7 347 parts \xB7 134 short notes \xB7 37 pages"
+  },
+  "dib-part-1-106-question-bank": {
+    bn: "\u09E7\u09ED \u09B8\u09C7\u09B6\u09A8 \xB7 \u09E7\u09E9\u09EC\u099F\u09BF \u09AA\u09CD\u09B0\u09B6\u09CD\u09A8 \xB7 \u09EA\u09E6\u09EF\u099F\u09BF \u0985\u0982\u09B6 \xB7 \u09E7\u09E9\u09EB\u099F\u09BF \u09B6\u09B0\u09CD\u099F \u09A8\u09CB\u099F \xB7 \u09E9\u09ED \u09AA\u09C3\u09B7\u09CD\u09A0\u09BE",
+    en: "17 sessions \xB7 136 questions \xB7 409 parts \xB7 135 short notes \xB7 37 pages"
+  },
+  // --- Repeated-question model answers ---
+  "dib-part-1-101-alternative-financial-system-model-answers": {
+    bn: "\u09E8\u09E6\u09E7\u09EE\u2013\u09E8\u09E6\u09E8\u09EC \u09B8\u09BE\u09B2\u09C7\u09B0 \u09E7\u09EA\u099F\u09BF \u09B8\u09C7\u09B6\u09A8\u09C7\u09B0 \u09AE\u09A1\u09C7\u09B2 \u0989\u09A4\u09CD\u09A4\u09B0 \xB7 \u09E9\u09E7\u09EC \u09AA\u09C3\u09B7\u09CD\u09A0\u09BE",
+    en: "Model answers for 14 sessions (2018\u20132026) \xB7 316 pages"
+  },
+  "dib-part-1-101-alternative-financial-system-model-answers-english": {
+    bn: "\u09E8\u09EC\u099F\u09BF \u09AE\u09C2\u09B2 \u09AA\u09CD\u09B0\u09B6\u09CD\u09A8\u09C7\u09B0 \u09AE\u09A1\u09C7\u09B2 \u0989\u09A4\u09CD\u09A4\u09B0 \xB7 \u09E7\u09ED\u099F\u09BF \u09B6\u09B0\u09CD\u099F \u09A8\u09CB\u099F \xB7 \u09E8\u09EB\u09EE \u09AA\u09C3\u09B7\u09CD\u09A0\u09BE",
+    en: "26 main questions \xB7 17 short notes \xB7 258 pages"
+  },
+  "dib-part-1-102-repeated-model-answers": {
+    bn: "\u09E9\u09EF\u099F\u09BF \u09AE\u09C2\u09B2 \u09AA\u09CD\u09B0\u09B6\u09CD\u09A8\u09C7\u09B0 \u0989\u09A4\u09CD\u09A4\u09B0 \xB7 \u09E7\u09EB\u099F\u09BF \u09B6\u09B0\u09CD\u099F \u09A8\u09CB\u099F \xB7 \u09E7\u09EA\u09E9 \u09AA\u09C3\u09B7\u09CD\u09A0\u09BE",
+    en: "39 main questions \xB7 15 short notes \xB7 143 pages"
+  },
+  "dib-part-1-102-repeated-model-answers-english": {
+    bn: "\u09E9\u09EF\u099F\u09BF \u09AA\u09CD\u09B0\u09B6\u09CD\u09A8\u09C7\u09B0 \u09AE\u09A1\u09C7\u09B2 \u0989\u09A4\u09CD\u09A4\u09B0 \xB7 \u09E7\u09EB\u099F\u09BF \u09B6\u09B0\u09CD\u099F \u09A8\u09CB\u099F \xB7 \u09E7\u09ED\u09EA \u09AA\u09C3\u09B7\u09CD\u09A0\u09BE",
+    en: "39 questions \xB7 15 short notes \xB7 174 pages"
+  },
+  "dib-part-1-103-repeated-model-answers": {
+    bn: "\u09E9\u09EB\u099F\u09BF \u09AA\u09CD\u09B0\u09A7\u09BE\u09A8 \u09AA\u09CD\u09B0\u09B6\u09CD\u09A8 \xB7 \u09E7\u09ED\u099F\u09BF \u09B6\u09B0\u09CD\u099F \u09A8\u09CB\u099F \xB7 \u09E7\u09E7\u09EC \u09AA\u09C3\u09B7\u09CD\u09A0\u09BE",
+    en: "35 main questions \xB7 17 short notes \xB7 116 pages"
+  },
+  "dib-part-1-103-repeated-model-answers-english": {
+    bn: "\u09E9\u09EB\u099F\u09BF \u09AA\u09CD\u09B0\u09B6\u09CD\u09A8\u09C7\u09B0 \u09AE\u09A1\u09C7\u09B2 \u0989\u09A4\u09CD\u09A4\u09B0 \xB7 \u09E7\u09ED\u099F\u09BF \u09B6\u09B0\u09CD\u099F \u09A8\u09CB\u099F \xB7 \u09E7\u09E9\u09EF \u09AA\u09C3\u09B7\u09CD\u09A0\u09BE",
+    en: "35 questions \xB7 17 short notes \xB7 139 pages"
+  },
+  "dib-part-1-104-repeated-model-answers": {
+    bn: "\u09E8\u09ED\u099F\u09BF \u09AE\u09C2\u09B2 \u09AA\u09CD\u09B0\u09B6\u09CD\u09A8 \xB7 \u09E7\u09E8\u099F\u09BF \u09B6\u09B0\u09CD\u099F \u09A8\u09CB\u099F",
+    en: "27 main questions \xB7 12 short notes"
+  },
+  "dib-part-1-104-repeated-model-answers-english": {
+    bn: "\u09E8\u09ED\u099F\u09BF \u09AA\u09CD\u09B0\u09B6\u09CD\u09A8\u09C7\u09B0 \u09AE\u09A1\u09C7\u09B2 \u0989\u09A4\u09CD\u09A4\u09B0 \xB7 \u09E7\u09E8\u099F\u09BF \u09B6\u09B0\u09CD\u099F \u09A8\u09CB\u099F \xB7 \u09E7\u09E8\u09E9 \u09AA\u09C3\u09B7\u09CD\u09A0\u09BE",
+    en: "27 questions \xB7 12 short notes \xB7 123 pages"
+  },
+  "dib-part-1-105-repeated-model-answers": {
+    bn: "\u09EB\u09EC\u099F\u09BF \u09AA\u09CD\u09B0\u09B6\u09CD\u09A8\u09C7\u09B0 \u09AE\u09A1\u09C7\u09B2 \u0989\u09A4\u09CD\u09A4\u09B0 \xB7 \u09EA\u09E8\u099F\u09BF \u09B6\u09B0\u09CD\u099F \u09A8\u09CB\u099F \xB7 \u09E7\u09EB\u099F\u09BF \u0995\u09C1\u09B0\u0986\u09A8-\u09B9\u09BE\u09A6\u09C0\u09B8\u09C7\u09B0 \u0989\u09A6\u09CD\u09A7\u09C3\u09A4\u09BF \xB7 \u09E8\u09E6\u09ED \u09AA\u09C3\u09B7\u09CD\u09A0\u09BE",
+    en: "56 questions \xB7 42 short notes \xB7 15 Quran-Hadith quotes \xB7 207 pages"
+  },
+  "dib-part-1-code-105-business-communication-model-answers-english": {
+    bn: "\u09EB\u09EC\u099F\u09BF \u09AA\u09CD\u09B0\u09B6\u09CD\u09A8\u09C7\u09B0 \u0989\u09A4\u09CD\u09A4\u09B0 \xB7 \u09EA\u09E8\u099F\u09BF \u09B6\u09B0\u09CD\u099F \u09A8\u09CB\u099F \xB7 \u09E8\u09E8\u09ED \u09AA\u09C3\u09B7\u09CD\u09A0\u09BE",
+    en: "56 questions \xB7 42 short notes \xB7 227 pages"
+  },
+  "dib-part-1-105-repeated-questions-notes": {
+    bn: "\u09E7\u09E9\u099F\u09BF \u09AC\u09A1\u09BC \u09AC\u09BF\u09B7\u09AF\u09BC \xB7 \u09E8\u099F\u09BF \u09B6\u09B0\u09CD\u099F \u09A8\u09CB\u099F \u2014 \u09B8\u0982\u0995\u09CD\u09B7\u09BF\u09AA\u09CD\u09A4 \u09A8\u09CB\u099F (\u0987\u0982\u09B0\u09C7\u099C\u09BF)",
+    en: "13 key topics \xB7 2 short notes \u2014 short revision notes in English"
+  },
+  "dib-part-1-106-repeated-model-answers": {
+    bn: "\u09EB\u09E7\u099F\u09BF \u09AC\u09A1\u09BC \u09AA\u09CD\u09B0\u09B6\u09CD\u09A8\u09C7\u09B0 \u09AE\u09A1\u09C7\u09B2 \u0989\u09A4\u09CD\u09A4\u09B0 \xB7 \u09E9\u09E7\u099F\u09BF \u09B6\u09B0\u09CD\u099F \u09A8\u09CB\u099F",
+    en: "51 main questions \xB7 31 short notes"
+  },
+  "dib-part-1-106-repeated-model-answers-english": {
+    bn: "\u09EB\u09E7\u099F\u09BF \u09AA\u09CD\u09B0\u09B6\u09CD\u09A8\u09C7\u09B0 \u09AE\u09A1\u09C7\u09B2 \u0989\u09A4\u09CD\u09A4\u09B0 \xB7 \u09E9\u09E7\u099F\u09BF \u09B6\u09B0\u09CD\u099F \u09A8\u09CB\u099F \xB7 \u09E7\u09EE\u09E6 \u09AA\u09C3\u09B7\u09CD\u09A0\u09BE",
+    en: "51 questions \xB7 31 short notes \xB7 180 pages"
+  },
+  "dib-part-1-106-model-answers-2023-2025": {
+    bn: "\u09E8\u09E6\u09E8\u09E9\u2013\u09E8\u09E6\u09E8\u09EB \u09B8\u09BE\u09B2\u09C7\u09B0 \u09EC\u099F\u09BF \u09AA\u09CD\u09B0\u09B6\u09CD\u09A8\u09AA\u09A4\u09CD\u09B0 \xB7 \u09EA\u09E8\u099F\u09BF \u09AE\u09C2\u09B2 \u09AA\u09CD\u09B0\u09B6\u09CD\u09A8 \xB7 \u09EA\u09EE\u099F\u09BF \u09B6\u09B0\u09CD\u099F \u09A8\u09CB\u099F \xB7 \u09E8\u09EF\u09E7 \u09AA\u09C3\u09B7\u09CD\u09A0\u09BE",
+    en: "6 papers (2023\u20132025) \xB7 42 main questions \xB7 48 short notes \xB7 291 pages"
+  },
+  "dib-part-1-code-106-model-answers": {
+    bn: "\u09E7\u09EB\u099F\u09BF \u0985\u09A7\u09CD\u09AF\u09BE\u09AF\u09BC \xB7 \u09EE \u09A8\u09AE\u09CD\u09AC\u09B0\u09C7\u09B0 \u09AA\u09AF\u09BC\u09C7\u09A8\u09CD\u099F\u09AD\u09BF\u09A4\u09CD\u09A4\u09BF\u0995 \u09AE\u09A1\u09C7\u09B2 \u0989\u09A4\u09CD\u09A4\u09B0 \xB7 \u09EC\u09E9 \u09AA\u09C3\u09B7\u09CD\u09A0\u09BE",
+    en: "15 chapters \xB7 point-based model answers for 8-mark questions \xB7 63 pages"
+  },
+  // --- Complete guides ---
+  "dib-part-1-101-alternative-financial-system-guide": {
+    bn: "\u09AA\u09B0\u09C0\u0995\u09CD\u09B7\u09BE\u09B0 \u09A7\u09B0\u09A8 \xB7 \u09B8\u09AC\u099A\u09C7\u09AF\u09BC\u09C7 \u09AC\u09C7\u09B6\u09BF \u0986\u09B8\u09BE \u09AA\u09CD\u09B0\u09B6\u09CD\u09A8 \xB7 \u09B6\u09B0\u09CD\u099F \u09A8\u09CB\u099F \xB7 \u09B8\u09C1\u0995\u09C1\u0995\u09C7\u09B0 \u09B8\u0982\u0996\u09CD\u09AF\u09BE",
+    en: "Exam pattern \xB7 most repeated questions \xB7 short notes \xB7 Sukuk figures"
+  },
+  "dib-part-1-102-principles-of-economics-guide": {
+    bn: "\u09AA\u09B0\u09C0\u0995\u09CD\u09B7\u09BE\u09B0 \u09A7\u09B0\u09A8 \xB7 \u09E7\u09ED \u09B8\u09C7\u09B6\u09A8\u09C7\u09B0 \u09B8\u09AC\u099A\u09C7\u09AF\u09BC\u09C7 \u09AC\u09C7\u09B6\u09BF \u0986\u09B8\u09BE \u09AA\u09CD\u09B0\u09B6\u09CD\u09A8 \xB7 \u09B6\u09B0\u09CD\u099F \u09A8\u09CB\u099F",
+    en: "Exam pattern \xB7 most repeated questions from 17 sessions \xB7 short notes"
+  },
+  "dib-part-1-102-principles-of-economics-guide-english": {
+    bn: "\u09AA\u09B0\u09C0\u0995\u09CD\u09B7\u09BE\u09B0 \u09A7\u09B0\u09A8 \xB7 \u09E9\u09EF\u099F\u09BF \u09B8\u09AC\u099A\u09C7\u09AF\u09BC\u09C7 \u09AC\u09C7\u09B6\u09BF \u0986\u09B8\u09BE \u09AA\u09CD\u09B0\u09B6\u09CD\u09A8 \xB7 \u09E7\u09EB\u099F\u09BF \u09B6\u09B0\u09CD\u099F \u09A8\u09CB\u099F",
+    en: "Exam pattern \xB7 39 most repeated questions \xB7 15 short notes"
+  },
+  "dib-part-1-106-theory-and-practice-of-banking-guide": {
+    bn: "\u09AA\u09B0\u09C0\u0995\u09CD\u09B7\u09BE\u09B0 \u09A7\u09B0\u09A8 \xB7 \u09E7\u09ED \u09B8\u09C7\u09B6\u09A8\u09C7\u09B0 \u09B8\u09AC\u099A\u09C7\u09AF\u09BC\u09C7 \u09AC\u09C7\u09B6\u09BF \u0986\u09B8\u09BE \u09AA\u09CD\u09B0\u09B6\u09CD\u09A8 \xB7 \u09B6\u09B0\u09CD\u099F \u09A8\u09CB\u099F \xB7 \u09A8\u09AD\u09C7\u09AE\u09CD\u09AC\u09B0 \u09E8\u09E6\u09E8\u09EC \u09AC\u09BF\u09B6\u09CD\u09B2\u09C7\u09B7\u09A3",
+    en: "Exam pattern \xB7 most repeated questions from 17 sessions \xB7 short notes \xB7 Nov 2026 analysis"
+  },
+  "banking-diploma-guide-dib-part-1-part-2": {
+    bn: "DIB \u09AA\u09BE\u09B0\u09CD\u099F \u09E7 \u0993 \u09AA\u09BE\u09B0\u09CD\u099F \u09E8 \u2014 \u09AC\u09BF\u09B7\u09AF\u09BC, \u09AA\u09B0\u09C0\u0995\u09CD\u09B7\u09BE\u09B0 \u09A7\u09B0\u09A8 \u0993 \u09AA\u09CD\u09B0\u09B8\u09CD\u09A4\u09C1\u09A4\u09BF",
+    en: "DIB Part 1 & Part 2 \u2014 subjects, exam pattern & preparation"
+  }
+};
+function truncateSummary(text, maxChars = 150) {
+  const clean = text.replace(/\s+/g, " ").trim();
+  if (clean.length <= maxChars) return clean;
+  const cut = clean.slice(0, maxChars);
+  const lastSpace = cut.lastIndexOf(" ");
+  return `${cut.slice(0, lastSpace > 60 ? lastSpace : maxChars).trim()}\u2026`;
+}
+function getBookDescriptor(article, lang) {
+  const entry = BOOK_DESCRIPTORS[article.slug];
+  if (entry) return lang === "bn" ? entry.bn : entry.en;
+  const summary = lang === "bn" ? article.summaryBn || article.summary : article.summary || article.summaryBn;
+  const text = (summary || "").trim();
+  return text ? truncateSummary(text) : void 0;
+}
 export {
   DIPLOMA_GUIDE_SLUG,
   SUBJECTS,
   SUBJECT_FAQS,
   articleSubjectCodes,
+  bookLanguageLabel,
+  bookTypeLabel,
+  getBookBadges,
+  getBookDescriptor,
   getSubjectArticles,
   getSubjectByCode,
   getSubjectFaqs,
