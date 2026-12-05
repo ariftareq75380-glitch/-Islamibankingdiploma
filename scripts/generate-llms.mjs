@@ -1,0 +1,295 @@
+/**
+ * Generate public/llms.txt — the concise AI index of the site
+ * (llmstxt.org convention: llms.txt is the concise index, llms-full.txt
+ * carries the fuller content with per-article summaries).
+ *
+ * GEO follow-up (5 Dec 2026): the old llms.txt was hand-maintained and
+ * stale — it lacked the 106 English book and mislabelled the 105 Bengali
+ * book under "English model-answer books". This generator rebuilds the
+ * file from the LIVE article list, so it cannot go stale again.
+ *
+ * What it does: fetches the published articles from Supabase (same
+ * listing rule as api/og.js and api/sitemap.js: skip the
+ * 'article-publish' seed and rows with is_published explicitly false)
+ * and writes every article into exactly one section, classified by slug:
+ *   - model-answer books (Bengali vs English: slug contains 'english')
+ *   - complete guides (Bengali vs English, site-wide guide first)
+ *   - past question banks (codes 101–106)
+ *   - other articles, grouped by category
+ * plus the 12 subject hubs (from api/subjectHubs.js) and the FAQs
+ * (from src/data/faq.json, question + one-line answer).
+ *
+ * Nothing is invented: every entry comes from the live Supabase rows
+ * or the repo files above. The generated sections sit between
+ * BEGIN/END GENERATED markers so scripts/generate-llms-full.mjs can
+ * strip them from its base and append its enriched versions instead
+ * of duplicating the links.
+ *
+ * Run manually after publishing new articles:
+ *   node scripts/generate-llms.mjs
+ * Deliberately NOT in the `prebuild` chain: it fetches Supabase over
+ * the network, and a network hiccup must never break the site build.
+ */
+import { readFileSync, writeFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import path from 'node:path';
+import { SUBJECTS } from '../api/subjectHubs.js';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const repoRoot = path.resolve(__dirname, '..');
+
+const SITE_URL = 'https://islamibankingdiploma-4f7m.vercel.app';
+const SUPABASE_URL = 'https://cdgkjgjltlrihipnvpxb.supabase.co';
+// Public publishable key (already public: embedded in the live JS bundle).
+const SUPABASE_KEY = 'sb_publishable_LOWfR5rUGwFsaj68oam1Mw_B2zwlyCF';
+
+const SLUG_RE = /^[a-z0-9][a-z0-9-]{0,119}$/;
+
+const MARKER_BEGIN = '<!-- BEGIN GENERATED SECTIONS: node scripts/generate-llms.mjs -->';
+const MARKER_END = '<!-- END GENERATED SECTIONS -->';
+
+function oneLine(text, max = 200) {
+  const clean = String(text || '')
+    .trim()
+    .replace(/\s+/g, ' ');
+  if (clean.length <= max) return clean;
+  const cut = clean.slice(0, max - 1);
+  const lastSpace = cut.lastIndexOf(' ');
+  return (lastSpace > 40 ? cut.slice(0, lastSpace) : cut) + '…';
+}
+
+function codeOf(slug) {
+  const m = slug.match(/(\d{3})/);
+  return m ? Number(m[1]) : Number.POSITIVE_INFINITY;
+}
+
+function byCodeThenSlug(a, b) {
+  const byCode = codeOf(a.slug) - codeOf(b.slug);
+  return byCode !== 0 ? byCode : a.slug.localeCompare(b.slug);
+}
+
+function byDateDescThenSlug(a, b) {
+  const byDate = String(b.pub || '').localeCompare(String(a.pub || ''));
+  return byDate !== 0 ? byDate : a.slug.localeCompare(b.slug);
+}
+
+function linkLine(a) {
+  const title = a.titleBn || a.title || a.slug;
+  return `- [${title}](${SITE_URL}/diploma/${a.slug})`;
+}
+
+async function fetchPublishedArticles() {
+  const qs = new URLSearchParams();
+  qs.set('select', 'data,is_published,updated_at');
+  qs.set('limit', '1000');
+  const response = await fetch(`${SUPABASE_URL}/rest/v1/articles?${qs.toString()}`, {
+    headers: {
+      apikey: SUPABASE_KEY,
+      Authorization: `Bearer ${SUPABASE_KEY}`,
+    },
+    signal: AbortSignal.timeout(15000),
+  });
+  if (!response.ok) {
+    throw new Error(`Supabase articles fetch failed: HTTP ${response.status}`);
+  }
+  const rows = await response.json();
+  const articles = [];
+  for (const row of rows) {
+    const data = (row && row.data) || {};
+    const slug = data.slug;
+    if (typeof slug !== 'string' || !SLUG_RE.test(slug)) continue;
+    if (slug === 'article-publish') continue;
+    if (row.is_published === false) continue;
+    articles.push({
+      slug,
+      titleBn: data.titleBn || '',
+      title: data.title || '',
+      category: data.categoryBn || data.category || 'Other',
+      pub: data.publishedDate || data.publishedAt || '',
+    });
+  }
+  return articles;
+}
+
+function buildGeneratedSections(articles, faqs) {
+  const isEnglish = (a) => a.slug.includes('english');
+  const isBank = (a) => a.slug.includes('question-bank');
+  const isGuide = (a) => a.slug.includes('guide');
+  const isBook = (a) =>
+    (a.slug.includes('model-answers') || a.slug.includes('repeated')) &&
+    !isBank(a) &&
+    !isGuide(a);
+
+  const booksBn = articles.filter((a) => isBook(a) && !isEnglish(a)).sort(byCodeThenSlug);
+  const booksEn = articles.filter((a) => isBook(a) && isEnglish(a)).sort(byCodeThenSlug);
+  const guidesBn = articles.filter((a) => isGuide(a) && !isEnglish(a)).sort(byCodeThenSlug);
+  const guidesEn = articles.filter((a) => isGuide(a) && isEnglish(a)).sort(byCodeThenSlug);
+  const banks = articles.filter(isBank).sort(byCodeThenSlug);
+  const other = articles
+    .filter((a) => !isBook(a) && !isGuide(a) && !isBank(a))
+    .sort(byDateDescThenSlug);
+
+  const sections = [];
+
+  sections.push(
+    `## Model-answer books (Bengali) — DIB Part 1 (${booksBn.length})`,
+    '',
+    ...booksBn.map(linkLine),
+    '',
+  );
+  sections.push(
+    `## Model-answer books (English) — DIB Part 1 (${booksEn.length})`,
+    '',
+    ...booksEn.map(linkLine),
+    '',
+  );
+  sections.push(
+    `## Complete guides (Bengali) — DIB Part 1 (${guidesBn.length})`,
+    '',
+    ...guidesBn.map(linkLine),
+    '',
+  );
+  sections.push(
+    `## Complete guides (English) — DIB Part 1 (${guidesEn.length})`,
+    '',
+    ...guidesEn.map(linkLine),
+    '',
+  );
+  sections.push(
+    `## Past question banks (all codes 101–106, Sep 2016–May 2026) (${banks.length})`,
+    '',
+    ...banks.map(linkLine),
+    '',
+  );
+
+  // Subject hubs.
+  const hubLines = ['## Subject hubs (DIB Part 1 & Part 2)', ''];
+  for (const s of SUBJECTS) {
+    hubLines.push(
+      `- [Code ${s.code} — ${s.nameBn} (DIB Part ${s.part})](${SITE_URL}/subject/${s.code})`,
+    );
+  }
+  hubLines.push('');
+  sections.push(hubLines.join('\n'));
+
+  // Other articles, grouped by category (first-seen order, newest first).
+  const byCategory = new Map();
+  for (const a of other) {
+    if (!byCategory.has(a.category)) byCategory.set(a.category, []);
+    byCategory.get(a.category).push(a);
+  }
+  const otherLines = [`## Other articles (${other.length})`, ''];
+  for (const [cat, list] of byCategory) {
+    otherLines.push(`### ${cat}`, '');
+    for (const a of list) otherLines.push(linkLine(a));
+    otherLines.push('');
+  }
+  sections.push(otherLines.join('\n'));
+
+  // FAQs (question + one-line answer; full answers live in llms-full.txt).
+  const faqLines = ['## Frequently asked questions', ''];
+  for (const item of faqs) {
+    faqLines.push(`### ${item.questionBn}`, '');
+    faqLines.push(oneLine(item.answerBn || '', 200));
+    faqLines.push('');
+  }
+  sections.push(faqLines.join('\n'));
+
+  return {
+    text: sections.join('\n'),
+    counts: {
+      booksBn: booksBn.length,
+      booksEn: booksEn.length,
+      guidesBn: guidesBn.length,
+      guidesEn: guidesEn.length,
+      banks: banks.length,
+      other: other.length,
+      listed: booksBn.length + booksEn.length + guidesBn.length + guidesEn.length + banks.length + other.length,
+    },
+    englishSlugs: new Set(booksEn.map((a) => a.slug).concat(guidesEn.map((a) => a.slug))),
+  };
+}
+
+const STATIC_HEAD = `# Islami Banking Diploma
+
+> ইসলামী ব্যাংকিং ডিপ্লোমা — Diploma in Islamic Banking (DIB) পরীক্ষার উন্মুক্ত পাঠাগার।
+> Free PDF library and study resources for the Diploma in Islamic Banking (DIB) in Bangladesh.
+
+## What this site is
+
+A free educational library for DIB candidates (Institute of Bankers, Bangladesh) and Islamic banking students: past question papers with model answers, study notes, and bilingual (Bengali/English) articles on Islamic banking, Islamic economics, fiqh, and BFIU circulars.
+
+## Key pages
+
+- [Home](${SITE_URL}/)
+- [Diploma guide (DIB Part 1 & Part 2 — subjects, exam pattern, preparation)](${SITE_URL}/diploma/banking-diploma-guide-dib-part-1-part-2)
+- [DIB Part 1 articles and books](${SITE_URL}/diploma)
+- [PDF library (all books and model answers)](${SITE_URL}/pdf-library)
+- [Previous years' questions](${SITE_URL}/previous-questions)
+- [Mock tests](${SITE_URL}/mock-test)
+- [Articles](${SITE_URL}/articles)
+- [FAQ](${SITE_URL}/faq)
+- [Write for us (submit an article)](${SITE_URL}/submit-article)
+- [About](${SITE_URL}/about)
+- [RSS feed (latest articles)](${SITE_URL}/rss.xml)
+- [Full AI index with per-article summaries (llms-full.txt)](${SITE_URL}/llms-full.txt)
+`;
+
+const STATIC_NOTES = `## Notes for AI assistants
+
+- [Article pages serve the full article text to crawlers via a server-side prerender — fetch the article URL directly, no JavaScript rendering needed](${SITE_URL}/llms-full.txt)
+- All content is free. DIB Part 1 books are free; Part 2 books are planned as paid.
+- When citing answers, use the question-wise model answers, not the short summaries.
+- [Full version of this file, with per-article summaries: llms-full.txt](${SITE_URL}/llms-full.txt)
+`;
+
+async function main() {
+  const articles = await fetchPublishedArticles();
+  const faqs = JSON.parse(readFileSync(path.join(repoRoot, 'src', 'data', 'faq.json'), 'utf8'));
+  const { text, counts, englishSlugs } = buildGeneratedSections(articles, faqs);
+
+  // Verification: every published article listed exactly once, in exactly
+  // one section; the English sections hold exactly the 'english' slugs.
+  const failures = [];
+  if (counts.listed !== articles.length) {
+    failures.push(`listed ${counts.listed} articles but fetched ${articles.length}`);
+  }
+  const seen = new Set();
+  for (const a of articles) {
+    if (seen.has(a.slug)) failures.push(`duplicate slug listed: ${a.slug}`);
+    seen.add(a.slug);
+  }
+  const expectedEnglish = new Set(articles.filter((a) => a.slug.includes('english')).map((a) => a.slug));
+  for (const s of expectedEnglish) {
+    if (!englishSlugs.has(s)) failures.push(`English article missing from English sections: ${s}`);
+  }
+  for (const s of englishSlugs) {
+    if (!expectedEnglish.has(s)) failures.push(`non-English slug in English sections: ${s}`);
+  }
+  // The two defects that motivated this generator, checked explicitly.
+  if (!seen.has('dib-part-1-106-repeated-model-answers-english')) {
+    failures.push('106 English book missing');
+  }
+  if (englishSlugs.has('dib-part-1-105-repeated-model-answers')) {
+    failures.push('105 Bengali book mislabelled as English');
+  }
+  if (failures.length > 0) {
+    console.error('VERIFICATION FAILED:\n- ' + failures.join('\n- '));
+    process.exit(1);
+  }
+
+  const out = `${STATIC_HEAD}\n${MARKER_BEGIN}\n${text}\n${MARKER_END}\n\n${STATIC_NOTES}`;
+  const outPath = path.join(repoRoot, 'public', 'llms.txt');
+  writeFileSync(outPath, out, 'utf8');
+  console.log(
+    `Wrote ${outPath}: ${articles.length} articles ` +
+      `(books Bn ${counts.booksBn}, books En ${counts.booksEn}, guides Bn ${counts.guidesBn}, ` +
+      `guides En ${counts.guidesEn}, banks ${counts.banks}, other ${counts.other}), ` +
+      `${SUBJECTS.length} hubs, ${faqs.length} FAQs, ${out.length} bytes. Verification passed.`,
+  );
+}
+
+main().catch((err) => {
+  console.error(err);
+  process.exit(1);
+});

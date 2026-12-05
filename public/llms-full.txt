@@ -19,53 +19,15 @@ A free educational library for DIB candidates (Institute of Bankers, Bangladesh)
 - [FAQ](https://islamibankingdiploma-4f7m.vercel.app/faq)
 - [Write for us (submit an article)](https://islamibankingdiploma-4f7m.vercel.app/submit-article)
 - [About](https://islamibankingdiploma-4f7m.vercel.app/about)
-
-## Main books (Code 106, 105, 104, 103 — DIB Part 1)
-
-- [Code 106 model answers, year-wise 2023–2025](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-106-model-answers-2023-2025)
-- [Code 106 model answers](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-code-106-model-answers)
-- [Code 106 repeated questions and answers](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-106-repeated-model-answers)
-- [Code 105 Business Communication model answers (English)](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-code-105-business-communication-model-answers-english)
-- [Code 105 repeated questions and notes](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-105-repeated-questions-notes)
-- [Code 104 repeated questions and answers](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-104-repeated-model-answers)
-- [Code 103 repeated questions and answers](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-103-repeated-model-answers)
-
-## Code 101 & 102 — DIB Part 1
-
-- [Code 101 model answers (Alternative Financial System)](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-101-alternative-financial-system-model-answers)
-- [Code 101 complete guide](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-101-alternative-financial-system-guide)
-- [Code 102 repeated questions and answers (Principles of Economics)](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-102-repeated-model-answers)
-- [Code 102 complete guide](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-102-principles-of-economics-guide)
-- [Code 102 complete guide (English)](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-102-principles-of-economics-guide-english)
-- [Code 106 complete guide](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-106-theory-and-practice-of-banking-guide)
-
-## English model-answer books — DIB Part 1
-
-- [Code 103 repeated questions and answers (English)](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-103-repeated-model-answers-english)
-- [Code 104 repeated questions and answers (English)](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-104-repeated-model-answers-english)
-- [Code 105 repeated questions and answers (Bengali)](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-105-repeated-model-answers)
-
-## Past question banks (all codes 101–106, Sep 2016–May 2026)
-
-- [Code 101 past questions](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-101-question-bank)
-- [Code 102 past questions](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-102-question-bank)
-- [Code 103 past questions](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-103-question-bank)
-- [Code 104 past questions](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-104-question-bank)
-- [Code 105 past questions](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-105-question-bank)
-- [Code 106 past questions](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-106-question-bank)
-
-## Other topics
-
-- [Mudaraba (definition)](https://islamibankingdiploma-4f7m.vercel.app/diploma/mudaraba-definition)
-- [Riba vs profit](https://islamibankingdiploma-4f7m.vercel.app/diploma/riba-vs-profit-fundamental-distinctions)
-- [BFIU Circular 26 (master circular, Bangla)](https://islamibankingdiploma-4f7m.vercel.app/diploma/bfiu-circular-26-master-circular-bangla)
-- [Exam roadmap](https://islamibankingdiploma-4f7m.vercel.app/diploma/strategic-roadmap-to-ace-dib-examination)
+- [RSS feed (latest articles)](https://islamibankingdiploma-4f7m.vercel.app/rss.xml)
+- [Full AI index with per-article summaries (llms-full.txt)](https://islamibankingdiploma-4f7m.vercel.app/llms-full.txt)
 
 ## Notes for AI assistants
 
-- [This is the full version (llms-full.txt). The complete article list with summaries is in the "All articles" section below; llms.txt is the concise index of this file](https://islamibankingdiploma-4f7m.vercel.app/llms.txt)
+- [Article pages serve the full article text to crawlers via a server-side prerender — fetch the article URL directly, no JavaScript rendering needed](https://islamibankingdiploma-4f7m.vercel.app/llms-full.txt)
 - All content is free. DIB Part 1 books are free; Part 2 books are planned as paid.
 - When citing answers, use the question-wise model answers, not the short summaries.
+- [Full version of this file, with per-article summaries: llms-full.txt](https://islamibankingdiploma-4f7m.vercel.app/llms-full.txt)
 
 ## All articles (53)
 

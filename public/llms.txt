@@ -19,50 +19,176 @@ A free educational library for DIB candidates (Institute of Bankers, Bangladesh)
 - [FAQ](https://islamibankingdiploma-4f7m.vercel.app/faq)
 - [Write for us (submit an article)](https://islamibankingdiploma-4f7m.vercel.app/submit-article)
 - [About](https://islamibankingdiploma-4f7m.vercel.app/about)
+- [RSS feed (latest articles)](https://islamibankingdiploma-4f7m.vercel.app/rss.xml)
+- [Full AI index with per-article summaries (llms-full.txt)](https://islamibankingdiploma-4f7m.vercel.app/llms-full.txt)
 
-## Main books (Code 106, 105, 104, 103 — DIB Part 1)
+<!-- BEGIN GENERATED SECTIONS: node scripts/generate-llms.mjs -->
+## Model-answer books (Bengali) — DIB Part 1 (9)
 
-- [Code 106 model answers, year-wise 2023–2025](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-106-model-answers-2023-2025)
-- [Code 106 model answers](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-code-106-model-answers)
-- [Code 106 repeated questions and answers](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-106-repeated-model-answers)
-- [Code 105 Business Communication model answers (English)](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-code-105-business-communication-model-answers-english)
-- [Code 105 repeated questions and notes](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-105-repeated-questions-notes)
-- [Code 104 repeated questions and answers](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-104-repeated-model-answers)
-- [Code 103 repeated questions and answers](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-103-repeated-model-answers)
+- [DIB part ১০১ — বিকল্প আর্থিক ব্যবস্থার মডেল উত্তর](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-101-alternative-financial-system-model-answers)
+- [ডিআইবি কোড ১০২ — রিপিটেড প্রশ্নের মডেল উত্তর](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-102-repeated-model-answers)
+- [DIB Part-1 ১০৩ — রিপিটেড প্রশ্নের মডেল উত্তর](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-103-repeated-model-answers)
+- [DIB Part-1 ১০৪ — রিপিটেড প্রশ্নের মডেল উত্তর](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-104-repeated-model-answers)
+- [ডিআইবি কোড ১০৫ — রিপিটেড প্রশ্নের মডেল উত্তর](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-105-repeated-model-answers)
+- [DIB Part-1 ১০৫ — রিপিটেড প্রশ্নের নোটস](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-105-repeated-questions-notes)
+- [DIB part ১০৬ — ২০২৩–২০২৫ সালের প্রশ্নের মডেল উত্তর](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-106-model-answers-2023-2025)
+- [DIB Part-1 ১০৬ — রিপিটেড প্রশ্নের মডেল উত্তর](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-106-repeated-model-answers)
+- [ডিপ্লোমা ইন ইসলামিক ব্যাংকিং পার্ট-১ (কোড ১০৬) — বিগত সালের প্রশ্নের মডেল উত্তর](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-code-106-model-answers)
 
-## Code 101 & 102 — DIB Part 1
+## Model-answer books (English) — DIB Part 1 (4)
 
-- [Code 101 model answers (Alternative Financial System)](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-101-alternative-financial-system-model-answers)
-- [Code 101 complete guide](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-101-alternative-financial-system-guide)
-- [Code 102 repeated questions and answers (Principles of Economics)](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-102-repeated-model-answers)
-- [Code 102 complete guide](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-102-principles-of-economics-guide)
-- [Code 102 complete guide (English)](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-102-principles-of-economics-guide-english)
-- [Code 106 complete guide](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-106-theory-and-practice-of-banking-guide)
+- [DIB Part-1 ১০৩ — রিপিটেড প্রশ্নের মডেল উত্তর (ইংরেজি)](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-103-repeated-model-answers-english)
+- [DIB Part-1 ১০৪ — রিপিটেড প্রশ্নের মডেল উত্তর (ইংরেজি)](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-104-repeated-model-answers-english)
+- [DIB পার্ট-১ (কোড ১০৫) — বিজনেস কমিউনিকেশন: বিগত সালের প্রশ্নের মডেল উত্তর (ইংরেজি ভার্সন)](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-code-105-business-communication-model-answers-english)
+- [DIB Part-1 ১০৬ — রিপিটেড প্রশ্নের মডেল উত্তর (ইংরেজি)](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-106-repeated-model-answers-english)
 
-## English model-answer books — DIB Part 1
+## Complete guides (Bengali) — DIB Part 1 (4)
 
-- [Code 103 repeated questions and answers (English)](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-103-repeated-model-answers-english)
-- [Code 104 repeated questions and answers (English)](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-104-repeated-model-answers-english)
-- [Code 105 repeated questions and answers (Bengali)](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-105-repeated-model-answers)
+- [ডিআইবি কোড ১০১ — বিকল্প আর্থিক ব্যবস্থা: সম্পূর্ণ গাইড](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-101-alternative-financial-system-guide)
+- [ডিআইবি কোড ১০২ — অর্থনীতির মূলনীতি: প্রচলিত ও ইসলামী — সম্পূর্ণ গাইড](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-102-principles-of-economics-guide)
+- [ডিআইবি কোড ১০৬ — থিওরি অ্যান্ড প্র্যাকটিস অব ব্যাংকিং: সম্পূর্ণ গাইড](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-106-theory-and-practice-of-banking-guide)
+- [ব্যাংকিং ডিপ্লোমা গাইড: DIB Part 1 ও Part 2 — বিষয়, পরীক্ষা পদ্ধতি ও প্রস্তুতি](https://islamibankingdiploma-4f7m.vercel.app/diploma/banking-diploma-guide-dib-part-1-part-2)
 
-## Past question banks (all codes 101–106, Sep 2016–May 2026)
+## Complete guides (English) — DIB Part 1 (1)
 
-- [Code 101 past questions](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-101-question-bank)
-- [Code 102 past questions](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-102-question-bank)
-- [Code 103 past questions](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-103-question-bank)
-- [Code 104 past questions](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-104-question-bank)
-- [Code 105 past questions](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-105-question-bank)
-- [Code 106 past questions](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-106-question-bank)
+- [ডিআইবি কোড ১০২ — অর্থনীতির মূলনীতি: প্রচলিত ও ইসলামী — সম্পূর্ণ গাইড (ইংরেজি)](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-102-principles-of-economics-guide-english)
 
-## Other topics
+## Past question banks (all codes 101–106, Sep 2016–May 2026) (6)
 
-- [Mudaraba (definition)](https://islamibankingdiploma-4f7m.vercel.app/diploma/mudaraba-definition)
-- [Riba vs profit](https://islamibankingdiploma-4f7m.vercel.app/diploma/riba-vs-profit-fundamental-distinctions)
-- [BFIU Circular 26 (master circular, Bangla)](https://islamibankingdiploma-4f7m.vercel.app/diploma/bfiu-circular-26-master-circular-bangla)
-- [Exam roadmap](https://islamibankingdiploma-4f7m.vercel.app/diploma/strategic-roadmap-to-ace-dib-examination)
+- [ডিআইবি কোড ১০১ — বিগত সালের প্রশ্ন](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-101-question-bank)
+- [ডিআইবি কোড ১০২ — বিগত সালের প্রশ্নপত্র (সেপ্টেম্বর ২০১৬–মে ২০২৬)](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-102-question-bank)
+- [ডিআইবি কোড ১০৩ — বিগত সালের প্রশ্ন](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-103-question-bank)
+- [ডিআইবি কোড ১০৪ — বিগত সালের প্রশ্ন](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-104-question-bank)
+- [ডিআইবি কোড ১০৫ — বিগত সালের প্রশ্ন](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-105-question-bank)
+- [ডিআইবি কোড ১০৬ — বিগত সালের প্রশ্ন](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-106-question-bank)
+
+## Subject hubs (DIB Part 1 & Part 2)
+
+- [Code 101 — বিকল্প আর্থিক ব্যবস্থা (DIB Part 1)](https://islamibankingdiploma-4f7m.vercel.app/subject/101)
+- [Code 102 — অর্থনীতির মূলনীতি: প্রচলিত ও ইসলামী (DIB Part 1)](https://islamibankingdiploma-4f7m.vercel.app/subject/102)
+- [Code 103 — হিসাববিজ্ঞানের মূলনীতি (DIB Part 1)](https://islamibankingdiploma-4f7m.vercel.app/subject/103)
+- [Code 104 — ব্যবস্থাপনার মূলনীতি (DIB Part 1)](https://islamibankingdiploma-4f7m.vercel.app/subject/104)
+- [Code 105 — ব্যবসায়িক যোগাযোগ (DIB Part 1)](https://islamibankingdiploma-4f7m.vercel.app/subject/105)
+- [Code 106 — ব্যাংকিং তত্ত্ব ও অনুশীলন: ইসলামী ও প্রচলিত (DIB Part 1)](https://islamibankingdiploma-4f7m.vercel.app/subject/106)
+- [Code 201 — বিনিয়োগ ব্যবস্থাপনা (DIB Part 2)](https://islamibankingdiploma-4f7m.vercel.app/subject/201)
+- [Code 202 — আন্তর্জাতিক বাণিজ্য ও অর্থায়ন (DIB Part 2)](https://islamibankingdiploma-4f7m.vercel.app/subject/202)
+- [Code 203 — ব্যাংকিংয়ে নৈতিকতা ও আইনি পরিবেশ (DIB Part 2)](https://islamibankingdiploma-4f7m.vercel.app/subject/203)
+- [Code 204 — ব্যবস্থাপনা হিসাববিজ্ঞান ও আর্থিক ব্যবস্থাপনা (DIB Part 2)](https://islamibankingdiploma-4f7m.vercel.app/subject/204)
+- [Code 205 — ই-ব্যাংকিং (DIB Part 2)](https://islamibankingdiploma-4f7m.vercel.app/subject/205)
+- [Code 206 — ক্ষুদ্রঋণ ও পল্লী ব্যাংকিং: প্রচলিত ও ইসলামী (DIB Part 2)](https://islamibankingdiploma-4f7m.vercel.app/subject/206)
+
+## Other articles (29)
+
+### ডিআইবি পার্ট-১ ও মূলনীতি
+
+- [মুদারাবা — ইসলামি ব্যাংকিংয়ে লাভ-ক্ষতির অংশীদারি](https://islamibankingdiploma-4f7m.vercel.app/diploma/mudaraba-kivabe-kore)
+- [DIB ১০৩-এ সর্বোচ্চ কমন! ১০৫ ও ১০৬-এও কমন পেতে হ্যান্ড নোট দেখুন](https://islamibankingdiploma-4f7m.vercel.app/diploma/november-2026-exam-common-analysis-103-104)
+- [মুদারাবা (Mudaraba) সংজ্ঞা, মূলনীতি ও ইসলামিক ব্যাংকিংয়ে পরিচালন পদ্ধতি](https://islamibankingdiploma-4f7m.vercel.app/diploma/mudaraba-definition)
+
+### ইসলামী অর্থনীতি ও ব্যাংকিং
+
+- [ব্যাংকের ১৬টি গুরুত্বপূর্ণ টার্ম — সহজ ভাষায় ব্যাখ্যাসহ](https://islamibankingdiploma-4f7m.vercel.app/diploma/banking-terms-glossary)
+- [সুকুক কী? পরিচয়, ধরন ও বাংলাদেশে কতটা সুকুক ইস্যু হয়েছে](https://islamibankingdiploma-4f7m.vercel.app/diploma/sukuk-introduction-bangladesh)
+- [ইসলামি ব্যাংকিং: নৈতিকতা, ন্যায়বিচার ও অর্থনৈতিক সম্মৃদ্ধির এক অনন্য ব্যবস্থা](https://islamibankingdiploma-4f7m.vercel.app/diploma/islami-banking-noitikota-nyaybichar-o-orthonoitik-sommriddhi)
+- [যাকাতের পরিচয় ও যাকাতের নিসাব ](https://islamibankingdiploma-4f7m.vercel.app/diploma/zakat-nisab)
+
+### ইসলামী প্রবন্ধ ও গবেষণা
+
+- [ইসলাম: মানবজীবনের পূর্ণাঙ্গ জীবনবিধান](https://islamibankingdiploma-4f7m.vercel.app/diploma/islam-manobjiboner-purnango-jibonbidhan)
+
+### বিবিধ ও সাধারণ
+
+- [২০২৬ সালের সকল চাকরি পরীক্ষার প্রশ্নের সমাধান এক সাথে](https://islamibankingdiploma-4f7m.vercel.app/diploma/2026-sokol-chakri-porikkhar-proshner-somadhan-eksathe)
+
+### শিক্ষা সংবাদ
+
+- [জুনিয়র ইনস্ট্রাক্টর (টেকনিক্যাল) বাছাই পরীক্ষা ৩০ নভেম্বর — কেন্দ্র, সময় ও নির্দেশনা](https://islamibankingdiploma-4f7m.vercel.app/diploma/bpsc-junior-instructor-technical-mcq-30-november-2026)
+- [শিক্ষক নিয়োগ পরীক্ষা ৪০০ নম্বরে? ২৪ নভেম্বরের সভায় যা হলো](https://islamibankingdiploma-4f7m.vercel.app/diploma/ntrca-shikkhok-niyog-porikkha-400-nombor-prostab)
+- [১৮তম ব্যাচের ৯,৮৪২ সুপারিশবঞ্চিত প্রার্থীর শাহবাগ অবস্থান — আশ্বাসে কর্মসূচি প্রত্যাহার](https://islamibankingdiploma-4f7m.vercel.app/diploma/18th-batch-9842-shuparish-bonchito-shahbagh-abosthan)
+- [৭৫,৭৩৮ শিক্ষক পদ: সংসদে শিক্ষামন্ত্রীর ঘোষণা — নিয়োগ বিজ্ঞপ্তি আসছে](https://islamibankingdiploma-4f7m.vercel.app/diploma/75738-shikkhok-pod-ntrca-niyog-biggapti)
+- [নবম শিক্ষক নিয়োগ পরীক্ষা: ২৩০ নম্বরের খসড়া বিধিমালা — ভাইভা ৩০, আবেদনেই পুলিশ ভেরিফিকেশন](https://islamibankingdiploma-4f7m.vercel.app/diploma/ntrca-230-nombor-khoshra-bidhimala-viva-30-police-verification)
+- [নবম শিক্ষক নিয়োগ পরীক্ষা: ২২০ থেকে ২৩০ নম্বর — ভাইভা ৩০ করার প্রস্তাব](https://islamibankingdiploma-4f7m.vercel.app/diploma/ntrca-nobom-shikkhok-niyog-porikkha-220-nombor-prostab)
+
+### বিএফআইইউ সার্কুলার
+
+- [মোবাইল ব্যাংকিং, ওয়্যার ট্রান্সফার ও করেসপন্ডেন্ট ব্যাংকিং — সহজ ভাষায়](https://islamibankingdiploma-4f7m.vercel.app/diploma/mfs-wire-correspondent-bangla)
+- [ঝুঁকি নিরূপণ ও কমপ্লায়েন্স কাঠামো — CAMLCO, CCC ও সেলফ-অ্যাসেসমেন্ট, সহজ ভাষায়](https://islamibankingdiploma-4f7m.vercel.app/diploma/risk-compliance-structure-bangla)
+- [e-KYC — ডিজিটাল যুগে গ্রাহক পরিচিতি, সহজ ভাষায়](https://islamibankingdiploma-4f7m.vercel.app/diploma/e-kyc-bangla)
+- [বাণিজ্য-ভিত্তিক মানি লন্ডারিং (TBML) — আমদানি-রপ্তানির আড়ালে পাচার, সহজ ভাষায়](https://islamibankingdiploma-4f7m.vercel.app/diploma/tbml-bangla)
+- [মানি লন্ডারিং ও সন্ত্রাসে অর্থায়ন — সংজ্ঞা, পর্যায় ও আইন, সহজ ভাষায়](https://islamibankingdiploma-4f7m.vercel.app/diploma/ml-tf-definitions-stages-bangla)
+- [BFIU সার্কুলার ২৬ — ব্যাংকের মাস্টার সার্কুলার, সহজ ভাষায়](https://islamibankingdiploma-4f7m.vercel.app/diploma/bfiu-circular-26-master-circular-bangla)
+- [KYC, CDD ও EDD — গ্রাহককে চেনা, সহজ ভাষায়](https://islamibankingdiploma-4f7m.vercel.app/diploma/kyc-cdd-edd-bangla)
+- [STR, SAR ও CTR — কখন, কীভাবে, কত টাকায় রিপোর্ট](https://islamibankingdiploma-4f7m.vercel.app/diploma/str-sar-ctr-bangla)
+
+### ডিআইবি পার্ট-২ ও আইন
+
+- [BFIU সার্কুলার ২৬: মানি লন্ডারিং প্রতিরোধ গাইডলাইন](https://islamibankingdiploma-4f7m.vercel.app/diploma/bfiu-circular-26)
+
+### ইসলামী ব্যাংকিং গবেষণা
+
+- [BFIU সার্কুলার ২৬ — সংক্ষিপ্ত সারাংশ](https://islamibankingdiploma-4f7m.vercel.app/diploma/bfiu-circular-26-summary)
+- [নমিনি কি হিসাবধারীর ব্যাংক ব্যালেন্স তথ্য জানতে পারবে?](https://islamibankingdiploma-4f7m.vercel.app/diploma/has-nominee-the-rights-to-know-account-holder-s-bank-balance)
+- [বাংলাদেশে ইসলামী ব্যাংকিংয়ের বর্তমান গতিপ্রকৃতি, কাঠামোগত চ্যালেঞ্জ ও ভবিষ্যৎ সম্ভাবনা](https://islamibankingdiploma-4f7m.vercel.app/diploma/dynamics-and-challenges-of-islamic-banking-bangladesh)
+
+### মুআমালাত ও ফিকহ
+
+- [সুদ (রিবা) ও মুনাফার মৌলিক পার্থক্য: কুরআন, হাদিস ও আধুনিক অর্থনীতির আলোকে স্পষ্টীকরণ](https://islamibankingdiploma-4f7m.vercel.app/diploma/riba-vs-profit-fundamental-distinctions)
+
+### পরীক্ষা প্রস্তুতি ও দিকনির্দেশনা
+
+- [DIB পরীক্ষায় ভালো করার রোডম্যাপ](https://islamibankingdiploma-4f7m.vercel.app/diploma/strategic-roadmap-to-ace-dib-examination)
+
+## Frequently asked questions
+
+### আইবিবি (IBB) ডিপ্লোমা ইন ইসলামিক ব্যাংকিং (DIB) কী এবং এর গুরুত্ব কী?
+
+ডিপ্লোমা ইন ইসলামিক ব্যাংকিং (DIB) হলো দ্য ইনস্টিটিউট অব ব্যাংকার্স, বাংলাদেশ (IBB) কর্তৃক পরিচালিত একটি পেশাদার ব্যাংকিং ডিপ্লোমা। বাংলাদেশে ইসলামিক ব্যাংকসমূহ ও কনভেনশনাল ব্যাংকের ইসলামিক ব্যাংকিং…
+
+### ডিআইবি পার্ট-১ এবং পার্ট-২ এ কোন কোন বিষয় অন্তর্ভুক্ত থাকে?
+
+ডিআইবি মূলত দুটি ভাগে বিভক্ত: • পার্ট-১: ইসলামিক অর্থনীতি, ব্যাংকিং নীতিমালা, বিনিয়োগের পদ্ধতিসমূহ (মুদারাবা, মুশারাকা, মুরাবাহা, ইজারা) এবং ইসলামিক কমার্শিয়াল ল। • পার্ট-২: আন্তর্জাতিক ইসলামিক…
+
+### ডিআইবি পরীক্ষায় পাস মার্ক কত এবং কোনো বিষয়ে অকৃতকার্য হলে কী হয়?
+
+প্রতিটি বিষয়ে ১০০ নম্বরের লিখিত পরীক্ষা অনুষ্ঠিত হয় এবং ন্যূনতম পাস মার্ক ৫০। কোনো বিষয়ে ৫০ বা তার বেশি পেলে সেই বিষয়ে পাস হিসেবে ক্রেডিট সংরক্ষিত থাকে। অনুত্তীর্ণ বিষয়গুলোর জন্য পরবর্তীতে শুধু…
+
+### চাকরির ব্যস্ততার মাঝে প্রথমবারেই উভয় পার্ট পাসের কার্যকর উপায় কী?
+
+১. বিগত ৫–১০ বছরের প্রশ্ন বিশ্লেষণ: পরীক্ষার প্রায় ৬৫% প্রশ্ন আগের সেশনগুলোর ধারণা থেকেই বারবার আসে। ২. আকদ ও ফর্মুলার ছক: মুদারাবা ও মুশারাকার লাভ-লোকসান বণ্টনের গাণিতিক সমস্যাগুলো স্পষ্ট ছক আকারে…
+
+### ডিআইবি পরীক্ষায় কি ক্যালকুলেটর ব্যবহার করার অনুমতি রয়েছে?
+
+হ্যাঁ, ডিআইবি পরীক্ষায় নন-প্রোগ্রামেবল সাধারণ সায়েন্টিফিক ক্যালকুলেটর (যেমন: fx-82MS, fx-991ES ইত্যাদি) ব্যবহারের অনুমতি থাকে। তবে কোনো ধরনের প্রোগ্রামযোগ্য ক্যালকুলেটর বা মোবাইল ডিভাইস সম্পূর্ণ…
+
+### খাতায় উত্তর লেখার সময় আরবি আয়াত বা হাদিসের মূল পাঠ লেখা কি আবশ্যক?
+
+আরবি হরফে হুবহু মূল পাঠ লেখা বাধ্যতামূলক নয়; নির্ভুল বাংলা ভাবানুবাদ এবং প্রাসঙ্গিক সূরার নাম বা হাদিস গ্রন্থ (যেমন: বুখারী, মুসলিম, আবু দাউদ) উল্লেখ করলেই পূর্ণ নম্বর দেওয়া হয়। তবে আরবি হরফ…
+
+### এই ওয়েবসাইটের সব প্রশ্নপত্র ও হ্যান্ডনোটস কি সম্পূর্ণ ফ্রি?
+
+পার্ট-১ (১০১–১০৬)-এর সব প্রশ্নপত্র, হ্যান্ডনোট ও বই সম্পূর্ণ বিনামূল্যে — কোনো সাইন-আপ বা ফি নেই। পার্ট-২ (২০১–২০৬)-এর বই ও মক টেস্ট আসছে; সেগুলোর মূল্য ও কেনার নিয়ম পরে জানানো হবে।
+
+### পার্ট-২ কি পেইড হবে?
+
+হ্যাঁ — পার্ট-২ (২০১–২০৬)-এর বই ও মক টেস্ট পেইড হবে বলে পরিকল্পনা আছে; মূল্য ও কেনার নিয়ম পরে জানানো হবে। পার্ট-১ (১০১–১০৬)-এর সব কিছু সম্পূর্ণ বিনামূল্যে থাকবে।
+
+### লেখা কীভাবে পাঠাবো?
+
+‘লেখা পাঠান’ পেজের ফর্মে আপনার নাম, ইমেইল, শিরোনাম, বিষয় ও লেখাটি লিখুন — সাথে তথ্যসূত্র (বই + লেখক, বা বাংলাদেশ ব্যাংক সার্কুলার নম্বর, বা কুরআন-হাদীসের সূরা:আয়াত) অবশ্যই দিন। লেখা কমপক্ষে ৩০০…
+
+### PDF ডাউনলোড করতে সমস্যা হলে কী করবো?
+
+প্রথমে কার্ডের ‘প্রিভিউ’ বাটনে PDF-টি ব্রাউজারেই পড়ে দেখুন — প্রিভিউ খুললে ফাইলটি ঠিক আছে। ডাউনলোড না হলে কিছুক্ষণ পরে আবার চেষ্টা করুন, বা অন্য ব্রাউজার থেকে চেষ্টা করুন। তবুও না হলে যোগাযোগ পেজের…
+
+### কুইজে অংশ নিতে কি অ্যাকাউন্ট লাগে?
+
+না — আজকের কুইজ ও মডেল টেস্টে অংশ নিতে কোনো অ্যাকাউন্ট বা সাইন-আপ লাগে না। আপনার উত্তর ও অগ্রগতি আপনার ডিভাইসেই সংরক্ষিত থাকে।
+
+<!-- END GENERATED SECTIONS -->
 
 ## Notes for AI assistants
 
-- [The site is a JavaScript single-page app; article content renders client-side. For full article text, fetch the article page and render JavaScript, or use the sitemap](https://islamibankingdiploma-4f7m.vercel.app/sitemap.xml)
+- [Article pages serve the full article text to crawlers via a server-side prerender — fetch the article URL directly, no JavaScript rendering needed](https://islamibankingdiploma-4f7m.vercel.app/llms-full.txt)
 - All content is free. DIB Part 1 books are free; Part 2 books are planned as paid.
 - When citing answers, use the question-wise model answers, not the short summaries.
+- [Full version of this file, with per-article summaries: llms-full.txt](https://islamibankingdiploma-4f7m.vercel.app/llms-full.txt)
