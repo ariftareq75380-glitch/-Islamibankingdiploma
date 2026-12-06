@@ -29,7 +29,7 @@ A free educational library for DIB candidates (Institute of Bankers, Bangladesh)
 - When citing answers, use the question-wise model answers, not the short summaries.
 - [Full version of this file, with per-article summaries: llms-full.txt](https://islamibankingdiploma-4f7m.vercel.app/llms-full.txt)
 
-## All articles (56)
+## All articles (57)
 
 ### ডিআইবি পার্ট-১ ও মূলনীতি
 
@@ -41,6 +41,7 @@ A free educational library for DIB candidates (Institute of Bankers, Bangladesh)
 - [ডিআইবি পার্ট-১ ১০২ — টপিক-ভিত্তিক পূর্ণাঙ্গ গাইড](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-102-topic-wise-guide) — সম্পূর্ণ বিনামূল্যে — অর্থনীতির মূলনীতি: প্রচলিত ও ইসলামী (কোড ১০২) বিষয়ে সেপ্টেম্বর ২০১৬ থেকে মে ২০২৬ পর্যন্ত ১৭ সেশনের সব প্রশ্নের টপিক-ভিত্তিক মডেল উত্তর — ১২ অধ্যায়ে ৪০টি টপিক ও ৬৯টি শর্ট নোট,… (Published: 2026-12-05)
 - [ডিআইবি কোড ১০২ — বিগত সালের প্রশ্নপত্র (সেপ্টেম্বর ২০১৬–মে ২০২৬)](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-102-question-bank) — ১৭ সেশনের পূর্ণ প্রশ্নপত্র, ১৩৬টি প্রশ্ন — সেশন অনুযায়ী সাজানো। সম্পূর্ণ বিনামূল্যে। (Published: 2026-12-04)
 - [DIB পার্ট-১ (কোড ১০৫) — বিজনেস কমিউনিকেশন: বিগত সালের প্রশ্নের মডেল উত্তর (ইংরেজি ভার্সন)](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-code-105-business-communication-model-answers-english) — ডিপ্লোমা ইন ইসলামিক ব্যাংকিং (ডিআইবি) পার্ট-১ এর ১০৫ নম্বর বিষয় — Business Communication (বিজনেস কমিউনিকেশন) — এর বিগত সালের প্রশ্নের মডেল উত্তরের বই এটি। মে ২০২৩ থেকে মে ২০২৬ পর্যন্ত ৭টি সেশনের… (Published: 2026-11-18)
+- [ডিআইবি পার্ট-১ ১০৫ — টপিক-ভিত্তিক পূর্ণাঙ্গ গাইড](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-105-topic-wise-guide) — সম্পূর্ণ বিনামূল্যে — ব্যবসায় যোগাযোগ (কোড ১০৫) বিষয়ে সেপ্টেম্বর ২০১৬ থেকে মে ২০২৬ পর্যন্ত ১৭ সেশনের সব প্রশ্নের টপিক-ভিত্তিক মডেল উত্তর — ১২ অধ্যায়ে ৩৩টি টপিক ও ১৭টি শর্ট নোট, ৪৮৯ পাতা। (Published: 2026-12-06)
 - [মুদারাবা — ইসলামি ব্যাংকিংয়ে লাভ-ক্ষতির অংশীদারি](https://islamibankingdiploma-4f7m.vercel.app/diploma/mudaraba-kivabe-kore) — মুদারাবা হলো ইসলামি ব্যাংকিংয়ের লাভ-ক্ষতি ভাগাভাগির চুক্তি: এক পক্ষ মূলধন দেয়, অন্য পক্ষ শ্রম ও ব্যবস্থাপনা দেয়, মুনাফা আগেই ঠিক করা অনুপাতে ভাগ হয়। এই লেখায় সংজ্ঞা, ধাপে ধাপে কাজের পদ্ধতি,… (Published: 2026-12-04)
 - [ডিআইবি পার্ট-১ ১০৩ — টপিক-ভিত্তিক পূর্ণাঙ্গ গাইড](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-103-topic-wise-guide) — সম্পূর্ণ বিনামূল্যে — হিসাববিজ্ঞানের মূলনীতি (কোড ১০৩) বিষয়ে সেপ্টেম্বর ২০১৬ থেকে মে ২০২৬ পর্যন্ত ১৭ সেশনের সব প্রশ্নের টপিক-ভিত্তিক মডেল উত্তর — ১০ অধ্যায়ে ৪০টি টপিক ও ২৯টি শর্ট নোট, ৫৮০ পাতা। (Published: 2026-12-05)
 - [DIB Part-1 ১০৪ — রিপিটেড প্রশ্নের মডেল উত্তর](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-104-repeated-model-answers) — DIB Part-1-এর Code 104 (Principles of Management) পরীক্ষায় প্রশ্ন আসে ঘুরেফিরে একই বিষয়গুলো থেকে। IBTRA-র অফিসিয়াল প্রশ্নপত্রের ১৭টি সেশন (সেপ্টেম্বর ২০১৬ – মে ২০২৬) বিশ্লেষণ করে ৩ বারের বেশি আসা… (Published: 2026-11-20)
