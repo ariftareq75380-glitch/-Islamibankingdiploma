@@ -120,7 +120,7 @@ const PDF_COVER_LOADERS: {
     load: () => import('./pdfCovers/101-repeated-model-answers-bn'),
   },
   {
-    // Code 106 topic-wise complete guide, Bengali version (511 pages:
+    // Code 106 topic-wise complete guide, Bengali version (649 pages:
     // 53 topics in 14 chapters + 10 short-note units, 17 sessions
     // Sep 2016 - May 2026). Attached to the article
     // dib-part-1-106-topic-wise-guide; the match is the distinctive

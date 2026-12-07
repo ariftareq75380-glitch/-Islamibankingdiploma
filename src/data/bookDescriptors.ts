@@ -187,8 +187,8 @@ const BOOK_DESCRIPTORS: Record<string, Descriptor> = {
     en: '12 chapters · 36 topics · 23 short notes · 513 answers · 500 pages',
   },
   'dib-part-1-106-topic-wise-guide': {
-    bn: '১৪ অধ্যায় · ৫৩ টপিক · ১০ শর্ট নোট · ৫৪৪টি উত্তর · ৫১১ পৃষ্ঠা',
-    en: '14 chapters · 53 topics · 10 short notes · 544 answers · 511 pages',
+    bn: '১৪ অধ্যায় · ৫৩ টপিক · ১০ শর্ট নোট · ৫৪৪টি উত্তর · ৬৪৯ পৃষ্ঠা',
+    en: '14 chapters · 53 topics · 10 short notes · 544 answers · 649 pages',
   },
   'dib-part-1-106-theory-and-practice-of-banking-guide': {
     bn: 'পরীক্ষার ধরন · ১৭ সেশনের সবচেয়ে বেশি আসা প্রশ্ন · শর্ট নোট · নভেম্বর ২০২৬ বিশ্লেষণ',
