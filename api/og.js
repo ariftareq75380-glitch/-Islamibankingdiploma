@@ -883,10 +883,14 @@ function buildSubjectHubBody({ subject, code, pageUrl, articles, faqs }) {
   // bookDescriptors.ts): language + type from the slug, one-line contents
   // from the verified per-slug map (or the article's own summary) — so
   // Googlebot and AI crawlers see exactly which book is which, too.
-  const articleLink = (art) => {
+  // The syllabus-box item shows no type chip (the box heading already
+  // says what it is) — hideType drops the "· গাইড" part of the label.
+  const articleLink = (art, hideType = false) => {
     const badges = getBookBadges(art.slug);
     const descriptor = getBookDescriptor(art, 'bn');
-    const label = `[${badges.language === 'en' ? 'English' : 'বাংলা'} · ${bookTypeLabel(badges.type, 'bn')}]`;
+    const label = hideType
+      ? `[${badges.language === 'en' ? 'English' : 'বাংলা'}]`
+      : `[${badges.language === 'en' ? 'English' : 'বাংলা'} · ${bookTypeLabel(badges.type, 'bn')}]`;
     const desc = descriptor ? ` — ${descriptor}` : '';
     return `    <p><a href="${SITE_URL}/diploma/${art.slug}">${escapeHtml(art.titleBn || art.title || art.slug)}</a> ${escapeHtml(label)}${escapeHtml(desc)}</p>`;
   };
@@ -895,7 +899,7 @@ function buildSubjectHubBody({ subject, code, pageUrl, articles, faqs }) {
   const sections = [];
   sections.push(`    <h1>${escapeHtml(subject.nameBn)}</h1>`);
   sections.push(
-    `    <p>কোড ${code} — ${escapeHtml(subject.nameBn)}: বিগত সালের প্রশ্ন, রিপিট প্রশ্নের উত্তর, সিলেবাস ও টপিক-ভিত্তিক গাইড — সব এক জায়গায়।</p>`,
+    `    <p>কোড ${code} — ${escapeHtml(subject.nameBn)}: বিগত সালের প্রশ্ন, রিপিট প্রশ্নের উত্তর, টপিক-ভিত্তিক গাইড ও সিলেবাস — সব এক জায়গায়।</p>`,
   );
   sections.push(
     `    <p><a href="${SITE_URL}/">হোম</a> — <a href="${SITE_URL}/diploma">ডিআইবি পার্ট ১ ও পার্ট ২-এর সব আর্টিকেল</a></p>`,
@@ -909,13 +913,13 @@ function buildSubjectHubBody({ subject, code, pageUrl, articles, faqs }) {
   if (modelAnswers.length > 0) sections.push(modelAnswers.map(articleLink).join('\n'));
   else sections.push(soon('শীঘ্রই আসছে — রিপিট প্রশ্নের উত্তর এখনো তৈরি হয়নি।'));
 
-  sections.push('    <h2>সিলেবাস</h2>');
-  if (diplomaGuide) sections.push(articleLink(diplomaGuide));
-  else sections.push(soon('শীঘ্রই আসছে।'));
-
   sections.push('    <h2>গাইড</h2>');
   if (guides.length > 0) sections.push(guides.map(articleLink).join('\n'));
   else sections.push(soon('শীঘ্রই আসছে — এই সাবজেক্টের টপিক-ভিত্তিক গাইড এখনো তৈরি হয়নি।'));
+
+  sections.push('    <h2>সিলেবাস</h2>');
+  if (diplomaGuide) sections.push(articleLink(diplomaGuide, true));
+  else sections.push(soon('শীঘ্রই আসছে।'));
 
   sections.push('    <h2>PDF লাইব্রেরি</h2>');
   sections.push(
