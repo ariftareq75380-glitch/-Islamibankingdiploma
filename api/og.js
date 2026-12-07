@@ -906,15 +906,15 @@ function buildSubjectHubBody({ subject, code, pageUrl, articles, faqs }) {
   );
 
   sections.push('    <h2>বিগত সালের প্রশ্ন</h2>');
-  if (questionBanks.length > 0) sections.push(questionBanks.map(articleLink).join('\n'));
+  if (questionBanks.length > 0) sections.push(questionBanks.map((a) => articleLink(a)).join('\n'));
   else sections.push(soon('শীঘ্রই আসছে — এই সাবজেক্টের বিগত সালের প্রশ্নপত্র এখনো তৈরি হয়নি।'));
 
   sections.push('    <h2>রিপিট প্রশ্নের উত্তর</h2>');
-  if (modelAnswers.length > 0) sections.push(modelAnswers.map(articleLink).join('\n'));
+  if (modelAnswers.length > 0) sections.push(modelAnswers.map((a) => articleLink(a)).join('\n'));
   else sections.push(soon('শীঘ্রই আসছে — রিপিট প্রশ্নের উত্তর এখনো তৈরি হয়নি।'));
 
   sections.push('    <h2>গাইড</h2>');
-  if (guides.length > 0) sections.push(guides.map(articleLink).join('\n'));
+  if (guides.length > 0) sections.push(guides.map((a) => articleLink(a)).join('\n'));
   else sections.push(soon('শীঘ্রই আসছে — এই সাবজেক্টের টপিক-ভিত্তিক গাইড এখনো তৈরি হয়নি।'));
 
   sections.push('    <h2>সিলেবাস</h2>');
