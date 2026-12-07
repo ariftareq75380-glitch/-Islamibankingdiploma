@@ -77,7 +77,11 @@ export function getSubjectArticles(articles: Article[], code: string): Article[]
 export const hasArticlePdf = (a: Article): boolean =>
   Boolean(a.pdfUrl || (a as unknown as { pdf_url?: string }).pdf_url);
 
-export const isGuideArticle = (a: Article): boolean => a.slug.includes('guide');
+/** Code 105's guide material is the English model-answers book (decided 7 Dec 2026 — the Bengali topic-wise guide was removed): its slug carries 'model-answers', not 'guide', so it is treated as a guide here. */
+export const ENGLISH_GUIDE_105_SLUG = 'dib-part-1-code-105-business-communication-model-answers-english';
+
+export const isGuideArticle = (a: Article): boolean =>
+  a.slug.includes('guide') || a.slug === ENGLISH_GUIDE_105_SLUG;
 export const isRepeatedArticle = (a: Article): boolean => a.slug.includes('repeated');
 
 export const isQuestionBankArticle = (a: Article): boolean => a.slug.includes('question-bank');
@@ -89,12 +93,14 @@ export function subjectQuestionBankArticles(articles: Article[], code: string): 
   return getSubjectArticles(articles, code).filter((a) => isQuestionBankArticle(a) && hasArticlePdf(a));
 }
 
-/** The subject's repeated-question model-answer articles, Bengali and English versions together (their slugs contain 'repeated' or 'model-answers'). Shown once, in box 2 only. */
+/** The subject's repeated-question model-answer articles, Bengali and English versions together (their slugs contain 'repeated' or 'model-answers'). Shown once, in box 2 only. The English 105 book is excepted: it lives in the Guide box (see ENGLISH_GUIDE_105_SLUG), so it must not also appear here. */
 export function subjectModelAnswerArticles(articles: Article[], code: string): Article[] {
-  return getSubjectArticles(articles, code).filter(isModelAnswerArticle);
+  return getSubjectArticles(articles, code).filter(
+    (a) => isModelAnswerArticle(a) && a.slug !== ENGLISH_GUIDE_105_SLUG,
+  );
 }
 
-/** The subject's topic-wise guide articles (their slugs contain 'guide'), NOT the site-wide Diploma Guide — that lives in the Syllabus box only. Shown once, in the Guide box only. Topic-wise guides are Bengali-only (decided 5 Dec 2026), so there is no English guide here. */
+/** The subject's topic-wise guide articles (their slugs contain 'guide'), NOT the site-wide Diploma Guide — that lives in the Syllabus box only. Shown once, in the Guide box only. Topic-wise guides are Bengali-only (decided 5 Dec 2026) — except Code 105, whose guide is the English model-answers book (ENGLISH_GUIDE_105_SLUG, decided 7 Dec 2026). */
 export function subjectGuideArticles(articles: Article[], code: string): Article[] {
   return getSubjectArticles(articles, code).filter(
     (a) => isGuideArticle(a) && a.slug !== DIPLOMA_GUIDE_SLUG,
@@ -105,8 +111,8 @@ export function subjectGuideArticles(articles: Article[], code: string): Article
 // the same items as the subject hub, each shown once and only when it
 // exists: "বিগত সালের প্রশ্ন" (question bank), "রিপিট প্রশ্নের উত্তর"
 // (model answers, Bengali + English together), "গাইড" (Bengali topic-wise
-// guide), "ইংরেজি গাইড" (English guide — topic-wise guides are Bengali-only,
-// so this never fires for them). Empty when the subject has no articles —
+// guide), "ইংরেজি গাইড" (English guide — fires only for 105, whose guide
+// is the English book; other topic-wise guides are Bengali-only). Empty when the subject has no articles —
 // the card then shows "শীঘ্রই আসছে" instead.
 export function getSubjectChips(articles: Article[], code: string): string[] {
   const subs = getSubjectArticles(articles, code);
