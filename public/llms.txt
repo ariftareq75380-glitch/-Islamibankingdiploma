@@ -23,8 +23,9 @@ A free educational library for DIB candidates (Institute of Bankers, Bangladesh)
 - [Full AI index with per-article summaries (llms-full.txt)](https://islamibankingdiploma-4f7m.vercel.app/llms-full.txt)
 
 <!-- BEGIN GENERATED SECTIONS: node scripts/generate-llms.mjs -->
-## Model-answer books (Bengali) — DIB Part 1 (8)
+## Model-answer books (Bengali) — DIB Part 1 (9)
 
+- [ডিআইবি পার্ট-১ ১০১ — রিপিটেড প্রশ্নের মডেল উত্তর (বাংলা)](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-101-repeated-model-answers)
 - [ডিআইবি কোড ১০২ — রিপিটেড প্রশ্নের মডেল উত্তর](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-102-repeated-model-answers)
 - [DIB Part-1 ১০৩ — রিপিটেড প্রশ্নের মডেল উত্তর](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-103-repeated-model-answers)
 - [DIB Part-1 ১০৪ — রিপিটেড প্রশ্নের মডেল উত্তর](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-104-repeated-model-answers)
@@ -43,12 +44,13 @@ A free educational library for DIB candidates (Institute of Bankers, Bangladesh)
 - [DIB পার্ট-১ (কোড ১০৫) — বিজনেস কমিউনিকেশন: বিগত সালের প্রশ্নের মডেল উত্তর (ইংরেজি ভার্সন)](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-code-105-business-communication-model-answers-english)
 - [DIB Part-1 ১০৬ — রিপিটেড প্রশ্নের মডেল উত্তর (ইংরেজি)](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-106-repeated-model-answers-english)
 
-## Complete guides (Bengali) — DIB Part 1 (5)
+## Complete guides (Bengali) — DIB Part 1 (6)
 
 - [DIB part ১০১ — বিকল্প আর্থিক ব্যবস্থার মডেল উত্তর](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-101-topic-wise-guide)
 - [ডিআইবি পার্ট-১ ১০২ — টপিক-ভিত্তিক পূর্ণাঙ্গ গাইড](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-102-topic-wise-guide)
 - [ডিআইবি পার্ট-১ ১০৩ — টপিক-ভিত্তিক পূর্ণাঙ্গ গাইড](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-103-topic-wise-guide)
 - [ডিআইবি পার্ট-১ ১০৪ — টপিক-ভিত্তিক পূর্ণাঙ্গ গাইড](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-104-topic-wise-guide)
+- [ডিআইবি পার্ট-১ ১০৬ — টপিক-ভিত্তিক পূর্ণাঙ্গ গাইড](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-106-topic-wise-guide)
 - [ব্যাংকিং ডিপ্লোমা গাইড: DIB Part 1 ও Part 2 — বিষয়, পরীক্ষা পদ্ধতি ও প্রস্তুতি](https://islamibankingdiploma-4f7m.vercel.app/diploma/banking-diploma-guide-dib-part-1-part-2)
 
 ## Complete guides (English) — DIB Part 1 (0)
@@ -187,6 +189,10 @@ A free educational library for DIB candidates (Institute of Bankers, Bangladesh)
 ### কুইজে অংশ নিতে কি অ্যাকাউন্ট লাগে?
 
 না — আজকের কুইজ ও মডেল টেস্টে অংশ নিতে কোনো অ্যাকাউন্ট বা সাইন-আপ লাগে না। আপনার উত্তর ও অগ্রগতি আপনার ডিভাইসেই সংরক্ষিত থাকে।
+
+### ডিআইবি পার্ট-১-এর ৬টি বিষয়ের কোড ও নাম কী কী?
+
+পার্ট-১-এ মোট ৬টি বিষয়: ১০১ — বিকল্প আর্থিক ব্যবস্থা; ১০২ — অর্থনীতির মূলনীতি: প্রচলিত ও ইসলামী; ১০৩ — হিসাববিজ্ঞানের মূলনীতি; ১০৪ — ব্যবস্থাপনার মূলনীতি; ১০৫ — ব্যবসায় যোগাযোগ; ১০৬ — ব্যাংকিং…
 
 <!-- END GENERATED SECTIONS -->
 

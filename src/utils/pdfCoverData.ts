@@ -110,6 +110,24 @@ const PDF_COVER_LOADERS: {
     match: 'dib-part-1-104-topic-wise-guide.pdf',
     load: () => import('./pdfCovers/104-topic-wise-guide'),
   },
+  {
+    // Code 101 repeated model answers, Bengali version (206 pages:
+    // 26 questions in 11 chapters + 17 short notes, 14 sessions
+    // Apr 2018 - May 2026). Attached to the article
+    // dib-part-1-101-repeated-model-answers; the match is the distinctive
+    // file name, so it covers both the article and library copies.
+    match: 'dib-part-1-101-repeated-model-answers.pdf',
+    load: () => import('./pdfCovers/101-repeated-model-answers-bn'),
+  },
+  {
+    // Code 106 topic-wise complete guide, Bengali version (511 pages:
+    // 53 topics in 14 chapters + 10 short-note units, 17 sessions
+    // Sep 2016 - May 2026). Attached to the article
+    // dib-part-1-106-topic-wise-guide; the match is the distinctive
+    // file name, so it covers both the article and library copies.
+    match: 'dib-part-1-106-topic-wise-guide.pdf',
+    load: () => import('./pdfCovers/106-topic-wise-guide'),
+  },
 ];
 
 // Cover/first-page images for a PDF, or [] when none was generated.

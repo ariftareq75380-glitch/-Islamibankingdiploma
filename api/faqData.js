@@ -115,5 +115,15 @@ export const faqData = [
     "questionEn": "Do I need an account to take the quizzes?",
     "answerBn": "না — আজকের কুইজ ও মডেল টেস্টে অংশ নিতে কোনো অ্যাকাউন্ট বা সাইন-আপ লাগে না। আপনার উত্তর ও অগ্রগতি আপনার ডিভাইসেই সংরক্ষিত থাকে।",
     "answerEn": "No — you can take the daily quiz and the model test without any account or sign-up. Your answers and progress are saved on your own device."
+  },
+  {
+    "id": 12,
+    "category": "syllabus",
+    "categoryBn": "সিলেবাস ও বিষয়সমূহ",
+    "categoryEn": "Syllabus & Subjects",
+    "questionBn": "ডিআইবি পার্ট-১-এর ৬টি বিষয়ের কোড ও নাম কী কী?",
+    "questionEn": "What are the six Part-1 subject codes and their names?",
+    "answerBn": "পার্ট-১-এ মোট ৬টি বিষয়: ১০১ — বিকল্প আর্থিক ব্যবস্থা; ১০২ — অর্থনীতির মূলনীতি: প্রচলিত ও ইসলামী; ১০৩ — হিসাববিজ্ঞানের মূলনীতি; ১০৪ — ব্যবস্থাপনার মূলনীতি; ১০৫ — ব্যবসায় যোগাযোগ; ১০৬ — ব্যাংকিং তত্ত্ব ও অনুশীলন: ইসলামী ও প্রচলিত। প্রতিটি কোডের বিগত সালের প্রশ্ন ও মডেল উত্তর এই সাইটে বিনামূল্যে আছে; ১০১–১০৪ ও ১০৬-এর টপিক-ভিত্তিক পূর্ণাঙ্গ গাইডও প্রকাশিত হয়েছে।",
+    "answerEn": "Part 1 has six subjects: 101 — Alternative Financial System; 102 — Principles of Economics: Conventional & Islamic; 103 — Principles of Accounting; 104 — Principles of Management; 105 — Business Communication; 106 — Theory & Practice of Banking: Islamic & Conventional. Past papers and model answers for every code are free on this site; complete topic-wise guides are published for 101–104 and 106."
   }
 ];

@@ -105,6 +105,10 @@ const BOOK_DESCRIPTORS: Record<string, Descriptor> = {
     bn: '২৬টি মূল প্রশ্নের মডেল উত্তর · ১৭টি শর্ট নোট · ২৫৮ পৃষ্ঠা',
     en: '26 main questions · 17 short notes · 258 pages',
   },
+  'dib-part-1-101-repeated-model-answers': {
+    bn: '২৬টি মূল প্রশ্নের মডেল উত্তর · ১৭টি শর্ট নোট · ২০৬ পৃষ্ঠা',
+    en: '26 main questions · 17 short notes · 206 pages',
+  },
   'dib-part-1-102-repeated-model-answers': {
     bn: '৩৯টি মূল প্রশ্নের উত্তর · ১৫টি শর্ট নোট · ১৪৩ পৃষ্ঠা',
     en: '39 main questions · 15 short notes · 143 pages',
@@ -181,6 +185,10 @@ const BOOK_DESCRIPTORS: Record<string, Descriptor> = {
   'dib-part-1-104-topic-wise-guide': {
     bn: '১২ অধ্যায় · ৩৬ টপিক · ২৩ শর্ট নোট · ৫১৩টি উত্তর · ৫০০ পৃষ্ঠা',
     en: '12 chapters · 36 topics · 23 short notes · 513 answers · 500 pages',
+  },
+  'dib-part-1-106-topic-wise-guide': {
+    bn: '১৪ অধ্যায় · ৫৩ টপিক · ১০ শর্ট নোট · ৫৪৪টি উত্তর · ৫১১ পৃষ্ঠা',
+    en: '14 chapters · 53 topics · 10 short notes · 544 answers · 511 pages',
   },
   'dib-part-1-106-theory-and-practice-of-banking-guide': {
     bn: 'পরীক্ষার ধরন · ১৭ সেশনের সবচেয়ে বেশি আসা প্রশ্ন · শর্ট নোট · নভেম্বর ২০২৬ বিশ্লেষণ',
