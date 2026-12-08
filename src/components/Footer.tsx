@@ -386,6 +386,23 @@ export const Footer: React.FC<FooterProps> = ({
             </li>
             <li>
               <a
+                href="/dua"
+                onClick={(e) => {
+                  e.preventDefault();
+                  if (typeof window !== 'undefined') {
+                    window.history.pushState(null, '', '/dua');
+                    window.dispatchEvent(new PopStateEvent('popstate'));
+                  }
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
+                className="text-stone-300 hover:text-white hover:underline transition-colors flex items-center gap-1.5 py-1"
+              >
+                <span className="text-[#D4AF37]">›</span>
+                <span>দোয়ার ভান্ডার</span>
+              </a>
+            </li>
+            <li>
+              <a
                 href="/ramadan-calendar-2027"
                 onClick={(e) => {
                   e.preventDefault();

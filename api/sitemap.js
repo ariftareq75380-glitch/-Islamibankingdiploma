@@ -61,6 +61,42 @@ const STATIC_URLS = [
   { loc: `${SITE_URL}/namaz-somoy/cumilla`, lastmod: '2026-12-08' },
 ];
 
+
+// Dua library (/dua hub + 30 dua pages) — static, lastmod 2026-12-08.
+const DUA_URLS = [
+  { loc: `${SITE_URL}/dua`, lastmod: '2026-12-08' },
+  { loc: `${SITE_URL}/dua/ghumer-dua`, lastmod: '2026-12-08' },
+  { loc: `${SITE_URL}/dua/ghum-theke-othar-dua`, lastmod: '2026-12-08' },
+  { loc: `${SITE_URL}/dua/khawar-ager-dua`, lastmod: '2026-12-08' },
+  { loc: `${SITE_URL}/dua/khawar-porer-dua`, lastmod: '2026-12-08' },
+  { loc: `${SITE_URL}/dua/bathroom-e-jawar-dua`, lastmod: '2026-12-08' },
+  { loc: `${SITE_URL}/dua/bathroom-theke-ber-hobar-dua`, lastmod: '2026-12-08' },
+  { loc: `${SITE_URL}/dua/mosjide-dhokar-dua`, lastmod: '2026-12-08' },
+  { loc: `${SITE_URL}/dua/mosjid-theke-ber-hobar-dua`, lastmod: '2026-12-08' },
+  { loc: `${SITE_URL}/dua/poshak-porar-dua`, lastmod: '2026-12-08' },
+  { loc: `${SITE_URL}/dua/bari-theke-ber-hobar-dua`, lastmod: '2026-12-08' },
+  { loc: `${SITE_URL}/dua/barite-dhokar-dua`, lastmod: '2026-12-08' },
+  { loc: `${SITE_URL}/dua/janbahone-othar-dua`, lastmod: '2026-12-08' },
+  { loc: `${SITE_URL}/dua/sokaler-dua`, lastmod: '2026-12-08' },
+  { loc: `${SITE_URL}/dua/sondhar-dua`, lastmod: '2026-12-08' },
+  { loc: `${SITE_URL}/dua/azaner-porer-dua`, lastmod: '2026-12-08' },
+  { loc: `${SITE_URL}/dua/namajer-porer-dua`, lastmod: '2026-12-08' },
+  { loc: `${SITE_URL}/dua/ozur-porer-dua`, lastmod: '2026-12-08' },
+  { loc: `${SITE_URL}/dua/bipoder-dua`, lastmod: '2026-12-08' },
+  { loc: `${SITE_URL}/dua/rogir-jonno-dua`, lastmod: '2026-12-08' },
+  { loc: `${SITE_URL}/dua/rin-theke-muktir-dua`, lastmod: '2026-12-08' },
+  { loc: `${SITE_URL}/dua/dushchinta-dua`, lastmod: '2026-12-08' },
+  { loc: `${SITE_URL}/dua/kodorer-rater-dua`, lastmod: '2026-12-08' },
+  { loc: `${SITE_URL}/dua/isme-azam-dua`, lastmod: '2026-12-08' },
+  { loc: `${SITE_URL}/dua/chad-dekhar-dua`, lastmod: '2026-12-08' },
+  { loc: `${SITE_URL}/dua/sayyidul-istighfar`, lastmod: '2026-12-08' },
+  { loc: `${SITE_URL}/dua/iftarer-dua`, lastmod: '2026-12-08' },
+  { loc: `${SITE_URL}/dua/pita-matar-jonno-dua`, lastmod: '2026-12-08' },
+  { loc: `${SITE_URL}/dua/gyan-briddhir-dua`, lastmod: '2026-12-08' },
+  { loc: `${SITE_URL}/dua/bajare-dhokar-dua`, lastmod: '2026-12-08' },
+  { loc: `${SITE_URL}/dua/rager-somoyer-dua`, lastmod: '2026-12-08' },
+];
+
 // Subject hub pages (/subject/101 ... /subject/206) — the same static-page
 // treatment as the other routes: weekly, 0.85. They live in the SPA, so
 // they are listed here directly (they are not articles and Supabase has
@@ -189,6 +225,11 @@ export default async function handler(req, res) {
     urls.push(u);
   }
   for (const u of SUBJECT_URLS) {
+    if (seen.has(u.loc)) continue;
+    seen.add(u.loc);
+    urls.push(u);
+  }
+  for (const u of DUA_URLS) {
     if (seen.has(u.loc)) continue;
     seen.add(u.loc);
     urls.push(u);

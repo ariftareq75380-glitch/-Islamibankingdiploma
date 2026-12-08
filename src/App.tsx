@@ -19,6 +19,7 @@ import { PdfLibraryStrip } from './components/PdfLibraryStrip';
 import { HomeLinkBlock } from './components/HomeLinkBlock';
 import PrayerTimesHomeCard from './components/PrayerTimesHomeCard';
 import { getDistrict, isPrayerDistrictId } from './utils/ramadanTimes';
+import { getDuaBySlug, isDuaSlug } from './data/duas';
 import { SubjectHubPage } from './components/SubjectHubPage';
 import { getSubjectByCode, isSubjectCode } from './data/subjects';
 import { WriteForUsBanner } from './components/WriteForUsBanner';
@@ -44,6 +45,7 @@ import { Footer } from './components/Footer';
 // wrappers. Each renders behind a Suspense boundary below.
 const ZakatCalculator = lazy(() => import('./components/ZakatCalculator').then((m) => ({ default: m.ZakatCalculator })));
 const NamazSomoyPage = lazy(() => import('./components/NamazSomoyPage'));
+const DuaLibraryPage = lazy(() => import('./components/DuaLibraryPage'));
 const RamadanCalendarPage = lazy(() => import('./components/RamadanCalendarPage'));
 const PracticeMockTest = lazy(() => import('./components/PracticeMockTest').then((m) => ({ default: m.PracticeMockTest })));
 const BookmarksView = lazy(() => import('./components/BookmarksView').then((m) => ({ default: m.BookmarksView })));
@@ -125,6 +127,8 @@ export default function App() {
   // Subject hub state: the code of the open hub (/subject/101 ... /subject/206).
   const [subjectCode, setSubjectCode] = useState<string | null>(null);
   const [namazCity, setNamazCity] = useState<string | null>(null);
+  // Dua library state: the slug of the open dua (/dua/:slug), null for the hub.
+  const [duaSlug, setDuaSlug] = useState<string | null>(null);
   // Where the article reader returns to on back: a subject hub path when the
   // article was opened from a hub, null otherwise (home / list fallback).
   const [articleReturnPath, setArticleReturnPath] = useState<string | null>(null);
@@ -545,6 +549,39 @@ export default function App() {
       });
       return;
     }
+    // Dua library: /dua (hub) and /dua/:slug. An unknown slug is a real
+    // 404 — never fall back to the hub (the prerender 404s it too).
+    if (segments[0] === 'dua') {
+      const slug = segments[1] || null;
+      setSelectedArticleForRead(null);
+      if (slug && !isDuaSlug(slug)) {
+        setDuaSlug(null);
+        setActiveTab('not-found');
+        updateSEOMetadata({
+          title: 'পৃষ্ঠাটি পাওয়া যায়নি (৪০৪) | ইসলামী ব্যাংকিং ডিপ্লোমা',
+          canonicalPath: '/',
+          robots: 'noindex, follow'
+        });
+        return;
+      }
+      setDuaSlug(slug);
+      setActiveTab('dua');
+      if (slug) {
+        const dua = getDuaBySlug(slug);
+        updateSEOMetadata({
+          title: `${dua?.titleBn} | দোয়ার ভান্ডার`,
+          description: `${dua?.titleBn} — ${dua?.meaning} উৎস: ${dua?.sourceCollection} ${dua?.sourceNumber} (${dua?.sourceGrading})।`,
+          canonicalPath: `/dua/${slug}`
+        });
+      } else {
+        updateSEOMetadata({
+          title: 'দোয়ার ভান্ডার | প্রতিদিনের দোয়া, আরবি, উচ্চারণ ও অর্থসহ',
+          description: 'প্রতিদিনের দোয়া, সকাল-সন্ধ্যার জিকির, নামাজ, বিপদ ও রমজানের ৩০টি যাচাই করা দোয়া — আরবি, উচ্চারণ, অর্থ ও সহিহ উৎসসহ।',
+          canonicalPath: '/dua'
+        });
+      }
+      return;
+    }
     if (segments.length >= 2) {
       const [section, slug] = segments;
       if (section === 'diploma' || section === 'articles') {
@@ -667,7 +704,7 @@ export default function App() {
       'home', 'banking', 'diploma', 'previous-questions', 'islamic-studies',
       'quran-hadith', 'fiqh-fatwa', 'pdf-library', 'articles', 'mock-test', 'quiz',
       'faq', 'job-circulars', 'education-news', 'bookmarks-view', 'about', 'contact', 'submit-article', 'privacy', 'disclaimer',
-      'zakat-calculator', 'namaz-somoy', 'ramadan-calendar-2027', 'admin', 'login'
+      'zakat-calculator', 'namaz-somoy', 'ramadan-calendar-2027', 'dua', 'admin', 'login'
     ];
     if (validTabs.includes(pathname as ActiveTab)) {
       setActiveTab(pathname as ActiveTab);
@@ -771,6 +808,13 @@ export default function App() {
         title: 'রমজান ক্যালেন্ডার ২০২৭ | সেহরি ও ইফতারের সময়সূচি',
         description: 'রমজান ২০২৭ (১৪৪৮ হিজরি) — ৩০ দিনের সেহরি ও ইফতারের সময়সূচি। ১ রমজান সম্ভাব্য ৯ ফেব্রুয়ারি ২০২৭। চাঁদ দেখা সাপেক্ষে তারিখ বদলাতে পারে।',
         canonicalPath: '/ramadan-calendar-2027'
+      });
+    } else if (tab === 'dua') {
+      setDuaSlug(null);
+      updateSEOMetadata({
+        title: 'দোয়ার ভান্ডার | প্রতিদিনের দোয়া, আরবি, উচ্চারণ ও অর্থসহ',
+        description: 'প্রতিদিনের দোয়া, সকাল-সন্ধ্যার জিকির, নামাজ, বিপদ ও রমজানের ৩০টি যাচাই করা দোয়া — আরবি, উচ্চারণ, অর্থ ও সহিহ উৎসসহ।',
+        canonicalPath: '/dua'
       });
     } else if (tab === 'zakat-calculator') {
       updateSEOMetadata({
@@ -902,6 +946,36 @@ export default function App() {
         description: 'রমজান ২০২৭ (১৪৪৮ হিজরি) — ৩০ দিনের সেহরি ও ইফতারের সময়সূচি। ১ রমজান সম্ভাব্য ৯ ফেব্রুয়ারি ২০২৭। চাঁদ দেখা সাপেক্ষে তারিখ বদলাতে পারে।',
         canonicalPath: '/ramadan-calendar-2027'
       });
+    } else if (cleanPath === 'dua' || cleanPath.startsWith('dua/')) {
+      // Dua library: /dua (hub) and /dua/:slug. Unknown slug → 404,
+      // never the hub.
+      const slug = cleanPath.split('/')[1] || null;
+      if (slug && !isDuaSlug(slug)) {
+        setDuaSlug(null);
+        setActiveTab('not-found');
+        updateSEOMetadata({
+          title: 'পৃষ্ঠাটি পাওয়া যায়নি (৪০৪) | ইসলামী ব্যাংকিং ডিপ্লোমা',
+          canonicalPath: '/',
+          robots: 'noindex, follow'
+        });
+      } else {
+        setDuaSlug(slug);
+        setActiveTab('dua');
+        if (slug) {
+          const dua = getDuaBySlug(slug);
+          updateSEOMetadata({
+            title: `${dua?.titleBn} | দোয়ার ভান্ডার`,
+            description: `${dua?.titleBn} — ${dua?.meaning} উৎস: ${dua?.sourceCollection} ${dua?.sourceNumber} (${dua?.sourceGrading})।`,
+            canonicalPath: `/dua/${slug}`
+          });
+        } else {
+          updateSEOMetadata({
+            title: 'দোয়ার ভান্ডার | প্রতিদিনের দোয়া, আরবি, উচ্চারণ ও অর্থসহ',
+            description: 'প্রতিদিনের দোয়া, সকাল-সন্ধ্যার জিকির, নামাজ, বিপদ ও রমজানের ৩০টি যাচাই করা দোয়া — আরবি, উচ্চারণ, অর্থ ও সহিহ উৎসসহ।',
+            canonicalPath: '/dua'
+          });
+        }
+      }
     } else {
       handleSelectTabWithFilter((cleanPath || 'home') as ActiveTab);
     }
@@ -1534,6 +1608,13 @@ export default function App() {
         {activeTab === 'ramadan-calendar-2027' && (
           <Suspense fallback={<LazyViewFallback />}>
             <RamadanCalendarPage lang={lang} onNavigateUrl={handleNavigateUrl} />
+          </Suspense>
+        )}
+
+        {/* 8b. DUA LIBRARY VIEWS */}
+        {activeTab === 'dua' && (
+          <Suspense fallback={<LazyViewFallback />}>
+            <DuaLibraryPage lang={lang} slug={duaSlug} onNavigateUrl={handleNavigateUrl} />
           </Suspense>
         )}
 

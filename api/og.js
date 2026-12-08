@@ -117,6 +117,7 @@ import {
   getBookDescriptor,
   bookTypeLabel,
 } from './subjectHubs.js';
+import { duas, getDuaBySlug, isDuaSlug } from './duaData.js';
 
 const SITE_URL = 'https://islamibankingdiploma-4f7m.vercel.app';
 const SUPABASE_URL = 'https://cdgkjgjltlrihipnvpxb.supabase.co';
@@ -504,6 +505,104 @@ ${cityLinks}
     <p><a href="${SITE_URL}/ramadan-calendar-2027">রমজান ক্যালেন্ডার ২০২৭ — ৩০ দিনের সেহরি ও ইফতার</a></p>
 ${faqsHtml}
     <p><a href="${escapeAttr(pageUrl)}">আজকের নামাজের সময় ${escapeHtml(district.nameBn)}</a></p>`;
+}
+
+/**
+ * Dua library pages for crawlers: WebPage + BreadcrumbList + FAQPage
+ * (the dua's own FAQs). The hub gets WebPage + BreadcrumbList only —
+ * it has no real FAQs of its own. Grading strings are shown exactly as
+ * stored in api/duaData.js (disputed gradings are never simplified to
+ * "সহিহ"); a null hisnulMuslimNo shows no number at all.
+ */
+function buildDuaJsonLd({ title, description, pageUrl, breadcrumbName, faqs, isHub }) {
+  const graph = [
+    {
+      '@type': 'WebPage',
+      '@id': pageUrl,
+      name: title,
+      description,
+      url: pageUrl,
+      inLanguage: ['bn', 'en'],
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: isHub
+        ? [
+            { '@type': 'ListItem', position: 1, name: 'হোম', item: `${SITE_URL}/` },
+            { '@type': 'ListItem', position: 2, name: breadcrumbName, item: pageUrl },
+          ]
+        : [
+            { '@type': 'ListItem', position: 1, name: 'হোম', item: `${SITE_URL}/` },
+            { '@type': 'ListItem', position: 2, name: 'দোয়ার ভান্ডার', item: `${SITE_URL}/dua` },
+            { '@type': 'ListItem', position: 3, name: breadcrumbName, item: pageUrl },
+          ],
+    },
+  ];
+  if (!isHub && faqs && faqs.length > 0) {
+    graph.push({
+      '@type': 'FAQPage',
+      mainEntity: faqs.map((item) => ({
+        '@type': 'Question',
+        name: item.q,
+        acceptedAnswer: { '@type': 'Answer', text: item.a },
+      })),
+    });
+  }
+  const json = JSON.stringify({
+    '@context': 'https://schema.org',
+    '@graph': graph,
+  }).replace(/<\//g, '<\\/');
+  return json;
+}
+
+function buildDuaHubBody({ pageUrl }) {
+  const categories = [...new Set(duas.map((d) => d.category))];
+  const groupsHtml = categories
+    .map((cat) => {
+      const items = duas
+        .filter((d) => d.category === cat)
+        .map(
+          (d) =>
+            `      <li><a href="${SITE_URL}/dua/${d.slug}">${escapeHtml(d.titleBn)}</a> — ${escapeHtml(d.sourceCollection)} ${escapeHtml(d.sourceNumber)}</li>`,
+        )
+        .join('\n');
+      return `    <h2>${escapeHtml(cat)}</h2>\n    <ul>\n${items}\n    </ul>`;
+    })
+    .join('\n');
+  return `    <h1>দোয়ার ভান্ডার | প্রতিদিনের দোয়া, আরবি, উচ্চারণ ও অর্থসহ</h1>
+    <p>প্রতিদিনের দোয়া, সকাল-সন্ধ্যার জিকির, নামাজ, বিপদ ও রমজানের ${duas.length}টি যাচাই করা দোয়া — আরবি, উচ্চারণ, অর্থ ও সহিহ উৎসসহ।</p>
+${groupsHtml}
+    <p><a href="${escapeAttr(pageUrl)}">দোয়ার ভান্ডার</a></p>`;
+}
+
+function buildDuaBody({ dua, pageUrl }) {
+  const hisnul = dua.hisnulMuslimNo !== null ? ` • হিসনুল মুসলিম ${dua.hisnulMuslimNo}` : '';
+  const faqsHtml = (dua.faqs || [])
+    .map((f) => `      <h2>${escapeHtml(f.q)}</h2>\n      <p>${escapeHtml(f.a)}</p>`)
+    .join('\n');
+  const sameCategory = duas.filter((d) => d.slug !== dua.slug && d.category === dua.category);
+  const rest = duas.filter((d) => d.slug !== dua.slug && d.category !== dua.category);
+  const related = [...sameCategory, ...rest].slice(0, 3);
+  const relatedHtml = related
+    .map((d) => `      <li><a href="${SITE_URL}/dua/${d.slug}">${escapeHtml(d.titleBn)}</a></li>`)
+    .join('\n');
+  return `    <h1>${escapeHtml(dua.titleBn)} | দোয়ার ভান্ডার</h1>
+    <p>${escapeHtml(dua.arabic)}</p>
+    <h2>উচ্চারণ</h2>
+    <p>${escapeHtml(dua.transliteration)}</p>
+    <h2>অর্থ</h2>
+    <p>${escapeHtml(dua.meaning)}</p>
+    <h2>উৎস ও মান</h2>
+    <p>${escapeHtml(dua.sourceCollection)} ${escapeHtml(dua.sourceNumber)} — ${escapeHtml(dua.sourceGrading)}${escapeHtml(hisnul)}</p>
+    <h2>কখন পড়বেন</h2>
+    <p>${escapeHtml(dua.whenToRead)}</p>${dua.fazilat ? `\n    <h2>ফজিলত</h2>\n    <p>${escapeHtml(dua.fazilat)}</p>` : ''}
+${faqsHtml}
+    <h2>আরও দোয়া</h2>
+    <ul>
+${relatedHtml}
+    </ul>
+    <p><a href="${SITE_URL}/dua">দোয়ার ভান্ডারে ফিরুন</a></p>
+    <p><a href="${escapeAttr(pageUrl)}">${escapeHtml(dua.titleBn)}</a></p>`;
 }
 
 function buildRamadanBody({ district, rows, pageUrl }) {
@@ -1326,6 +1425,75 @@ export default async function handler(req, res) {
         faqs,
       }),
       bodyHtml,
+    });
+    res.status(200);
+    res.setHeader('Content-Type', 'text/html; charset=utf-8');
+    res.setHeader('Cache-Control', 'public, max-age=3600');
+    res.send(html);
+    return;
+  }
+  // Dua library for search + social crawlers: /dua (hub) and
+  // /dua/:slug. An unknown slug is a hard 404 (the SPA 404s it too —
+  // it never falls back to the hub).
+  if (page === 'dua') {
+    const slugParam = url.searchParams.get('slug') || '';
+    if (slugParam && !isDuaSlug(slugParam)) {
+      sendNotFound(res, `${SITE_URL}/dua/${slugParam}`);
+      return;
+    }
+    if (!slugParam) {
+      const pageUrl = `${SITE_URL}/dua`;
+      const title = 'দোয়ার ভান্ডার | প্রতিদিনের দোয়া, আরবি, উচ্চারণ ও অর্থসহ';
+      const description = trimDescription(
+        'প্রতিদিনের দোয়া, সকাল-সন্ধ্যার জিকির, নামাজ, বিপদ ও রমজানের ৩০টি যাচাই করা দোয়া — আরবি, উচ্চারণ, অর্থ ও সহিহ উৎসসহ।',
+      );
+      const html = renderPage({
+        title,
+        description,
+        pageUrl,
+        ogType: 'website',
+        imageUrl: SITE_IMAGE,
+        imageWidth: SITE_IMAGE_WIDTH,
+        imageHeight: SITE_IMAGE_HEIGHT,
+        jsonLd: buildDuaJsonLd({
+          title,
+          description: description.trim().replace(/\s+/g, ' '),
+          pageUrl,
+          breadcrumbName: 'দোয়ার ভান্ডার',
+          faqs: [],
+          isHub: true,
+        }),
+        bodyHtml: buildDuaHubBody({ pageUrl }),
+      });
+      res.status(200);
+      res.setHeader('Content-Type', 'text/html; charset=utf-8');
+      res.setHeader('Cache-Control', 'public, max-age=3600');
+      res.send(html);
+      return;
+    }
+    const dua = getDuaBySlug(slugParam);
+    const pageUrl = `${SITE_URL}/dua/${dua.slug}`;
+    const title = `${dua.titleBn} | দোয়ার ভান্ডার`;
+    const description = trimDescription(
+      `${dua.titleBn} — ${dua.meaning} উৎস: ${dua.sourceCollection} ${dua.sourceNumber} (${dua.sourceGrading})।`,
+    );
+    const html = renderPage({
+      title,
+      description,
+      pageUrl,
+      ogType: 'website',
+      imageUrl: SITE_IMAGE,
+      imageWidth: SITE_IMAGE_WIDTH,
+      imageHeight: SITE_IMAGE_HEIGHT,
+      jsonLd: buildDuaJsonLd({
+        title,
+        description: description.trim().replace(/\s+/g, ' '),
+        pageUrl,
+        breadcrumbName: dua.titleBn,
+        faqs: dua.faqs || [],
+        isHub: false,
+      }),
+      bodyHtml: buildDuaBody({ dua, pageUrl }),
     });
     res.status(200);
     res.setHeader('Content-Type', 'text/html; charset=utf-8');

@@ -17,7 +17,7 @@
       "permanent": true
     },
     {
-      "source": "/(banking|diploma|previous-questions|islamic-studies|quran-hadith|fiqh-fatwa|pdf-library|articles|mock-test|quiz|faq|job-circulars|education-news|bookmarks-view|about|contact|submit-article|privacy|disclaimer|zakat-calculator|namaz-somoy|ramadan-calendar-2027|admin|login|subject)/",
+      "source": "/(banking|diploma|previous-questions|islamic-studies|quran-hadith|fiqh-fatwa|pdf-library|articles|mock-test|quiz|faq|job-circulars|education-news|bookmarks-view|about|contact|submit-article|privacy|disclaimer|zakat-calculator|namaz-somoy|ramadan-calendar-2027|dua|admin|login|subject)/",
       "destination": "/$1",
       "permanent": true
     },
@@ -34,6 +34,11 @@
     {
       "source": "/namaz-somoy/:city/",
       "destination": "/namaz-somoy/:city",
+      "permanent": true
+    },
+    {
+      "source": "/dua/:slug/",
+      "destination": "/dua/:slug",
       "permanent": true
     }
   ],
@@ -437,6 +442,28 @@
       "destination": "/api/og?page=ramadan-calendar-2027"
     },
     {
+      "source": "/dua/:slug",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(WhatsApp|whatsapp|facebookexternalhit|FacebookExternalHit|Twitterbot|twitterbot|TelegramBot|telegrambot|LinkedInBot|linkedinbot|Slackbot|slackbot|Googlebot|googlebot|Bingbot|bingbot|GPTBot|gptbot|ClaudeBot|claudebot|PerplexityBot|perplexitybot|YandexBot|yandexbot|Applebot|applebot|Baiduspider|baiduspider|DuckDuckBot|duckduckbot|CCBot|ccbot).*"
+        }
+      ],
+      "destination": "/api/og?page=dua&slug=:slug"
+    },
+    {
+      "source": "/dua",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(WhatsApp|whatsapp|facebookexternalhit|FacebookExternalHit|Twitterbot|twitterbot|TelegramBot|telegrambot|LinkedInBot|linkedinbot|Slackbot|slackbot|Googlebot|googlebot|Bingbot|bingbot|GPTBot|gptbot|ClaudeBot|claudebot|PerplexityBot|perplexitybot|YandexBot|yandexbot|Applebot|applebot|Baiduspider|baiduspider|DuckDuckBot|duckduckbot|CCBot|ccbot).*"
+        }
+      ],
+      "destination": "/api/og?page=dua"
+    },
+    {
       "source": "/sitemap.xml",
       "destination": "/api/sitemap"
     },
@@ -449,7 +476,7 @@
       "destination": "/api/rss"
     },
     {
-      "source": "/(banking|diploma|previous-questions|islamic-studies|quran-hadith|fiqh-fatwa|pdf-library|articles|mock-test|quiz|faq|job-circulars|education-news|bookmarks-view|about|contact|submit-article|privacy|disclaimer|zakat-calculator|namaz-somoy|ramadan-calendar-2027|admin|login|subject)",
+      "source": "/(banking|diploma|previous-questions|islamic-studies|quran-hadith|fiqh-fatwa|pdf-library|articles|mock-test|quiz|faq|job-circulars|education-news|bookmarks-view|about|contact|submit-article|privacy|disclaimer|zakat-calculator|namaz-somoy|ramadan-calendar-2027|dua|admin|login|subject)",
       "destination": "/index.html"
     },
     {
@@ -461,11 +488,15 @@
       "destination": "/index.html"
     },
     {
+      "source": "/dua/:slug",
+      "destination": "/index.html"
+    },
+    {
       "source": "/subject/(101|102|103|104|105|106|201|202|203|204|205|206)",
       "destination": "/index.html"
     },
     {
-      "source": "/(banking|diploma|previous-questions|islamic-studies|quran-hadith|fiqh-fatwa|pdf-library|articles|mock-test|quiz|faq|job-circulars|education-news|bookmarks-view|about|contact|submit-article|privacy|disclaimer|zakat-calculator|namaz-somoy|ramadan-calendar-2027|admin|login|subject)/",
+      "source": "/(banking|diploma|previous-questions|islamic-studies|quran-hadith|fiqh-fatwa|pdf-library|articles|mock-test|quiz|faq|job-circulars|education-news|bookmarks-view|about|contact|submit-article|privacy|disclaimer|zakat-calculator|namaz-somoy|ramadan-calendar-2027|dua|admin|login|subject)/",
       "destination": "/index.html"
     },
     {
@@ -474,6 +505,10 @@
     },
     {
       "source": "/namaz-somoy/:city/",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/dua/:slug/",
       "destination": "/index.html"
     },
     {
