@@ -4,11 +4,17 @@
  * District comes from the same localStorage key the navbar strip/modal use
  * (ikl_selected_district_id); it also listens for the strip's
  * 'ikl-district-changed' event so the card updates without a reload when
- * the visitor changes the district in the strip.
+ * the visitor changes the district in the strip. Visitors can also change
+ * the district right in the card (select in the header) — the choice is
+ * saved to localStorage and broadcast so the strip/full page stay in sync.
+ * The countdown pill reads "ইফতার হতে: X বাকি" whenever Maghrib is next
+ * (Iftar = Maghrib), and "সেহরির শেষ হতে" when Fajr is next.
  */
-import { useEffect, useMemo, useState, type MouseEvent } from 'react';
+import { useEffect, useMemo, useState, type ChangeEvent, type MouseEvent } from 'react';
+import { ChevronDown } from 'lucide-react';
 import {
   DISTRICT_STORAGE_KEY,
+  PRAYER_DISTRICTS,
   getDistrict,
   isPrayerDistrictId,
   getDhakaParts,
@@ -55,6 +61,20 @@ export default function PrayerTimesHomeCard({ onNavigateUrl }: PrayerTimesHomeCa
     return () => window.removeEventListener('ikl-district-changed', onDistrictChanged);
   }, []);
 
+  // District changed right in the card: save it and broadcast so the strip
+  // and the full /namaz-somoy page show the same district without a reload.
+  const handleDistrictChange = (e: ChangeEvent<HTMLSelectElement>) => {
+    const newId = e.target.value;
+    if (!isPrayerDistrictId(newId)) return;
+    setDistrictId(newId);
+    try {
+      window.localStorage.setItem(DISTRICT_STORAGE_KEY, newId);
+    } catch {
+      // storage not available
+    }
+    window.dispatchEvent(new CustomEvent('ikl-district-changed', { detail: newId }));
+  };
+
   const district = getDistrict(districtId);
   const parts = useMemo(() => getDhakaParts(now), [now]);
   const times = useMemo(
@@ -67,10 +87,12 @@ export default function PrayerTimesHomeCard({ onNavigateUrl }: PrayerTimesHomeCa
     ? Math.floor((Date.UTC(parts.y, parts.m - 1, parts.d) - Date.UTC(RAMADAN_2027.start.y, RAMADAN_2027.start.m - 1, RAMADAN_2027.start.d)) / 86400000) + 1
     : null;
 
+  // Iftar is Maghrib, so whenever Maghrib is the next waqt the pill counts
+  // down to Iftar ("ইফতার হতে: X বাকি"); Fajr counts down to Sehri's end.
   const countdownLabel =
     next.key === 'fajr'
       ? 'সেহরির শেষ হতে'
-      : next.key === 'maghrib' && inRamadan
+      : next.key === 'maghrib'
         ? 'ইফতার হতে'
         : `${next.labelBn} শুরু হতে`;
 
@@ -85,9 +107,25 @@ export default function PrayerTimesHomeCard({ onNavigateUrl }: PrayerTimesHomeCa
         <div className="bg-emerald-950 text-white px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 className="text-lg sm:text-xl font-bold">নামাজের সময় ও সেহরি-ইফতার</h2>
-            <p className="text-xs text-emerald-200/90 mt-0.5">
-              {district.nameBn} • {formatDhakaDateLine(now)}
-              {inRamadan && rozaNo !== null && ` • আজ ${toBengaliNumerals(String(rozaNo))} রমজান (সম্ভাব্য)`}
+            <p className="text-xs text-emerald-200/90 mt-0.5 flex flex-wrap items-center gap-x-1">
+              <span className="relative inline-flex items-center">
+                <select
+                  value={districtId}
+                  onChange={handleDistrictChange}
+                  className="appearance-none bg-transparent text-emerald-100 font-bold pr-4 cursor-pointer focus:outline-none"
+                  aria-label="জেলা পরিবর্তন করুন"
+                  title="জেলা পরিবর্তন করুন"
+                >
+                  {PRAYER_DISTRICTS.map((d) => (
+                    <option key={d.id} value={d.id} className="text-stone-900">
+                      {d.nameBn}
+                    </option>
+                  ))}
+                </select>
+                <ChevronDown className="w-3 h-3 text-emerald-200 absolute right-0 pointer-events-none" />
+              </span>
+              <span>• {formatDhakaDateLine(now)}</span>
+              {inRamadan && rozaNo !== null && <span>• আজ {toBengaliNumerals(String(rozaNo))} রমজান (সম্ভাব্য)</span>}
             </p>
           </div>
           <span className="text-[11px] font-semibold bg-amber-400 text-emerald-950 px-2.5 py-1 rounded-full">
