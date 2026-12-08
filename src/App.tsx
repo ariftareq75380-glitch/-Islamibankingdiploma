@@ -18,6 +18,7 @@ import { CategoryArticleSection } from './components/CategoryArticleSection';
 import { PdfLibraryStrip } from './components/PdfLibraryStrip';
 import { HomeLinkBlock } from './components/HomeLinkBlock';
 import PrayerTimesHomeCard from './components/PrayerTimesHomeCard';
+import { DuaHomeSection } from './components/DuaHomeSection';
 import { getDistrict, isPrayerDistrictId } from './utils/ramadanTimes';
 import { getDuaBySlug, isDuaSlug } from './data/duas';
 import { SubjectHubPage } from './components/SubjectHubPage';
@@ -1212,6 +1213,12 @@ export default function App() {
                     Sehri/Iftar + next-waqt countdown, visible the moment the
                     homepage opens, before the hero. */}
                 <PrayerTimesHomeCard lang={lang} onNavigateUrl={handleNavigateUrl} />
+
+                {/* 0a. Dua library band (owner's order 8 Dec 2026 — the library
+                    must be findable by everyone): compact section directly
+                    below the prayer card, before the hero. Prayer card stays
+                    first; hero does not move. */}
+                <DuaHomeSection lang={lang} onNavigateUrl={handleNavigateUrl} />
 
                 {/* 1. Light hero: short title, search bar, quick chips */}
                 <HeroSection
