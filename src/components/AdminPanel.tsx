@@ -1675,7 +1675,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
         onClick={(e) => e.stopPropagation()}
       >
         {/* Top Header */}
-        <div className="px-4 sm:px-6 py-3 sm:py-4 bg-stone-900 text-stone-100 flex flex-wrap items-center justify-between gap-2 border-b border-stone-800">
+        <div className="shrink-0 px-4 sm:px-6 py-3 sm:py-4 bg-stone-900 text-stone-100 flex flex-wrap items-center justify-between gap-2 border-b border-stone-800">
           <div className="flex min-w-0 flex-1 basis-full sm:basis-0 items-center gap-3">
             <div className="p-2 bg-emerald-950 text-emerald-400 rounded-lg shrink-0">
               <Lock className="w-5 h-5" />
@@ -1714,8 +1714,11 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
           </div>
         </div>
 
-        {/* Tab Navigation */}
-        <div className="flex items-center gap-1 px-3 sm:px-6 pt-3 bg-stone-100 border-b border-stone-200 overflow-x-auto text-xs [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        {/* Tab Navigation — shrink-0: this row is a scroll container (overflow-x-auto),
+            so its automatic minimum size is 0 and the flex column would crush it to a
+            sliver when the tab body is tall (bug seen 8 Dec 2026: only the bottom halves
+            of the tab buttons were visible on mobile). */}
+        <div className="shrink-0 flex items-center gap-1 px-3 sm:px-6 pt-3 bg-stone-100 border-b border-stone-200 overflow-x-auto text-xs [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           <button
             onClick={() => setActiveTab('resources')}
             className={`min-h-[44px] whitespace-nowrap shrink-0 px-4 py-2 font-semibold rounded-t-lg transition-colors ${
@@ -1834,7 +1837,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
         </div>
 
         {/* Live stats row — counts from state already loaded; tap a card to switch tabs */}
-        <div className="grid grid-cols-2 gap-2 border-b border-stone-200 bg-stone-100 px-3 sm:px-6 py-3 sm:grid-cols-4">
+        <div className="shrink-0 grid grid-cols-2 gap-2 border-b border-stone-200 bg-stone-100 px-3 sm:px-6 py-3 sm:grid-cols-4">
           <button
             type="button"
             onClick={() => setActiveTab('resources')}
@@ -1869,8 +1872,9 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
           </button>
         </div>
 
-        {/* Tab Body */}
-        <div className="overflow-y-auto p-4 sm:p-6 space-y-6">
+        {/* Tab Body — flex-1 min-h-0: this scroll area takes the remaining panel height
+            and absorbs all flex shrink, so header/tab bar/stats never get crushed. */}
+        <div className="min-h-0 flex-1 overflow-y-auto p-4 sm:p-6 space-y-6">
 
 
           {/* TAB 1: ALL RESOURCES LIST & BROKEN LINK CHECK */}
