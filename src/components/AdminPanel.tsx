@@ -1288,38 +1288,38 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
         onClick={(e) => e.stopPropagation()}
       >
         {/* Top Header */}
-        <div className="px-6 py-4 bg-stone-900 text-stone-100 flex items-center justify-between border-b border-stone-800">
-          <div className="flex items-center gap-3">
-            <div className="p-2 bg-emerald-950 text-emerald-400 rounded-lg">
+        <div className="px-4 sm:px-6 py-3 sm:py-4 bg-stone-900 text-stone-100 flex flex-wrap items-center justify-between gap-2 border-b border-stone-800">
+          <div className="flex min-w-0 flex-1 basis-full sm:basis-0 items-center gap-3">
+            <div className="p-2 bg-emerald-950 text-emerald-400 rounded-lg shrink-0">
               <Lock className="w-5 h-5" />
             </div>
-            <div>
+            <div className="min-w-0">
               <div className="text-xs text-emerald-400 font-semibold tracking-wide uppercase">
                 {lang === 'bn' ? 'অ্যাডমিনিস্ট্রেটর পোর্টাল' : 'Administrator Control Hub'}
               </div>
-              <h2 className="text-base sm:text-lg font-bold text-white">
+              <h2 className="text-base sm:text-lg font-bold leading-snug text-white">
                 {lang === 'bn' ? 'রিসোর্স ম্যানেজমেন্ট ও কনটেন্ট পাবলিশিং' : 'Publishing & Content Management System'}
               </h2>
             </div>
           </div>
           <div className="flex items-center gap-2">
             {session?.user?.email && (
-              <div className="flex items-center gap-1.5 px-2.5 py-1 bg-stone-800 rounded-lg text-xs text-emerald-400 font-mono border border-stone-700/60" title="সক্রিয় অ্যাডমিন অ্যাকাউন্ট">
-                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                <span>{session.user.email}</span>
+              <div className="flex min-w-0 max-w-[160px] items-center gap-1.5 px-2.5 py-1 bg-stone-800 rounded-lg text-xs text-emerald-400 font-mono border border-stone-700/60 sm:max-w-none" title="সক্রিয় অ্যাডমিন অ্যাকাউন্ট">
+                <span className="w-2 h-2 shrink-0 rounded-full bg-emerald-400 animate-pulse" />
+                <span className="min-w-0 truncate" title={session.user.email}>{session.user.email}</span>
               </div>
             )}
             <button
               onClick={handleLogout}
-              className="flex items-center gap-1.5 px-3 py-1.5 bg-stone-800 hover:bg-red-900/60 text-stone-200 hover:text-red-200 rounded-lg transition-colors text-xs font-semibold cursor-pointer border border-stone-700/60"
+              className="flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 px-2 sm:px-3 py-1.5 bg-stone-800 hover:bg-red-900/60 text-stone-200 hover:text-red-200 rounded-lg transition-colors text-xs font-semibold cursor-pointer border border-stone-700/60"
               title="সেশন থেকে লগআউট করুন"
             >
               <LogOut className="w-3.5 h-3.5" />
-              <span>লগআউট</span>
+              <span className="hidden sm:inline">লগআউট</span>
             </button>
             <button
               onClick={onClose}
-              className="p-2 bg-stone-800 hover:bg-stone-700 text-stone-300 hover:text-white rounded-lg transition-colors cursor-pointer"
+              className="flex min-h-[44px] min-w-[44px] items-center justify-center p-2 bg-stone-800 hover:bg-stone-700 text-stone-300 hover:text-white rounded-lg transition-colors cursor-pointer"
               title="বন্ধ করুন"
             >
               <X className="w-5 h-5" />
@@ -1328,10 +1328,10 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
         </div>
 
         {/* Tab Navigation */}
-        <div className="flex items-center gap-1 px-6 pt-3 bg-stone-100 border-b border-stone-200 overflow-x-auto text-xs">
+        <div className="flex items-center gap-1 px-3 sm:px-6 pt-3 bg-stone-100 border-b border-stone-200 overflow-x-auto text-xs [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           <button
             onClick={() => setActiveTab('resources')}
-            className={`px-4 py-2 font-semibold rounded-t-lg transition-colors ${
+            className={`min-h-[44px] whitespace-nowrap shrink-0 px-4 py-2 font-semibold rounded-t-lg transition-colors ${
               activeTab === 'resources' ? 'bg-white text-emerald-900 border-t-2 border-emerald-800' : 'text-stone-600 hover:text-stone-900'
             }`}
           >
@@ -1339,7 +1339,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
           </button>
           <button
             onClick={() => { resetResourceForm(); setActiveTab('new-resource'); }}
-            className={`px-4 py-2 font-semibold rounded-t-lg transition-colors ${
+            className={`min-h-[44px] whitespace-nowrap shrink-0 px-4 py-2 font-semibold rounded-t-lg transition-colors ${
               activeTab === 'new-resource' ? 'bg-white text-emerald-900 border-t-2 border-emerald-800' : 'text-stone-600 hover:text-stone-900'
             }`}
           >
@@ -1349,7 +1349,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
           </button>
           <button
             onClick={() => setActiveTab('seo-audit')}
-            className={`px-4 py-2 font-semibold rounded-t-lg transition-colors flex items-center gap-1.5 ${
+            className={`min-h-[44px] whitespace-nowrap shrink-0 px-4 py-2 font-semibold rounded-t-lg transition-colors flex items-center gap-1.5 ${
               activeTab === 'seo-audit' ? 'bg-white text-emerald-900 border-t-2 border-emerald-800' : 'text-stone-600 hover:text-stone-900'
             }`}
           >
@@ -1358,7 +1358,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
           </button>
           <button
             onClick={() => setActiveTab('articles')}
-            className={`px-4 py-2 font-semibold rounded-t-lg transition-colors ${
+            className={`min-h-[44px] whitespace-nowrap shrink-0 px-4 py-2 font-semibold rounded-t-lg transition-colors ${
               activeTab === 'articles' ? 'bg-white text-emerald-900 border-t-2 border-emerald-800' : 'text-stone-600 hover:text-stone-900'
             }`}
           >
@@ -1366,7 +1366,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
           </button>
           <button
             onClick={() => { resetArticleForm(); setActiveTab('new-article'); }}
-            className={`px-4 py-2 font-semibold rounded-t-lg transition-colors ${
+            className={`min-h-[44px] whitespace-nowrap shrink-0 px-4 py-2 font-semibold rounded-t-lg transition-colors ${
               activeTab === 'new-article' ? 'bg-white text-emerald-900 border-t-2 border-emerald-800' : 'text-stone-600 hover:text-stone-900'
             }`}
           >
@@ -1376,7 +1376,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
           </button>
           <button
             onClick={() => setActiveTab('submissions')}
-            className={`px-4 py-2 font-semibold rounded-t-lg transition-colors flex items-center gap-1.5 ${
+            className={`min-h-[44px] whitespace-nowrap shrink-0 px-4 py-2 font-semibold rounded-t-lg transition-colors flex items-center gap-1.5 ${
               activeTab === 'submissions' ? 'bg-white text-emerald-900 border-t-2 border-emerald-800' : 'text-stone-600 hover:text-stone-900'
             }`}
           >
@@ -1385,7 +1385,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
           </button>
           <button
             onClick={() => setActiveTab('quiz')}
-            className={`px-4 py-2 font-semibold rounded-t-lg transition-colors ${
+            className={`min-h-[44px] whitespace-nowrap shrink-0 px-4 py-2 font-semibold rounded-t-lg transition-colors ${
               activeTab === 'quiz' ? 'bg-white text-emerald-900 border-t-2 border-emerald-800' : 'text-stone-600 hover:text-stone-900'
             }`}
           >
@@ -1393,7 +1393,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
           </button>
           <button
             onClick={() => setActiveTab('settings')}
-            className={`px-4 py-2 font-semibold rounded-t-lg transition-colors flex items-center gap-1.5 ${
+            className={`min-h-[44px] whitespace-nowrap shrink-0 px-4 py-2 font-semibold rounded-t-lg transition-colors flex items-center gap-1.5 ${
               activeTab === 'settings' ? 'bg-white text-emerald-900 border-t-2 border-emerald-800' : 'text-stone-600 hover:text-stone-900'
             }`}
           >
@@ -1402,7 +1402,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
           </button>
           <button
             onClick={() => setActiveTab('backup')}
-            className={`px-4 py-2 font-semibold rounded-t-lg transition-colors ${
+            className={`min-h-[44px] whitespace-nowrap shrink-0 px-4 py-2 font-semibold rounded-t-lg transition-colors ${
               activeTab === 'backup' ? 'bg-white text-emerald-900 border-t-2 border-emerald-800' : 'text-stone-600 hover:text-stone-900'
             }`}
           >
@@ -1410,14 +1410,50 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
           </button>
         </div>
 
+        {/* Live stats row — counts from state already loaded; tap a card to switch tabs */}
+        <div className="grid grid-cols-2 gap-2 border-b border-stone-200 bg-stone-100 px-3 sm:px-6 py-3 sm:grid-cols-4">
+          <button
+            type="button"
+            onClick={() => setActiveTab('resources')}
+            className={`flex min-h-[64px] flex-col items-center justify-center gap-0.5 rounded-xl border bg-white px-2 py-2 shadow-xs transition-colors ${activeTab === 'resources' ? 'border-emerald-700 bg-emerald-50' : 'border-stone-200 hover:border-emerald-700/40'}`}
+          >
+            <span className="text-lg font-bold leading-none text-emerald-900">{resources.length}</span>
+            <span className="text-[11px] font-semibold text-stone-600">{lang === 'bn' ? 'পিডিএফ' : 'PDFs'}</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setActiveTab('articles')}
+            className={`flex min-h-[64px] flex-col items-center justify-center gap-0.5 rounded-xl border bg-white px-2 py-2 shadow-xs transition-colors ${activeTab === 'articles' ? 'border-emerald-700 bg-emerald-50' : 'border-stone-200 hover:border-emerald-700/40'}`}
+          >
+            <span className="text-lg font-bold leading-none text-emerald-900">{articles.length}</span>
+            <span className="text-[11px] font-semibold text-stone-600">{lang === 'bn' ? 'আর্টিকেল' : 'Articles'}</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setActiveTab('submissions')}
+            className={`flex min-h-[64px] flex-col items-center justify-center gap-0.5 rounded-xl border bg-white px-2 py-2 shadow-xs transition-colors ${activeTab === 'submissions' ? 'border-emerald-700 bg-emerald-50' : 'border-stone-200 hover:border-emerald-700/40'}`}
+          >
+            <span className="text-lg font-bold leading-none text-emerald-900">{submissionsLoaded ? submissions.filter((s) => s.status === 'pending').length : '…'}</span>
+            <span className="text-[11px] font-semibold text-stone-600">{lang === 'bn' ? 'অপেক্ষমাণ জমা' : 'Pending'}</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setActiveTab('quiz')}
+            className={`flex min-h-[64px] flex-col items-center justify-center gap-0.5 rounded-xl border bg-white px-2 py-2 shadow-xs transition-colors ${activeTab === 'quiz' ? 'border-emerald-700 bg-emerald-50' : 'border-stone-200 hover:border-emerald-700/40'}`}
+          >
+            <span className="text-lg font-bold leading-none text-emerald-900">{quizQuestions.length}</span>
+            <span className="text-[11px] font-semibold text-stone-600">{lang === 'bn' ? 'কুইজ প্রশ্ন' : 'Quiz Qs'}</span>
+          </button>
+        </div>
+
         {/* Tab Body */}
-        <div className="overflow-y-auto p-6 space-y-6">
+        <div className="overflow-y-auto p-4 sm:p-6 space-y-6">
 
 
           {/* TAB 1: ALL RESOURCES LIST & BROKEN LINK CHECK */}
           {activeTab === 'resources' && (
             <div className="space-y-4">
-              <div className="flex items-center justify-between">
+              <div className="flex flex-col items-start gap-2 sm:flex-row sm:items-center sm:justify-between">
                 <div>
                   <h3 className="text-base font-bold text-stone-900">
                     {lang === 'bn' ? 'সকল সংরক্ষিত ডিআইবি ও ইসলামিক রিসোর্স' : 'Managed Resources Archive'}
@@ -1430,7 +1466,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                 </div>
                 <button
                   onClick={() => { resetResourceForm(); setActiveTab('new-resource'); }}
-                  className="px-3 py-1.5 bg-emerald-800 hover:bg-emerald-700 text-white rounded-lg text-xs font-semibold flex items-center gap-1.5"
+                  className="w-full sm:w-auto justify-center min-h-[44px] px-4 py-2.5 bg-emerald-800 hover:bg-emerald-700 text-white rounded-lg text-xs font-semibold flex items-center gap-1.5"
                 >
                   <Plus className="w-3.5 h-3.5" />
                   <span>{lang === 'bn' ? 'নতুন যুক্ত করুন' : 'Add New'}</span>
@@ -1446,7 +1482,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                     value={resourceSearch}
                     onChange={(e) => setResourceSearch(e.target.value)}
                     placeholder={lang === 'bn' ? 'পিডিএফ শিরোনাম, বিষয় বা সাল দিয়ে খুঁজুন...' : 'Search by title, subject or year...'}
-                    className="w-full pl-8 pr-3 py-1.5 bg-white border border-stone-200 rounded-lg text-stone-900 focus:outline-none focus:ring-1 focus:ring-emerald-700"
+                    className="w-full pl-8 pr-3 py-2.5 min-h-[44px] bg-white border border-stone-200 rounded-lg text-stone-900 focus:outline-none focus:ring-1 focus:ring-emerald-700"
                   />
                   {resourceSearch && (
                     <button
@@ -1458,11 +1494,11 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                   )}
                 </div>
 
-                <div className="flex items-center gap-1.5 flex-wrap">
+                <div className="flex w-full flex-col gap-1.5 sm:w-auto sm:flex-row sm:items-center sm:flex-wrap">
                   <select
                     value={resourceFilterCourse}
                     onChange={(e) => setResourceFilterCourse(e.target.value)}
-                    className="px-2.5 py-1.5 bg-white border border-stone-200 rounded-lg text-stone-700 text-xs"
+                    className="w-full sm:w-auto min-h-[44px] px-2.5 py-2.5 bg-white border border-stone-200 rounded-lg text-stone-700 text-xs"
                   >
                     <option value="ALL">{lang === 'bn' ? 'সকল কোর্স (All)' : 'All Courses'}</option>
                     <option value="DIB-1">DIB Part-1</option>
@@ -1474,7 +1510,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                   <select
                     value={resourceFilterStatus}
                     onChange={(e) => setResourceFilterStatus(e.target.value as 'ALL' | 'published' | 'draft')}
-                    className="px-2.5 py-1.5 bg-white border border-stone-200 rounded-lg text-stone-700 text-xs"
+                    className="w-full sm:w-auto min-h-[44px] px-2.5 py-2.5 bg-white border border-stone-200 rounded-lg text-stone-700 text-xs"
                   >
                     <option value="ALL">{lang === 'bn' ? 'সকল স্ট্যাটাস' : 'All Status'}</option>
                     <option value="published">{lang === 'bn' ? 'প্রকাশিত (Published)' : 'Published'}</option>
@@ -1484,7 +1520,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                   <select
                     value={resourceFilterYear}
                     onChange={(e) => setResourceFilterYear(e.target.value)}
-                    className="px-2.5 py-1.5 bg-white border border-stone-200 rounded-lg text-stone-700 text-xs"
+                    className="w-full sm:w-auto min-h-[44px] px-2.5 py-2.5 bg-white border border-stone-200 rounded-lg text-stone-700 text-xs"
                   >
                     <option value="ALL">{lang === 'bn' ? 'সকল সাল' : 'All Years'}</option>
                     {examYearsList.map(y => (
@@ -1509,7 +1545,95 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
               </div>
 
               {/* Table */}
-              <div className="border border-stone-200 rounded-xl overflow-hidden bg-white shadow-xs">
+              {/* Mobile card list (below md) — same data & handlers as the table below */}
+              <div className="space-y-3 md:hidden">
+                {adminFilteredResources.length > 0 ? (
+                  adminFilteredResources.map((res) => {
+                    const hasDirect = Boolean(res.pdfFileUrl);
+                    const hasDrive = Boolean(res.googleDriveUrl);
+                    const isBroken = !hasDirect && !hasDrive;
+                    const isDraft = res.status === 'draft' || res.isDraft;
+                    return (
+                      <article key={res.id} className="rounded-xl border border-stone-200 bg-white p-4 shadow-xs">
+                        <h4 className="text-sm font-bold leading-snug text-stone-900">{res.titleBn || res.title}</h4>
+                        {res.titleBn && res.title && res.title !== res.titleBn && (
+                          <p className="mt-0.5 text-[11px] text-stone-400">{res.title}</p>
+                        )}
+                        <p className="mt-1.5 text-xs text-stone-600">
+                          <span className="font-semibold text-emerald-800">{res.course}</span> · {res.examYear}{res.fileSize ? ` · ${res.fileSize}` : ''}
+                        </p>
+                        <div className="mt-2 flex flex-wrap items-center gap-2">
+                          <button
+                            type="button"
+                            onClick={() => handleToggleResourceStatus(res)}
+                            className={`inline-flex min-h-[36px] items-center gap-1 px-3 py-1.5 rounded-full text-[11px] font-bold cursor-pointer transition-colors ${
+                              isDraft
+                                ? 'bg-amber-100 text-amber-800 hover:bg-amber-200'
+                                : 'bg-emerald-100 text-emerald-800 hover:bg-emerald-200'
+                            }`}
+                            title={lang === 'bn' ? 'ক্লিক করে স্ট্যাটাস পরিবর্তন করুন' : 'Click to toggle status'}
+                          >
+                            {isDraft ? (
+                              <>
+                                <span className="w-1.5 h-1.5 rounded-full bg-amber-500" />
+                                {lang === 'bn' ? 'ড্রাফট' : 'Draft'}
+                              </>
+                            ) : (
+                              <>
+                                <span className="w-1.5 h-1.5 rounded-full bg-emerald-600" />
+                                {lang === 'bn' ? 'প্রকাশিত' : 'Published'}
+                              </>
+                            )}
+                          </button>
+                          {isBroken ? (
+                            <span className="inline-flex items-center gap-1 text-red-600 font-bold bg-red-50 px-2 py-1 rounded text-[11px]">
+                              <AlertTriangle className="w-3 h-3" /> Broken / Missing
+                            </span>
+                          ) : (
+                            <>
+                              {hasDirect && <span className="text-[11px] font-semibold text-emerald-700">✓ Uploaded PDF</span>}
+                              {hasDrive && <span className="text-[11px] font-semibold text-blue-700">✓ Google Drive URL</span>}
+                            </>
+                          )}
+                        </div>
+                        <div className="mt-3 flex items-center gap-1 border-t border-stone-100 pt-3">
+                          {onPreviewResource && (
+                            <button
+                              onClick={() => onPreviewResource(res)}
+                              className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg p-2.5 text-stone-600 hover:text-emerald-800 hover:bg-stone-100 transition-colors"
+                              title={lang === 'bn' ? 'পিডিএফ প্রিভিউ দেখুন' : 'Preview PDF'}
+                              aria-label={lang === 'bn' ? 'পিডিএফ প্রিভিউ দেখুন' : 'Preview PDF'}
+                            >
+                              <Eye className="w-5 h-5" />
+                            </button>
+                          )}
+                          <button
+                            onClick={() => handleEditResource(res)}
+                            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg p-2.5 text-stone-600 hover:text-emerald-800 hover:bg-stone-100 transition-colors"
+                            title={lang === 'bn' ? 'রিসোর্স সম্পাদনা করুন' : 'Edit Resource'}
+                            aria-label={lang === 'bn' ? 'রিসোর্স সম্পাদনা করুন' : 'Edit Resource'}
+                          >
+                            <Edit3 className="w-5 h-5" />
+                          </button>
+                          <button
+                            onClick={() => handleDeleteResource(res.id, res.titleBn || res.title)}
+                            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg p-2.5 text-stone-600 hover:text-red-700 hover:bg-red-50 transition-colors"
+                            title={lang === 'bn' ? 'রিসোর্স মুছুন' : 'Delete Resource'}
+                            aria-label={lang === 'bn' ? 'রিসোর্স মুছুন' : 'Delete Resource'}
+                          >
+                            <Trash2 className="w-5 h-5" />
+                          </button>
+                        </div>
+                      </article>
+                    );
+                  })
+                ) : (
+                  <p className="rounded-xl border border-stone-200 bg-white p-6 text-center text-sm text-stone-500">
+                    {lang === 'bn' ? 'কোনো রিসোর্স খুঁজে পাওয়া যায়নি।' : 'No resources match your search or filters.'}
+                  </p>
+                )}
+              </div>
+              <div className="hidden border border-stone-200 rounded-xl overflow-hidden bg-white shadow-xs md:block">
                 <div className="overflow-x-auto">
                   <table className="w-full text-xs text-left">
                     <thead className="bg-stone-50 text-stone-600 font-semibold border-b border-stone-200">
@@ -1657,7 +1781,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                     value={resTitle}
                     onChange={(e) => setResTitle(e.target.value)}
                     placeholder="e.g. 98th DIB Exam: Islamic Economics Question & Solution"
-                    className="w-full p-2.5 bg-stone-50 border border-stone-200 rounded-lg text-stone-900"
+                    className="w-full min-h-[44px] p-2.5 bg-stone-50 border border-stone-200 rounded-lg text-stone-900"
                   />
                 </div>
                 <div>
@@ -1668,7 +1792,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                     value={resTitleBn}
                     onChange={(e) => setResTitleBn(e.target.value)}
                     placeholder="যেমন: ৯৮তম ডিআইবি পরীক্ষা: ইসলামিক অর্থনীতি প্রশ্ন ও সমাধান"
-                    className="w-full p-2.5 bg-stone-50 border border-stone-200 rounded-lg text-stone-900 font-bengali"
+                    className="w-full min-h-[44px] p-2.5 bg-stone-50 border border-stone-200 rounded-lg text-stone-900 font-bengali"
                   />
                 </div>
               </div>
@@ -1679,7 +1803,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                   <select
                     value={resSubject}
                     onChange={(e) => setResSubject(e.target.value)}
-                    className="w-full p-2.5 bg-stone-50 border border-stone-200 rounded-lg text-stone-900"
+                    className="w-full min-h-[44px] p-2.5 bg-stone-50 border border-stone-200 rounded-lg text-stone-900"
                   >
                     {subjectsList.slice(1).map((sub, i) => (
                       <option key={i} value={sub}>{sub}</option>
@@ -1692,7 +1816,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                   <select
                     value={resCourse}
                     onChange={(e) => setResCourse(e.target.value as CourseType)}
-                    className="w-full p-2.5 bg-stone-50 border border-stone-200 rounded-lg text-stone-900"
+                    className="w-full min-h-[44px] p-2.5 bg-stone-50 border border-stone-200 rounded-lg text-stone-900"
                   >
                     <option value="DIB-1">DIB Part-1 (আইবিবি)</option>
                     <option value="DIB-2">DIB Part-2 (আইবিবি)</option>
@@ -1733,7 +1857,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                   <select
                     value={resCategory}
                     onChange={(e) => setResCategory(e.target.value as ResourceCategory)}
-                    className="w-full p-2.5 bg-stone-50 border border-stone-200 rounded-lg text-stone-900"
+                    className="w-full min-h-[44px] p-2.5 bg-stone-50 border border-stone-200 rounded-lg text-stone-900"
                   >
                     <option value="Solved-Answer">{lang === 'bn' ? 'সমাধানকৃত প্রশ্নপত্র (Solved-Answer)' : 'Solved Questions & Answers'}</option>
                     <option value="Question-Paper">{lang === 'bn' ? 'মূল প্রশ্নপত্র (Question Paper)' : 'Official Exam Question'}</option>
@@ -1749,7 +1873,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                   <select
                     value={resLanguage}
                     onChange={(e) => setResLanguage(e.target.value as 'bn' | 'en' | 'bilingual')}
-                    className="w-full p-2.5 bg-stone-50 border border-stone-200 rounded-lg text-stone-900"
+                    className="w-full min-h-[44px] p-2.5 bg-stone-50 border border-stone-200 rounded-lg text-stone-900"
                   >
                     <option value="bn">বাংলা (Bengali)</option>
                     <option value="en">ইংরেজি (English)</option>
@@ -1841,7 +1965,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                         value={resDriveUrl}
                         onChange={(e) => setResDriveUrl(e.target.value)}
                         placeholder="https://drive.google.com/file/d/.../view"
-                        className="w-full p-2.5 bg-white border border-stone-200 rounded-lg text-stone-900"
+                        className="w-full min-h-[44px] p-2.5 bg-white border border-stone-200 rounded-lg text-stone-900"
                       />
                       <span className="text-[11px] text-stone-400 block">
                         গুগল ড্রাইভ বা ওয়ানড্রাইভের শেয়ারেবল পাবলিক লিংক (বড় ফাইলের জন্য বিশেষভাবে সুপারিশকৃত)।
@@ -1864,7 +1988,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                     min={1}
                     value={resPageCount}
                     onChange={(e) => setResPageCount(Math.max(1, parseInt(e.target.value, 10) || 1))}
-                    className="w-full sm:w-48 p-2.5 bg-white border border-stone-200 rounded-lg text-stone-900"
+                    className="w-full sm:w-48 min-h-[44px] p-2.5 bg-white border border-stone-200 rounded-lg text-stone-900"
                   />
                   <span className="text-[11px] text-stone-400 block mt-1">
                     PDF ফাইলের আসল পৃষ্ঠা সংখ্যা লিখুন — লাইব্রেরি ও প্রিভিউতে এটাই দেখাবে।
@@ -1881,7 +2005,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                     value={resDescription}
                     onChange={(e) => setResDescription(e.target.value)}
                     placeholder="Brief description of past questions, answers, and syllabus covered..."
-                    className="w-full p-2.5 bg-stone-50 border border-stone-200 rounded-lg text-stone-900"
+                    className="w-full min-h-[44px] p-2.5 bg-stone-50 border border-stone-200 rounded-lg text-stone-900"
                   />
                 </div>
                 <div>
@@ -1891,7 +2015,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                     value={resDescriptionBn}
                     onChange={(e) => setResDescriptionBn(e.target.value)}
                     placeholder="প্রশ্নপত্র ও মডেল উত্তরের বিবরণ বাংলায়..."
-                    className="w-full p-2.5 bg-stone-50 border border-stone-200 rounded-lg text-stone-900 font-bengali"
+                    className="w-full min-h-[44px] p-2.5 bg-stone-50 border border-stone-200 rounded-lg text-stone-900 font-bengali"
                   />
                 </div>
               </div>
@@ -1904,7 +2028,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                     value={resKeyTopics}
                     onChange={(e) => setResKeyTopics(e.target.value)}
                     placeholder="Mudaraba, Musharaka Mutanaqisa, Bank Company Act 1991"
-                    className="w-full p-2.5 bg-stone-50 border border-stone-200 rounded-lg text-stone-900"
+                    className="w-full min-h-[44px] p-2.5 bg-stone-50 border border-stone-200 rounded-lg text-stone-900"
                   />
                 </div>
                 <div>
@@ -1914,7 +2038,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                     value={resTags}
                     onChange={(e) => setResTags(e.target.value)}
                     placeholder="DIB, IBB, Solved Questions, 2024"
-                    className="w-full p-2.5 bg-stone-50 border border-stone-200 rounded-lg text-stone-900"
+                    className="w-full min-h-[44px] p-2.5 bg-stone-50 border border-stone-200 rounded-lg text-stone-900"
                   />
                 </div>
               </div>
@@ -1929,7 +2053,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                 </button>
                 <button
                   type="submit"
-                  className="px-6 py-2 bg-emerald-800 text-white text-xs font-semibold rounded-lg hover:bg-emerald-700 transition-colors shadow-xs"
+                  className="px-6 py-2.5 min-h-[44px] bg-emerald-800 text-white text-xs font-semibold rounded-lg hover:bg-emerald-700 transition-colors shadow-xs"
                 >
                   {editingResourceId ? 'Update Resource' : 'Publish Resource'}
                 </button>
@@ -1950,7 +2074,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
           {/* TAB 3: ARTICLES LIST */}
           {activeTab === 'articles' && (
             <div className="space-y-4">
-              <div className="flex items-center justify-between">
+              <div className="flex flex-col items-start gap-2 sm:flex-row sm:items-center sm:justify-between">
                 <div>
                   <h3 className="text-base font-bold text-stone-900">
                     {lang === 'bn' ? 'ইসলামিক ব্যাংকিং আর্টিকেল ও গবেষণাপত্র' : 'Islamic Banking Articles & Columns'}
@@ -1971,7 +2095,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                     setArtStatus('published');
                     setActiveTab('new-article');
                   }}
-                  className="px-3 py-1.5 bg-emerald-800 hover:bg-emerald-700 text-white rounded-lg text-xs font-semibold flex items-center gap-1.5"
+                  className="w-full sm:w-auto justify-center min-h-[44px] px-4 py-2.5 bg-emerald-800 hover:bg-emerald-700 text-white rounded-lg text-xs font-semibold flex items-center gap-1.5"
                 >
                   <Plus className="w-3.5 h-3.5" />
                   <span>{lang === 'bn' ? 'নতুন আর্টিকেল লিখুন' : 'Write Article'}</span>
@@ -1987,7 +2111,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                     value={articleSearch}
                     onChange={(e) => setArticleSearch(e.target.value)}
                     placeholder={lang === 'bn' ? 'শিরোনাম, লেখক বা কি-ওয়ার্ড দিয়ে খুঁজুন...' : 'Search by title, author, or keyword...'}
-                    className="w-full pl-8 pr-3 py-1.5 bg-white border border-stone-200 rounded-lg text-stone-900 focus:outline-none focus:ring-1 focus:ring-emerald-700"
+                    className="w-full pl-8 pr-3 py-2.5 min-h-[44px] bg-white border border-stone-200 rounded-lg text-stone-900 focus:outline-none focus:ring-1 focus:ring-emerald-700"
                   />
                   {articleSearch && (
                     <button
@@ -1999,13 +2123,13 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                   )}
                 </div>
 
-                <div className="flex items-center gap-2">
+                <div className="flex w-full flex-wrap items-center gap-2 sm:w-auto">
                   {selectedArticleIds.length > 0 && (
                     <button
                       type="button"
                       disabled={isBatchDeleting}
                       onClick={handleDeleteSelectedArticles}
-                      className="px-3 py-1.5 bg-red-600 hover:bg-red-700 disabled:opacity-50 text-white rounded-lg text-xs font-semibold flex items-center gap-1.5 cursor-pointer shadow-xs transition-colors"
+                      className="px-3 py-2.5 min-h-[44px] bg-red-600 hover:bg-red-700 disabled:opacity-50 text-white rounded-lg text-xs font-semibold flex items-center gap-1.5 cursor-pointer shadow-xs transition-colors"
                       title="নির্বাচিত আর্টিকেল ও PDF ফাইলগুলো স্থায়ীভাবে ডিলিট করুন"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
@@ -2020,7 +2144,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                   <select
                     value={articleFilterStatus}
                     onChange={(e) => setArticleFilterStatus(e.target.value as 'ALL' | 'published' | 'draft')}
-                    className="px-2.5 py-1.5 bg-white border border-stone-200 rounded-lg text-stone-700 text-xs"
+                    className="w-full sm:w-auto min-h-[44px] px-2.5 py-2.5 bg-white border border-stone-200 rounded-lg text-stone-700 text-xs"
                   >
                     <option value="ALL">{lang === 'bn' ? 'সকল স্ট্যাটাস' : 'All Status'}</option>
                     <option value="published">{lang === 'bn' ? 'প্রকাশিত (Published)' : 'Published'}</option>
@@ -2041,7 +2165,157 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                 </div>
               </div>
 
-              <div className="border border-stone-200 rounded-xl overflow-hidden bg-white shadow-xs">
+              {/* Mobile card list (below md) — same data & handlers as the table below */}
+              <div className="space-y-3 md:hidden">
+                {adminFilteredArticles.length > 0 ? (
+                  adminFilteredArticles.map((art) => {
+                    const isDraft = art.status === 'draft' || art.isDraft;
+                    const isHighlighted = art.featured === true;
+                    const isSelected = selectedArticleIds.includes(art.id);
+                    return (
+                      <article
+                        key={art.id}
+                        className={`rounded-xl border p-4 shadow-xs ${
+                          isSelected
+                            ? 'border-emerald-600 bg-emerald-50/60'
+                            : isHighlighted
+                            ? 'border-amber-300 bg-amber-50/40'
+                            : 'border-stone-200 bg-white'
+                        }`}
+                      >
+                        <div className="flex items-start gap-2.5">
+                          <input
+                            type="checkbox"
+                            checked={isSelected}
+                            onChange={(e) => {
+                              const id = art.id;
+                              if (e.target.checked) {
+                                setSelectedArticleIds((prev) => [...prev, id]);
+                              } else {
+                                setSelectedArticleIds((prev) => prev.filter((item) => item !== id));
+                              }
+                            }}
+                            className="mt-0.5 h-5 w-5 shrink-0 text-emerald-800 rounded border-stone-300 focus:ring-emerald-700 cursor-pointer"
+                            aria-label={art.titleBn || art.title}
+                          />
+                          <div className="min-w-0 flex-1">
+                            <h4 className="text-sm font-bold leading-snug text-stone-900">{art.titleBn}</h4>
+                            <p className="mt-0.5 break-all font-mono text-[11px] text-stone-400">/{art.slug}</p>
+                          </div>
+                          {isHighlighted && (
+                            <span className="inline-flex shrink-0 items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-bold bg-amber-100 text-amber-900 border border-amber-300">
+                              <Star className="w-2.5 h-2.5 fill-amber-400 text-amber-500" />
+                              <span>হাইলাইটেড</span>
+                            </span>
+                          )}
+                        </div>
+                        <p className="mt-2 text-xs text-stone-600">
+                          {art.categoryBn || art.category || 'সাধারণ'} · {art.author} · {art.publishedDate}
+                        </p>
+                        <div className="mt-2 flex flex-wrap items-center gap-2">
+                          <div className="inline-flex items-center gap-2">
+                            <button
+                              type="button"
+                              role="switch"
+                              aria-checked={isHighlighted}
+                              onClick={() => handleToggleArticleHighlight(art)}
+                              className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-amber-500 focus:ring-offset-1 ${
+                                isHighlighted ? 'bg-amber-500' : 'bg-stone-300'
+                              }`}
+                              title={isHighlighted ? 'হাইলাইট বন্ধ করতে ক্লিক করুন' : 'হোমপেজে হাইলাইট করতে ক্লিক করুন'}
+                            >
+                              <span
+                                className={`pointer-events-none inline-flex h-5 w-5 transform rounded-full bg-white shadow-md ring-0 transition duration-200 ease-in-out items-center justify-center ${
+                                  isHighlighted ? 'translate-x-5' : 'translate-x-0'
+                                }`}
+                              >
+                                <Star
+                                  className={`w-3 h-3 ${
+                                    isHighlighted ? 'fill-amber-400 text-amber-500' : 'text-stone-400'
+                                  }`}
+                                />
+                              </span>
+                            </button>
+                            <span className={`text-[11px] font-bold ${isHighlighted ? 'text-amber-800' : 'text-stone-400'}`}>
+                              {isHighlighted ? 'চালু ⭐' : 'বন্ধ'}
+                            </span>
+                          </div>
+                          <button
+                            type="button"
+                            onClick={() => handleToggleArticleStatus(art)}
+                            className={`inline-flex min-h-[36px] items-center gap-1 px-3 py-1.5 rounded-full text-[11px] font-bold cursor-pointer transition-colors ${
+                              isDraft
+                                ? 'bg-amber-100 text-amber-800 hover:bg-amber-200'
+                                : 'bg-emerald-100 text-emerald-800 hover:bg-emerald-200'
+                            }`}
+                            title={lang === 'bn' ? 'ক্লিক করে স্ট্যাটাস পরিবর্তন করুন' : 'Click to toggle status'}
+                          >
+                            {isDraft ? (
+                              <>
+                                <span className="w-1.5 h-1.5 rounded-full bg-amber-500" />
+                                {lang === 'bn' ? 'ড্রাফট' : 'Draft'}
+                              </>
+                            ) : (
+                              <>
+                                <span className="w-1.5 h-1.5 rounded-full bg-emerald-600" />
+                                {lang === 'bn' ? 'প্রকাশিত' : 'Published'}
+                              </>
+                            )}
+                          </button>
+                        </div>
+                        <div className="mt-3 flex items-center gap-1 border-t border-stone-100 pt-3">
+                          <a
+                            href={`/diploma/${art.slug}`}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg p-2.5 text-stone-600 hover:text-emerald-800 hover:bg-stone-100 transition-colors"
+                            title="পাবলিক পেজ দেখুন"
+                            aria-label="পাবলিক পেজ দেখুন"
+                          >
+                            <ExternalLink className="w-5 h-5" />
+                          </a>
+                          <button
+                            type="button"
+                            onClick={() => handleEditArticle(art)}
+                            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg p-2.5 text-stone-600 hover:text-emerald-800 hover:bg-stone-100 transition-colors cursor-pointer"
+                            title="আর্টিকেল এডিট করুন"
+                            aria-label="আর্টিকেল এডিট করুন"
+                          >
+                            <Edit3 className="w-5 h-5" />
+                          </button>
+                          <button
+                            type="button"
+                            disabled={fixingArticleId === art.id}
+                            onClick={() => setAutoFixTarget(art)}
+                            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg p-2.5 text-stone-600 hover:text-emerald-800 hover:bg-stone-100 transition-colors cursor-pointer disabled:opacity-50"
+                            title="ফরম্যাট ঠিক করুন — শিরোনাম, তালিকা, কভার ও ক্যাটাগরি এক ক্লিকে (SQL ছাড়া)"
+                            aria-label="ফরম্যাট ঠিক করুন"
+                          >
+                            <Wrench className="w-5 h-5" />
+                          </button>
+                          <span className="[&_button]:min-h-[44px] [&_button]:min-w-[44px] [&_button]:p-2.5">
+                            <DeleteArticleButton
+                              articleId={art.id}
+                              pdfUrl={art.pdfUrl || art.pdf_url || undefined}
+                              title={art.titleBn || art.title}
+                              showLabel={false}
+                              onDeleteSuccess={() => {
+                                onRefreshData();
+                                showToast('আর্টিকেল এবং সম্পর্কিত ফাইল সফলভাবে মুছে ফেলা হয়েছে!', 'success');
+                              }}
+                            />
+                          </span>
+                        </div>
+                      </article>
+                    );
+                  })
+                ) : (
+                  <p className="rounded-xl border border-stone-200 bg-white p-6 text-center text-sm text-stone-500">
+                    {lang === 'bn' ? 'কোনো আর্টিকেল পাওয়া যায়নি।' : 'No articles match your search or filter.'}
+                  </p>
+                )}
+              </div>
+              <div className="hidden border border-stone-200 rounded-xl overflow-hidden bg-white shadow-xs md:block">
                 <table className="w-full text-xs text-left">
                   <thead className="bg-stone-50 text-stone-600 font-semibold border-b border-stone-200">
                     <tr>
@@ -2284,7 +2558,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                       setAutoFixTarget(null);
                       if (target) await handleAutoFixArticle(target);
                     }}
-                    className="px-5 py-2.5 bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-bold rounded-lg transition-colors cursor-pointer disabled:opacity-50"
+                    className="px-5 py-2.5 min-h-[44px] bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-bold rounded-lg transition-colors cursor-pointer disabled:opacity-50"
                   >
                     {fixingArticleId === autoFixTarget.id
                       ? (lang === 'bn' ? 'ঠিক করা হচ্ছে...' : 'Fixing...')
@@ -2350,7 +2624,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                     value={artTitle}
                     onChange={(e) => setArtTitle(e.target.value)}
                     placeholder="e.g. Analysis of Mudaraba and Musharaka Modes"
-                    className="w-full p-2.5 bg-stone-50 border border-stone-200 rounded-lg text-stone-900"
+                    className="w-full min-h-[44px] p-2.5 bg-stone-50 border border-stone-200 rounded-lg text-stone-900"
                   />
                 </div>
                 <div>
@@ -2361,7 +2635,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                     value={artTitleBn}
                     onChange={(e) => setArtTitleBn(e.target.value)}
                     placeholder="যেমন: মুদারাবা ও মুশারাকা পদ্ধতির বাস্তব প্রয়োগ"
-                    className="w-full p-2.5 bg-stone-50 border border-stone-200 rounded-lg text-stone-900 font-bengali"
+                    className="w-full min-h-[44px] p-2.5 bg-stone-50 border border-stone-200 rounded-lg text-stone-900 font-bengali"
                   />
                 </div>
               </div>
@@ -2373,7 +2647,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                     type="text"
                     value={artAuthor}
                     onChange={(e) => setArtAuthor(e.target.value)}
-                    className="w-full p-2.5 bg-stone-50 border border-stone-200 rounded-lg text-stone-900"
+                    className="w-full min-h-[44px] p-2.5 bg-stone-50 border border-stone-200 rounded-lg text-stone-900"
                   />
                 </div>
                 <div>
@@ -2382,7 +2656,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                     type="text"
                     value={artAuthorDesignation}
                     onChange={(e) => setArtAuthorDesignation(e.target.value)}
-                    className="w-full p-2.5 bg-stone-50 border border-stone-200 rounded-lg text-stone-900"
+                    className="w-full min-h-[44px] p-2.5 bg-stone-50 border border-stone-200 rounded-lg text-stone-900"
                   />
                 </div>
               </div>
@@ -2683,7 +2957,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                   value={artSummaryBn}
                   onChange={(e) => setArtSummaryBn(e.target.value)}
                   placeholder="আর্টিকেলের মূল বক্তব্য সংক্ষেপে লিখুন..."
-                  className="w-full p-2.5 bg-stone-50 border border-stone-200 rounded-lg text-stone-900 font-bengali"
+                  className="w-full min-h-[44px] p-2.5 bg-stone-50 border border-stone-200 rounded-lg text-stone-900 font-bengali"
                 />
               </div>
 
@@ -2727,7 +3001,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                 </button>
                 <button
                   type="submit"
-                  className="px-6 py-2 bg-emerald-800 hover:bg-emerald-700 text-white text-xs font-semibold rounded-lg shadow-xs transition-colors cursor-pointer"
+                  className="px-6 py-2.5 min-h-[44px] bg-emerald-800 hover:bg-emerald-700 text-white text-xs font-semibold rounded-lg shadow-xs transition-colors cursor-pointer"
                 >
                   {editingArticleId ? 'আপডেট সেভ করুন (Update)' : 'সেভ ও প্রকাশ করুন (Publish)'}
                 </button>
@@ -2777,7 +3051,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                       value={quizTopic}
                       onChange={(e) => setQuizTopic(e.target.value)}
                       placeholder="যেমন: যাকাত"
-                      className="w-full p-2.5 bg-white border border-stone-200 rounded-lg text-stone-900 font-bengali"
+                      className="w-full min-h-[44px] p-2.5 bg-white border border-stone-200 rounded-lg text-stone-900 font-bengali"
                     />
                   </div>
                   <div>
@@ -2806,7 +3080,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                     value={quizQuestion}
                     onChange={(e) => setQuizQuestion(e.target.value)}
                     placeholder="যেমন: যাকাতের খাত কয়টি?"
-                    className="w-full p-2.5 bg-white border border-stone-200 rounded-lg text-stone-900 font-bengali"
+                    className="w-full min-h-[44px] p-2.5 bg-white border border-stone-200 rounded-lg text-stone-900 font-bengali"
                   />
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -2825,7 +3099,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                           setQuizOptions(next);
                         }}
                         placeholder={`অপশন ${['ক', 'খ', 'গ', 'ঘ'][i]}`}
-                        className="w-full p-2.5 bg-white border border-stone-200 rounded-lg text-stone-900 font-bengali"
+                        className="w-full min-h-[44px] p-2.5 bg-white border border-stone-200 rounded-lg text-stone-900 font-bengali"
                       />
                     </div>
                   ))}
@@ -2837,7 +3111,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                     value={quizExplanation}
                     onChange={(e) => setQuizExplanation(e.target.value)}
                     placeholder="যেমন: সূরা তাওবার ৬০ নম্বর আয়াতে ৮টি খাতের কথা আছে।"
-                    className="w-full p-2.5 bg-white border border-stone-200 rounded-lg text-stone-900 font-bengali"
+                    className="w-full min-h-[44px] p-2.5 bg-white border border-stone-200 rounded-lg text-stone-900 font-bengali"
                   />
                 </div>
                 <button
@@ -3024,7 +3298,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                   <button
                     type="submit"
                     disabled={isSavingSettings}
-                    className="px-6 py-2.5 bg-emerald-800 hover:bg-emerald-700 disabled:opacity-50 text-white text-xs font-semibold rounded-lg shadow-sm transition-colors cursor-pointer flex items-center gap-2"
+                    className="px-6 py-2.5 min-h-[44px] bg-emerald-800 hover:bg-emerald-700 disabled:opacity-50 text-white text-xs font-semibold rounded-lg shadow-sm transition-colors cursor-pointer flex items-center gap-2"
                   >
                     <Check className="w-4 h-4 text-emerald-300" />
                     <span>{isSavingSettings ? 'সংরক্ষণ করা হচ্ছে...' : 'সেটিংস আপডেট করুন (Save Settings)'}</span>
@@ -3220,7 +3494,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                       URL.revokeObjectURL(url);
                       setBackupStatus('Backup JSON downloaded successfully!');
                     }}
-                    className="px-4 py-2 bg-emerald-800 hover:bg-emerald-700 text-white rounded-lg font-semibold flex items-center gap-1.5"
+                    className="px-4 py-2.5 min-h-[44px] bg-emerald-800 hover:bg-emerald-700 text-white rounded-lg font-semibold flex items-center gap-1.5"
                   >
                     <Download className="w-4 h-4" />
                     <span>Download JSON Backup</span>
