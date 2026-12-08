@@ -7,12 +7,17 @@ interface PrayerAndDateStripProps {
   onOpenCalendarModal: () => void;
   onOpenPrayerTimesModal: () => void;
   lang: 'bn' | 'en';
+  /** Homepage only: the prayer card right below already shows the next
+      waqt + district, so the strip's waqt badge + district selector would
+      duplicate it. Other pages keep them (no card there). */
+  hidePrayerControls?: boolean;
 }
 
 export const PrayerAndDateStrip: React.FC<PrayerAndDateStripProps> = ({
   onOpenCalendarModal,
   onOpenPrayerTimesModal,
-  lang
+  lang,
+  hidePrayerControls = false,
 }) => {
   const triDate = getTriDate(new Date());
 
@@ -75,7 +80,10 @@ export const PrayerAndDateStrip: React.FC<PrayerAndDateStripProps> = ({
           </span>
         </div>
 
-        {/* Right: Hanafi Prayer Time for District + Quick District Switch */}
+        {/* Right: Hanafi Prayer Time for District + Quick District Switch.
+            Hidden on the homepage — the prayer card below shows the same
+            next waqt + district. Kept on every other page (no card there). */}
+        {!hidePrayerControls && (
         <div className="flex items-center justify-center sm:justify-end gap-2 flex-wrap text-[11px] sm:text-xs">
           {/* Next Prayer Badge */}
           <button
@@ -121,6 +129,7 @@ export const PrayerAndDateStrip: React.FC<PrayerAndDateStripProps> = ({
             <span className="hidden md:inline">{lang === 'bn' ? 'রূপান্তরক' : 'Converter'}</span>
           </button>
         </div>
+        )}
       </div>
     </div>
   );

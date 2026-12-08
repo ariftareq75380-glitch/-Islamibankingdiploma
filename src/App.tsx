@@ -1064,6 +1064,7 @@ export default function App() {
         onOpenCalendarModal={() => setIsCalendarModalOpen(true)}
         onOpenPrayerTimesModal={() => setIsPrayerModalOpen(true)}
         lang={lang}
+        hidePrayerControls={activeTab === 'home' && !selectedArticleForRead}
       />
 
       {/* Main View Router */}
