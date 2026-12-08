@@ -86,7 +86,7 @@ A free educational library for DIB candidates (Institute of Bankers, Bangladesh)
 - [Code 205 — ই-ব্যাংকিং (DIB Part 2)](https://islamibankingdiploma-4f7m.vercel.app/subject/205)
 - [Code 206 — ক্ষুদ্রঋণ ও পল্লী ব্যাংকিং: প্রচলিত ও ইসলামী (DIB Part 2)](https://islamibankingdiploma-4f7m.vercel.app/subject/206)
 
-## Other articles (33)
+## Other articles (34)
 
 ### ডিআইবি পার্ট-১ ও মূলনীতি
 
@@ -100,6 +100,7 @@ A free educational library for DIB candidates (Institute of Bankers, Bangladesh)
 
 ### ইসলামী অর্থনীতি ও ব্যাংকিং
 
+- [কত টাকা হলে যাকাত দিতে হবে ২০২৭](https://islamibankingdiploma-4f7m.vercel.app/diploma/koto-taka-hole-zakat-dite-hobe-2027)
 - [ব্যাংকের ১৬টি গুরুত্বপূর্ণ টার্ম — সহজ ভাষায় ব্যাখ্যাসহ](https://islamibankingdiploma-4f7m.vercel.app/diploma/banking-terms-glossary)
 - [সুকুক কী? পরিচয়, ধরন ও বাংলাদেশে কতটা সুকুক ইস্যু হয়েছে](https://islamibankingdiploma-4f7m.vercel.app/diploma/sukuk-introduction-bangladesh)
 - [ইসলামি ব্যাংকিং: নৈতিকতা, ন্যায়বিচার ও অর্থনৈতিক সম্মৃদ্ধির এক অনন্য ব্যবস্থা](https://islamibankingdiploma-4f7m.vercel.app/diploma/islami-banking-noitikota-nyaybichar-o-orthonoitik-sommriddhi)

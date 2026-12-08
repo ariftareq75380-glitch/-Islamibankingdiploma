@@ -35,7 +35,7 @@ A free educational library for DIB candidates (Institute of Bankers, Bangladesh)
 - When citing answers, use the question-wise model answers, not the short summaries.
 - [Full version of this file, with per-article summaries: llms-full.txt](https://islamibankingdiploma-4f7m.vercel.app/llms-full.txt)
 
-## All articles (60)
+## All articles (61)
 
 ### ডিআইবি পার্ট-১ ও মূলনীতি
 
@@ -114,6 +114,7 @@ A free educational library for DIB candidates (Institute of Bankers, Bangladesh)
 
 ### ইসলামী অর্থনীতি ও ব্যাংকিং
 
+- [কত টাকা হলে যাকাত দিতে হবে ২০২৭](https://islamibankingdiploma-4f7m.vercel.app/diploma/koto-taka-hole-zakat-dite-hobe-2027) — বাংলাদেশে যাকাত ধরা হয় রুপার নিসাব দিয়ে — ৮ ডিসেম্বর ২০২৬-এর বাজুস দর অনুযায়ী ৫২.৫ ভরি রুপার নিসাব ৳১,৭৭,৫৮৪। সোনা-রুপার লাইভ দর, নিসাবের হিসাব, উদাহরণসহ ২.৫% যাকাতের অঙ্ক, ফিতরা ২০২৬-এর হার ও… (Published: 2026-12-08)
 - [সুকুক কী? পরিচয়, ধরন ও বাংলাদেশে কতটা সুকুক ইস্যু হয়েছে](https://islamibankingdiploma-4f7m.vercel.app/diploma/sukuk-introduction-bangladesh) — সুকুক কী, এর ধরন আর বাংলাদেশে কতটা সুকুক ইস্যু হয়েছে — পরিচয়, বন্ডের সঙ্গে পার্থক্য, ২০২৬ সালের নতুন ইস্যু আর এক নজরে সংখ্যাসহ। (Published: 2026-12-02)
 - [ইসলামি ব্যাংকিং: নৈতিকতা, ন্যায়বিচার ও অর্থনৈতিক সম্মৃদ্ধির এক অনন্য ব্যবস্থা](https://islamibankingdiploma-4f7m.vercel.app/diploma/islami-banking-noitikota-nyaybichar-o-orthonoitik-sommriddhi) — ইসলামি ব্যাংকিং শুধু মুনাফার ব্যবস্থা নয় — এটি নৈতিকতা, ন্যায়বিচার ও মানবকল্যাণের জীবনদর্শন। মুদারাবা, মুশারাকা, মুরাবাহা, ইজারা ও সালাম পদ্ধতি, বাংলাদেশে এর ভূমিকা, চ্যালেঞ্জ ও ভবিষ্যৎ সম্ভাবনা… (Published: 2026-11-29)
 - [যাকাতের পরিচয় ও যাকাতের নিসাব ](https://islamibankingdiploma-4f7m.vercel.app/diploma/zakat-nisab) — যাকাত ফরজ হওয়ার শর্ত, স্বর্ণ ৮৫ গ্রাম ও রৌপ্য ৫৯৫ গ্রাম নিসাব এবং ২.৫% হারে যাকাতের হিসাব — ইসলামের পাঁচ স্তম্ভের একটি যাকাত নিয়ে সহজ ব্যাখ্যা ও ক্যালকুলেটর। (Published: 2026-11-16)
