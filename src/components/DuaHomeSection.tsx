@@ -2,8 +2,9 @@ import React from 'react';
 import { BookHeart, ChevronRight } from 'lucide-react';
 import { getDuaBySlug } from '../data/duas';
 
-// Homepage dua section — compact band directly below the prayer card
-// (owner's order 8 Dec 2026: the library must be findable by everyone).
+// Homepage dua section — boxed card directly below the prayer card
+// (owner's order 8 Dec 2026: the library must be findable by everyone;
+// his 19:28 tweak: put it in a box/card, not a flat band).
 // One section only: title + short line + "view all" button + quick-link
 // chips to the most-searched everyday duas. Chip labels come from the dua
 // data, never hardcoded, so they can never drift from the pages. Chip
@@ -31,10 +32,11 @@ export const DuaHomeSection: React.FC<DuaHomeSectionProps> = ({ lang, onNavigate
 
   return (
     <section
-      className="bg-white border-b border-stone-100 px-4 py-4 font-bengali"
+      className="px-4 py-3 font-bengali"
       aria-label={lang === 'bn' ? 'দোয়ার ভান্ডার' : 'Dua Library'}
     >
       <div className="max-w-7xl mx-auto">
+        <div className="bg-white border border-stone-200 rounded-2xl shadow-sm px-4 py-4">
         <div className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-2.5 min-w-0">
             <span className="w-9 h-9 rounded-xl bg-emerald-50 border border-emerald-100 flex items-center justify-center shrink-0">
@@ -69,6 +71,7 @@ export const DuaHomeSection: React.FC<DuaHomeSectionProps> = ({ lang, onNavigate
               {dua.titleBn}
             </button>
           ))}
+        </div>
         </div>
       </div>
     </section>
