@@ -9,6 +9,10 @@ import {
   Check, 
   FileText, 
   Inbox,
+  Mail,
+  BarChart3,
+  Gauge,
+  ListChecks,
   Download, 
   RefreshCw,
   Lock,
@@ -147,7 +151,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
 
 
 
-  const [activeTab, setActiveTab] = useState<'resources' | 'new-resource' | 'seo-audit' | 'articles' | 'new-article' | 'quiz' | 'submissions' | 'settings' | 'backup'>('resources');
+  const [activeTab, setActiveTab] = useState<'resources' | 'new-resource' | 'seo-audit' | 'articles' | 'new-article' | 'quiz' | 'submissions' | 'messages' | 'stats' | 'indexing' | 'queue' | 'settings' | 'backup'>('resources');
 
   // Search & Filter state for Admin resources archive
   const [resourceSearch, setResourceSearch] = useState('');
@@ -401,6 +405,317 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
       case 'approved': return 'bg-sky-50 text-sky-800 border-sky-200';
       case 'published': return 'bg-emerald-50 text-emerald-800 border-emerald-200';
       case 'rejected': return 'bg-red-50 text-red-800 border-red-200';
+    }
+  };
+
+  // ---- Tab 1: বার্তা (contact_messages inbox) ----
+  // contact_messages টেবিলে এখনো is_read / is_replied কলাম নেই (SQL ফাইল
+  // ~/workspace/site-improvement/admin-additions-1-4.sql না চালানো পর্যন্ত)।
+  // তাই select('*') দিয়ে আনা হয় এবং কলামগুলো নাম ধরে চাওয়া হয় না —
+  // নাম ধরে চাইলে টেবিল না থাকা অবস্থায় কোয়েরিই ভেঙে যেত। মান না থাকলে
+  // false ধরা হয়; UPDATE ব্যর্থ হলে টোস্টে SQL চালাতে বলা হয়।
+  type ContactMessage = {
+    id: number;
+    name: string;
+    email: string;
+    subject: string | null;
+    message: string;
+    created_at: string;
+    is_read: boolean;
+    is_replied: boolean;
+  };
+
+  const [messages, setMessages] = useState<ContactMessage[]>([]);
+  const [messagesLoaded, setMessagesLoaded] = useState(false);
+  const [messagesLoading, setMessagesLoading] = useState(false);
+  const [messagesError, setMessagesError] = useState<string | null>(null);
+  const [expandedMessageId, setExpandedMessageId] = useState<number | null>(null);
+  const [confirmDeleteMessageId, setConfirmDeleteMessageId] = useState<number | null>(null);
+  const [deletingMessageId, setDeletingMessageId] = useState<number | null>(null);
+  const [updatingMessageId, setUpdatingMessageId] = useState<number | null>(null);
+
+  const loadMessages = async () => {
+    setMessagesLoading(true);
+    setMessagesError(null);
+    const { data, error } = await supabase
+      .from('contact_messages')
+      .select('*')
+      .order('created_at', { ascending: false });
+    setMessagesLoading(false);
+    if (error) {
+      setMessagesError(
+        lang === 'bn'
+          ? 'বার্তা আনা যায়নি। টেবিলটি তৈরি আছে কি না যাচাই করুন (supabase/migrations/20261118_contact_messages.sql), তারপর আবার চেষ্টা করুন।'
+          : 'Could not load messages. Check that the table exists, then try again.'
+      );
+      return;
+    }
+    setMessages(((data ?? []) as any[]).map((row) => ({
+      id: row.id,
+      name: row.name,
+      email: row.email,
+      subject: row.subject ?? null,
+      message: row.message,
+      created_at: row.created_at,
+      is_read: row.is_read ?? false,
+      is_replied: row.is_replied ?? false,
+    })));
+    setMessagesLoaded(true);
+  };
+
+  // Load once on sign-in (so the tab count is fresh) and refresh whenever
+  // the tab is opened.
+  useEffect(() => {
+    if (session) {
+      loadMessages();
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [session]);
+
+  useEffect(() => {
+    if (activeTab === 'messages' && session) {
+      loadMessages();
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [activeTab, session]);
+
+  const handleMessageFlagChange = async (id: number, field: 'is_read' | 'is_replied', value: boolean) => {
+    setUpdatingMessageId(id);
+    const { error } = await supabase
+      .from('contact_messages')
+      .update({ [field]: value })
+      .eq('id', id);
+    setUpdatingMessageId(null);
+    if (error) {
+      showToast(lang === 'bn' ? 'অবস্থা বদলাতে SQL চালাতে হবে (admin-additions-1-4.sql)' : 'Run the SQL file first to change the status (admin-additions-1-4.sql).', 'error');
+      return;
+    }
+    setMessages((prev) => prev.map((m) => (m.id === id ? { ...m, [field]: value } : m)));
+    showToast(lang === 'bn' ? 'অবস্থা বদলানো হয়েছে।' : 'Status updated.');
+  };
+
+  const handleDeleteMessage = async (id: number) => {
+    setDeletingMessageId(id);
+    const { error } = await supabase.from('contact_messages').delete().eq('id', id);
+    setDeletingMessageId(null);
+    setConfirmDeleteMessageId(null);
+    if (error) {
+      showToast(lang === 'bn' ? 'বার্তাটি মোছা যায়নি।' : 'Could not delete the message.', 'error');
+      return;
+    }
+    setMessages((prev) => prev.filter((m) => m.id !== id));
+    if (expandedMessageId === id) setExpandedMessageId(null);
+    showToast(lang === 'bn' ? 'বার্তাটি মোছা হয়েছে।' : 'Message deleted.');
+  };
+
+  // ---- Tab 2: পরিসংখ্যান (real data only — no invented numbers) ----
+  type PopularPage = { slug: string; title: string; views: number };
+  type DailyVisitRow = { day: string; visits: number };
+
+  const [statsLoaded, setStatsLoaded] = useState(false);
+  const [statsLoading, setStatsLoading] = useState(false);
+  const [statsError, setStatsError] = useState<string | null>(null);
+  const [totalVisitors, setTotalVisitors] = useState<number | null>(null);
+  const [popularPages, setPopularPages] = useState<PopularPage[]>([]);
+  const [dailyVisits, setDailyVisits] = useState<DailyVisitRow[] | null>(null);
+
+  const loadStats = async () => {
+    setStatsLoading(true);
+    setStatsError(null);
+    const [visitCount, viewCounts] = await Promise.all([
+      StorageService.getSiteVisitCount(),
+      StorageService.getArticleViewCounts(articles.map((a) => a.slug)),
+    ]);
+    // Daily trend: needs the site_visits_daily RPC (SQL file). Until it
+    // exists this stays null and the tab shows an honest note instead.
+    let trend: DailyVisitRow[] | null = null;
+    try {
+      const { data, error } = await supabase.rpc('site_visits_daily', { days: 7 });
+      if (!error && Array.isArray(data)) {
+        trend = (data as { day: string; visits: number | string }[]).map((row) => ({
+          day: row.day,
+          visits: Number(row.visits) || 0,
+        }));
+      }
+    } catch {
+      trend = null;
+    }
+    setStatsLoading(false);
+    if (visitCount === null && viewCounts === null) {
+      setStatsError(
+        lang === 'bn'
+          ? 'পরিসংখ্যান আনা যায়নি। ভিজিটর টেবিলগুলো তৈরি আছে কি না যাচাই করুন (supabase/migrations/20261118_visitor_analytics.sql), তারপর আবার চেষ্টা করুন।'
+          : 'Could not load statistics. Check that the visitor tables exist, then try again.'
+      );
+      return;
+    }
+    setTotalVisitors(visitCount);
+    if (viewCounts) {
+      const ranked = Object.entries(viewCounts)
+        .map(([slug, views]) => ({
+          slug,
+          title: articles.find((a) => a.slug === slug)?.titleBn || slug,
+          views,
+        }))
+        .sort((a, b) => b.views - a.views)
+        .slice(0, 10);
+      setPopularPages(ranked);
+    } else {
+      setPopularPages([]);
+    }
+    setDailyVisits(trend);
+    setStatsLoaded(true);
+  };
+
+  useEffect(() => {
+    if (activeTab === 'stats' && session) {
+      loadStats();
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [activeTab, session]);
+
+  const formatStatsDay = (isoDate: string) => {
+    try {
+      return new Date(`${isoDate}T00:00:00+06:00`).toLocaleDateString('bn-BD', { day: 'numeric', month: 'short' });
+    } catch {
+      return isoDate;
+    }
+  };
+
+  // ---- Tab 3: ইনডেক্সিং (latest GSC snapshot row) ----
+  type GscSnapshot = {
+    id: number;
+    checked_at: string;
+    indexed_count: number | null;
+    not_indexed_count: number | null;
+    not_indexed_breakdown: Record<string, number> | null;
+    last_request_url: string | null;
+    last_request_status: string | null;
+    last_request_at: string | null;
+    quota_state: string | null;
+    priority_status: Record<string, string> | null;
+    notes: string | null;
+  };
+
+  const [gscSnapshot, setGscSnapshot] = useState<GscSnapshot | null>(null);
+  const [gscLoaded, setGscLoaded] = useState(false);
+  const [gscLoading, setGscLoading] = useState(false);
+  const [gscError, setGscError] = useState<string | null>(null);
+
+  const loadIndexing = async () => {
+    setGscLoading(true);
+    setGscError(null);
+    const { data, error } = await supabase
+      .from('gsc_indexing_snapshots')
+      .select('*')
+      .order('checked_at', { ascending: false })
+      .limit(1)
+      .maybeSingle();
+    setGscLoading(false);
+    if (error) {
+      setGscSnapshot(null);
+      setGscError(
+        lang === 'bn'
+          ? 'এখনো তথ্য আসেনি — দৈনিক ১৫:০০ চেকের ফল এখানে আসবে (SQL: admin-additions-1-4.sql)'
+          : 'No data yet — the daily 15:00 check result will appear here (SQL: admin-additions-1-4.sql).'
+      );
+      return;
+    }
+    setGscSnapshot((data ?? null) as GscSnapshot | null);
+    setGscLoaded(true);
+  };
+
+  useEffect(() => {
+    if (activeTab === 'indexing' && session) {
+      loadIndexing();
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [activeTab, session]);
+
+  const formatSnapshotDateTime = (iso: string | null) => {
+    if (!iso) return null;
+    try {
+      return new Date(iso).toLocaleString('bn-BD', { day: 'numeric', month: 'long', year: 'numeric', hour: 'numeric', minute: '2-digit' });
+    } catch {
+      return iso;
+    }
+  };
+
+  // Priority pages from the daily 15:00 GSC cron
+  // (~/workspace/goals/goal-4/crons/daily/gsc-daily-indexing-check__daily@15:00:00.md).
+  // The two 106 URLs are the year-wise book and the model-answers page from
+  // the live sitemap. Status comes from the snapshot's priority_status when
+  // present, otherwise "অবস্থা জানা নেই".
+  const GSC_PRIORITY_PAGES: Array<{ label: string; url: string }> = [
+    { label: '১০১ টপিক-ভিত্তিক গাইড', url: 'https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-101-topic-wise-guide' },
+    { label: 'যাকাতের নিসাব', url: 'https://islamibankingdiploma-4f7m.vercel.app/diploma/zakat-nisab' },
+    { label: 'মুদারাবা সংজ্ঞা', url: 'https://islamibankingdiploma-4f7m.vercel.app/diploma/mudaraba-definition' },
+    { label: 'রিবা বনাম মুনাফা', url: 'https://islamibankingdiploma-4f7m.vercel.app/diploma/riba-vs-profit-fundamental-distinctions' },
+    { label: 'DIB পরীক্ষার রোডম্যাপ', url: 'https://islamibankingdiploma-4f7m.vercel.app/diploma/strategic-roadmap-to-ace-dib-examination' },
+    { label: 'বাংলাদেশের ইসলামি ব্যাংকিং', url: 'https://islamibankingdiploma-4f7m.vercel.app/diploma/dynamics-and-challenges-of-islamic-banking-bangladesh' },
+    { label: '১০৬ সালভিত্তিক বই (২০২৩–২০২৫)', url: 'https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-106-model-answers-2023-2025' },
+    { label: '১০৬ মডেল উত্তর', url: 'https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-code-106-model-answers' },
+  ];
+
+  // ---- Tab 4: আর্টিকেল সারি (daily article queue — read-only list) ----
+  type QueueRow = {
+    position: number;
+    topic: string;
+    slug: string;
+    status: 'DONE' | 'NEXT' | 'QUEUED' | 'DEFERRED';
+    status_note: string | null;
+    published_at: string | null;
+    live_url: string | null;
+  };
+
+  const [queueRows, setQueueRows] = useState<QueueRow[]>([]);
+  const [queueLoaded, setQueueLoaded] = useState(false);
+  const [queueLoading, setQueueLoading] = useState(false);
+  const [queueError, setQueueError] = useState<string | null>(null);
+
+  const loadQueue = async () => {
+    setQueueLoading(true);
+    setQueueError(null);
+    const { data, error } = await supabase
+      .from('daily_article_queue')
+      .select('*')
+      .order('position', { ascending: true });
+    setQueueLoading(false);
+    if (error) {
+      setQueueRows([]);
+      setQueueError(
+        lang === 'bn'
+          ? 'আর্টিকেল সারি এখনো তৈরি হয়নি — SQL চালান (admin-additions-1-4.sql)।'
+          : 'The article queue is not set up yet — run the SQL file (admin-additions-1-4.sql).'
+      );
+      return;
+    }
+    setQueueRows((data ?? []) as QueueRow[]);
+    setQueueLoaded(true);
+  };
+
+  useEffect(() => {
+    if (activeTab === 'queue' && session) {
+      loadQueue();
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [activeTab, session]);
+
+  const queueStatusLabel = (status: QueueRow['status']) => {
+    switch (status) {
+      case 'DONE': return 'প্রকাশিত';
+      case 'NEXT': return 'পরবর্তী';
+      case 'QUEUED': return 'সারিতে আছে';
+      case 'DEFERRED': return 'পরে';
+    }
+  };
+
+  const queueStatusBadgeClass = (status: QueueRow['status']) => {
+    switch (status) {
+      case 'DONE': return 'bg-emerald-50 text-emerald-800 border-emerald-200';
+      case 'NEXT': return 'bg-amber-50 text-amber-800 border-amber-200';
+      case 'QUEUED': return 'bg-sky-50 text-sky-800 border-sky-200';
+      case 'DEFERRED': return 'bg-stone-100 text-stone-600 border-stone-200';
     }
   };
 
@@ -1382,6 +1697,42 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
           >
             <Inbox className="w-3.5 h-3.5 text-emerald-600" />
             <span>{lang === 'bn' ? `জমা লেখা${submissionsLoaded ? ` (${submissions.length})` : ''}` : `Submissions${submissionsLoaded ? ` (${submissions.length})` : ''}`}</span>
+          </button>
+          <button
+            onClick={() => setActiveTab('messages')}
+            className={`min-h-[44px] whitespace-nowrap shrink-0 px-4 py-2 font-semibold rounded-t-lg transition-colors flex items-center gap-1.5 ${
+              activeTab === 'messages' ? 'bg-white text-emerald-900 border-t-2 border-emerald-800' : 'text-stone-600 hover:text-stone-900'
+            }`}
+          >
+            <Mail className="w-3.5 h-3.5 text-emerald-600" />
+            <span>{lang === 'bn' ? `বার্তা${messagesLoaded ? ` (${messages.length})` : ''}` : `Messages${messagesLoaded ? ` (${messages.length})` : ''}`}</span>
+          </button>
+          <button
+            onClick={() => setActiveTab('stats')}
+            className={`min-h-[44px] whitespace-nowrap shrink-0 px-4 py-2 font-semibold rounded-t-lg transition-colors flex items-center gap-1.5 ${
+              activeTab === 'stats' ? 'bg-white text-emerald-900 border-t-2 border-emerald-800' : 'text-stone-600 hover:text-stone-900'
+            }`}
+          >
+            <BarChart3 className="w-3.5 h-3.5 text-emerald-600" />
+            <span>{lang === 'bn' ? 'পরিসংখ্যান' : 'Statistics'}</span>
+          </button>
+          <button
+            onClick={() => setActiveTab('indexing')}
+            className={`min-h-[44px] whitespace-nowrap shrink-0 px-4 py-2 font-semibold rounded-t-lg transition-colors flex items-center gap-1.5 ${
+              activeTab === 'indexing' ? 'bg-white text-emerald-900 border-t-2 border-emerald-800' : 'text-stone-600 hover:text-stone-900'
+            }`}
+          >
+            <Gauge className="w-3.5 h-3.5 text-emerald-600" />
+            <span>{lang === 'bn' ? 'ইনডেক্সিং' : 'Indexing'}</span>
+          </button>
+          <button
+            onClick={() => setActiveTab('queue')}
+            className={`min-h-[44px] whitespace-nowrap shrink-0 px-4 py-2 font-semibold rounded-t-lg transition-colors flex items-center gap-1.5 ${
+              activeTab === 'queue' ? 'bg-white text-emerald-900 border-t-2 border-emerald-800' : 'text-stone-600 hover:text-stone-900'
+            }`}
+          >
+            <ListChecks className="w-3.5 h-3.5 text-emerald-600" />
+            <span>{lang === 'bn' ? 'আর্টিকেল সারি' : 'Article Queue'}</span>
           </button>
           <button
             onClick={() => setActiveTab('quiz')}
@@ -3457,6 +3808,472 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                     </div>
                   );
                 })}
+              </div>
+            </div>
+          )}
+
+          {/* TAB: বার্তা (contact_messages inbox) */}
+          {activeTab === 'messages' && (
+            <div className="space-y-6 text-xs">
+              <div className="flex items-center justify-between border-b border-stone-200 pb-2">
+                <div>
+                  <h3 className="text-base font-bold text-stone-900">
+                    {lang === 'bn' ? 'বার্তা' : 'Contact Messages'}
+                  </h3>
+                  <p className="text-stone-500 mt-1">
+                    {lang === 'bn'
+                      ? 'যোগাযোগ ফরম থেকে পাঠানো বার্তাগুলো — নতুনগুলো আগে দেখানো হয়। জবাব দিতে চাইলে ইমেইলে ক্লিক করুন।'
+                      : 'Messages sent from the contact form — newest first. Click an email address to reply.'}
+                  </p>
+                </div>
+                <div className="flex items-center gap-2 shrink-0">
+                  <span className="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 font-semibold border border-emerald-200">
+                    {lang === 'bn' ? `মোট ${messages.length}টি` : `${messages.length} total`}
+                  </span>
+                  {messagesLoaded && messages.some((m) => !m.is_read) && (
+                    <span className="px-2.5 py-1 rounded-full bg-amber-50 text-amber-800 font-semibold border border-amber-200">
+                      {lang === 'bn' ? `অপঠিত ${messages.filter((m) => !m.is_read).length}টি` : `${messages.filter((m) => !m.is_read).length} unread`}
+                    </span>
+                  )}
+                  <button
+                    onClick={loadMessages}
+                    disabled={messagesLoading}
+                    className="px-3 py-1.5 rounded-lg border border-stone-200 bg-white text-stone-700 font-semibold hover:bg-stone-50 transition-colors cursor-pointer flex items-center gap-1.5 disabled:opacity-50"
+                  >
+                    <RefreshCw className="w-3.5 h-3.5" />
+                    <span>{messagesLoading ? 'আনা হচ্ছে…' : 'রিফ্রেশ'}</span>
+                  </button>
+                </div>
+              </div>
+
+              {messagesLoading && messages.length === 0 && (
+                <p className="text-stone-500">বার্তা আনা হচ্ছে…</p>
+              )}
+
+              {messagesError && (
+                <div className="p-4 rounded-xl border border-red-200 bg-red-50 text-red-800 leading-relaxed">
+                  {messagesError}
+                </div>
+              )}
+
+              {!messagesLoading && !messagesError && messages.length === 0 && (
+                <div className="p-8 text-center rounded-xl border border-stone-200 bg-stone-50">
+                  <Mail className="w-8 h-8 text-stone-300 mx-auto mb-2" />
+                  <p className="font-bold text-stone-700 text-sm">এখনো কোনো বার্তা আসেনি</p>
+                  <p className="text-stone-500 mt-1">কেউ যোগাযোগ ফরম থেকে বার্তা পাঠালে তা এখানে দেখা যাবে।</p>
+                </div>
+              )}
+
+              <div className="space-y-3">
+                {messages.map((msg) => {
+                  const isExpanded = expandedMessageId === msg.id;
+                  const isConfirmingDelete = confirmDeleteMessageId === msg.id;
+                  const isDeleting = deletingMessageId === msg.id;
+                  const isUpdating = updatingMessageId === msg.id;
+                  const previewLimit = 280;
+                  const showToggle = msg.message.length > previewLimit;
+                  const shownMessage = !showToggle || isExpanded
+                    ? msg.message
+                    : `${msg.message.slice(0, previewLimit)}…`;
+                  return (
+                    <div key={msg.id} className="p-4 bg-white rounded-xl border border-stone-200 space-y-3">
+                      <div className="flex items-start justify-between gap-3">
+                        <div className="min-w-0">
+                          <h4 className="text-sm font-bold text-stone-900 leading-snug">{msg.subject || '—'}</h4>
+                          <p className="text-stone-500 mt-1">
+                            <span className="font-semibold text-stone-700">{msg.name}</span>
+                            {' • '}
+                            <a href={`mailto:${msg.email}`} className="text-emerald-800 hover:underline break-all">{msg.email}</a>
+                            {' • '}
+                            <span>{formatSubmissionDate(msg.created_at)}</span>
+                          </p>
+                        </div>
+                        <span className={`px-2.5 py-1 rounded-full font-semibold border shrink-0 ${msg.is_read ? 'bg-stone-100 text-stone-600 border-stone-200' : 'bg-amber-50 text-amber-800 border-amber-200'}`}>
+                          {msg.is_read ? 'পড়া হয়েছে' : 'অপঠিত'}
+                        </span>
+                      </div>
+
+                      <div className="p-3 bg-stone-50 rounded-lg border border-stone-100 text-stone-700 leading-relaxed whitespace-pre-wrap break-words">
+                        {shownMessage}
+                      </div>
+                      {showToggle && (
+                        <button
+                          onClick={() => setExpandedMessageId(isExpanded ? null : msg.id)}
+                          className="text-emerald-800 hover:text-emerald-700 font-semibold cursor-pointer"
+                        >
+                          {isExpanded ? 'সংক্ষেপে দেখুন' : 'পুরো বার্তা দেখুন'}
+                        </button>
+                      )}
+
+                      <div className="flex flex-wrap items-center gap-2 pt-1 border-t border-stone-100">
+                        <button
+                          onClick={() => handleMessageFlagChange(msg.id, 'is_read', !msg.is_read)}
+                          disabled={isUpdating}
+                          className="px-3 py-1.5 min-h-[44px] rounded-lg border border-stone-200 bg-white text-stone-700 font-semibold hover:bg-stone-50 transition-colors cursor-pointer disabled:opacity-50"
+                        >
+                          {msg.is_read ? 'অপঠিত করুন' : 'পড়া হয়েছে'}
+                        </button>
+                        <button
+                          onClick={() => handleMessageFlagChange(msg.id, 'is_replied', !msg.is_replied)}
+                          disabled={isUpdating}
+                          className={`px-3 py-1.5 min-h-[44px] rounded-lg border font-semibold transition-colors cursor-pointer disabled:opacity-50 ${msg.is_replied ? 'border-emerald-200 bg-emerald-50 text-emerald-800' : 'border-stone-200 bg-white text-stone-700 hover:bg-stone-50'}`}
+                        >
+                          {msg.is_replied ? '✓ জবাব দেওয়া হয়েছে' : 'জবাব দেওয়া হয়েছে'}
+                        </button>
+                        {isUpdating && <span className="text-stone-500">বদলানো হচ্ছে…</span>}
+                        <span className="flex-1" />
+                        {!isConfirmingDelete ? (
+                          <button
+                            onClick={() => setConfirmDeleteMessageId(msg.id)}
+                            className="px-3 py-1.5 rounded-lg border border-red-200 bg-white text-red-700 font-semibold hover:bg-red-50 transition-colors cursor-pointer flex items-center gap-1.5"
+                          >
+                            <Trash2 className="w-3.5 h-3.5" />
+                            <span>মুছুন</span>
+                          </button>
+                        ) : (
+                          <span className="flex items-center gap-2">
+                            <span className="text-red-700 font-semibold">মুছে ফেলবেন?</span>
+                            <button
+                              onClick={() => handleDeleteMessage(msg.id)}
+                              disabled={isDeleting}
+                              className="px-3 py-1.5 rounded-lg bg-red-700 hover:bg-red-800 text-white font-semibold transition-colors cursor-pointer disabled:opacity-50"
+                            >
+                              {isDeleting ? 'মোছা হচ্ছে…' : 'হ্যাঁ, মুছুন'}
+                            </button>
+                            <button
+                              onClick={() => setConfirmDeleteMessageId(null)}
+                              disabled={isDeleting}
+                              className="px-3 py-1.5 rounded-lg border border-stone-200 bg-white text-stone-700 font-semibold hover:bg-stone-50 transition-colors cursor-pointer disabled:opacity-50"
+                            >
+                              বাতিল
+                            </button>
+                          </span>
+                        )}
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+
+          {/* TAB: পরিসংখ্যান (real data only) */}
+          {activeTab === 'stats' && (
+            <div className="space-y-6 text-xs">
+              <div className="flex items-center justify-between border-b border-stone-200 pb-2">
+                <div>
+                  <h3 className="text-base font-bold text-stone-900">
+                    {lang === 'bn' ? 'পরিসংখ্যান' : 'Statistics'}
+                  </h3>
+                  <p className="text-stone-500 mt-1">
+                    {lang === 'bn'
+                      ? 'সাইটের আসল ভিজিটর ও পাঠকসংখ্যা — কোনো সংখ্যাই অনুমান বা আগে থেকে লেখা নয়।'
+                      : 'Real visitor and reader numbers — nothing here is estimated or hardcoded.'}
+                  </p>
+                </div>
+                <button
+                  onClick={loadStats}
+                  disabled={statsLoading}
+                  className="px-3 py-1.5 rounded-lg border border-stone-200 bg-white text-stone-700 font-semibold hover:bg-stone-50 transition-colors cursor-pointer flex items-center gap-1.5 disabled:opacity-50 shrink-0"
+                >
+                  <RefreshCw className="w-3.5 h-3.5" />
+                  <span>{statsLoading ? 'আনা হচ্ছে…' : 'রিফ্রেশ'}</span>
+                </button>
+              </div>
+
+              {statsLoading && !statsLoaded && (
+                <p className="text-stone-500">পরিসংখ্যান আনা হচ্ছে…</p>
+              )}
+
+              {statsError && (
+                <div className="p-4 rounded-xl border border-red-200 bg-red-50 text-red-800 leading-relaxed">
+                  {statsError}
+                </div>
+              )}
+
+              {!statsLoading && !statsError && statsLoaded && (
+                <>
+                  <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+                    <div className="p-4 bg-white rounded-xl border border-stone-200 text-center">
+                      <p className="text-lg font-bold text-emerald-900">{totalVisitors === null ? '—' : totalVisitors.toLocaleString('bn-BD')}</p>
+                      <p className="font-semibold text-stone-600 mt-0.5">মোট ভিজিটর</p>
+                    </div>
+                    <div className="p-4 bg-white rounded-xl border border-stone-200 text-center">
+                      <p className="text-lg font-bold text-emerald-900">{articles.length.toLocaleString('bn-BD')}</p>
+                      <p className="font-semibold text-stone-600 mt-0.5">আর্টিকেল</p>
+                    </div>
+                    <div className="p-4 bg-white rounded-xl border border-stone-200 text-center">
+                      <p className="text-lg font-bold text-emerald-900">{resources.length.toLocaleString('bn-BD')}</p>
+                      <p className="font-semibold text-stone-600 mt-0.5">পিডিএফ রিসোর্স</p>
+                    </div>
+                    <div className="p-4 bg-white rounded-xl border border-stone-200 text-center">
+                      <p className="text-lg font-bold text-emerald-900">{submissions.filter((s) => s.status === 'pending').length.toLocaleString('bn-BD')}</p>
+                      <p className="font-semibold text-stone-600 mt-0.5">অপেক্ষমাণ জমা লেখা</p>
+                    </div>
+                  </div>
+
+                  <div className="p-4 bg-white rounded-xl border border-stone-200 space-y-3">
+                    <h4 className="text-sm font-bold text-stone-900">সবচেয়ে বেশি পড়া পাতা (সেরা ১০)</h4>
+                    {popularPages.length === 0 ? (
+                      <p className="text-stone-500">এখনো কোনো আর্টিকেল পড়ার হিসাব আসেনি।</p>
+                    ) : (
+                      <ol className="space-y-2">
+                        {popularPages.map((page, i) => (
+                          <li key={page.slug} className="flex items-center gap-3">
+                            <span className="w-5 shrink-0 text-center font-bold text-stone-400">{(i + 1).toLocaleString('bn-BD')}</span>
+                            <span className="min-w-0 flex-1 truncate font-semibold text-stone-800">{page.title}</span>
+                            <span className="shrink-0 font-bold text-emerald-900">{page.views.toLocaleString('bn-BD')} বার</span>
+                          </li>
+                        ))}
+                      </ol>
+                    )}
+                  </div>
+
+                  <div className="p-4 bg-white rounded-xl border border-stone-200 space-y-3">
+                    <h4 className="text-sm font-bold text-stone-900">শেষ ৭ দিনের দৈনিক ভিজিটর</h4>
+                    {dailyVisits === null ? (
+                      <p className="text-stone-500 leading-relaxed">দৈনিক ধারা দেখতে SQL চালান (admin-additions-1-4.sql)</p>
+                    ) : (
+                      <div className="space-y-2">
+                        {dailyVisits.map((row) => {
+                          const max = Math.max(1, ...dailyVisits.map((r) => r.visits));
+                          return (
+                            <div key={row.day} className="flex items-center gap-3">
+                              <span className="w-16 shrink-0 font-semibold text-stone-600">{formatStatsDay(row.day)}</span>
+                              <div className="flex-1 h-4 rounded bg-stone-100 overflow-hidden">
+                                <div className="h-full bg-emerald-700 rounded" style={{ width: `${Math.max(row.visits > 0 ? 4 : 0, (row.visits / max) * 100)}%` }} />
+                              </div>
+                              <span className="w-12 shrink-0 text-right font-bold text-emerald-900">{row.visits.toLocaleString('bn-BD')}</span>
+                            </div>
+                          );
+                        })}
+                      </div>
+                    )}
+                  </div>
+                </>
+              )}
+            </div>
+          )}
+
+          {/* TAB: ইনডেক্সিং (latest GSC snapshot) */}
+          {activeTab === 'indexing' && (
+            <div className="space-y-6 text-xs">
+              <div className="flex items-center justify-between border-b border-stone-200 pb-2">
+                <div>
+                  <h3 className="text-base font-bold text-stone-900">
+                    {lang === 'bn' ? 'ইনডেক্সিং' : 'Indexing'}
+                  </h3>
+                  <p className="text-stone-500 mt-1">
+                    {lang === 'bn'
+                      ? 'দৈনিক ১৫:০০ গুগল সার্চ কনসোল চেকের সর্বশেষ ফল — এখান থেকে সরাসরি গুগলে কিছু চাওয়া হয় না।'
+                      : 'Latest result of the daily 15:00 Google Search Console check — nothing is requested from Google here.'}
+                  </p>
+                </div>
+                <button
+                  onClick={loadIndexing}
+                  disabled={gscLoading}
+                  className="px-3 py-1.5 rounded-lg border border-stone-200 bg-white text-stone-700 font-semibold hover:bg-stone-50 transition-colors cursor-pointer flex items-center gap-1.5 disabled:opacity-50 shrink-0"
+                >
+                  <RefreshCw className="w-3.5 h-3.5" />
+                  <span>{gscLoading ? 'আনা হচ্ছে…' : 'রিফ্রেশ'}</span>
+                </button>
+              </div>
+
+              {gscLoading && !gscLoaded && (
+                <p className="text-stone-500">ইনডেক্সিং তথ্য আনা হচ্ছে…</p>
+              )}
+
+              {gscError && (
+                <div className="p-8 text-center rounded-xl border border-stone-200 bg-stone-50">
+                  <Gauge className="w-8 h-8 text-stone-300 mx-auto mb-2" />
+                  <p className="font-bold text-stone-700 text-sm leading-relaxed">{gscError}</p>
+                </div>
+              )}
+
+              {!gscLoading && !gscError && gscLoaded && gscSnapshot === null && (
+                <div className="p-8 text-center rounded-xl border border-stone-200 bg-stone-50">
+                  <Gauge className="w-8 h-8 text-stone-300 mx-auto mb-2" />
+                  <p className="font-bold text-stone-700 text-sm">এখনো তথ্য আসেনি — দৈনিক ১৫:০০ চেকের ফল এখানে আসবে (SQL: admin-additions-1-4.sql)</p>
+                </div>
+              )}
+
+              {!gscLoading && !gscError && gscSnapshot !== null && (
+                <>
+                  <div className="grid grid-cols-2 gap-2">
+                    <div className="p-4 bg-white rounded-xl border border-stone-200 text-center">
+                      <p className="text-lg font-bold text-emerald-900">{gscSnapshot.indexed_count === null ? '—' : gscSnapshot.indexed_count.toLocaleString('bn-BD')}</p>
+                      <p className="font-semibold text-stone-600 mt-0.5">ইনডেক্স হয়েছে</p>
+                    </div>
+                    <div className="p-4 bg-white rounded-xl border border-stone-200 text-center">
+                      <p className="text-lg font-bold text-emerald-900">{gscSnapshot.not_indexed_count === null ? '—' : gscSnapshot.not_indexed_count.toLocaleString('bn-BD')}</p>
+                      <p className="font-semibold text-stone-600 mt-0.5">ইনডেক্স হয়নি</p>
+                    </div>
+                  </div>
+
+                  <div className="p-4 bg-white rounded-xl border border-stone-200 space-y-2">
+                    <p className="text-stone-700">
+                      <span className="font-semibold">সর্বশেষ চেক: </span>
+                      {formatSnapshotDateTime(gscSnapshot.checked_at) ?? '—'}
+                    </p>
+                    {gscSnapshot.quota_state && (
+                      <p className="text-stone-700">
+                        <span className="font-semibold">কোটার অবস্থা: </span>
+                        {gscSnapshot.quota_state}
+                      </p>
+                    )}
+                    {gscSnapshot.last_request_url && (
+                      <p className="text-stone-700 leading-relaxed">
+                        <span className="font-semibold">সর্বশেষ অনুরোধ: </span>
+                        <span className="break-all">{gscSnapshot.last_request_url}</span>
+                        {gscSnapshot.last_request_status && (
+                          <>
+                            {' — '}
+                            <span className="font-semibold">{gscSnapshot.last_request_status}</span>
+                          </>
+                        )}
+                        {gscSnapshot.last_request_at && (
+                          <>
+                            {' ('}
+                            {formatSnapshotDateTime(gscSnapshot.last_request_at)}
+                            {')'}
+                          </>
+                        )}
+                      </p>
+                    )}
+                    {gscSnapshot.notes && (
+                      <p className="text-stone-700 leading-relaxed whitespace-pre-wrap break-words">
+                        <span className="font-semibold">মন্তব্য: </span>
+                        {gscSnapshot.notes}
+                      </p>
+                    )}
+                  </div>
+
+                  {gscSnapshot.not_indexed_breakdown && Object.keys(gscSnapshot.not_indexed_breakdown).length > 0 && (
+                    <div className="p-4 bg-white rounded-xl border border-stone-200 space-y-2">
+                      <h4 className="text-sm font-bold text-stone-900">ইনডেক্স না হওয়ার কারণ</h4>
+                      <ul className="space-y-1.5">
+                        {Object.entries(gscSnapshot.not_indexed_breakdown).map(([reason, count]) => (
+                          <li key={reason} className="flex items-center justify-between gap-3">
+                            <span className="text-stone-700">{reason}</span>
+                            <span className="font-bold text-stone-900 shrink-0">{Number(count).toLocaleString('bn-BD')}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+                </>
+              )}
+
+              <div className="p-4 bg-white rounded-xl border border-stone-200 space-y-3">
+                <h4 className="text-sm font-bold text-stone-900">অগ্রাধিকার পাতা</h4>
+                <ul className="space-y-2">
+                  {GSC_PRIORITY_PAGES.map((page) => {
+                    const status = gscSnapshot?.priority_status?.[page.url] ?? null;
+                    return (
+                      <li key={page.url} className="flex items-start justify-between gap-3">
+                        <a href={page.url} target="_blank" rel="noreferrer" className="min-w-0 text-emerald-800 hover:underline break-all">
+                          {page.label}
+                        </a>
+                        <span className={`shrink-0 px-2.5 py-1 rounded-full font-semibold border ${status ? 'bg-sky-50 text-sky-800 border-sky-200' : 'bg-stone-100 text-stone-600 border-stone-200'}`}>
+                          {status ?? 'অবস্থা জানা নেই'}
+                        </span>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            </div>
+          )}
+
+          {/* TAB: আর্টিকেল সারি (daily article queue — read-only) */}
+          {activeTab === 'queue' && (
+            <div className="space-y-6 text-xs">
+              <div className="flex items-center justify-between border-b border-stone-200 pb-2">
+                <div>
+                  <h3 className="text-base font-bold text-stone-900">
+                    {lang === 'bn' ? 'আর্টিকেল সারি' : 'Article Queue'}
+                  </h3>
+                  <p className="text-stone-500 mt-1">
+                    {lang === 'bn'
+                      ? 'প্রতিদিন একটি করে আর্টিকেল প্রকাশের সারি — ক্রমানুযায়ী সাজানো। "প্রকাশ করুন" চাপলে নতুন আর্টিকেল লেখার ট্যাব খুলবে।'
+                      : 'One article per day, in order. "Publish" opens the Write Article tab.'}
+                  </p>
+                </div>
+                <button
+                  onClick={loadQueue}
+                  disabled={queueLoading}
+                  className="px-3 py-1.5 rounded-lg border border-stone-200 bg-white text-stone-700 font-semibold hover:bg-stone-50 transition-colors cursor-pointer flex items-center gap-1.5 disabled:opacity-50 shrink-0"
+                >
+                  <RefreshCw className="w-3.5 h-3.5" />
+                  <span>{queueLoading ? 'আনা হচ্ছে…' : 'রিফ্রেশ'}</span>
+                </button>
+              </div>
+
+              {queueLoading && !queueLoaded && (
+                <p className="text-stone-500">আর্টিকেল সারি আনা হচ্ছে…</p>
+              )}
+
+              {queueError && (
+                <div className="p-8 text-center rounded-xl border border-stone-200 bg-stone-50">
+                  <ListChecks className="w-8 h-8 text-stone-300 mx-auto mb-2" />
+                  <p className="font-bold text-stone-700 text-sm leading-relaxed">{queueError}</p>
+                </div>
+              )}
+
+              {!queueLoading && !queueError && queueLoaded && queueRows.length === 0 && (
+                <div className="p-8 text-center rounded-xl border border-stone-200 bg-stone-50">
+                  <ListChecks className="w-8 h-8 text-stone-300 mx-auto mb-2" />
+                  <p className="font-bold text-stone-700 text-sm">সারিতে কোনো আর্টিকেল নেই</p>
+                </div>
+              )}
+
+              <div className="space-y-3">
+                {queueRows.map((row) => (
+                  <div key={row.position} className={`p-4 bg-white rounded-xl border space-y-2 ${row.status === 'NEXT' ? 'border-amber-300 ring-1 ring-amber-200' : 'border-stone-200'}`}>
+                    <div className="flex items-start justify-between gap-3">
+                      <div className="min-w-0">
+                        <p className="text-sm font-bold text-stone-900 leading-snug">
+                          <span className="text-stone-400">{row.position.toLocaleString('bn-BD')}. </span>
+                          {row.topic}
+                        </p>
+                        <p className="text-stone-500 mt-1 break-all">/{row.slug}</p>
+                        {row.status_note && (
+                          <p className="text-stone-500 mt-1">কারণ: {row.status_note}</p>
+                        )}
+                        {row.status === 'DONE' && row.published_at && (
+                          <p className="text-stone-500 mt-1">
+                            প্রকাশিত: {formatSubmissionDate(`${row.published_at}T00:00:00+06:00`)}
+                          </p>
+                        )}
+                      </div>
+                      <span className={`px-2.5 py-1 rounded-full font-semibold border shrink-0 ${queueStatusBadgeClass(row.status)}`}>
+                        {queueStatusLabel(row.status)}
+                      </span>
+                    </div>
+                    <div className="flex flex-wrap items-center gap-2 pt-1 border-t border-stone-100">
+                      {row.status === 'DONE' && row.live_url && (
+                        <a
+                          href={row.live_url}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="px-3 py-1.5 min-h-[44px] rounded-lg border border-stone-200 bg-white text-emerald-800 font-semibold hover:bg-stone-50 transition-colors flex items-center gap-1.5"
+                        >
+                          <ExternalLink className="w-3.5 h-3.5" />
+                          <span>লাইভ দেখুন</span>
+                        </a>
+                      )}
+                      {row.status === 'NEXT' && (
+                        <button
+                          onClick={() => { resetArticleForm(); setActiveTab('new-article'); }}
+                          className="px-4 py-2.5 min-h-[44px] bg-emerald-800 hover:bg-emerald-700 text-white rounded-lg font-semibold flex items-center gap-1.5"
+                        >
+                          <Plus className="w-3.5 h-3.5" />
+                          <span>প্রকাশ করুন</span>
+                        </button>
+                      )}
+                    </div>
+                  </div>
+                ))}
               </div>
             </div>
           )}
