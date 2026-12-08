@@ -17,6 +17,8 @@ import { SubjectCardsSection } from './components/SubjectCardsSection';
 import { CategoryArticleSection } from './components/CategoryArticleSection';
 import { PdfLibraryStrip } from './components/PdfLibraryStrip';
 import { HomeLinkBlock } from './components/HomeLinkBlock';
+import PrayerTimesHomeCard from './components/PrayerTimesHomeCard';
+import { getDistrict, isPrayerDistrictId } from './utils/ramadanTimes';
 import { SubjectHubPage } from './components/SubjectHubPage';
 import { getSubjectByCode, isSubjectCode } from './data/subjects';
 import { WriteForUsBanner } from './components/WriteForUsBanner';
@@ -41,6 +43,8 @@ import { Footer } from './components/Footer';
 // All of them are named exports, hence the .then(m => ({ default: ... }))
 // wrappers. Each renders behind a Suspense boundary below.
 const ZakatCalculator = lazy(() => import('./components/ZakatCalculator').then((m) => ({ default: m.ZakatCalculator })));
+const NamazSomoyPage = lazy(() => import('./components/NamazSomoyPage'));
+const RamadanCalendarPage = lazy(() => import('./components/RamadanCalendarPage'));
 const PracticeMockTest = lazy(() => import('./components/PracticeMockTest').then((m) => ({ default: m.PracticeMockTest })));
 const BookmarksView = lazy(() => import('./components/BookmarksView').then((m) => ({ default: m.BookmarksView })));
 const PdfViewerModal = lazy(() => import('./components/PdfViewerModal').then((m) => ({ default: m.PdfViewerModal })));
@@ -120,6 +124,7 @@ export default function App() {
   const [bodyLoadingSlug, setBodyLoadingSlug] = useState<string | null>(null);
   // Subject hub state: the code of the open hub (/subject/101 ... /subject/206).
   const [subjectCode, setSubjectCode] = useState<string | null>(null);
+  const [namazCity, setNamazCity] = useState<string | null>(null);
   // Where the article reader returns to on back: a subject hub path when the
   // article was opened from a hub, null otherwise (home / list fallback).
   const [articleReturnPath, setArticleReturnPath] = useState<string | null>(null);
@@ -511,6 +516,35 @@ export default function App() {
       });
       return;
     }
+    // Prayer-times pages: /namaz-somoy, /namaz-somoy/:city, /ramadan-calendar-2027.
+    // Explicit branches (not the generic validTabs fallback) so they get
+    // proper Bengali titles instead of the UPPERCASE slug fallback.
+    // An unknown city slug falls back to Dhaka rather than a 404 — the
+    // page still works; the prerender (api/og.js) 404s it instead.
+    if (segments[0] === 'namaz-somoy') {
+      const city = segments[1] || null;
+      setNamazCity(city && isPrayerDistrictId(city) ? city : null);
+      setSelectedArticleForRead(null);
+      setActiveTab('namaz-somoy');
+      const d = getDistrict(city && isPrayerDistrictId(city) ? city : null);
+      updateSEOMetadata({
+        title: `আজকের নামাজের সময় ${d.nameBn} | সেহরি ও ইফতারের সময়`,
+        description: `আজকের ফজর, যোহর, আসর, মাগরিব ও এশার ওয়াক্ত, সেহরির শেষ সময় ও ইফতারের সময় — ${d.nameBn} ও বাংলাদেশের সব জেলার জন্য। হানাফী মাযহাব, ফজর ১৮°।`,
+        canonicalPath: city && isPrayerDistrictId(city) ? `/namaz-somoy/${city}` : '/namaz-somoy'
+      });
+      return;
+    }
+    if (pathname === 'ramadan-calendar-2027') {
+      setNamazCity(null);
+      setSelectedArticleForRead(null);
+      setActiveTab('ramadan-calendar-2027');
+      updateSEOMetadata({
+        title: 'রমজান ক্যালেন্ডার ২০২৭ | সেহরি ও ইফতারের সময়সূচি',
+        description: 'রমজান ২০২৭ (১৪৪৮ হিজরি) — ৩০ দিনের সেহরি ও ইফতারের সময়সূচি। ১ রমজান সম্ভাব্য ৯ ফেব্রুয়ারি ২০২৭। চাঁদ দেখা সাপেক্ষে তারিখ বদলাতে পারে।',
+        canonicalPath: '/ramadan-calendar-2027'
+      });
+      return;
+    }
     if (segments.length >= 2) {
       const [section, slug] = segments;
       if (section === 'diploma' || section === 'articles') {
@@ -633,7 +667,7 @@ export default function App() {
       'home', 'banking', 'diploma', 'previous-questions', 'islamic-studies',
       'quran-hadith', 'fiqh-fatwa', 'pdf-library', 'articles', 'mock-test', 'quiz',
       'faq', 'job-circulars', 'education-news', 'bookmarks-view', 'about', 'contact', 'submit-article', 'privacy', 'disclaimer',
-      'zakat-calculator', 'admin', 'login'
+      'zakat-calculator', 'namaz-somoy', 'ramadan-calendar-2027', 'admin', 'login'
     ];
     if (validTabs.includes(pathname as ActiveTab)) {
       setActiveTab(pathname as ActiveTab);
@@ -724,7 +758,21 @@ export default function App() {
       const targetPath = tab === 'home' ? '/' : `/${tab}`;
       window.history.pushState(null, '', targetPath);
     }
-    if (tab === 'zakat-calculator') {
+    if (tab === 'namaz-somoy') {
+      setNamazCity(null);
+      updateSEOMetadata({
+        title: 'আজকের নামাজের সময় | সেহরি ও ইফতারের সময়',
+        description: 'আজকের ফজর, যোহর, আসর, মাগরিব ও এশার ওয়াক্ত, সেহরির শেষ সময় ও ইফতারের সময় — ঢাকা ও বাংলাদেশের সব জেলার জন্য। হানাফী মাযহাব, ফজর ১৮°।',
+        canonicalPath: '/namaz-somoy'
+      });
+    } else if (tab === 'ramadan-calendar-2027') {
+      setNamazCity(null);
+      updateSEOMetadata({
+        title: 'রমজান ক্যালেন্ডার ২০২৭ | সেহরি ও ইফতারের সময়সূচি',
+        description: 'রমজান ২০২৭ (১৪৪৮ হিজরি) — ৩০ দিনের সেহরি ও ইফতারের সময়সূচি। ১ রমজান সম্ভাব্য ৯ ফেব্রুয়ারি ২০২৭। চাঁদ দেখা সাপেক্ষে তারিখ বদলাতে পারে।',
+        canonicalPath: '/ramadan-calendar-2027'
+      });
+    } else if (tab === 'zakat-calculator') {
       updateSEOMetadata({
         title: 'যাকাত ক্যালকুলেটর (Zakat Calculator) | ইসলামী ব্যাংকিং ডিপ্লোমা',
         description: 'আপনার সম্পদের পরিমাণ লিখে নিসাব অনুযায়ী যাকাতের আনুমানিক হিসাব জানুন। নিসাবের টাকার মূল্য আপনার দেওয়া দামের ভিত্তিতে হিসাব হয়।',
@@ -835,6 +883,24 @@ export default function App() {
           setActiveTab('login');
         }
         setIsAdminOpen(true);
+      });
+    } else if (cleanPath === 'namaz-somoy' || cleanPath.startsWith('namaz-somoy/')) {
+      const city = cleanPath.split('/')[1] || null;
+      setNamazCity(city && isPrayerDistrictId(city) ? city : null);
+      setActiveTab('namaz-somoy');
+      const d = getDistrict(city && isPrayerDistrictId(city) ? city : null);
+      updateSEOMetadata({
+        title: `আজকের নামাজের সময় ${d.nameBn} | সেহরি ও ইফতারের সময়`,
+        description: `আজকের ফজর, যোহর, আসর, মাগরিব ও এশার ওয়াক্ত, সেহরির শেষ সময় ও ইফতারের সময় — ${d.nameBn} ও বাংলাদেশের সব জেলার জন্য। হানাফী মাযহাব, ফজর ১৮°।`,
+        canonicalPath: city && isPrayerDistrictId(city) ? `/namaz-somoy/${city}` : '/namaz-somoy'
+      });
+    } else if (cleanPath === 'ramadan-calendar-2027') {
+      setNamazCity(null);
+      setActiveTab('ramadan-calendar-2027');
+      updateSEOMetadata({
+        title: 'রমজান ক্যালেন্ডার ২০২৭ | সেহরি ও ইফতারের সময়সূচি',
+        description: 'রমজান ২০২৭ (১৪৪৮ হিজরি) — ৩০ দিনের সেহরি ও ইফতারের সময়সূচি। ১ রমজান সম্ভাব্য ৯ ফেব্রুয়ারি ২০২৭। চাঁদ দেখা সাপেক্ষে তারিখ বদলাতে পারে।',
+        canonicalPath: '/ramadan-calendar-2027'
       });
     } else {
       handleSelectTabWithFilter((cleanPath || 'home') as ActiveTab);
@@ -1107,6 +1173,9 @@ export default function App() {
                     ? `${toBengaliNumerals(12)} সাবজেক্ট · ${toBengaliNumerals(publishedArticles.length)}+ আর্টিকেল ও বই · ${toBengaliNumerals(publishedResources.filter((r) => hasRealPdfFile(r.pdfFileUrl)).length)}+ ফ্রি PDF · পার্ট ১ সম্পূর্ণ ফ্রি`
                     : `12 subjects · ${publishedArticles.length}+ articles & books · ${publishedResources.filter((r) => hasRealPdfFile(r.pdfFileUrl)).length}+ free PDFs · Part 1 completely free`}
                 </p>
+
+                {/* 2c. Prayer times card — today's Sehri/Iftar + next-waqt countdown */}
+                <PrayerTimesHomeCard lang={lang} onNavigateUrl={handleNavigateUrl} />
 
                 {/* 3. Highlighted Section: up to six articles where featured is true; hidden if none */}
                 <HighlightedArticlesSection
@@ -1448,6 +1517,18 @@ export default function App() {
         {activeTab === 'zakat-calculator' && (
           <Suspense fallback={<LazyViewFallback />}>
             <ZakatCalculator lang={lang} onNavigateUrl={handleNavigateUrl} settings={settings} />
+          </Suspense>
+        )}
+
+        {/* 8a. NAMAZ TIMES + RAMADAN CALENDAR VIEWS */}
+        {activeTab === 'namaz-somoy' && (
+          <Suspense fallback={<LazyViewFallback />}>
+            <NamazSomoyPage lang={lang} initialDistrictId={namazCity} onNavigateUrl={handleNavigateUrl} />
+          </Suspense>
+        )}
+        {activeTab === 'ramadan-calendar-2027' && (
+          <Suspense fallback={<LazyViewFallback />}>
+            <RamadanCalendarPage lang={lang} onNavigateUrl={handleNavigateUrl} />
           </Suspense>
         )}
 

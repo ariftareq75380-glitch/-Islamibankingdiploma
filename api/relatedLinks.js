@@ -85,6 +85,16 @@ export const relatedLinks = {
   },
   "homeLinks": [
     {
+      "labelBn": "আজকের নামাজের সময় ও সেহরি-ইফতার",
+      "labelEn": "Today's prayer times, Sehri & Iftar",
+      "url": "/namaz-somoy"
+    },
+    {
+      "labelBn": "রমজান ক্যালেন্ডার ২০২৭ — সেহরি ও ইফতার",
+      "labelEn": "Ramadan calendar 2027 — Sehri & Iftar",
+      "url": "/ramadan-calendar-2027"
+    },
+    {
       "labelBn": "মুদারাবা কী?",
       "labelEn": "What is Mudaraba?",
       "url": "/diploma/mudaraba-definition"

@@ -1,0 +1,116 @@
+/**
+ * Homepage card — today's Sehri/Iftar + next-waqt countdown.
+ * Placed on the homepage right after the live-stats strip.
+ * District comes from the same localStorage key the navbar strip/modal use
+ * (ikl_selected_district_id); changing it happens on the full page.
+ */
+import { useEffect, useMemo, useState, type MouseEvent } from 'react';
+import {
+  DISTRICT_STORAGE_KEY,
+  getDistrict,
+  isPrayerDistrictId,
+  getDhakaParts,
+  getDayTimes,
+  getNextWaqt,
+  isExpectedRamadan,
+  formatTimeBn,
+  formatCountdownBn,
+  formatDhakaDateLine,
+  RAMADAN_2027,
+} from '../utils/ramadanTimes';
+import { toBengaliNumerals } from '../utils/dateUtils';
+
+interface PrayerTimesHomeCardProps {
+  lang: 'bn' | 'en';
+  onNavigateUrl: (path: string) => void;
+}
+
+export default function PrayerTimesHomeCard({ onNavigateUrl }: PrayerTimesHomeCardProps) {
+  const [districtId] = useState<string>(() => {
+    try {
+      const saved = window.localStorage.getItem(DISTRICT_STORAGE_KEY);
+      if (saved && isPrayerDistrictId(saved)) return saved;
+    } catch {
+      // localStorage unavailable — fall through to Dhaka.
+    }
+    return 'dhaka';
+  });
+  const [now, setNow] = useState(() => new Date());
+
+  useEffect(() => {
+    const id = window.setInterval(() => setNow(new Date()), 1000);
+    return () => window.clearInterval(id);
+  }, []);
+
+  const district = getDistrict(districtId);
+  const parts = useMemo(() => getDhakaParts(now), [now]);
+  const times = useMemo(
+    () => getDayTimes(district, parts.y, parts.m, parts.d),
+    [district, parts.y, parts.m, parts.d],
+  );
+  const next = useMemo(() => getNextWaqt(times, now), [times, now]);
+  const inRamadan = isExpectedRamadan(parts.y, parts.m, parts.d);
+  const rozaNo = inRamadan
+    ? Math.floor((Date.UTC(parts.y, parts.m - 1, parts.d) - Date.UTC(RAMADAN_2027.start.y, RAMADAN_2027.start.m - 1, RAMADAN_2027.start.d)) / 86400000) + 1
+    : null;
+
+  const countdownLabel =
+    next.key === 'fajr'
+      ? 'সেহরির শেষ হতে'
+      : next.key === 'maghrib' && inRamadan
+        ? 'ইফতার হতে'
+        : `${next.labelBn} শুরু হতে`;
+
+  const go = (path: string) => (e: MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault();
+    onNavigateUrl(path);
+  };
+
+  return (
+    <section className="max-w-7xl mx-auto px-4 sm:px-6 mt-6" aria-label="নামাজের সময় ও সেহরি-ইফতার">
+      <div className="bg-white border border-stone-200 rounded-2xl overflow-hidden shadow-sm">
+        <div className="bg-emerald-950 text-white px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 className="text-lg sm:text-xl font-bold">নামাজের সময় ও সেহরি-ইফতার</h2>
+            <p className="text-xs text-emerald-200/90 mt-0.5">
+              {district.nameBn} • {formatDhakaDateLine(now)}
+              {inRamadan && rozaNo !== null && ` • আজ ${toBengaliNumerals(String(rozaNo))} রমজান (সম্ভাব্য)`}
+            </p>
+          </div>
+          <span className="text-[11px] font-semibold bg-amber-400 text-emerald-950 px-2.5 py-1 rounded-full">
+            {countdownLabel}: {formatCountdownBn(next.at.getTime() - now.getTime())} বাকি
+          </span>
+        </div>
+        <div className="grid grid-cols-2 divide-x divide-stone-100">
+          <div className="px-4 sm:px-6 py-4 text-center">
+            <p className="text-xs font-semibold text-stone-500">সেহরির শেষ সময়</p>
+            <p className="mt-1 text-2xl sm:text-3xl font-bold text-emerald-950 tabular-nums">{formatTimeBn(times.sehriEnd)}</p>
+            <p className="text-[11px] text-stone-500 mt-0.5">ফজর শুরু</p>
+          </div>
+          <div className="px-4 sm:px-6 py-4 text-center">
+            <p className="text-xs font-semibold text-stone-500">ইফতারের সময়</p>
+            <p className="mt-1 text-2xl sm:text-3xl font-bold text-emerald-950 tabular-nums">{formatTimeBn(times.iftar)}</p>
+            <p className="text-[11px] text-stone-500 mt-0.5">মাগরিব — সূর্যাস্ত</p>
+          </div>
+        </div>
+        <div className="border-t border-stone-100 px-4 sm:px-6 py-3 flex flex-wrap items-center gap-3">
+          <a
+            href="/namaz-somoy"
+            onClick={go('/namaz-somoy')}
+            className="bg-emerald-800 hover:bg-emerald-900 text-white text-sm font-bold px-4 py-2 rounded-full"
+          >
+            সব ওয়াক্ত দেখুন →
+          </a>
+          <a
+            href="/ramadan-calendar-2027"
+            onClick={go('/ramadan-calendar-2027')}
+            className="text-emerald-800 hover:text-emerald-950 text-sm font-bold underline underline-offset-2"
+          >
+            রমজান ক্যালেন্ডার ২০২৭
+          </a>
+          <span className="ml-auto text-[11px] text-stone-400">হানাফী মাযহাব • ফজর ১৮° • এশিয়া/ঢাকা</span>
+        </div>
+      </div>
+    </section>
+  );
+}

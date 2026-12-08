@@ -149,6 +149,8 @@ export type ActiveTab =
   | 'privacy' 
   | 'disclaimer'
   | 'zakat-calculator'
+  | 'namaz-somoy'
+  | 'ramadan-calendar-2027'
   | 'admin'
   | 'login'
   | 'not-found'

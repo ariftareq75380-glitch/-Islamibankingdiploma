@@ -94,6 +94,19 @@
 import { faqData } from './faqData.js';
 import { relatedLinks } from './relatedLinks.js';
 import {
+  getDistrict,
+  isPrayerDistrictId,
+  getDhakaParts,
+  getDayTimes,
+  getRamadanCalendar2027,
+  formatTimeBn,
+  formatFastDurationBn,
+  getGregorianLineBn,
+  getHijriLineBn,
+  PRAYER_FAQS,
+  RAMADAN_FAQS,
+} from './ramadanTimes.js';
+import {
   getSubjectByCode,
   getSubjectFaqs,
   subjectQuestionBankArticles,
@@ -413,6 +426,103 @@ function buildFaqBody() {
     )
     .join('\n');
   return `    <h1>ডিআইবি পরীক্ষা ও প্রস্তুতি সংক্রান্ত প্রশ্নোত্তরি</h1>\n${items}\n    <p><a href="${SITE_URL}/faq">FAQ | ইসলামী ব্যাংকিং ডিপ্লোমা</a></p>`;
+}
+
+/**
+ * Prayer-times pages for crawlers: WebPage + BreadcrumbList + FAQPage.
+ * FAQ answers are the same Bengali strings the SPA shows
+ * (api/ramadanTimes.js — the single source of truth for both).
+ */
+function buildPrayerJsonLd({ title, description, pageUrl, breadcrumbName, faqs }) {
+  const json = JSON.stringify({
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'WebPage',
+        '@id': pageUrl,
+        name: title,
+        description,
+        url: pageUrl,
+        inLanguage: ['bn', 'en'],
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'হোম', item: `${SITE_URL}/` },
+          { '@type': 'ListItem', position: 2, name: breadcrumbName, item: pageUrl },
+        ],
+      },
+      {
+        '@type': 'FAQPage',
+        mainEntity: faqs.map((item) => ({
+          '@type': 'Question',
+          name: item.q,
+          acceptedAnswer: { '@type': 'Answer', text: item.a },
+        })),
+      },
+    ],
+  }).replace(/<\//g, '<\\/');
+  return json;
+}
+
+function buildPrayerBody({ district, parts, times, pageUrl }) {
+  const dateLine = getGregorianLineBn(parts.y, parts.m, parts.d);
+  const hijriLine = getHijriLineBn(parts.y, parts.m, parts.d);
+  const rows = [
+    ['ফজর', formatTimeBn(times.fajr), 'সেহরির শেষ সময়'],
+    ['সূর্যোদয়', formatTimeBn(times.sunrise), ''],
+    ['যোহর', formatTimeBn(times.dhuhr), ''],
+    ['আসর (হানাফী)', formatTimeBn(times.asr), ''],
+    ['মাগরিব', formatTimeBn(times.maghrib), 'ইফতারের সময়'],
+    ['এশা', formatTimeBn(times.isha), ''],
+  ];
+  const rowsHtml = rows
+    .map(([label, time, note]) => `      <tr><td>${escapeHtml(label)}</td><td>${escapeHtml(time)}</td><td>${escapeHtml(note)}</td></tr>`)
+    .join('\n');
+  const faqsHtml = PRAYER_FAQS.map(
+    (f) => `      <h2>${escapeHtml(f.q)}</h2>\n      <p>${escapeHtml(f.a)}</p>`,
+  ).join('\n');
+  const cityLinks = ['dhaka', 'chattogram', 'sylhet', 'cumilla']
+    .filter((id) => id !== district.id)
+    .map((id) => {
+      const d = getDistrict(id);
+      return `      <li><a href="${SITE_URL}/namaz-somoy/${id}">আজকের নামাজের সময় ${escapeHtml(d.nameBn)}</a></li>`;
+    })
+    .join('\n');
+  return `    <h1>আজকের নামাজের সময় ${escapeHtml(district.nameBn)} | সেহরি ও ইফতারের সময়</h1>
+    <p>${escapeHtml(dateLine)} • ${escapeHtml(hijriLine)}</p>
+    <h2>সেহরি ও ইফতার — ${escapeHtml(district.nameBn)}</h2>
+    <p>সেহরির শেষ সময়: <strong>${escapeHtml(formatTimeBn(times.sehriEnd))}</strong> • ইফতারের সময়: <strong>${escapeHtml(formatTimeBn(times.iftar))}</strong></p>
+    <table>
+${rowsHtml}
+    </table>
+    <p>হিসাবের পদ্ধতি: ফজর ও এশা ১৮ ডিগ্রি (কারাচি পদ্ধতি), আসর হানাফী মাযহাব, সময় অঞ্চল এশিয়া/ঢাকা। সেহরির শেষ সময় = ফজর শুরু; ইফতার = মাগরিব (সূর্যাস্ত)। ইসলামিক ফাউন্ডেশনের প্রকাশিত সময়সূচিতে সামান্য সতর্কতামূলক ব্যবধান রাখা হয় — চূড়ান্ত হিসাবে নিজ এলাকার মসজিদ বা ইসলামিক ফাউন্ডেশনের সময়সূচি অনুসরণ করুন। এই পেজের সময় ইসলামিক ফাউন্ডেশনের অফিসিয়াল চার্ট নয়।</p>
+    <h2>অন্যান্য জেলা</h2>
+    <ul>
+${cityLinks}
+    </ul>
+    <p><a href="${SITE_URL}/ramadan-calendar-2027">রমজান ক্যালেন্ডার ২০২৭ — ৩০ দিনের সেহরি ও ইফতার</a></p>
+${faqsHtml}
+    <p><a href="${escapeAttr(pageUrl)}">আজকের নামাজের সময় ${escapeHtml(district.nameBn)}</a></p>`;
+}
+
+function buildRamadanBody({ district, rows, pageUrl }) {
+  const rowsHtml = rows
+    .map((r) => `      <tr><td>${escapeHtml(String(r.rozaNo))}</td><td>${escapeHtml(r.dateLabelBn)}</td><td>${escapeHtml(formatTimeBn(r.sehriEnd))}</td><td>${escapeHtml(formatTimeBn(r.iftar))}</td><td>${escapeHtml(formatFastDurationBn(r.fastMinutes))}</td></tr>`)
+    .join('\n');
+  const faqsHtml = RAMADAN_FAQS.map(
+    (f) => `      <h2>${escapeHtml(f.q)}</h2>\n      <p>${escapeHtml(f.a)}</p>`,
+  ).join('\n');
+  return `    <h1>রমজান ক্যালেন্ডার ২০২৭ — ${escapeHtml(district.nameBn)} | সেহরি ও ইফতারের সময়সূচি</h1>
+    <p>১ রমজান (সম্ভাব্য) মঙ্গলবার ৯ ফেব্রুয়ারি ২০২৭ — ৩০ রমজান (সম্ভাব্য) বুধবার ১০ মার্চ ২০২৭। প্রথম তারাবিহ সোমবার ৮ ফেব্রুয়ারি সন্ধ্যায়। চূড়ান্ত ঘোষণা দেবে জাতীয় চাঁদ দেখা কমিটি ও ইসলামিক ফাউন্ডেশন — চাঁদ দেখা সাপেক্ষে প্রতিটি রোজা এক দিন এদিক-সেদিক হতে পারে। রমজান ২৯ দিন হলে শেষ রোজা ৯ মার্চ, ঈদুল ফিতর ১০ মার্চ; ৩০ দিন হলে শেষ রোজা ১০ মার্চ, ঈদ ১১ মার্চ।</p>
+    <table>
+      <tr><th>রোজা</th><th>তারিখ</th><th>সেহরির শেষ সময়</th><th>ইফতারের সময়</th><th>রোজার সময়কাল</th></tr>
+${rowsHtml}
+    </table>
+    <p>হিসাবের পদ্ধতি: ফজর ও এশা ১৮ ডিগ্রি (কারাচি পদ্ধতি), আসর হানাফী মাযহাব, সময় অঞ্চল এশিয়া/ঢাকা। সেহরির শেষ সময় = ফজর শুরু; ইফতার = মাগরিব (সূর্যাস্ত)। ইসলামিক ফাউন্ডেশনের প্রকাশিত সময়সূচিতে সামান্য সতর্কতামূলক ব্যবধান রাখা হয় — চূড়ান্ত হিসাবে নিজ এলাকার মসজিদ বা ইসলামিক ফাউন্ডেশনের সময়সূচি অনুসরণ করুন। এই ক্যালেন্ডার ইসলামিক ফাউন্ডেশনের অফিসিয়াল চার্ট নয়।</p>
+    <p><a href="${SITE_URL}/namaz-somoy">আজকের নামাজের সময় দেখুন</a></p>
+${faqsHtml}
+    <p><a href="${escapeAttr(pageUrl)}">রমজান ক্যালেন্ডার ২০২৭ ${escapeHtml(district.nameBn)}</a></p>`;
 }
 
 /**
@@ -1156,6 +1266,73 @@ export default async function handler(req, res) {
   // the article/site fallback below, so a bad value can never break the
   // function.
   const page = url.searchParams.get('page') || '';
+  // Prayer-times pages for search + social crawlers: /namaz-somoy
+  // (+ /:city) and /ramadan-calendar-2027. Times are computed server-side
+  // with the same adhan method the SPA uses (Karachi 18°, Hanafi Asr,
+  // Asia/Dhaka) for the Dhaka date, so Googlebot sees the actual times in
+  // HTML. An unknown city slug is a hard 404 (the SPA falls back to Dhaka
+  // for humans instead — see App.tsx).
+  if (page === 'namaz-somoy' || page === 'ramadan-calendar-2027') {
+    const cityParam = url.searchParams.get('city') || '';
+    if (page === 'namaz-somoy' && cityParam && !isPrayerDistrictId(cityParam)) {
+      sendNotFound(res, `${SITE_URL}/namaz-somoy/${cityParam}`);
+      return;
+    }
+    const district = getDistrict(page === 'namaz-somoy' ? cityParam : null);
+    const parts = getDhakaParts(new Date());
+    const pageUrl =
+      page === 'ramadan-calendar-2027'
+        ? `${SITE_URL}/ramadan-calendar-2027`
+        : cityParam
+          ? `${SITE_URL}/namaz-somoy/${cityParam}`
+          : `${SITE_URL}/namaz-somoy`;
+    let title;
+    let description;
+    let bodyHtml;
+    let faqs;
+    let breadcrumbName;
+    if (page === 'ramadan-calendar-2027') {
+      const rows = getRamadanCalendar2027(district);
+      title = `রমজান ক্যালেন্ডার ২০২৭ ${district.nameBn} | সেহরি ও ইফতারের সময়সূচি`;
+      description = trimDescription(
+        `রমজান ২০২৭ (১৪৪৮ হিজরি) — ${district.nameBn} ১ রমজান (৯ ফেব্রুয়ারি) সেহরির শেষ সময় ${formatTimeBn(rows[0].sehriEnd)}, ইফতার ${formatTimeBn(rows[0].iftar)}; শেষ রোজা ১০ মার্চ সেহরি ${formatTimeBn(rows[29].sehriEnd)}, ইফতার ${formatTimeBn(rows[29].iftar)}। চাঁদ দেখা সাপেক্ষে তারিখ বদলাতে পারে।`,
+      );
+      faqs = RAMADAN_FAQS;
+      breadcrumbName = 'রমজান ক্যালেন্ডার ২০২৭';
+      bodyHtml = buildRamadanBody({ district, rows, pageUrl });
+    } else {
+      const times = getDayTimes(district, parts.y, parts.m, parts.d);
+      title = `আজকের নামাজের সময় ${district.nameBn} | সেহরি ও ইফতারের সময়`;
+      description = trimDescription(
+        `আজ ${getGregorianLineBn(parts.y, parts.m, parts.d)} ${district.nameBn} — ফজর ${formatTimeBn(times.fajr)}, সেহরির শেষ সময় ${formatTimeBn(times.sehriEnd)}, ইফতার ${formatTimeBn(times.iftar)}। হানাফী মাযহাব, ফজর ১৮°।`,
+      );
+      faqs = PRAYER_FAQS;
+      breadcrumbName = 'নামাজের সময়';
+      bodyHtml = buildPrayerBody({ district, parts, times, pageUrl });
+    }
+    const html = renderPage({
+      title,
+      description,
+      pageUrl,
+      ogType: 'website',
+      imageUrl: SITE_IMAGE,
+      imageWidth: SITE_IMAGE_WIDTH,
+      imageHeight: SITE_IMAGE_HEIGHT,
+      jsonLd: buildPrayerJsonLd({
+        title,
+        description: description.trim().replace(/\s+/g, ' '),
+        pageUrl,
+        breadcrumbName,
+        faqs,
+      }),
+      bodyHtml,
+    });
+    res.status(200);
+    res.setHeader('Content-Type', 'text/html; charset=utf-8');
+    res.setHeader('Cache-Control', 'public, max-age=3600');
+    res.send(html);
+    return;
+  }
   if (page && Object.prototype.hasOwnProperty.call(STATIC_PAGES, page)) {
     const meta = STATIC_PAGES[page];
     // The 'home' entry is the root route: its canonical is the bare

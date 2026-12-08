@@ -1,0 +1,331 @@
+/**
+ * Sehri / Iftar + daily prayer times for Bangladesh.
+ *
+ * METHOD (matches the Islamic Foundation Bangladesh 18° Fajr standard):
+ * - `adhan` package, CalculationMethod.Karachi() — Fajr 18°, Isha 18°
+ * - Madhab.Hanafi for Asr
+ * - Timezone Asia/Dhaka
+ * - Sehri end = Fajr start; Iftar = Maghrib (sunset)
+ * - NO extra minute buffers are added here. The Islamic Foundation's
+ *   published chart builds in a small precautionary margin, so the pages
+ *   tell readers to follow their local mosque / IFB timetable as final.
+ *   Never present these computed times as the official IFB chart.
+ *
+ * VALIDATION ANCHORS — computed Dhaka 2027-02-09 must be Sehri 05:19,
+ * Iftar 17:50 (±2 min). Same day: Sylhet 05:14 / 17:42, Chattogram
+ * 05:12 / 17:46, Khulna 05:21 / 17:54, Rangpur 05:25 / 17:52.
+ * (Ground truth: UrduPoint Fiqa Hanafi 18°/18° tables + Wego IFB 18° note,
+ * cross-checked 8 Dec 2026. Run `node scripts/validate-ramadan-times.mjs`
+ * after `npm install` — it exits non-zero if any anchor fails.)
+ *
+ * Server twin: api/ramadanTimes.js (plain JS) — keep the two in sync:
+ * same districts, same method, same Ramadan dates, same FAQs.
+ */
+import { Coordinates, CalculationMethod, PrayerTimes, Madhab } from 'adhan';
+import { toBengaliNumerals, getTriDate } from './dateUtils';
+
+export const TIMEZONE = 'Asia/Dhaka';
+export const DISTRICT_STORAGE_KEY = 'ikl_selected_district_id';
+
+export interface PrayerDistrict {
+  id: string;
+  nameEn: string;
+  nameBn: string;
+  divisionBn: string;
+  lat: number;
+  lng: number;
+}
+
+export const PRAYER_DISTRICTS: PrayerDistrict[] = [
+  { id: 'dhaka', nameEn: 'Dhaka', nameBn: 'ঢাকা', divisionBn: 'ঢাকা', lat: 23.81, lng: 90.41 },
+  { id: 'chattogram', nameEn: 'Chattogram', nameBn: 'চট্টগ্রাম', divisionBn: 'চট্টগ্রাম', lat: 22.35, lng: 91.83 },
+  { id: 'sylhet', nameEn: 'Sylhet', nameBn: 'সিলেট', divisionBn: 'সিলেট', lat: 24.89, lng: 91.87 },
+  { id: 'khulna', nameEn: 'Khulna', nameBn: 'খুলনা', divisionBn: 'খুলনা', lat: 22.82, lng: 89.55 },
+  { id: 'rajshahi', nameEn: 'Rajshahi', nameBn: 'রাজশাহী', divisionBn: 'রাজশাহী', lat: 24.37, lng: 88.6 },
+  { id: 'barishal', nameEn: 'Barishal', nameBn: 'বরিশাল', divisionBn: 'বরিশাল', lat: 22.7, lng: 90.37 },
+  { id: 'rangpur', nameEn: 'Rangpur', nameBn: 'রংপুর', divisionBn: 'রংপুর', lat: 25.75, lng: 89.25 },
+  { id: 'mymensingh', nameEn: 'Mymensingh', nameBn: 'ময়মনসিংহ', divisionBn: 'ময়মনসিংহ', lat: 24.75, lng: 90.4 },
+  { id: 'cumilla', nameEn: 'Cumilla', nameBn: 'কুমিল্লা', divisionBn: 'চট্টগ্রাম', lat: 23.46, lng: 91.18 },
+  { id: 'narayanganj', nameEn: 'Narayanganj', nameBn: 'নারায়ণগঞ্জ', divisionBn: 'ঢাকা', lat: 23.62, lng: 90.5 },
+  { id: 'gazipur', nameEn: 'Gazipur', nameBn: 'গাজীপুর', divisionBn: 'ঢাকা', lat: 24.0, lng: 90.42 },
+  { id: 'coxsbazar', nameEn: "Cox's Bazar", nameBn: 'কক্সবাজার', divisionBn: 'চট্টগ্রাম', lat: 21.44, lng: 92.0 },
+  { id: 'dinajpur', nameEn: 'Dinajpur', nameBn: 'দিনাজপুর', divisionBn: 'রংপুর', lat: 25.63, lng: 88.65 },
+  { id: 'bogura', nameEn: 'Bogura', nameBn: 'বগুড়া', divisionBn: 'রাজশাহী', lat: 24.85, lng: 89.37 },
+  { id: 'jashore', nameEn: 'Jashore', nameBn: 'যশোর', divisionBn: 'খুলনা', lat: 23.17, lng: 89.22 },
+  { id: 'noakhali', nameEn: 'Noakhali', nameBn: 'নোয়াখালী', divisionBn: 'চট্টগ্রাম', lat: 22.87, lng: 91.1 },
+];
+
+/** Districts with their own city page (/namaz-somoy/:id) + sitemap entry. */
+export const CITY_PAGE_DISTRICT_IDS = ['dhaka', 'chattogram', 'sylhet', 'cumilla'];
+
+export function getDistrict(id: string | null | undefined): PrayerDistrict {
+  return PRAYER_DISTRICTS.find((d) => d.id === id) ?? PRAYER_DISTRICTS[0];
+}
+
+export function isPrayerDistrictId(id: string | null | undefined): boolean {
+  return PRAYER_DISTRICTS.some((d) => d.id === id);
+}
+
+/** Dhaka calendar parts (year/month/day) for an instant. Never uses the
+ *  device's local timezone — the audience is in Bangladesh. */
+export function getDhakaParts(now: Date = new Date()): { y: number; m: number; d: number } {
+  const parts = new Intl.DateTimeFormat('en-US', {
+    timeZone: TIMEZONE,
+    year: 'numeric',
+    month: 'numeric',
+    day: 'numeric',
+  }).formatToParts(now);
+  const get = (type: string) => Number(parts.find((p) => p.type === type)?.value ?? 0);
+  return { y: get('year'), m: get('month'), d: get('day') };
+}
+
+/**
+ * The Date to feed adhan for a Dhaka calendar day. Noon UTC is the same
+ * calendar day in every timezone the audience uses, and adhan only reads
+ * the local Y/M/D of the date — so client (any tz) and server (UTC) agree.
+ */
+export function adhanDateFor(y: number, m: number, d: number): Date {
+  return new Date(Date.UTC(y, m - 1, d, 12, 0, 0));
+}
+
+export interface DayTimes {
+  district: PrayerDistrict;
+  y: number;
+  m: number;
+  d: number;
+  fajr: Date;
+  sunrise: Date;
+  dhuhr: Date;
+  asr: Date;
+  maghrib: Date;
+  isha: Date;
+  /** Sehri end = Fajr start. */
+  sehriEnd: Date;
+  /** Iftar = Maghrib (sunset). */
+  iftar: Date;
+}
+
+export function getDayTimes(
+  district: PrayerDistrict,
+  y: number,
+  m: number,
+  d: number,
+): DayTimes {
+  const params = CalculationMethod.Karachi();
+  params.madhab = Madhab.Hanafi;
+  const pt = new PrayerTimes(
+    new Coordinates(district.lat, district.lng),
+    adhanDateFor(y, m, d),
+    params,
+  );
+  return {
+    district,
+    y,
+    m,
+    d,
+    fajr: pt.fajr,
+    sunrise: pt.sunrise,
+    dhuhr: pt.dhuhr,
+    asr: pt.asr,
+    maghrib: pt.maghrib,
+    isha: pt.isha,
+    sehriEnd: pt.fajr,
+    iftar: pt.maghrib,
+  };
+}
+
+/** "05:19 AM" in Asia/Dhaka, as Bengali digits: "০৫:১৯ AM". */
+export function formatTimeBn(date: Date): string {
+  const s = new Intl.DateTimeFormat('en-US', {
+    timeZone: TIMEZONE,
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: true,
+  }).format(date);
+  return toBengaliNumerals(s);
+}
+
+/** "05:19" (24h, Latin digits) — for validation / comparison only. */
+export function formatTime24(date: Date): string {
+  return new Intl.DateTimeFormat('en-GB', {
+    timeZone: TIMEZONE,
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: false,
+  }).format(date);
+}
+
+/** "২ ঘণ্টা ১৪ মিনিট ৩২ সেকেন্ড" — live countdown. */
+export function formatCountdownBn(ms: number): string {
+  const total = Math.max(0, Math.floor(ms / 1000));
+  const h = Math.floor(total / 3600);
+  const m = Math.floor((total % 3600) / 60);
+  const s = total % 60;
+  if (h > 0) return `${toBengaliNumerals(String(h))} ঘণ্টা ${toBengaliNumerals(String(m))} মিনিট ${toBengaliNumerals(String(s))} সেকেন্ড`;
+  if (m > 0) return `${toBengaliNumerals(String(m))} মিনিট ${toBengaliNumerals(String(s))} সেকেন্ড`;
+  return `${toBengaliNumerals(String(s))} সেকেন্ড`;
+}
+
+/** "১২ ঘণ্টা ৩১ মিনিট" — fast duration from minutes. */
+export function formatFastDurationBn(minutes: number): string {
+  const h = Math.floor(minutes / 60);
+  const m = minutes % 60;
+  return `${toBengaliNumerals(String(h))} ঘণ্টা ${toBengaliNumerals(String(m))} মিনিট`;
+}
+
+export interface NextWaqt {
+  key: 'fajr' | 'dhuhr' | 'asr' | 'maghrib' | 'isha';
+  labelBn: string;
+  at: Date;
+}
+
+/** The next upcoming waqt after `now` (same day, else tomorrow's Fajr). */
+export function getNextWaqt(times: DayTimes, now: Date = new Date()): NextWaqt {
+  const order: { key: NextWaqt['key']; labelBn: string; at: Date }[] = [
+    { key: 'fajr', labelBn: 'ফজর', at: times.fajr },
+    { key: 'dhuhr', labelBn: 'যোহর', at: times.dhuhr },
+    { key: 'asr', labelBn: 'আসর', at: times.asr },
+    { key: 'maghrib', labelBn: 'মাগরিব', at: times.maghrib },
+    { key: 'isha', labelBn: 'এশা', at: times.isha },
+  ];
+  for (const w of order) {
+    if (now.getTime() < w.at.getTime()) return w;
+  }
+  // After Isha: tomorrow's Fajr.
+  const tomorrow = getDayTimes(times.district, times.y, times.m, times.d + 1);
+  return { key: 'fajr', labelBn: 'ফজর', at: tomorrow.fajr };
+}
+
+// ---------------------------------------------------------------------------
+// Ramadan 2027 (1448) — EXPECTED dates, moon-sighting dependent.
+// 1 Ramadan 1448 expected Tue 9 Feb 2027 (first Taraweeh Mon 8 Feb evening).
+// Eid-ul-Fitr expected 10–11 Mar 2027. If the moon is sighted a day
+// earlier/later, every fast shifts by a day; if Ramadan is 29 days, the
+// last fast is 9 Mar and Eid is 10 Mar. The calendar carries 30 rows so
+// the 30th row exists for the 30-day case.
+// NOTE: Intl `islamic-umalqura` puts 1 Ramadan 1448 on Mon 8 Feb 2027 —
+// the Umm al-Qura calendar and the Bangladesh sighting can differ by a
+// day. The pages explain this in a footnote; do not "fix" it by hiding it.
+// ---------------------------------------------------------------------------
+export const RAMADAN_2027 = {
+  start: { y: 2027, m: 2, d: 9 },
+  end: { y: 2027, m: 3, d: 10 },
+  firstTaraweeh: { y: 2027, m: 2, d: 8 },
+  eidExpected: '১০–১১ মার্চ ২০২৭',
+  days: 30,
+} as const;
+
+export function isExpectedRamadan(y: number, m: number, d: number): boolean {
+  const t = Date.UTC(y, m - 1, d);
+  return (
+    t >= Date.UTC(RAMADAN_2027.start.y, RAMADAN_2027.start.m - 1, RAMADAN_2027.start.d) &&
+    t <= Date.UTC(RAMADAN_2027.end.y, RAMADAN_2027.end.m - 1, RAMADAN_2027.end.d)
+  );
+}
+
+export interface RamadanRow {
+  rozaNo: number;
+  y: number;
+  m: number;
+  d: number;
+  sehriEnd: Date;
+  iftar: Date;
+  fastMinutes: number;
+  /** Gregorian date label, e.g. "৯ ফেব্রুয়ারি ২০২৭, মঙ্গলবার". */
+  dateLabelBn: string;
+}
+
+const GREGORIAN_MONTHS_BN = [
+  'জানুয়ারি', 'ফেব্রুয়ারি', 'মার্চ', 'এপ্রিল', 'মে', 'জুন',
+  'জুলাই', 'আগস্ট', 'সেপ্টেম্বর', 'অক্টোবর', 'নভেম্বর', 'ডিসেম্বর',
+];
+const WEEKDAYS_BN = ['রবিবার', 'সোমবার', 'মঙ্গলবার', 'বুধবার', 'বৃহস্পতিবার', 'শুক্রবার', 'শনিবার'];
+
+export function getRamadanCalendar2027(district: PrayerDistrict): RamadanRow[] {
+  const rows: RamadanRow[] = [];
+  const start = new Date(Date.UTC(2027, 1, 9));
+  for (let i = 0; i < 30; i++) {
+    const day = new Date(start.getTime() + i * 86400000);
+    const y = day.getUTCFullYear();
+    const m = day.getUTCMonth() + 1;
+    const d = day.getUTCDate();
+    const times = getDayTimes(district, y, m, d);
+    const fastMinutes = Math.round((times.iftar.getTime() - times.sehriEnd.getTime()) / 60000);
+    const weekday = WEEKDAYS_BN[new Date(y, m - 1, d, 12).getDay()];
+    rows.push({
+      rozaNo: i + 1,
+      y,
+      m,
+      d,
+      sehriEnd: times.sehriEnd,
+      iftar: times.iftar,
+      fastMinutes,
+      dateLabelBn: `${toBengaliNumerals(String(d))} ${GREGORIAN_MONTHS_BN[m - 1]} ${toBengaliNumerals(String(y))}, ${weekday}`,
+    });
+  }
+  return rows;
+}
+
+/** "মঙ্গলবার, ৯ ফেব্রুয়ারি ২০২৭" for a Dhaka date — via dateUtils tri-date. */
+export function formatDhakaDateLine(now: Date = new Date()): string {
+  const { y, m, d } = getDhakaParts(now);
+  const tri = getTriDate(new Date(y, m - 1, d, 12, 0, 0));
+  // FIX (finisher, 8 Dec 2026): getTriDate returns a TriDateInfo object,
+  // not a string — returning it would fail tsc and crash React at render.
+  return tri.gregorian.formattedBn;
+}
+
+// ---------------------------------------------------------------------------
+// FAQs — shared wording with the server twin (api/ramadanTimes.js) and with
+// the FAQPage JSON-LD. Honest answers only; no invented dalil or IFB quote.
+// ---------------------------------------------------------------------------
+export interface PrayerFaq {
+  q: string;
+  a: string;
+}
+
+export const PRAYER_FAQS: PrayerFaq[] = [
+  {
+    q: 'আজকের সেহরির শেষ সময় কখন?',
+    a: 'সেহরির শেষ সময় হলো ফজরের ওয়াক্ত শুরুর সময়। এই পেজের উপরের টেবিলে আজকের সেহরির শেষ সময় ও ইফতারের সময় জেলাভেদে দেখানো আছে। সেহরির শেষ সময়ের আগেই সেহরি শেষ করা উচিত।',
+  },
+  {
+    q: 'ইফতারের সময় কখন?',
+    a: 'ইফতারের সময় মাগরিবের ওয়াক্তে — সূর্যাস্তের সঙ্গে সঙ্গে। এই পেজের টেবিলে আজকের ইফতারের সময় দেখানো আছে।',
+  },
+  {
+    q: 'সেহরির শেষ সময় কীভাবে নির্ধারণ হয়?',
+    a: 'ফজরের ওয়াক্ত শুরু হয় যখন সূর্য দিগন্তের ১৮ ডিগ্রি নিচে থাকে — এটাই ইসলামিক ফাউন্ডেশন বাংলাদেশের মানদণ্ড। এই হিসাবেই সেহরির শেষ সময় নির্ধারণ করা হয়। ইসলামিক ফাউন্ডেশনের প্রকাশিত সময়সূচিতে সামান্য সতর্কতামূলক ব্যবধান রাখা হয়, তাই চূড়ান্ত হিসাবে নিজ এলাকার মসজিদ বা ইসলামিক ফাউন্ডেশনের সময়সূচি অনুসরণ করুন।',
+  },
+  {
+    q: 'জেলাভেদে সময় কেন আলাদা?',
+    a: 'সূর্যোদয় ও সূর্যাস্তের সময় অক্ষাংশ-দ্রাঘিমাংশ অনুযায়ী বদলায়। তাই ঢাকার সময় চট্টগ্রাম, সিলেট বা খুলনার সময়ের সঙ্গে মিলবে না — প্রতিটি জেলার সময় তার নিজের ভৌগোলিক অবস্থান থেকে হিসাব করা হয়।',
+  },
+  {
+    q: 'রমজান ২০২৭ কবে শুরু?',
+    a: '১ রমজান ১৪৪৮ সম্ভাব্য মঙ্গলবার ৯ ফেব্রুয়ারি ২০২৭; প্রথম তারাবিহ সোমবার ৮ ফেব্রুয়ারি সন্ধ্যায়। চূড়ান্ত ঘোষণা দেবে জাতীয় চাঁদ দেখা কমিটি ও ইসলামিক ফাউন্ডেশন — চাঁদ দেখা সাপেক্ষে তারিখ এক দিন এদিক-সেদিক হতে পারে। ঈদুল ফিতর সম্ভাব্য ১০–১১ মার্চ ২০২৭।',
+  },
+];
+
+export const RAMADAN_FAQS: PrayerFaq[] = [
+  {
+    q: 'রমজান ২০২৭ কবে শুরু?',
+    a: '১ রমজান ১৪৪৮ সম্ভাব্য মঙ্গলবার ৯ ফেব্রুয়ারি ২০২৭; প্রথম তারাবিহ সোমবার ৮ ফেব্রুয়ারি সন্ধ্যায়। চূড়ান্ত ঘোষণা দেবে জাতীয় চাঁদ দেখা কমিটি ও ইসলামিক ফাউন্ডেশন — চাঁদ দেখা সাপেক্ষে তারিখ এক দিন এদিক-সেদিক হতে পারে।',
+  },
+  {
+    q: 'রমজান ২০২৭ কত দিন হবে — ২৯ নাকি ৩০ দিন?',
+    a: 'চাঁদ দেখা সাপেক্ষে। ২৯ দিন হলে শেষ রোজা ৯ মার্চ ২০২৭, ঈদুল ফিতর ১০ মার্চ; ৩০ দিন হলে শেষ রোজা ১০ মার্চ, ঈদ ১১ মার্চ। এই ক্যালেন্ডারে ৩০টি রোজার সময় দেওয়া আছে, যাতে ৩০ দিনের ক্ষেত্রেও সময় পাওয়া যায়।',
+  },
+  {
+    q: 'সেহরির শেষ সময় কীভাবে নির্ধারণ হয়?',
+    a: 'ফজরের ওয়াক্ত শুরু হয় যখন সূর্য দিগন্তের ১৮ ডিগ্রি নিচে থাকে — এটাই ইসলামিক ফাউন্ডেশন বাংলাদেশের মানদণ্ড। এই হিসাবেই সেহরির শেষ সময় নির্ধারণ করা হয়। ইসলামিক ফাউন্ডেশনের প্রকাশিত সময়সূচিতে সামান্য সতর্কতামূলক ব্যবধান রাখা হয়, তাই চূড়ান্ত হিসাবে নিজ এলাকার মসজিদ বা ইসলামিক ফাউন্ডেশনের সময়সূচি অনুসরণ করুন।',
+  },
+  {
+    q: 'জেলাভেদে সেহরি-ইফতারের সময় কেন আলাদা?',
+    a: 'সূর্যোদয় ও সূর্যাস্তের সময় অক্ষাংশ-দ্রাঘিমাংশ অনুযায়ী বদলায়। তাই ঢাকার সময় চট্টগ্রাম, সিলেট বা খুলনার সময়ের সঙ্গে মিলবে না — প্রতিটি জেলার সময় তার নিজের ভৌগোলিক অবস্থান থেকে হিসাব করা হয়।',
+  },
+  {
+    q: 'ইফতারের সময় কখন?',
+    a: 'ইফতারের সময় মাগরিবের ওয়াক্তে — সূর্যাস্তের সঙ্গে সঙ্গে। এই ক্যালেন্ডারের প্রতিটি সারিতে সেদিনের ইফতারের সময় দেওয়া আছে।',
+  },
+];

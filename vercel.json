@@ -17,7 +17,7 @@
       "permanent": true
     },
     {
-      "source": "/(banking|diploma|previous-questions|islamic-studies|quran-hadith|fiqh-fatwa|pdf-library|articles|mock-test|quiz|faq|job-circulars|education-news|bookmarks-view|about|contact|submit-article|privacy|disclaimer|zakat-calculator|admin|login|subject)/",
+      "source": "/(banking|diploma|previous-questions|islamic-studies|quran-hadith|fiqh-fatwa|pdf-library|articles|mock-test|quiz|faq|job-circulars|education-news|bookmarks-view|about|contact|submit-article|privacy|disclaimer|zakat-calculator|namaz-somoy|ramadan-calendar-2027|admin|login|subject)/",
       "destination": "/$1",
       "permanent": true
     },
@@ -29,6 +29,11 @@
     {
       "source": "/subject/(101|102|103|104|105|106|201|202|203|204|205|206)/",
       "destination": "/subject/$1",
+      "permanent": true
+    },
+    {
+      "source": "/namaz-somoy/:city/",
+      "destination": "/namaz-somoy/:city",
       "permanent": true
     }
   ],
@@ -399,6 +404,39 @@
       "destination": "/api/og?page=submit-article"
     },
     {
+      "source": "/namaz-somoy/:city",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(WhatsApp|whatsapp|facebookexternalhit|FacebookExternalHit|Twitterbot|twitterbot|TelegramBot|telegrambot|LinkedInBot|linkedinbot|Slackbot|slackbot|Googlebot|googlebot|Bingbot|bingbot|GPTBot|gptbot|ClaudeBot|claudebot|PerplexityBot|perplexitybot|YandexBot|yandexbot|Applebot|applebot|Baiduspider|baiduspider|DuckDuckBot|duckduckbot|CCBot|ccbot).*"
+        }
+      ],
+      "destination": "/api/og?page=namaz-somoy&city=:city"
+    },
+    {
+      "source": "/namaz-somoy",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(WhatsApp|whatsapp|facebookexternalhit|FacebookExternalHit|Twitterbot|twitterbot|TelegramBot|telegrambot|LinkedInBot|linkedinbot|Slackbot|slackbot|Googlebot|googlebot|Bingbot|bingbot|GPTBot|gptbot|ClaudeBot|claudebot|PerplexityBot|perplexitybot|YandexBot|yandexbot|Applebot|applebot|Baiduspider|baiduspider|DuckDuckBot|duckduckbot|CCBot|ccbot).*"
+        }
+      ],
+      "destination": "/api/og?page=namaz-somoy"
+    },
+    {
+      "source": "/ramadan-calendar-2027",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(WhatsApp|whatsapp|facebookexternalhit|FacebookExternalHit|Twitterbot|twitterbot|TelegramBot|telegrambot|LinkedInBot|linkedinbot|Slackbot|slackbot|Googlebot|googlebot|Bingbot|bingbot|GPTBot|gptbot|ClaudeBot|claudebot|PerplexityBot|perplexitybot|YandexBot|yandexbot|Applebot|applebot|Baiduspider|baiduspider|DuckDuckBot|duckduckbot|CCBot|ccbot).*"
+        }
+      ],
+      "destination": "/api/og?page=ramadan-calendar-2027"
+    },
+    {
       "source": "/sitemap.xml",
       "destination": "/api/sitemap"
     },
@@ -411,7 +449,7 @@
       "destination": "/api/rss"
     },
     {
-      "source": "/(banking|diploma|previous-questions|islamic-studies|quran-hadith|fiqh-fatwa|pdf-library|articles|mock-test|quiz|faq|job-circulars|education-news|bookmarks-view|about|contact|submit-article|privacy|disclaimer|zakat-calculator|admin|login|subject)",
+      "source": "/(banking|diploma|previous-questions|islamic-studies|quran-hadith|fiqh-fatwa|pdf-library|articles|mock-test|quiz|faq|job-circulars|education-news|bookmarks-view|about|contact|submit-article|privacy|disclaimer|zakat-calculator|namaz-somoy|ramadan-calendar-2027|admin|login|subject)",
       "destination": "/index.html"
     },
     {
@@ -419,15 +457,23 @@
       "destination": "/index.html"
     },
     {
+      "source": "/namaz-somoy/:city",
+      "destination": "/index.html"
+    },
+    {
       "source": "/subject/(101|102|103|104|105|106|201|202|203|204|205|206)",
       "destination": "/index.html"
     },
     {
-      "source": "/(banking|diploma|previous-questions|islamic-studies|quran-hadith|fiqh-fatwa|pdf-library|articles|mock-test|quiz|faq|job-circulars|education-news|bookmarks-view|about|contact|submit-article|privacy|disclaimer|zakat-calculator|admin|login|subject)/",
+      "source": "/(banking|diploma|previous-questions|islamic-studies|quran-hadith|fiqh-fatwa|pdf-library|articles|mock-test|quiz|faq|job-circulars|education-news|bookmarks-view|about|contact|submit-article|privacy|disclaimer|zakat-calculator|namaz-somoy|ramadan-calendar-2027|admin|login|subject)/",
       "destination": "/index.html"
     },
     {
       "source": "/(diploma|articles|questions)/:slug/",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/namaz-somoy/:city/",
       "destination": "/index.html"
     },
     {

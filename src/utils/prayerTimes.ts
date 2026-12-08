@@ -1,13 +1,17 @@
 /**
  * District-wise Hanafi Prayer Time Engine for Bangladesh.
- * Calibrated to Islamic Foundation Bangladesh (IFB) parameters:
- * - Fajr angle: 18.0° (Islamic Foundation Bangladesh standard)
- * - Isha angle: 18.0°
- * - Asr calculation: Hanafi school (Shadow factor = 2, আসর হানাফী সময়)
- * - Timezone: UTC+6 (Bangladesh Standard Time, BST)
+ * Unified 8 Dec 2026 onto the adhan engine (see calculatePrayerTimes):
+ * - Fajr angle: 18.0° / Isha angle: 18.0° (Karachi method, IFB standard)
+ * - Asr calculation: Hanafi school
+ * - Timezone: Asia/Dhaka
+ * - No minute buffers: Sehri end = Fajr start, Iftar = Maghrib (sunset)
+ *   — identical to /namaz-somoy and the Ramadan calendar.
+ * The Islamic Foundation's published chart builds in a small precautionary
+ * margin; these computed times are not the official IFB chart.
  */
 
 import { toBengaliNumerals } from './dateUtils';
+import { getDhakaParts, getDayTimes } from './ramadanTimes';
 
 export interface DistrictLocation {
   id: string;
@@ -111,155 +115,85 @@ export interface PrayerTimeData {
   };
 }
 
-// Math helper functions for solar positions
-function toRad(deg: number): number {
-  return (deg * Math.PI) / 180;
+// ---------------------------------------------------------------------------
+// Unified engine (8 Dec 2026): the same adhan method as src/utils/ramadanTimes.ts
+// (Karachi 18° Fajr/Isha, Hanafi Asr, Asia/Dhaka, NO minute buffers), so the
+// navbar strip / modal / date-bar show exactly the same times as the
+// /namaz-somoy pages and the Ramadan calendar. Previously this file used
+// custom solar math with buffers (Sehri = Fajr − 5, Maghrib = sunset + 2,
+// Dhuhr + 4, Isha + 3), which disagreed with the new pages by minutes
+// (e.g. Dhaka 9 Feb 2027: strip 05:14 vs new page 05:19).
+// The district table above (incl. dhakaOffsetMin, still shown as a label in
+// the modal's district list) and the returned string shapes are unchanged.
+// ---------------------------------------------------------------------------
+
+/** "05:19 AM" in Asia/Dhaka, Latin digits — same shape as before. */
+function format12(date: Date): string {
+  return new Intl.DateTimeFormat('en-US', {
+    timeZone: 'Asia/Dhaka',
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: true,
+  }).format(date);
 }
 
-function toDeg(rad: number): number {
-  return (rad * 180) / Math.PI;
+function addMinutes(date: Date, minutes: number): Date {
+  return new Date(date.getTime() + minutes * 60000);
 }
 
 /**
- * Calculates Solar times for a given day and latitude/longitude.
+ * Calculates prayer times for a given district and date.
+ * The date is read as a Dhaka calendar day (getDhakaParts), so the strip,
+ * modal and date-bar agree with /namaz-somoy for the same day.
  */
 export function calculatePrayerTimes(
   district: DistrictLocation,
   date: Date = new Date()
 ): PrayerTimeData {
-  const lat = district.lat;
-  const lng = district.lng;
-  const timezone = 6; // BST is UTC+6
+  const parts = getDhakaParts(date);
+  const t = getDayTimes(district, parts.y, parts.m, parts.d);
 
-  // Day of year
-  const startOfYear = new Date(date.getFullYear(), 0, 0);
-  const diff = date.getTime() - startOfYear.getTime();
-  const dayOfYear = Math.floor(diff / (1000 * 60 * 60 * 24));
+  const fajrStr = format12(t.fajr);
+  const sunriseStr = format12(t.sunrise);
+  const ishraqStr = format12(addMinutes(t.sunrise, 15));
+  const dhuhrStr = format12(t.dhuhr);
+  const asrStr = format12(t.asr);
+  const maghribStr = format12(t.maghrib);
+  const ishaStr = format12(t.isha);
+  // Sehri end = Fajr start (no −5 min buffer — same as the new pages).
+  const sahriEndStr = fajrStr;
 
-  // Solar parameters approximations (Astronomical Algorithms)
-  // Fractional year in radians
-  const gamma = (2 * Math.PI / 365) * (dayOfYear - 1 + ((date.getHours() - 12) / 24));
-
-  // Equation of time in minutes
-  const eqtime = 229.18 * (
-    0.000075 +
-    0.001868 * Math.cos(gamma) -
-    0.032077 * Math.sin(gamma) -
-    0.014615 * Math.cos(2 * gamma) -
-    0.040849 * Math.sin(2 * gamma)
-  );
-
-  // Solar declination angle in radians
-  const decl = 0.006918 -
-    0.399912 * Math.cos(gamma) +
-    0.070257 * Math.sin(gamma) -
-    0.006758 * Math.cos(2 * gamma) +
-    0.000907 * Math.sin(2 * gamma) -
-    0.002697 * Math.cos(3 * gamma) +
-    0.00148 * Math.sin(3 * gamma);
-
-  // Solar Noon (Dhuhr) in local hours
-  const solarNoonHours = 12 + timezone - (lng / 15) - (eqtime / 60);
-
-  // Helper to compute hour angle for a specific altitude
-  const getHourAngle = (altitudeDeg: number): number => {
-    const sinAlt = Math.sin(toRad(altitudeDeg));
-    const cosLat = Math.cos(toRad(lat));
-    const sinLat = Math.sin(toRad(lat));
-    const cosDecl = Math.cos(decl);
-    const sinDecl = Math.sin(decl);
-
-    const cosH = (sinAlt - (sinLat * sinDecl)) / (cosLat * cosDecl);
-    if (cosH > 1) return 0; // Sun never rises
-    if (cosH < -1) return Math.PI; // Sun never sets
-    return Math.acos(cosH);
-  };
-
-  // 1. Sunrise & Sunset (center of sun is -0.833° below horizon)
-  const sunriseH = getHourAngle(-0.833);
-  const sunriseHours = solarNoonHours - toDeg(sunriseH) / 15;
-  const sunsetHours = solarNoonHours + toDeg(sunriseH) / 15;
-
-  // 2. Fajr: Islamic Foundation Bangladesh uses 18.0° angle
-  const fajrH = getHourAngle(-18.0);
-  const fajrHours = solarNoonHours - toDeg(fajrH) / 15;
-
-  // 3. Isha: Islamic Foundation Bangladesh uses 18.0° angle
-  const ishaH = getHourAngle(-18.0);
-  const ishaHours = solarNoonHours + toDeg(ishaH) / 15;
-
-  // 4. Asr Hanafi: Shadow length = 2 * object + noon shadow
-  // Noon shadow = tan(|lat - decl|)
-  const noonShadow = Math.tan(Math.abs(toRad(lat) - decl));
-  const hanafiAsrAltRad = Math.atan(1 / (2 + noonShadow)); // Shadow factor = 2 (Hanafi)
-  const asrH = getHourAngle(toDeg(hanafiAsrAltRad));
-  const asrHours = solarNoonHours + toDeg(asrH) / 15;
-
-  // Format decimal hours to 12-hour AM/PM string
-  const formatTime = (decimalHours: number): string => {
-    let totalMinutes = Math.round(decimalHours * 60);
-    // Wrap around 24 hours
-    totalMinutes = (totalMinutes + 1440) % 1440;
-
-    let h = Math.floor(totalMinutes / 60);
-    const m = totalMinutes % 60;
-    const period = h >= 12 ? 'PM' : 'AM';
-    h = h % 12;
-    if (h === 0) h = 12;
-
-    const mStr = m < 10 ? `0${m}` : `${m}`;
-    const hStr = h < 10 ? `0${h}` : `${h}`;
-    return `${hStr}:${mStr} ${period}`;
-  };
-
-  // Safe buffer additions standard in Bangladesh:
-  // - Dhuhr: +4 minutes buffer after zenith
-  // - Maghrib: +2 minutes buffer for complete disc disappearance
-  // - Sahri End: 5 minutes before Fajr
-  // - Ishraq: 15 minutes after sunrise
-  const fajrStr = formatTime(fajrHours);
-  const sunriseStr = formatTime(sunriseHours);
-  const ishraqStr = formatTime(sunriseHours + (15 / 60));
-  const dhuhrStr = formatTime(solarNoonHours + (4 / 60));
-  const asrStr = formatTime(asrHours + (2 / 60));
-  const maghribStr = formatTime(sunsetHours + (2 / 60));
-  const ishaStr = formatTime(ishaHours + (3 / 60));
-  const sahriEndStr = formatTime(fajrHours - (5 / 60));
-
-  // Forbidden prayer periods
-  // 1. From Sunrise to 15 mins later
-  // 2. Exactly at Zawal noon (about 10 mins before Dhuhr)
-  // 3. Sunset (about 15 mins before Maghrib, except current Asr)
+  // Forbidden prayer periods:
+  // 1. Sunrise to Ishraq (sunrise + 15 min).
+  // 2. Around zawal: dhuhr − 12 min to dhuhr − 2 min (same relation to
+  //    solar noon as before; adhan dhuhr is solar noon + ~2 min).
+  // 3. Sunset: 15 min before Maghrib up to Maghrib.
   const forbiddenSunrise = `${sunriseStr} - ${ishraqStr}`;
-  const forbiddenNoon = `${formatTime(solarNoonHours - 8/60)} - ${formatTime(solarNoonHours + 2/60)}`;
-  const forbiddenSunset = `${formatTime(sunsetHours - 15/60)} - ${maghribStr}`;
+  const forbiddenNoon = `${format12(addMinutes(t.dhuhr, -12))} - ${format12(addMinutes(t.dhuhr, -2))}`;
+  const forbiddenSunset = `${format12(addMinutes(t.maghrib, -15))} - ${maghribStr}`;
 
-  // Find Next Prayer based on current time
-  const currentTotalMins = date.getHours() * 60 + date.getMinutes();
-
-  const parseToTotalMins = (decHours: number) => {
-    return (Math.round(decHours * 60) + 1440) % 1440;
-  };
-
+  // Next prayer by absolute instant (not local clock minutes, so the
+  // countdown is right whatever timezone the device is set to).
   const prayers = [
-    { nameEn: 'Fajr', nameBn: 'ফজর', mins: parseToTotalMins(fajrHours), str: fajrStr },
-    { nameEn: 'Dhuhr', nameBn: 'যোহর', mins: parseToTotalMins(solarNoonHours + 4/60), str: dhuhrStr },
-    { nameEn: 'Asr (Hanafi)', nameBn: 'আসর (হানাফী)', mins: parseToTotalMins(asrHours + 2/60), str: asrStr },
-    { nameEn: 'Maghrib', nameBn: 'মাগরিব', mins: parseToTotalMins(sunsetHours + 2/60), str: maghribStr },
-    { nameEn: 'Isha', nameBn: 'এশা', mins: parseToTotalMins(ishaHours + 3/60), str: ishaStr }
+    { nameEn: 'Fajr', nameBn: 'ফজর', at: t.fajr, str: fajrStr },
+    { nameEn: 'Dhuhr', nameBn: 'যোহর', at: t.dhuhr, str: dhuhrStr },
+    { nameEn: 'Asr (Hanafi)', nameBn: 'আসর (হানাফী)', at: t.asr, str: asrStr },
+    { nameEn: 'Maghrib', nameBn: 'মাগরিব', at: t.maghrib, str: maghribStr },
+    { nameEn: 'Isha', nameBn: 'এশা', at: t.isha, str: ishaStr },
   ];
 
+  const nowMs = date.getTime();
   let nextPrayer = prayers[0];
   let remainingMinutes = 0;
-
-  const upcoming = prayers.find(p => p.mins > currentTotalMins);
+  const upcoming = prayers.find((p) => p.at.getTime() > nowMs);
   if (upcoming) {
     nextPrayer = upcoming;
-    remainingMinutes = upcoming.mins - currentTotalMins;
+    remainingMinutes = Math.round((upcoming.at.getTime() - nowMs) / 60000);
   } else {
-    // Next prayer is tomorrow's Fajr
-    nextPrayer = prayers[0];
-    remainingMinutes = (1440 - currentTotalMins) + prayers[0].mins;
+    // Next prayer is tomorrow's Fajr.
+    const tomorrow = getDayTimes(district, parts.y, parts.m, parts.d + 1);
+    nextPrayer = { nameEn: 'Fajr', nameBn: 'ফজর', at: tomorrow.fajr, str: format12(tomorrow.fajr) };
+    remainingMinutes = Math.round((tomorrow.fajr.getTime() - nowMs) / 60000);
   }
 
   return {

@@ -53,6 +53,12 @@ const STATIC_URLS = [
   { loc: `${SITE_URL}/privacy`, lastmod: '2026-10-31' },
   { loc: `${SITE_URL}/disclaimer`, lastmod: '2026-10-31' },
   { loc: `${SITE_URL}/zakat-calculator`, lastmod: '2026-11-02' },
+  { loc: `${SITE_URL}/namaz-somoy`, lastmod: '2026-12-08' },
+  { loc: `${SITE_URL}/ramadan-calendar-2027`, lastmod: '2026-12-08' },
+  { loc: `${SITE_URL}/namaz-somoy/dhaka`, lastmod: '2026-12-08' },
+  { loc: `${SITE_URL}/namaz-somoy/chattogram`, lastmod: '2026-12-08' },
+  { loc: `${SITE_URL}/namaz-somoy/sylhet`, lastmod: '2026-12-08' },
+  { loc: `${SITE_URL}/namaz-somoy/cumilla`, lastmod: '2026-12-08' },
 ];
 
 // Subject hub pages (/subject/101 ... /subject/206) — the same static-page
