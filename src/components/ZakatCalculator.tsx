@@ -12,7 +12,59 @@ interface ZakatCalculatorProps {
 
 // Weight Conversion: 1 Bhori (Tola) = 11.664 Grams
 const BHORI_TO_GRAM = 11.664;
+const SILVER_NISAB_GRAMS = 52.5 * BHORI_TO_GRAM; // 612.36 g
+const GOLD_NISAB_GRAMS = 7.5 * BHORI_TO_GRAM; // 87.48 g
 const REVIEW_DATE = '০৪/১১/২০২৬';
+
+const BN_MONTHS = ['জানুয়ারি', 'ফেব্রুয়ারি', 'মার্চ', 'এপ্রিল', 'মে', 'জুন', 'জুলাই', 'আগস্ট', 'সেপ্টেম্বর', 'অক্টোবর', 'নভেম্বর', 'ডিসেম্বর'];
+
+/** "2026-12-08" → "৮ ডিসেম্বর ২০২৬". Returns the input unchanged if unparsable. */
+const formatDateBn = (iso: string): string => {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || '');
+  if (!m) return iso || '';
+  const bn = (n: number) => {
+    try { return new Intl.NumberFormat('bn-BD', { useGrouping: false }).format(n); } catch { return String(n); }
+  };
+  return `${bn(Number(m[3]))} ${BN_MONTHS[Number(m[2]) - 1] || ''} ${bn(Number(m[1]))}`;
+};
+
+// Live gold/silver rates from /api/gold-price.js (BAJUS mirror, spot fallback).
+// Last-good copy kept in localStorage so the banner never shows a stale
+// admin rate while the endpoint is briefly unreachable.
+const LIVE_RATES_KEY = 'zakat-live-rates-v1';
+type PriceSource = 'live-bajus' | 'live-spot' | 'admin';
+interface LiveRates {
+  priceDate: string;
+  goldRate: number;
+  silverRate: number;
+  silverTraditionalRate: number | null;
+  source: PriceSource;
+}
+
+// Fitra 2026 — Islamic Foundation Bangladesh, announced 25 Feb 2026.
+// Per person. The 2027 rate has NOT been announced yet (expected Feb 2027)
+// — never invent one; the note under the calculator says so.
+const FITRA_2026 = [
+  { id: 'atta', name: 'আটা', rate: 110 },
+  { id: 'job', name: 'যব', rate: 595 },
+  { id: 'khejur', name: 'খেজুর', rate: 2475 },
+  { id: 'kismis', name: 'কিসমিস', rate: 2640 },
+  { id: 'ponir', name: 'পনির', rate: 2805 },
+];
+const FITRA_FAQ = [
+  {
+    q: 'ফিতরা কী?',
+    a: 'ফিতরা (সদকাতুল ফিতর) রমজান শেষে ঈদুল ফিতরের নামাজের আগে প্রত্যেক মুসলিমের উপর ওয়াজিব একটি সদকা — নিজের ও পরিবারের প্রত্যেক সদস্যের পক্ষ থেকে একজন করে দিতে হয়, যাতে ঈদের দিনে কোনো অভাবী খালি হাতে না থাকে।',
+  },
+  {
+    q: 'ফিতরা কখন দিতে হয়?',
+    a: 'রমজানের শেষ দিকে থেকে ঈদুল ফিতরের নামাজের আগ পর্যন্ত যেকোনো সময় দেওয়া যায়; ঈদের নামাজের আগে দেওয়াই উত্তম। নামাজের পর দিলে তা সাধারণ সদকা হিসেবে গণ্য হয়।',
+  },
+  {
+    q: 'ফিতরা কি প্রত্যেকের জন্য আলাদা দিতে হয়?',
+    a: 'হ্যাঁ — পরিবারের প্রত্যেক সদস্যের জন্য আলাদা করে একজনের ফিতরা দিতে হয়, শিশুসহ। উপরের ক্যালকুলেটরে সদস্য সংখ্যা লিখলে মোট ফিতরা বের হবে।',
+  },
+];
 
 const formatBnNumber = (val: number): string => {
   const rounded = Math.round(val);
@@ -33,7 +85,7 @@ export const ZakatCalculator: React.FC<ZakatCalculatorProps> = ({
   useEffect(() => {
     updateSEOMetadata({
       title: 'যাকাত ক্যালকুলেটর (Zakat Calculator) | ইসলামী ব্যাংকিং ডিপ্লোমা',
-      description: 'আপনার সম্পদের পরিমাণ লিখে নিসাব অনুযায়ী যাকাতের আনুমানিক হিসাব জানুন। নিসাবের টাকার মূল্য এবং স্বর্ণ-রৌপ্যের বাজারদর অনুযায়ী স্বয়ংক্রিয় হিসাব।',
+      description: 'বাজুসের লাইভ স্বর্ণ-রৌপ্যের দর অনুযায়ী নিসাব হিসাব করে যাকাতের আনুমানিক পরিমাণ জানুন। বাংলাদেশে যাকাত রৌপ্যের নিসাব অনুযায়ী নির্ধারিত হয়। ফিতরা ২০২৬-এর হিসাবও এখানে আছে।',
       canonicalPath: '/zakat-calculator'
     });
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -44,13 +96,67 @@ export const ZakatCalculator: React.FC<ZakatCalculatorProps> = ({
   const [lastUpdatedDate, setLastUpdatedDate] = useState<string>(() => initialPropSettings?.last_updated_date || '০৪/১১/২০২৬');
   const [goldRate, setGoldRate] = useState<number>(() => initialPropSettings?.gold_rate_22k_per_gram || 11500);
   const [silverRate, setSilverRate] = useState<number>(() => initialPropSettings?.silver_rate_per_gram || 282.85);
+  // Live-price state: 'live-bajus' (BAJUS mirror) / 'live-spot' (spot estimate)
+  // / 'admin' (endpoint unreachable — admin-set rates from app_settings).
+  const [priceSource, setPriceSource] = useState<PriceSource>('admin');
+  const [priceDateLabel, setPriceDateLabel] = useState<string>('');
+  const [silverTraditionalRate, setSilverTraditionalRate] = useState<number | null>(null);
+  // Guards the race between the admin-settings fetch and the live-price
+  // fetch: once live rates are applied, a late admin response must not
+  // overwrite them with the older admin rates.
+  const liveRatesApplied = React.useRef(false);
+
+  const applyLiveRates = (d: LiveRates) => {
+    if (!d || !d.goldRate || !d.silverRate) return;
+    liveRatesApplied.current = true;
+    setGoldRate(d.goldRate);
+    setSilverRate(d.silverRate);
+    // Operative figure: SILVER nisab (52.5 bhori = 612.36 g) at the live
+    // 22K silver rate. The admin nisab_amount_bdt stays only as fallback.
+    setNisabAmount(Math.round(SILVER_NISAB_GRAMS * d.silverRate));
+    setSilverTraditionalRate(d.silverTraditionalRate);
+    setPriceSource(d.source);
+    setPriceDateLabel(formatDateBn(d.priceDate));
+    setLastUpdatedDate(formatDateBn(d.priceDate));
+    try { localStorage.setItem(LIVE_RATES_KEY, JSON.stringify(d)); } catch { /* private mode */ }
+  };
+
+  // Live gold/silver prices: last-good cache first, then /api/gold-price.
+  // On any failure the admin rates (loaded below) stay in effect and the
+  // page says so honestly — the calculator never goes blank.
+  useEffect(() => {
+    try {
+      const cached = JSON.parse(localStorage.getItem(LIVE_RATES_KEY) || 'null') as LiveRates | null;
+      if (cached && cached.goldRate && cached.silverRate) applyLiveRates(cached);
+    } catch { /* ignore corrupt cache */ }
+    let cancelled = false;
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 8000);
+    fetch('/api/gold-price', { signal: controller.signal })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (cancelled || !d || !d.ok) return;
+        applyLiveRates({
+          priceDate: d.priceDate,
+          goldRate: d.gold?.k22?.perGram,
+          silverRate: d.silver?.k22?.perGram,
+          silverTraditionalRate: d.silver?.traditional?.perGram ?? null,
+          source: d.basis === 'spot-estimate' ? 'live-spot' : 'live-bajus',
+        });
+      })
+      .catch(() => { /* endpoint unreachable — admin rates stay, banner says so */ })
+      .finally(() => clearTimeout(timer));
+    return () => { cancelled = true; controller.abort(); clearTimeout(timer); };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   // Fetch latest settings from database (app_settings / site_settings)
+  // — the FALLBACK store when the live endpoint is unreachable.
   useEffect(() => {
     let isMounted = true;
     StorageService.getAppSettings()
       .then((data) => {
-        if (isMounted && data) {
+        if (isMounted && data && !liveRatesApplied.current) {
           if (data.nisab_amount_bdt) setNisabAmount(data.nisab_amount_bdt);
           if (data.last_updated_date) setLastUpdatedDate(data.last_updated_date);
           if (data.gold_rate_22k_per_gram) setGoldRate(data.gold_rate_22k_per_gram);
@@ -111,10 +217,16 @@ export const ZakatCalculator: React.FC<ZakatCalculatorProps> = ({
   // business goods, investments). But when the ONLY zakatable holding is
   // gold, the GOLD nisab applies instead: 7.5 bhori (87.48 g) valued at
   // the current gold rate — e.g. 5 bhori of gold alone is NOT zakatable.
-  const GOLD_NISAB_GRAMS = 7.5 * BHORI_TO_GRAM;
   const goldNisabValue = useMemo(
     () => Math.round(GOLD_NISAB_GRAMS * (goldRate || 0)),
     [goldRate]
+  );
+  // Traditional-silver nisab (52.5 bhori at the traditional rate) — a
+  // second reference line in the banner; shown only when the live endpoint
+  // supplied a traditional rate.
+  const silverTraditionalNisab = useMemo(
+    () => (silverTraditionalRate ? Math.round(SILVER_NISAB_GRAMS * silverTraditionalRate) : null),
+    [silverTraditionalRate]
   );
   const isGoldOnly = useMemo(() => {
     return (
@@ -141,6 +253,12 @@ export const ZakatCalculator: React.FC<ZakatCalculatorProps> = ({
     setOtherAssets(0);
     setDebts(0);
   };
+
+  // Fitra calculator state (ফিতরা ২০২৬ — Islamic Foundation rates)
+  const [fitraItem, setFitraItem] = useState<string>('atta');
+  const [fitraPersons, setFitraPersons] = useState<number>(1);
+  const fitraRate = FITRA_2026.find((f) => f.id === fitraItem)?.rate || 110;
+  const fitraTotal = fitraRate * Math.max(1, fitraPersons || 1);
 
   const handleNavHome = (e: React.MouseEvent) => {
     e.preventDefault();
@@ -178,11 +296,12 @@ export const ZakatCalculator: React.FC<ZakatCalculatorProps> = ({
         </h1>
       </div>
 
-      {/* Task 2: Specific Nisab Banner UI (Light Green Rounded Box, Center-Aligned) */}
+      {/* Nisab Banner — SILVER nisab is primary in Bangladesh (owner's rule,
+          8 Dec 2026). Gold nisab stays as a reference line only. */}
       <div className="bg-[#ecfdf5] border border-[#a7f3d0] rounded-2xl p-6 sm:p-8 text-center shadow-xs mb-4">
-        {/* Top Text: "যাকাতের নিসাব" (Medium font, dark green) */}
+        {/* Top Text: silver nisab, primary threshold */}
         <p className="text-sm sm:text-base font-medium text-[#065f46] mb-1">
-          যাকাতের নিসাব
+          যাকাতের নিসাব — রৌপ্যের নিসাব (৫২.৫ ভরি)
         </p>
 
         {/* Middle Text: The BDT amount in Bengali numerals in very large bold green font with small info icon */}
@@ -202,11 +321,32 @@ export const ZakatCalculator: React.FC<ZakatCalculatorProps> = ({
           </div>
         </div>
 
-        {/* Bottom Text: "সর্বশেষ হালনাগাদ [last_updated_date]" with an underline, in a smaller font */}
-        <p className="text-xs sm:text-sm text-[#047857]">
+        {/* Reference lines: gold nisab + traditional-silver nisab */}
+        <p className="text-xs sm:text-sm text-stone-600">
+          স্বর্ণের নিসাব (৭.৫ ভরি) — রেফারেন্স: ৳ {formatBnNumber(goldNisabValue)}
+          {silverTraditionalNisab !== null && (
+            <span className="block mt-0.5">
+              সনাতন রৌপ্যের নিসাব (৫২.৫ ভরি): ৳ {formatBnNumber(silverTraditionalNisab)}
+            </span>
+          )}
+        </p>
+
+        {/* Price date + source — always visible, never a price without them */}
+        <p className="text-xs sm:text-sm text-[#047857] mt-2">
           <span className="underline decoration-[#34d399] underline-offset-4">
             সর্বশেষ হালনাগাদ {lastUpdatedDate}
           </span>
+        </p>
+        <p className="text-[11px] sm:text-xs text-stone-500 mt-1.5 leading-relaxed">
+          {priceSource === 'live-bajus' && (
+            <>দর: বাজুস (BAJUS) খুচরা দর — সংগ্রহ: alaminjewellers.com · ২২ ক্যারেট ভিত্তি · {priceDateLabel ? `দরের তারিখ ${priceDateLabel}` : ''}</>
+          )}
+          {priceSource === 'live-spot' && (
+            <>দর: আন্তর্জাতিক স্পট মূল্যের আনুমানিক হিসাব (বাজুসের খুচরা দর নয়) · ২২ ক্যারেট ভিত্তি · {priceDateLabel ? `হিসাবের তারিখ ${priceDateLabel}` : ''}</>
+          )}
+          {priceSource === 'admin' && (
+            <>লাইভ দর পাওয়া যায়নি — অ্যাডমিন-নির্ধারিত দর দেখানো হচ্ছে। লাইভ দর ফিরলে এই পাতা নিজে থেকেই হালনাগাদ হবে।</>
+          )}
         </p>
       </div>
 
@@ -232,11 +372,15 @@ export const ZakatCalculator: React.FC<ZakatCalculatorProps> = ({
           </button>
         </div>
 
-        {/* Admin Rate Summary Badge */}
+        {/* Rate Summary Badge — label is honest about where the rate came from */}
         <div className="mb-6 p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-200/80 flex flex-wrap items-center justify-between gap-2 text-xs">
           <div className="flex items-center gap-2 text-emerald-950 font-semibold">
             <span className="w-2 h-2 rounded-full bg-emerald-600 animate-pulse"></span>
-            <span>অ্যাডমিন নির্ধারিত বর্তমান বাজারদর:</span>
+            <span>
+              {priceSource === 'live-bajus' && 'বাজুসের বর্তমান বাজারদর (লাইভ):'}
+              {priceSource === 'live-spot' && 'আন্তর্জাতিক স্পট মূল্যের আনুমানিক হিসাব:'}
+              {priceSource === 'admin' && 'অ্যাডমিন নির্ধারিত বর্তমান বাজারদর (লাইভ দর পাওয়া যায়নি):'}
+            </span>
           </div>
           <div className="flex items-center gap-4 text-emerald-900 font-medium">
             <span>২২ ক্যারেট স্বর্ণ: <strong>৳ {formatBnNumber(goldRate)}</strong> / গ্রাম</span>
@@ -561,6 +705,105 @@ export const ZakatCalculator: React.FC<ZakatCalculatorProps> = ({
               বর্তমান নিসাব মানদণ্ড ৳ {formatBnNumber(applicableNisab)} এবং স্বর্ণের দর প্রতি গ্রাম ৳ {formatBnNumber(goldRate)}, রৌপ্যের দর প্রতি গ্রাম ৳ {formatBnNumber(silverRate)} অনুযায়ী এই হিসাব করা হয়েছে।
             </span>
           </div>
+        </div>
+      </div>
+
+      {/* Fitra Calculator — ফিতরা ২০২৬ (Islamic Foundation Bangladesh) */}
+      <div className="bg-white rounded-2xl border border-stone-200/90 shadow-sm p-5 sm:p-7 mb-12">
+        <div className="flex items-center gap-2 text-[#14532D] font-bold text-base sm:text-lg pb-4 mb-5 border-b border-stone-100">
+          <Calculator className="w-5 h-5 text-[#047857]" />
+          <span>ফিতরা ক্যালকুলেটর — ফিতরা ২০২৬</span>
+        </div>
+
+        <p className="text-xs sm:text-sm text-stone-600 leading-relaxed mb-5">
+          ইসলামিক ফাউন্ডেশন বাংলাদেশের ঘোষিত হার (২৫ ফেব্রুয়ারি ২০২৬) অনুযায়ী জনপ্রতি ফিতরা। পণ্য বেছে নিন, পরিবারের সদস্য সংখ্যা লিখুন — মোট ফিতরা বের হবে।
+        </p>
+
+        {/* Item picker */}
+        <div className="grid grid-cols-2 sm:grid-cols-5 gap-2 mb-5" role="group" aria-label="ফিতরার পণ্য নির্বাচন করুন">
+          {FITRA_2026.map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              onClick={() => setFitraItem(item.id)}
+              aria-pressed={fitraItem === item.id}
+              className={`min-h-[44px] rounded-xl border px-2 py-2 text-center transition-colors cursor-pointer ${
+                fitraItem === item.id
+                  ? 'bg-emerald-600 border-emerald-600 text-white'
+                  : 'bg-white border-stone-300 text-stone-800 hover:border-emerald-600'
+              }`}
+            >
+              <span className="block text-sm font-bold">{item.name}</span>
+              <span className={`block text-[11px] ${fitraItem === item.id ? 'text-emerald-100' : 'text-stone-500'}`}>
+                ৳ {formatBnNumber(item.rate)} / জন
+              </span>
+            </button>
+          ))}
+        </div>
+
+        {/* Persons stepper */}
+        <div className="flex flex-wrap items-end gap-4 mb-5">
+          <div>
+            <label htmlFor="input-fitra-persons" className="block text-xs font-semibold text-stone-800 mb-1">
+              পরিবারের সদস্য সংখ্যা (জন)
+            </label>
+            <div className="flex items-stretch rounded-lg border border-stone-300 overflow-hidden focus-within:border-[#047857] focus-within:ring-1 focus-within:ring-[#047857]">
+              <button
+                type="button"
+                aria-label="একজন কমান"
+                onClick={() => setFitraPersons((p) => Math.max(1, (p || 1) - 1))}
+                className="min-w-[44px] min-h-[44px] bg-stone-100 text-stone-800 text-lg font-bold hover:bg-stone-200 cursor-pointer"
+              >
+                −
+              </button>
+              <input
+                id="input-fitra-persons"
+                type="number"
+                min="1"
+                step="1"
+                value={fitraPersons}
+                onChange={(e) => setFitraPersons(Math.max(1, Math.floor(parseFloat(e.target.value) || 1)))}
+                className="w-20 px-3 py-2 text-center text-sm text-stone-900 focus:outline-none"
+              />
+              <button
+                type="button"
+                aria-label="একজন বাড়ান"
+                onClick={() => setFitraPersons((p) => (p || 1) + 1)}
+                className="min-w-[44px] min-h-[44px] bg-stone-100 text-stone-800 text-lg font-bold hover:bg-stone-200 cursor-pointer"
+              >
+                +
+              </button>
+            </div>
+          </div>
+          <p className="text-xs text-stone-500 leading-relaxed">
+            {formatBnNumber(fitraRate)} টাকা × {formatBnNumber(Math.max(1, fitraPersons || 1))} জন
+          </p>
+        </div>
+
+        {/* Fitra total */}
+        <div className="p-4 rounded-xl bg-emerald-50 border border-emerald-300 text-center">
+          <span className="text-xs text-stone-500 block mb-1 font-medium">মোট ফিতরা</span>
+          <span className="text-2xl sm:text-3xl font-extrabold text-[#047857]">
+            ৳ {formatBnNumber(fitraTotal)}
+          </span>
+          <span className="text-xs text-stone-500 block mt-1">
+            {FITRA_2026.find((f) => f.id === fitraItem)?.name} হিসাবে, {formatBnNumber(Math.max(1, fitraPersons || 1))} জনের জন্য
+          </span>
+        </div>
+
+        <p className="text-[11px] sm:text-xs text-stone-500 leading-relaxed mt-4">
+          ফিতরা ২০২৬: আটা ৳১১০, যব ৳৫৯৫, খেজুর ৳২,৪৭৫, কিসমিস ৳২,৬৪০, পনির ৳২,৮০৫ — প্রতিজন (ইসলামিক ফাউন্ডেশন, ২৫ ফেব্রুয়ারি ২০২৬)।
+          ২০২৭ সালের ফিতরার হার এখনো ঘোষণা হয়নি — ফেব্রুয়ারি ২০২৭-এ ঘোষণা হলে এখানে হালনাগাদ করা হবে।
+        </p>
+
+        {/* Fitra FAQ */}
+        <div className="mt-6 pt-5 border-t border-stone-100 space-y-4">
+          {FITRA_FAQ.map((item) => (
+            <div key={item.q}>
+              <h3 className="text-sm font-bold text-stone-900 mb-1">{item.q}</h3>
+              <p className="text-xs sm:text-sm text-stone-700 leading-relaxed">{item.a}</p>
+            </div>
+          ))}
         </div>
       </div>
 

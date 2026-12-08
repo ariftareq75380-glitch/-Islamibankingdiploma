@@ -55,6 +55,78 @@ interface AdminPanelProps {
   onPreviewResource?: (res: PdfResource) => void;
 }
 
+/**
+ * Live gold/silver price readout for the settings tab (8 Dec 2026).
+ * Fetches /api/gold-price.js (BAJUS mirror, spot fallback) and shows the
+ * date + 22K rates the public calculator is currently using. Read-only:
+ * the form below stays the admin fallback store (app_settings) and is
+ * used by the calculator only when the live endpoint is unreachable.
+ */
+const LiveGoldPriceReadout: React.FC = () => {
+  const [state, setState] = useState<
+    | { status: 'loading' }
+    | { status: 'ok'; priceDate: string; sourceBn: string; gold22k: number; silver22k: number; silverTrad: number | null }
+    | { status: 'unavailable' }
+  >({ status: 'loading' });
+
+  useEffect(() => {
+    let cancelled = false;
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 8000);
+    fetch('/api/gold-price', { signal: controller.signal })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (cancelled || !d || !d.ok) { if (!cancelled) setState({ status: 'unavailable' }); return; }
+        setState({
+          status: 'ok',
+          priceDate: d.priceDate || '',
+          sourceBn: d.sourceBn || d.source || '',
+          gold22k: d.gold?.k22?.perGram,
+          silver22k: d.silver?.k22?.perGram,
+          silverTrad: d.silver?.traditional?.perGram ?? null,
+        });
+      })
+      .catch(() => { if (!cancelled) setState({ status: 'unavailable' }); })
+      .finally(() => clearTimeout(timer));
+    return () => { cancelled = true; controller.abort(); clearTimeout(timer); };
+  }, []);
+
+  const bn = (n: number | undefined | null) => {
+    if (n === undefined || n === null) return '—';
+    try { return new Intl.NumberFormat('bn-BD').format(Math.round(n)); } catch { return String(Math.round(n)); }
+  };
+
+  return (
+    <div className="p-4 bg-white border border-stone-200 rounded-2xl">
+      <p className="text-xs font-bold text-stone-900 mb-1">লাইভ দর (এখন ক্যালকুলেটরে যা চলছে)</p>
+      {state.status === 'loading' && (
+        <p className="text-[11px] text-stone-500">লাইভ দর আনা হচ্ছে…</p>
+      )}
+      {state.status === 'unavailable' && (
+        <p className="text-[11px] text-amber-800 leading-relaxed">
+          লাইভ দর পাওয়া যাচ্ছে না — ক্যালকুলেটরে নিচের অ্যাডমিন-নির্ধারিত দর (ফলব্যাক) চলছে।
+        </p>
+      )}
+      {state.status === 'ok' && (
+        <div className="text-[11px] text-stone-700 leading-relaxed space-y-0.5">
+          <p>দরের তারিখ: <strong>{state.priceDate || '—'}</strong></p>
+          <p>উৎস: <strong>{state.sourceBn}</strong></p>
+          <p>
+            ২২ ক্যারেট স্বর্ণ: <strong>৳ {bn(state.gold22k)}</strong>/গ্রাম
+            {' · '}২২ ক্যারেট রৌপ্য: <strong>৳ {bn(state.silver22k)}</strong>/গ্রাম
+            {state.silverTrad !== null && (
+              <> {' · '}সনাতন রৌপ্য: <strong>৳ {bn(state.silverTrad)}</strong>/গ্রাম</>
+            )}
+          </p>
+          <p className="text-stone-500">
+            এই দর স্বয়ংক্রিয়; নিচের ফর্মের দর শুধু ফলব্যাক হিসেবে কাজ করে (লাইভ দর না পেলে)।
+          </p>
+        </div>
+      )}
+    </div>
+  );
+};
+
 export const AdminPanel: React.FC<AdminPanelProps> = ({
   resources,
   articles,
@@ -3550,6 +3622,9 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                   সর্বশেষ হালনাগাদ {lastUpdatedDateInput || '০৪/১১/২০২৬'}
                 </p>
               </div>
+
+              {/* Live gold/silver price readout — what the public calculator is using right now */}
+              <LiveGoldPriceReadout />
 
               {/* Settings Form */}
               <form onSubmit={handleSaveAppSettings} className="space-y-5">
