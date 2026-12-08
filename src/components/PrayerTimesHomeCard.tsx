@@ -1,8 +1,10 @@
 /**
  * Homepage card — today's Sehri/Iftar + next-waqt countdown.
- * Placed on the homepage right after the live-stats strip.
+ * Placed FIRST on the homepage (owner's order 8 Dec 2026), before the hero.
  * District comes from the same localStorage key the navbar strip/modal use
- * (ikl_selected_district_id); changing it happens on the full page.
+ * (ikl_selected_district_id); it also listens for the strip's
+ * 'ikl-district-changed' event so the card updates without a reload when
+ * the visitor changes the district in the strip.
  */
 import { useEffect, useMemo, useState, type MouseEvent } from 'react';
 import {
@@ -26,7 +28,7 @@ interface PrayerTimesHomeCardProps {
 }
 
 export default function PrayerTimesHomeCard({ onNavigateUrl }: PrayerTimesHomeCardProps) {
-  const [districtId] = useState<string>(() => {
+  const [districtId, setDistrictId] = useState<string>(() => {
     try {
       const saved = window.localStorage.getItem(DISTRICT_STORAGE_KEY);
       if (saved && isPrayerDistrictId(saved)) return saved;
@@ -40,6 +42,17 @@ export default function PrayerTimesHomeCard({ onNavigateUrl }: PrayerTimesHomeCa
   useEffect(() => {
     const id = window.setInterval(() => setNow(new Date()), 1000);
     return () => window.clearInterval(id);
+  }, []);
+
+  // Same-tab district changes (strip selector) reach the card via this event;
+  // without it the card would keep showing the old district until a reload.
+  useEffect(() => {
+    const onDistrictChanged = (e: Event) => {
+      const next = (e as CustomEvent<string>).detail;
+      if (typeof next === 'string' && isPrayerDistrictId(next)) setDistrictId(next);
+    };
+    window.addEventListener('ikl-district-changed', onDistrictChanged);
+    return () => window.removeEventListener('ikl-district-changed', onDistrictChanged);
   }, []);
 
   const district = getDistrict(districtId);

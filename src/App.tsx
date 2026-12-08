@@ -1133,6 +1133,11 @@ export default function App() {
             {/* 1. HOMEPAGE VIEW */}
             {activeTab === 'home' && (
               <>
+                {/* 0. Prayer times card FIRST (owner's order 8 Dec 2026) — today's
+                    Sehri/Iftar + next-waqt countdown, visible the moment the
+                    homepage opens, before the hero. */}
+                <PrayerTimesHomeCard lang={lang} onNavigateUrl={handleNavigateUrl} />
+
                 {/* 1. Light hero: short title, search bar, quick chips */}
                 <HeroSection
                   searchQuery={searchQuery}
@@ -1174,8 +1179,7 @@ export default function App() {
                     : `12 subjects · ${publishedArticles.length}+ articles & books · ${publishedResources.filter((r) => hasRealPdfFile(r.pdfFileUrl)).length}+ free PDFs · Part 1 completely free`}
                 </p>
 
-                {/* 2c. Prayer times card — today's Sehri/Iftar + next-waqt countdown */}
-                <PrayerTimesHomeCard lang={lang} onNavigateUrl={handleNavigateUrl} />
+                {/* 2c. (moved 8 Dec 2026 — PrayerTimesHomeCard is now section 0, first on the page) */}
 
                 {/* 3. Highlighted Section: up to six articles where featured is true; hidden if none */}
                 <HighlightedArticlesSection

@@ -40,6 +40,8 @@ export const PrayerAndDateStrip: React.FC<PrayerAndDateStripProps> = ({
     } catch {
       // storage not available
     }
+    // Let the homepage prayer card (same tab) update without a reload.
+    window.dispatchEvent(new CustomEvent('ikl-district-changed', { detail: newId }));
   };
 
   return (
