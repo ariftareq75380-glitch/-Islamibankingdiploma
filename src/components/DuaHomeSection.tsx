@@ -4,7 +4,9 @@ import { getDuaBySlug } from '../data/duas';
 
 // Homepage dua section — boxed card directly below the prayer card
 // (owner's order 8 Dec 2026: the library must be findable by everyone;
-// his 19:28 tweak: put it in a box/card, not a flat band).
+// his 19:28 tweak: put it in a box/card, not a flat band;
+// his 20:11 tweak: add a little coloring — soft gold-to-green card tint,
+// gold icon tile, chips alternating green/gold tints.
 // One section only: title + short line + "view all" button + quick-link
 // chips to the most-searched everyday duas. Chip labels come from the dua
 // data, never hardcoded, so they can never drift from the pages. Chip
@@ -36,10 +38,10 @@ export const DuaHomeSection: React.FC<DuaHomeSectionProps> = ({ lang, onNavigate
       aria-label={lang === 'bn' ? 'দোয়ার ভান্ডার' : 'Dua Library'}
     >
       <div className="max-w-7xl mx-auto">
-        <div className="bg-white border border-stone-200 rounded-2xl shadow-sm px-4 py-4">
+        <div className="bg-gradient-to-br from-amber-50 via-[#FCF8E9] to-emerald-50 border border-[#E7D9A8] rounded-2xl shadow-sm px-4 py-4">
         <div className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-2.5 min-w-0">
-            <span className="w-9 h-9 rounded-xl bg-emerald-50 border border-emerald-100 flex items-center justify-center shrink-0">
+            <span className="w-9 h-9 rounded-xl bg-[#F5E6B8] border border-[#E3C878] flex items-center justify-center shrink-0">
               <BookHeart className="w-5 h-5 text-[#047857]" />
             </span>
             <div className="min-w-0">
@@ -62,11 +64,15 @@ export const DuaHomeSection: React.FC<DuaHomeSectionProps> = ({ lang, onNavigate
           </button>
         </div>
         <div className="mt-3 flex flex-wrap gap-2">
-          {quickDuas.map((dua) => (
+          {quickDuas.map((dua, i) => (
             <button
               key={dua.slug}
               onClick={() => onNavigateUrl(`/dua/${dua.slug}`)}
-              className="shrink-0 px-2.5 py-2 rounded-full bg-[#EFF5EF] hover:bg-[#E2EEE2] border border-[#DCE7DC] text-[#2F5238] text-[11px] sm:text-xs font-semibold transition-colors cursor-pointer"
+              className={`shrink-0 px-2.5 py-2 rounded-full border text-[#2F5238] text-[11px] sm:text-xs font-semibold transition-colors cursor-pointer ${
+                i % 2 === 0
+                  ? 'bg-[#EAF4E8] hover:bg-[#DCEED6] border-[#C8E0C2]'
+                  : 'bg-[#FDF3D0] hover:bg-[#F9E9B8] border-[#EAD9A0]'
+              }`}
             >
               {dua.titleBn}
             </button>
