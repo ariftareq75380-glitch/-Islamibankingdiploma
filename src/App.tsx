@@ -81,7 +81,10 @@ export default function App() {
   const [lang, setLang] = useState<'bn' | 'en'>('bn'); // Default to Bengali as primary audience is Bangladesh
   const [resources, setResources] = useState<PdfResource[]>(() => StorageService.getSyncResources());
   const [articles, setArticles] = useState<Article[]>(() => StorageService.getSyncArticles());
-  const [settings, setSettings] = useState<SiteSettings>(() => StorageService.getSyncSettings());
+  // Settings never change at runtime any more: the eager Supabase
+  // site_settings fetch was removed 9 Dec 2026 (empty table, GSC flagged
+  // the request), and the Zakat calculator loads live app_settings itself.
+  const [settings] = useState<SiteSettings>(() => StorageService.getSyncSettings());
   const [bookmarks, setBookmarks] = useState<string[]>([]);
   const [completedIds, setCompletedIds] = useState<string[]>([]);
   // First paint is NOT blocked on the network: the bundled fallback
@@ -300,10 +303,18 @@ export default function App() {
     // getArticlesLight); a single article's full body is fetched on
     // demand when it is opened.
     const loadOnce = () => {
+      // FIX (9 Dec 2026 — owner's GSC screenshot): getSiteSettings() is NOT
+      // fetched here any more. The site_settings table is empty (0 rows, so
+      // the call could only ever return the bundled fallback — which is
+      // already the settings state's initial value, line 84) and Googlebot's
+      // page test flagged this one request as "couldn't be loaded". The live
+      // Zakat settings (nisab, gold/silver rates) live in app_settings and
+      // are loaded on demand by the Zakat calculator via getAppSettings(),
+      // so dropping this eager call changes nothing visible and removes one
+      // request from every page load.
       const loadPromise = Promise.all([
         StorageService.getPdfResources(),
-        StorageService.getArticlesLight(),
-        StorageService.getSiteSettings()
+        StorageService.getArticlesLight()
       ]);
       const timeoutPromise = new Promise<null>((resolve) => {
         setTimeout(() => resolve(null), DATA_LOAD_TIMEOUT_MS);
@@ -323,10 +334,9 @@ export default function App() {
         result = await loadOnce();
       }
       if (result) {
-        const [fetchedResources, fetchedArticles, fetchedSettings] = result;
+        const [fetchedResources, fetchedArticles] = result;
         setResources(fetchedResources);
         setArticles(fetchedArticles);
-        setSettings(fetchedSettings);
         if (markStale) setIsDataStale(false);
         // If a deep-link single-article fetch is still in flight but the
         // full load already brought that article, stop waiting for it.
