@@ -118,6 +118,8 @@ import {
   bookTypeLabel,
 } from './subjectHubs.js';
 import { duas, getDuaBySlug, isDuaSlug } from './duaData.js';
+import { getTodayHadiths } from './dailyHadithData.js';
+import { bisoyTopics, bisoyIndex, getBisoyTopicBySlug, isBisoyTopicSlug } from './bisoyData.js';
 
 const SITE_URL = 'https://islamibankingdiploma-4f7m.vercel.app';
 const SUPABASE_URL = 'https://cdgkjgjltlrihipnvpxb.supabase.co';
@@ -605,6 +607,113 @@ ${relatedHtml}
     <p><a href="${escapeAttr(pageUrl)}">${escapeHtml(dua.titleBn)}</a></p>`;
 }
 
+/**
+ * Hadith pages for crawlers: WebPage + BreadcrumbList (no FAQPage —
+ * these pages have no FAQs). Grading strings are shown exactly as
+ * stored in api/dailyHadithData.js / api/bisoyData.js; a null grading
+ * shows no grade at all, and a null translation shows no translation
+ * line. Fabricated narrations are dropped, not badged (Ibn Majah 65
+ * was removed from the iman topic before publishing).
+ */
+function buildHadithJsonLd({ title, description, pageUrl, breadcrumbName, isHub, hubName, hubUrl }) {
+  const graph = [
+    {
+      '@type': 'WebPage',
+      '@id': pageUrl,
+      name: title,
+      description,
+      url: pageUrl,
+      inLanguage: ['bn', 'en'],
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement:
+        isHub || !hubName
+          ? [
+              { '@type': 'ListItem', position: 1, name: 'হোম', item: `${SITE_URL}/` },
+              { '@type': 'ListItem', position: 2, name: breadcrumbName, item: pageUrl },
+            ]
+          : [
+              { '@type': 'ListItem', position: 1, name: 'হোম', item: `${SITE_URL}/` },
+              { '@type': 'ListItem', position: 2, name: hubName, item: hubUrl },
+              { '@type': 'ListItem', position: 3, name: breadcrumbName, item: pageUrl },
+            ],
+    },
+  ];
+  const json = JSON.stringify({
+    '@context': 'https://schema.org',
+    '@graph': graph,
+  }).replace(/<\//g, '<\\/');
+  return json;
+}
+
+function formatHadithSource(h) {
+  return h.grading ? `${h.source} — ${h.grading}` : h.source;
+}
+
+function buildAjkerHadithBody({ entry, pageUrl }) {
+  const itemsHtml = entry.hadiths
+    .map(
+      (h) => `    <h2>${escapeHtml(h.theme)}</h2>
+${h.arabic ? `    <p>${escapeHtml(h.arabic)}</p>` : ''}
+    <p>${escapeHtml(h.bengali)}</p>
+    <p>${escapeHtml(formatHadithSource(h))}</p>`,
+    )
+    .join('\n');
+  return `    <h1>আজকের হাদীস | ${escapeHtml(entry.date)}</h1>
+    <p>প্রতিদিন ৪টি যাচাই করা হাদীস — আরবি, বাংলা অর্থ ও সহিহ উৎসসহ।</p>
+${itemsHtml}
+    <p><a href="${SITE_URL}/bisoy-ayat-hadis">বিষয়ভিত্তিক আয়াত ও হাদীস</a></p>
+    <p><a href="${escapeAttr(pageUrl)}">আজকের হাদীস</a></p>`;
+}
+
+function buildBisoyHubBody({ pageUrl }) {
+  const deliveredHtml = bisoyTopics
+    .map(
+      (t) =>
+        `      <li><a href="${SITE_URL}/bisoy-ayat-hadis/${t.slug}">${escapeHtml(t.searchTitle)}</a> — ${t.ayatCount}টি আয়াত · ${t.hadithCount}টি হাদীস</li>`,
+    )
+    .join('\n');
+  const upcomingCount = bisoyIndex.filter((e) => !e.delivered).length;
+  return `    <h1>বিষয়ভিত্তিক আয়াত ও হাদীস | ৫৩২টি বিষয়ে কুরআন ও হাদীস</h1>
+    <p>বিষয়ভিত্তিক আয়াত ও হাদীস — ৫৩২টি বিষয়ের সংকলন। ${bisoyTopics.length}টি বিষয় প্রকাশিত, বাকি ${upcomingCount}টি প্রতিদিন একটা করে আসছে। প্রতিটি বিষয়ে কুরআনের আয়াত ও হাদীস, আরবি, অনুবাদ ও যাচাই করা উৎসসহ।</p>
+    <h2>প্রকাশিত বিষয়</h2>
+    <ul>
+${deliveredHtml}
+    </ul>
+    <p><a href="${escapeAttr(pageUrl)}">বিষয়ভিত্তিক আয়াত ও হাদীস</a></p>`;
+}
+
+function buildBisoyTopicBody({ topic, pageUrl }) {
+  const sectionsHtml = topic.subtopics
+    .map((sub) => {
+      const itemsHtml = sub.items
+        .map((it) => {
+          const source = it.verifiedSource ?? it.source;
+          const grade = it.kind === 'hadith' && it.grading ? ` — ${it.grading}` : '';
+          return `      <p>${it.arabic ? `${escapeHtml(it.arabic)}` : ''}</p>
+${it.translation ? `      <p>${escapeHtml(it.translation)}</p>` : ''}
+      <p>${escapeHtml(source)}${escapeHtml(grade)}</p>`;
+        })
+        .join('\n');
+      return `    <h2>${escapeHtml(sub.heading)}</h2>\n${itemsHtml}`;
+    })
+    .join('\n');
+  const related = bisoyTopics.filter((t) => t.slug !== topic.slug).slice(0, 3);
+  const relatedHtml = related
+    .map((t) => `      <li><a href="${SITE_URL}/bisoy-ayat-hadis/${t.slug}">${escapeHtml(t.searchTitle)}</a></li>`)
+    .join('\n');
+  return `    <h1>${escapeHtml(topic.searchTitle)} | বিষয়ভিত্তিক আয়াত ও হাদীস</h1>
+${topic.hook ? `    <p>${escapeHtml(topic.hook)}</p>` : ''}
+${sectionsHtml}
+    <h2>আরও দেখুন</h2>
+    <ul>
+${relatedHtml}
+    </ul>
+    <p><a href="${SITE_URL}/bisoy-ayat-hadis">সব বিষয় দেখুন</a></p>
+    <p><a href="${escapeAttr(pageUrl)}">${escapeHtml(topic.searchTitle)}</a></p>`;
+}
+
 function buildRamadanBody({ district, rows, pageUrl }) {
   const rowsHtml = rows
     .map((r) => `      <tr><td>${escapeHtml(String(r.rozaNo))}</td><td>${escapeHtml(r.dateLabelBn)}</td><td>${escapeHtml(formatTimeBn(r.sehriEnd))}</td><td>${escapeHtml(formatTimeBn(r.iftar))}</td><td>${escapeHtml(formatFastDurationBn(r.fastMinutes))}</td></tr>`)
@@ -633,8 +742,20 @@ ${faqsHtml}
  * verified against the live sitemap.
  */
 function buildHomeBody() {
+  const { entry } = getTodayHadiths();
+  const todayHadithsHtml = entry.hadiths
+    .map(
+      (h) => `    <p>${h.arabic ? `${escapeHtml(h.arabic)}` : ''}</p>
+    <p>${escapeHtml(h.bengali)}</p>
+    <p>${escapeHtml(formatHadithSource(h))}</p>`,
+    )
+    .join('\n');
   return `    <h1>ইসলামিক ব্যাংকিং ও ডিপ্লোমা (DIB) পরীক্ষার প্রামাণ্য পাঠাগার</h1>
     <p>ইনস্টিটিউট অব ব্যাংকার্স, বাংলাদেশ (IBB) ডিপ্লোমা ইন ইসলামিক ব্যাংকিং (পার্ট-১ ও পার্ট-২)-এর বিগত বছরের প্রশ্ন, সমাধানকৃত মডেল উত্তর, আন্তর্জাতিক এএওআইএফআই মানদণ্ড এবং ব্যাংকিং গবেষণাপত্র।</p>
+    <h2>আজকের হাদীস</h2>
+    <p><a href="${SITE_URL}/ajker-hadis">আজকের হাদীস — ${escapeHtml(entry.date)}</a></p>
+${todayHadithsHtml}
+    <p><a href="${SITE_URL}/bisoy-ayat-hadis">বিষয়ভিত্তিক আয়াত ও হাদীস</a></p>
     <h2>ডিআইবি পার্ট ১ ও পার্ট ২</h2>
     <p><a href="${SITE_URL}/diploma/banking-diploma-guide-dib-part-1-part-2">ব্যাংকিং ডিপ্লোমা গাইড: DIB Part 1 ও Part 2 — বিষয়, পরীক্ষা পদ্ধতি ও প্রস্তুতি</a></p>
     <p><a href="${SITE_URL}/diploma">ডিআইবি পার্ট ১ ও পার্ট ২-এর সব আর্টিকেল</a></p>
@@ -1494,6 +1615,106 @@ export default async function handler(req, res) {
         isHub: false,
       }),
       bodyHtml: buildDuaBody({ dua, pageUrl }),
+    });
+    res.status(200);
+    res.setHeader('Content-Type', 'text/html; charset=utf-8');
+    res.setHeader('Cache-Control', 'public, max-age=3600');
+    res.send(html);
+    return;
+  }
+  // Daily hadith + bisoy ayat-hadith for search + social crawlers:
+  // /ajker-hadis (date-driven content at request time) and
+  // /bisoy-ayat-hadis (hub) + /bisoy-ayat-hadis/:slug. An unknown slug
+  // is a hard 404 (the SPA 404s it too — it never falls back to the hub).
+  if (page === 'ajker-hadis') {
+    const { entry, isToday } = getTodayHadiths();
+    const pageUrl = `${SITE_URL}/ajker-hadis`;
+    const title = 'আজকের হাদীস | প্রতিদিন ৪টি যাচাই করা হাদীস';
+    const description = trimDescription(
+      `${entry.hadiths[0] ? entry.hadiths[0].bengali : ''} উৎস: ${entry.hadiths[0] ? entry.hadiths[0].source : ''}। প্রতিদিন ৪টি যাচাই করা হাদীস — আরবি, বাংলা অর্থ ও সহিহ উৎসসহ।`,
+    );
+    const html = renderPage({
+      title,
+      description,
+      pageUrl,
+      ogType: 'website',
+      imageUrl: SITE_IMAGE,
+      imageWidth: SITE_IMAGE_WIDTH,
+      imageHeight: SITE_IMAGE_HEIGHT,
+      jsonLd: buildHadithJsonLd({
+        title,
+        description: description.trim().replace(/\s+/g, ' '),
+        pageUrl,
+        breadcrumbName: 'আজকের হাদীস',
+        isHub: true,
+      }),
+      bodyHtml: buildAjkerHadithBody({ entry, pageUrl }),
+    });
+    res.status(200);
+    res.setHeader('Content-Type', 'text/html; charset=utf-8');
+    res.setHeader('Cache-Control', 'public, max-age=3600');
+    res.send(html);
+    return;
+  }
+  if (page === 'bisoy-ayat-hadis') {
+    const slugParam = url.searchParams.get('slug') || '';
+    if (slugParam && !isBisoyTopicSlug(slugParam)) {
+      sendNotFound(res, `${SITE_URL}/bisoy-ayat-hadis/${slugParam}`);
+      return;
+    }
+    if (!slugParam) {
+      const pageUrl = `${SITE_URL}/bisoy-ayat-hadis`;
+      const title = 'বিষয়ভিত্তিক আয়াত ও হাদীস | ৫৩২টি বিষয়ে কুরআন ও হাদীস';
+      const description = trimDescription(
+        `বিষয়ভিত্তিক আয়াত ও হাদীস — ৫৩২টি বিষয়ের সংকলন। ${bisoyTopics.length}টি বিষয় প্রকাশিত: ঈমান, তাওহিদ, সালাত, যাকাত, সাওম, হজসহ — আরবি, অনুবাদ ও যাচাই করা উৎসসহ।`,
+      );
+      const html = renderPage({
+        title,
+        description,
+        pageUrl,
+        ogType: 'website',
+        imageUrl: SITE_IMAGE,
+        imageWidth: SITE_IMAGE_WIDTH,
+        imageHeight: SITE_IMAGE_HEIGHT,
+        jsonLd: buildHadithJsonLd({
+          title,
+          description: description.trim().replace(/\s+/g, ' '),
+          pageUrl,
+          breadcrumbName: 'বিষয়ভিত্তিক আয়াত ও হাদীস',
+          isHub: true,
+        }),
+        bodyHtml: buildBisoyHubBody({ pageUrl }),
+      });
+      res.status(200);
+      res.setHeader('Content-Type', 'text/html; charset=utf-8');
+      res.setHeader('Cache-Control', 'public, max-age=3600');
+      res.send(html);
+      return;
+    }
+    const topic = getBisoyTopicBySlug(slugParam);
+    const pageUrl = `${SITE_URL}/bisoy-ayat-hadis/${topic.slug}`;
+    const title = `${topic.searchTitle} | বিষয়ভিত্তিক আয়াত ও হাদীস`;
+    const description = trimDescription(
+      `${topic.searchTitle} — ${topic.ayatCount}টি আয়াত ও ${topic.hadithCount}টি হাদীস, আরবি, অনুবাদ ও যাচাই করা উৎসসহ।`,
+    );
+    const html = renderPage({
+      title,
+      description,
+      pageUrl,
+      ogType: 'website',
+      imageUrl: SITE_IMAGE,
+      imageWidth: SITE_IMAGE_WIDTH,
+      imageHeight: SITE_IMAGE_HEIGHT,
+      jsonLd: buildHadithJsonLd({
+        title,
+        description: description.trim().replace(/\s+/g, ' '),
+        pageUrl,
+        breadcrumbName: topic.titleBn,
+        isHub: false,
+        hubName: 'বিষয়ভিত্তিক আয়াত ও হাদীস',
+        hubUrl: `${SITE_URL}/bisoy-ayat-hadis`,
+      }),
+      bodyHtml: buildBisoyTopicBody({ topic, pageUrl }),
     });
     res.status(200);
     res.setHeader('Content-Type', 'text/html; charset=utf-8');

@@ -107,6 +107,26 @@ const DUA_URLS = [
   { loc: `${SITE_URL}/dua/mriter-jonno-dua`, lastmod: '2026-12-09' },
 ];
 
+// Hadith pages (/ajker-hadis + /bisoy-ayat-hadis hub + 12 topic pages) —
+// static, lastmod = delivery date (hub + iman updated 2026-12-09: the
+// Ibn Majah 65 fabricated narration was removed from iman).
+const HADITH_URLS = [
+  { loc: `${SITE_URL}/ajker-hadis`, lastmod: '2026-12-09' },
+  { loc: `${SITE_URL}/bisoy-ayat-hadis`, lastmod: '2026-12-09' },
+  { loc: `${SITE_URL}/bisoy-ayat-hadis/sohih-niyat`, lastmod: '2026-11-28' },
+  { loc: `${SITE_URL}/bisoy-ayat-hadis/iman`, lastmod: '2026-12-09' },
+  { loc: `${SITE_URL}/bisoy-ayat-hadis/tawhid`, lastmod: '2026-11-30' },
+  { loc: `${SITE_URL}/bisoy-ayat-hadis/risalat`, lastmod: '2026-12-01' },
+  { loc: `${SITE_URL}/bisoy-ayat-hadis/akherat`, lastmod: '2026-12-02' },
+  { loc: `${SITE_URL}/bisoy-ayat-hadis/salat`, lastmod: '2026-12-03' },
+  { loc: `${SITE_URL}/bisoy-ayat-hadis/zakat`, lastmod: '2026-12-04' },
+  { loc: `${SITE_URL}/bisoy-ayat-hadis/sawm`, lastmod: '2026-12-05' },
+  { loc: `${SITE_URL}/bisoy-ayat-hadis/hoj`, lastmod: '2026-12-06' },
+  { loc: `${SITE_URL}/bisoy-ayat-hadis/shahadat`, lastmod: '2026-12-07' },
+  { loc: `${SITE_URL}/bisoy-ayat-hadis/lokkho-uddeshyo`, lastmod: '2026-12-08' },
+  { loc: `${SITE_URL}/bisoy-ayat-hadis/dawat`, lastmod: '2026-12-09' },
+];
+
 // Subject hub pages (/subject/101 ... /subject/206) — the same static-page
 // treatment as the other routes: weekly, 0.85. They live in the SPA, so
 // they are listed here directly (they are not articles and Supabase has
@@ -240,6 +260,11 @@ export default async function handler(req, res) {
     urls.push(u);
   }
   for (const u of DUA_URLS) {
+    if (seen.has(u.loc)) continue;
+    seen.add(u.loc);
+    urls.push(u);
+  }
+  for (const u of HADITH_URLS) {
     if (seen.has(u.loc)) continue;
     seen.add(u.loc);
     urls.push(u);

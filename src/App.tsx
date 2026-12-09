@@ -19,8 +19,10 @@ import { PdfLibraryStrip } from './components/PdfLibraryStrip';
 import { HomeLinkBlock } from './components/HomeLinkBlock';
 import PrayerTimesHomeCard from './components/PrayerTimesHomeCard';
 import { DuaHomeSection } from './components/DuaHomeSection';
+import { HadithHomeSection } from './components/HadithHomeSection';
 import { getDistrict, isPrayerDistrictId } from './utils/ramadanTimes';
 import { getDuaBySlug, isDuaSlug } from './data/duas';
+import { getBisoyTopicBySlug, isBisoyTopicSlug } from './data/bisoyTopics';
 import { SubjectHubPage } from './components/SubjectHubPage';
 import { getSubjectByCode, isSubjectCode } from './data/subjects';
 import { WriteForUsBanner } from './components/WriteForUsBanner';
@@ -47,6 +49,8 @@ import { Footer } from './components/Footer';
 const ZakatCalculator = lazy(() => import('./components/ZakatCalculator').then((m) => ({ default: m.ZakatCalculator })));
 const NamazSomoyPage = lazy(() => import('./components/NamazSomoyPage'));
 const DuaLibraryPage = lazy(() => import('./components/DuaLibraryPage'));
+const DailyHadithPage = lazy(() => import('./components/DailyHadithPage'));
+const BisoyHadithPage = lazy(() => import('./components/BisoyHadithPage'));
 const RamadanCalendarPage = lazy(() => import('./components/RamadanCalendarPage'));
 const PracticeMockTest = lazy(() => import('./components/PracticeMockTest').then((m) => ({ default: m.PracticeMockTest })));
 const BookmarksView = lazy(() => import('./components/BookmarksView').then((m) => ({ default: m.BookmarksView })));
@@ -133,6 +137,9 @@ export default function App() {
   const [namazCity, setNamazCity] = useState<string | null>(null);
   // Dua library state: the slug of the open dua (/dua/:slug), null for the hub.
   const [duaSlug, setDuaSlug] = useState<string | null>(null);
+  // Bisoy ayat-hadith state: the slug of the open topic
+  // (/bisoy-ayat-hadis/:slug), null for the hub.
+  const [bisoySlug, setBisoySlug] = useState<string | null>(null);
   // Where the article reader returns to on back: a subject hub path when the
   // article was opened from a hub, null otherwise (home / list fallback).
   const [articleReturnPath, setArticleReturnPath] = useState<string | null>(null);
@@ -593,6 +600,51 @@ export default function App() {
       }
       return;
     }
+    // Daily hadith: /ajker-hadis (one page; the content is date-driven).
+    if (segments[0] === 'ajker-hadis') {
+      setSelectedArticleForRead(null);
+      setActiveTab('ajker-hadis');
+      updateSEOMetadata({
+        title: 'আজকের হাদীস | প্রতিদিন ৪টি যাচাই করা হাদীস',
+        description: 'প্রতিদিন ৪টি যাচাই করা হাদীস — আরবি, বাংলা অর্থ ও সহিহ উৎসসহ।',
+        canonicalPath: '/ajker-hadis'
+      });
+      return;
+    }
+    // Bisoy ayat-hadith: /bisoy-ayat-hadis (hub) and
+    // /bisoy-ayat-hadis/:slug. An unknown slug is a real 404 — never
+    // fall back to the hub (the prerender 404s it too).
+    if (segments[0] === 'bisoy-ayat-hadis') {
+      const slug = segments[1] || null;
+      setSelectedArticleForRead(null);
+      if (slug && !isBisoyTopicSlug(slug)) {
+        setBisoySlug(null);
+        setActiveTab('not-found');
+        updateSEOMetadata({
+          title: 'পৃষ্ঠাটি পাওয়া যায়নি (৪০৪) | ইসলামী ব্যাংকিং ডিপ্লোমা',
+          canonicalPath: '/',
+          robots: 'noindex, follow'
+        });
+        return;
+      }
+      setBisoySlug(slug);
+      setActiveTab('bisoy-ayat-hadis');
+      if (slug) {
+        const topic = getBisoyTopicBySlug(slug);
+        updateSEOMetadata({
+          title: `${topic?.searchTitle} | বিষয়ভিত্তিক আয়াত ও হাদীস`,
+          description: `${topic?.searchTitle} — ${topic?.ayatCount}টি আয়াত ও ${topic?.hadithCount}টি হাদীস, আরবি, অনুবাদ ও যাচাই করা উৎসসহ।`,
+          canonicalPath: `/bisoy-ayat-hadis/${slug}`
+        });
+      } else {
+        updateSEOMetadata({
+          title: 'বিষয়ভিত্তিক আয়াত ও হাদীস | ৫৩২টি বিষয়ে কুরআন ও হাদীস',
+          description: 'বিষয়ভিত্তিক আয়াত ও হাদীস — ৫৩২টি বিষয়ের সংকলন। ঈমান, তাওহিদ, সালাত, যাকাত, সাওম, হজসহ ১২টি বিষয় প্রকাশিত — আরবি, অনুবাদ ও যাচাই করা উৎসসহ।',
+          canonicalPath: '/bisoy-ayat-hadis'
+        });
+      }
+      return;
+    }
     if (segments.length >= 2) {
       const [section, slug] = segments;
       if (section === 'diploma' || section === 'articles') {
@@ -715,7 +767,7 @@ export default function App() {
       'home', 'banking', 'diploma', 'previous-questions', 'islamic-studies',
       'quran-hadith', 'fiqh-fatwa', 'pdf-library', 'articles', 'mock-test', 'quiz',
       'faq', 'job-circulars', 'education-news', 'bookmarks-view', 'about', 'contact', 'submit-article', 'privacy', 'disclaimer',
-      'zakat-calculator', 'namaz-somoy', 'ramadan-calendar-2027', 'dua', 'admin', 'login'
+      'zakat-calculator', 'namaz-somoy', 'ramadan-calendar-2027', 'dua', 'ajker-hadis', 'bisoy-ayat-hadis', 'admin', 'login'
     ];
     if (validTabs.includes(pathname as ActiveTab)) {
       setActiveTab(pathname as ActiveTab);
@@ -826,6 +878,19 @@ export default function App() {
         title: 'দোয়ার ভান্ডার | প্রতিদিনের দোয়া, আরবি, উচ্চারণ ও অর্থসহ',
         description: 'প্রতিদিনের দোয়া, সকাল-সন্ধ্যার জিকির, নামাজ, বিপদ ও রমজানের ৪০টি যাচাই করা দোয়া — আরবি, উচ্চারণ, অর্থ ও সহিহ উৎসসহ।',
         canonicalPath: '/dua'
+      });
+    } else if (tab === 'ajker-hadis') {
+      updateSEOMetadata({
+        title: 'আজকের হাদীস | প্রতিদিন ৪টি যাচাই করা হাদীস',
+        description: 'প্রতিদিন ৪টি যাচাই করা হাদীস — আরবি, বাংলা অর্থ ও সহিহ উৎসসহ।',
+        canonicalPath: '/ajker-hadis'
+      });
+    } else if (tab === 'bisoy-ayat-hadis') {
+      setBisoySlug(null);
+      updateSEOMetadata({
+        title: 'বিষয়ভিত্তিক আয়াত ও হাদীস | ৫৩২টি বিষয়ে কুরআন ও হাদীস',
+        description: 'বিষয়ভিত্তিক আয়াত ও হাদীস — ৫৩২টি বিষয়ের সংকলন। ঈমান, তাওহিদ, সালাত, যাকাত, সাওম, হজসহ ১২টি বিষয় প্রকাশিত — আরবি, অনুবাদ ও যাচাই করা উৎসসহ।',
+        canonicalPath: '/bisoy-ayat-hadis'
       });
     } else if (tab === 'zakat-calculator') {
       updateSEOMetadata({
@@ -984,6 +1049,43 @@ export default function App() {
             title: 'দোয়ার ভান্ডার | প্রতিদিনের দোয়া, আরবি, উচ্চারণ ও অর্থসহ',
             description: 'প্রতিদিনের দোয়া, সকাল-সন্ধ্যার জিকির, নামাজ, বিপদ ও রমজানের ৪০টি যাচাই করা দোয়া — আরবি, উচ্চারণ, অর্থ ও সহিহ উৎসসহ।',
             canonicalPath: '/dua'
+          });
+        }
+      }
+    } else if (cleanPath === 'ajker-hadis') {
+      setActiveTab('ajker-hadis');
+      updateSEOMetadata({
+        title: 'আজকের হাদীস | প্রতিদিন ৪টি যাচাই করা হাদীস',
+        description: 'প্রতিদিন ৪টি যাচাই করা হাদীস — আরবি, বাংলা অর্থ ও সহিহ উৎসসহ।',
+        canonicalPath: '/ajker-hadis'
+      });
+    } else if (cleanPath === 'bisoy-ayat-hadis' || cleanPath.startsWith('bisoy-ayat-hadis/')) {
+      // Bisoy ayat-hadith: /bisoy-ayat-hadis (hub) and
+      // /bisoy-ayat-hadis/:slug. Unknown slug → 404, never the hub.
+      const slug = cleanPath.split('/')[1] || null;
+      if (slug && !isBisoyTopicSlug(slug)) {
+        setBisoySlug(null);
+        setActiveTab('not-found');
+        updateSEOMetadata({
+          title: 'পৃষ্ঠাটি পাওয়া যায়নি (৪০৪) | ইসলামী ব্যাংকিং ডিপ্লোমা',
+          canonicalPath: '/',
+          robots: 'noindex, follow'
+        });
+      } else {
+        setBisoySlug(slug);
+        setActiveTab('bisoy-ayat-hadis');
+        if (slug) {
+          const topic = getBisoyTopicBySlug(slug);
+          updateSEOMetadata({
+            title: `${topic?.searchTitle} | বিষয়ভিত্তিক আয়াত ও হাদীস`,
+            description: `${topic?.searchTitle} — ${topic?.ayatCount}টি আয়াত ও ${topic?.hadithCount}টি হাদীস, আরবি, অনুবাদ ও যাচাই করা উৎসসহ।`,
+            canonicalPath: `/bisoy-ayat-hadis/${slug}`
+          });
+        } else {
+          updateSEOMetadata({
+            title: 'বিষয়ভিত্তিক আয়াত ও হাদীস | ৫৩২টি বিষয়ে কুরআন ও হাদীস',
+            description: 'বিষয়ভিত্তিক আয়াত ও হাদীস — ৫৩২টি বিষয়ের সংকলন। ঈমান, তাওহিদ, সালাত, যাকাত, সাওম, হজসহ ১২টি বিষয় প্রকাশিত — আরবি, অনুবাদ ও যাচাই করা উৎসসহ।',
+            canonicalPath: '/bisoy-ayat-hadis'
           });
         }
       }
@@ -1229,6 +1331,9 @@ export default function App() {
                     below the prayer card, before the hero. Prayer card stays
                     first; hero does not move. */}
                 <DuaHomeSection lang={lang} onNavigateUrl={handleNavigateUrl} />
+
+                {/* 0b. Today's hadith band — directly below the dua band. */}
+                <HadithHomeSection lang={lang} onNavigateUrl={handleNavigateUrl} />
 
                 {/* 1. Light hero: short title, search bar, quick chips */}
                 <HeroSection
@@ -1632,6 +1737,18 @@ export default function App() {
         {activeTab === 'dua' && (
           <Suspense fallback={<LazyViewFallback />}>
             <DuaLibraryPage lang={lang} slug={duaSlug} onNavigateUrl={handleNavigateUrl} />
+          </Suspense>
+        )}
+
+        {/* 8c. DAILY HADITH + BISOY AYAT-HADITH VIEWS */}
+        {activeTab === 'ajker-hadis' && (
+          <Suspense fallback={<LazyViewFallback />}>
+            <DailyHadithPage lang={lang} onNavigateUrl={handleNavigateUrl} />
+          </Suspense>
+        )}
+        {activeTab === 'bisoy-ayat-hadis' && (
+          <Suspense fallback={<LazyViewFallback />}>
+            <BisoyHadithPage lang={lang} slug={bisoySlug} onNavigateUrl={handleNavigateUrl} />
           </Suspense>
         )}
 

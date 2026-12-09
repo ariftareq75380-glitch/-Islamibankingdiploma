@@ -153,6 +153,8 @@ export type ActiveTab =
   | 'namaz-somoy'
   | 'ramadan-calendar-2027'
   | 'dua'
+  | 'ajker-hadis'
+  | 'bisoy-ayat-hadis'
   | 'admin'
   | 'login'
   | 'not-found'

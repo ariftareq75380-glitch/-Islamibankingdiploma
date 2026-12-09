@@ -287,6 +287,7 @@ export const Navbar: React.FC<NavbarProps> = ({
     { tab: 'mock-test' as ActiveTab, labelBn: 'মডেল টেস্ট', labelEn: 'Mock Test', isNew: true },
     { tab: 'zakat-calculator' as ActiveTab, labelBn: 'যাকাত ক্যালকুলেটর', labelEn: 'Zakat Calculator' },
     { tab: 'dua' as ActiveTab, labelBn: 'দোয়ার ভান্ডার', labelEn: 'Dua Library' },
+    { tab: 'bisoy-ayat-hadis' as ActiveTab, labelBn: 'আয়াত-হাদীস', labelEn: 'Ayat & Hadith' },
     // Guest-writing CTA — gold button, always visible (no dropdown needed).
     { tab: 'submit-article' as ActiveTab, labelBn: 'লেখা পাঠান', labelEn: 'Write for Us', isGoldButton: true },
   ];
@@ -725,6 +726,32 @@ export const Navbar: React.FC<NavbarProps> = ({
                       </div>
                       <div className="text-[10px] text-stone-500">
                         {lang === 'bn' ? 'প্রতিদিনের দোয়া — আরবি, উচ্চারণ ও অর্থসহ' : 'Open /dua'}
+                      </div>
+                    </div>
+                  </div>
+                  <ChevronRight className="w-3.5 h-3.5 text-stone-400" />
+                </button>
+
+                {/* Bisoy Ayat-Hadith Link (9 Dec 2026 — the topic-wise
+                    ayat-hadith library sits in the primary menu alongside
+                    the Dua Library) */}
+                <button
+                  onClick={() => {
+                    handleNavigate('/bisoy-ayat-hadis', 'bisoy-ayat-hadis');
+                    setMobileMenuOpen(false);
+                  }}
+                  className="w-full text-left px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center justify-between min-h-[42px] cursor-pointer text-stone-800 hover:bg-stone-50 border border-stone-200/80"
+                >
+                  <div className="flex items-center gap-2.5">
+                    <div className="p-1.5 rounded-lg bg-emerald-50 text-emerald-700">
+                      <BookMarked className="w-4 h-4" />
+                    </div>
+                    <div>
+                      <div className="font-bold text-stone-900 leading-snug">
+                        {lang === 'bn' ? 'বিষয়ভিত্তিক আয়াত-হাদীস' : 'Ayat & Hadith by Topic'}
+                      </div>
+                      <div className="text-[10px] text-stone-500">
+                        {lang === 'bn' ? '৫৩২টি বিষয়ে কুরআন ও হাদীস — আরবি ও অর্থসহ' : 'Open /bisoy-ayat-hadis'}
                       </div>
                     </div>
                   </div>

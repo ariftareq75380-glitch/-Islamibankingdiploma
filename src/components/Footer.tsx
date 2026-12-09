@@ -190,6 +190,22 @@ export const Footer: React.FC<FooterProps> = ({
               </li>
               <li>
                 <button
+                  onClick={() => goToUrl('/ajker-hadis')}
+                  className="hover:text-white transition-colors text-stone-300 py-1"
+                >
+                  {lang === 'bn' ? 'আজকের হাদীস' : "Today's Hadith"}
+                </button>
+              </li>
+              <li>
+                <button
+                  onClick={() => goToUrl('/bisoy-ayat-hadis')}
+                  className="hover:text-white transition-colors text-stone-300 py-1"
+                >
+                  {lang === 'bn' ? 'বিষয়ভিত্তিক আয়াত-হাদীস' : 'Ayat & Hadith by Topic'}
+                </button>
+              </li>
+              <li>
+                <button
                   onClick={() => goToUrl('/ramadan-calendar-2027')}
                   className="hover:text-white transition-colors text-stone-300 py-1"
                 >
