@@ -27,6 +27,7 @@ const SUPABASE_KEY = 'sb_publishable_LOWfR5rUGwFsaj68oam1Mw_B2zwlyCF';
 
 const SLUG_RE = /^[a-z0-9][a-z0-9-]{0,119}$/;
 import { getLetterPages } from './namesData.js';
+import { PRAYER_DISTRICTS } from './ramadanTimes.js';
 // The seed "Article test" article: the app hides it from public lists
 // (src/services/storage.ts filters out slug 'article-publish'), so the
 // sitemap must not list it either.
@@ -54,14 +55,18 @@ const STATIC_URLS = [
   { loc: `${SITE_URL}/privacy`, lastmod: '2026-10-31' },
   { loc: `${SITE_URL}/disclaimer`, lastmod: '2026-10-31' },
   { loc: `${SITE_URL}/zakat-calculator`, lastmod: '2026-11-02' },
-  { loc: `${SITE_URL}/namaz-somoy`, lastmod: '2026-12-08' },
+  { loc: `${SITE_URL}/namaz-somoy`, lastmod: '2026-12-09' },
   { loc: `${SITE_URL}/ramadan-calendar-2027`, lastmod: '2026-12-08' },
-  { loc: `${SITE_URL}/namaz-somoy/dhaka`, lastmod: '2026-12-08' },
-  { loc: `${SITE_URL}/namaz-somoy/chattogram`, lastmod: '2026-12-08' },
-  { loc: `${SITE_URL}/namaz-somoy/sylhet`, lastmod: '2026-12-08' },
-  { loc: `${SITE_URL}/namaz-somoy/cumilla`, lastmod: '2026-12-08' },
 ];
 
+
+// District prayer-times pages (/namaz-somoy/:district, all 64 districts) —
+// built dynamically from api/ramadanTimes.js, so a district added to the
+// data appears here automatically. lastmod 2026-12-09 = 64-district launch.
+const NAMAZ_URLS = PRAYER_DISTRICTS.map((d) => ({
+  loc: `${SITE_URL}/namaz-somoy/${d.id}`,
+  lastmod: '2026-12-09',
+}));
 
 // Dua library (/dua hub + 40 dua pages) — static, lastmod 2026-12-08 (hub + new pages 2026-12-09).
 const DUA_URLS = [
@@ -274,6 +279,11 @@ export default async function handler(req, res) {
     urls.push(u);
   }
   for (const u of SUBJECT_URLS) {
+    if (seen.has(u.loc)) continue;
+    seen.add(u.loc);
+    urls.push(u);
+  }
+  for (const u of NAMAZ_URLS) {
     if (seen.has(u.loc)) continue;
     seen.add(u.loc);
     urls.push(u);

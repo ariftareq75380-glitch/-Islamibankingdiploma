@@ -20,6 +20,15 @@
  *
  * Server twin: api/ramadanTimes.js (plain JS) — keep the two in sync:
  * same districts, same method, same Ramadan dates, same FAQs.
+ *
+ * DISTRICTS (64, all of Bangladesh, 9 Dec 2026): the original 16 entries
+ * keep their coordinates byte-identical (live times must not change); the
+ * 31 districts already in src/utils/prayerTimes.ts reuse those coordinates
+ * verbatim (strip/modal and pages agree); the remaining 17 (Madaripur,
+ * Rajbari, Shariatpur, Bandarban, Khagrachari, Lakshmipur, Joypurhat,
+ * Natore, Jhenaidah, Magura, Meherpur, Narail, Barguna, Jhalokati,
+ * Lalmonirhat, Nilphamari, Thakurgaon) come from BDAPIs
+ * (bdapis.com/api/v1.2/districts — govt-data/Wikipedia gazetteer).
  */
 import { Coordinates, CalculationMethod, PrayerTimes, Madhab } from 'adhan';
 import { toBengaliNumerals, getTriDate } from './dateUtils';
@@ -37,26 +46,82 @@ export interface PrayerDistrict {
 }
 
 export const PRAYER_DISTRICTS: PrayerDistrict[] = [
+  // Dhaka Division
   { id: 'dhaka', nameEn: 'Dhaka', nameBn: 'ঢাকা', divisionBn: 'ঢাকা', lat: 23.81, lng: 90.41 },
-  { id: 'chattogram', nameEn: 'Chattogram', nameBn: 'চট্টগ্রাম', divisionBn: 'চট্টগ্রাম', lat: 22.35, lng: 91.83 },
-  { id: 'sylhet', nameEn: 'Sylhet', nameBn: 'সিলেট', divisionBn: 'সিলেট', lat: 24.89, lng: 91.87 },
-  { id: 'khulna', nameEn: 'Khulna', nameBn: 'খুলনা', divisionBn: 'খুলনা', lat: 22.82, lng: 89.55 },
-  { id: 'rajshahi', nameEn: 'Rajshahi', nameBn: 'রাজশাহী', divisionBn: 'রাজশাহী', lat: 24.37, lng: 88.6 },
-  { id: 'barishal', nameEn: 'Barishal', nameBn: 'বরিশাল', divisionBn: 'বরিশাল', lat: 22.7, lng: 90.37 },
-  { id: 'rangpur', nameEn: 'Rangpur', nameBn: 'রংপুর', divisionBn: 'রংপুর', lat: 25.75, lng: 89.25 },
-  { id: 'mymensingh', nameEn: 'Mymensingh', nameBn: 'ময়মনসিংহ', divisionBn: 'ময়মনসিংহ', lat: 24.75, lng: 90.4 },
-  { id: 'cumilla', nameEn: 'Cumilla', nameBn: 'কুমিল্লা', divisionBn: 'চট্টগ্রাম', lat: 23.46, lng: 91.18 },
-  { id: 'narayanganj', nameEn: 'Narayanganj', nameBn: 'নারায়ণগঞ্জ', divisionBn: 'ঢাকা', lat: 23.62, lng: 90.5 },
   { id: 'gazipur', nameEn: 'Gazipur', nameBn: 'গাজীপুর', divisionBn: 'ঢাকা', lat: 24.0, lng: 90.42 },
-  { id: 'coxsbazar', nameEn: "Cox's Bazar", nameBn: 'কক্সবাজার', divisionBn: 'চট্টগ্রাম', lat: 21.44, lng: 92.0 },
-  { id: 'dinajpur', nameEn: 'Dinajpur', nameBn: 'দিনাজপুর', divisionBn: 'রংপুর', lat: 25.63, lng: 88.65 },
-  { id: 'bogura', nameEn: 'Bogura', nameBn: 'বগুড়া', divisionBn: 'রাজশাহী', lat: 24.85, lng: 89.37 },
-  { id: 'jashore', nameEn: 'Jashore', nameBn: 'যশোর', divisionBn: 'খুলনা', lat: 23.17, lng: 89.22 },
+  { id: 'narayanganj', nameEn: 'Narayanganj', nameBn: 'নারায়ণগঞ্জ', divisionBn: 'ঢাকা', lat: 23.62, lng: 90.5 },
+  { id: 'tangail', nameEn: 'Tangail', nameBn: 'টাঙ্গাইল', divisionBn: 'ঢাকা', lat: 24.2513, lng: 89.9167 },
+  { id: 'faridpur', nameEn: 'Faridpur', nameBn: 'ফরিদপুর', divisionBn: 'ঢাকা', lat: 23.6071, lng: 89.8429 },
+  { id: 'narsingdi', nameEn: 'Narsingdi', nameBn: 'নরসিংদী', divisionBn: 'ঢাকা', lat: 23.9322, lng: 90.7154 },
+  { id: 'manikganj', nameEn: 'Manikganj', nameBn: 'মানিকগঞ্জ', divisionBn: 'ঢাকা', lat: 23.8644, lng: 90.0047 },
+  { id: 'munshiganj', nameEn: 'Munshiganj', nameBn: 'মুন্সীগঞ্জ', divisionBn: 'ঢাকা', lat: 23.5422, lng: 90.5305 },
+  { id: 'kishoreganj', nameEn: 'Kishoreganj', nameBn: 'কিশোরগঞ্জ', divisionBn: 'ঢাকা', lat: 24.4449, lng: 90.7766 },
+  { id: 'gopalganj', nameEn: 'Gopalganj', nameBn: 'গোপালগঞ্জ', divisionBn: 'ঢাকা', lat: 23.0051, lng: 89.8266 },
+  { id: 'madaripur', nameEn: 'Madaripur', nameBn: 'মাদারীপুর', divisionBn: 'ঢাকা', lat: 23.2393, lng: 90.187 },
+  { id: 'rajbari', nameEn: 'Rajbari', nameBn: 'রাজবাড়ী', divisionBn: 'ঢাকা', lat: 23.7151, lng: 89.5875 },
+  { id: 'shariatpur', nameEn: 'Shariatpur', nameBn: 'শরিয়তপুর', divisionBn: 'ঢাকা', lat: 23.2423, lng: 90.4348 },
+  // Chattogram Division
+  { id: 'chattogram', nameEn: 'Chattogram', nameBn: 'চট্টগ্রাম', divisionBn: 'চট্টগ্রাম', lat: 22.35, lng: 91.83 },
+  { id: 'cumilla', nameEn: 'Cumilla', nameBn: 'কুমিল্লা', divisionBn: 'চট্টগ্রাম', lat: 23.46, lng: 91.18 },
+  { id: 'coxsbazar', nameEn: 'Cox\'s Bazar', nameBn: 'কক্সবাজার', divisionBn: 'চট্টগ্রাম', lat: 21.44, lng: 92.0 },
+  { id: 'feni', nameEn: 'Feni', nameBn: 'ফেনী', divisionBn: 'চট্টগ্রাম', lat: 23.0186, lng: 91.3966 },
+  { id: 'brahmanbaria', nameEn: 'Brahmanbaria', nameBn: 'ব্রাহ্মণবাড়িয়া', divisionBn: 'চট্টগ্রাম', lat: 23.9571, lng: 91.1119 },
   { id: 'noakhali', nameEn: 'Noakhali', nameBn: 'নোয়াখালী', divisionBn: 'চট্টগ্রাম', lat: 22.87, lng: 91.1 },
+  { id: 'chandpur', nameEn: 'Chandpur', nameBn: 'চাঁদপুর', divisionBn: 'চট্টগ্রাম', lat: 23.2333, lng: 90.6667 },
+  { id: 'rangamati', nameEn: 'Rangamati', nameBn: 'রাঙ্গামাটি', divisionBn: 'চট্টগ্রাম', lat: 22.6533, lng: 92.1753 },
+  { id: 'bandarban', nameEn: 'Bandarban', nameBn: 'বান্দরবান', divisionBn: 'চট্টগ্রাম', lat: 21.8311, lng: 92.3686 },
+  { id: 'khagrachari', nameEn: 'Khagrachari', nameBn: 'খাগড়াছড়ি', divisionBn: 'চট্টগ্রাম', lat: 23.1322, lng: 91.949 },
+  { id: 'lakshmipur', nameEn: 'Lakshmipur', nameBn: 'লক্ষ্মীপুর', divisionBn: 'চট্টগ্রাম', lat: 22.9447, lng: 90.8282 },
+  // Sylhet Division
+  { id: 'sylhet', nameEn: 'Sylhet', nameBn: 'সিলেট', divisionBn: 'সিলেট', lat: 24.89, lng: 91.87 },
+  { id: 'moulvibazar', nameEn: 'Moulvibazar', nameBn: 'মৌলভীবাজার', divisionBn: 'সিলেট', lat: 24.4829, lng: 91.7774 },
+  { id: 'habiganj', nameEn: 'Habiganj', nameBn: 'হবিগঞ্জ', divisionBn: 'সিলেট', lat: 24.3749, lng: 91.4155 },
+  { id: 'sunamganj', nameEn: 'Sunamganj', nameBn: 'সুনামগঞ্জ', divisionBn: 'সিলেট', lat: 25.0658, lng: 91.395 },
+  // Rajshahi Division
+  { id: 'rajshahi', nameEn: 'Rajshahi', nameBn: 'রাজশাহী', divisionBn: 'রাজশাহী', lat: 24.37, lng: 88.6 },
+  { id: 'bogura', nameEn: 'Bogura', nameBn: 'বগুড়া', divisionBn: 'রাজশাহী', lat: 24.85, lng: 89.37 },
+  { id: 'pabna', nameEn: 'Pabna', nameBn: 'পাবনা', divisionBn: 'রাজশাহী', lat: 24.0064, lng: 89.2372 },
+  { id: 'sirajganj', nameEn: 'Sirajganj', nameBn: 'সিরাজগঞ্জ', divisionBn: 'রাজশাহী', lat: 24.4534, lng: 89.7008 },
+  { id: 'naogaon', nameEn: 'Naogaon', nameBn: 'নওগাঁ', divisionBn: 'রাজশাহী', lat: 24.7936, lng: 88.9318 },
+  { id: 'chapai', nameEn: 'Chapainawabganj', nameBn: 'চাঁপাইনবাবগঞ্জ', divisionBn: 'রাজশাহী', lat: 24.5965, lng: 88.2776 },
+  { id: 'joypurhat', nameEn: 'Joypurhat', nameBn: 'জয়পুরহাট', divisionBn: 'রাজশাহী', lat: 25.0947, lng: 89.0945 },
+  { id: 'natore', nameEn: 'Natore', nameBn: 'নাটোর', divisionBn: 'রাজশাহী', lat: 24.4102, lng: 89.0076 },
+  // Khulna Division
+  { id: 'khulna', nameEn: 'Khulna', nameBn: 'খুলনা', divisionBn: 'খুলনা', lat: 22.82, lng: 89.55 },
+  { id: 'jashore', nameEn: 'Jashore', nameBn: 'যশোর', divisionBn: 'খুলনা', lat: 23.17, lng: 89.22 },
+  { id: 'kushtia', nameEn: 'Kushtia', nameBn: 'কুষ্টিয়া', divisionBn: 'খুলনা', lat: 23.9013, lng: 89.1205 },
+  { id: 'satkhira', nameEn: 'Satkhira', nameBn: 'সাতক্ষীরা', divisionBn: 'খুলনা', lat: 22.7185, lng: 89.0705 },
+  { id: 'bagerhat', nameEn: 'Bagerhat', nameBn: 'বাগেরহাট', divisionBn: 'খুলনা', lat: 22.6516, lng: 89.7859 },
+  { id: 'chuadanga', nameEn: 'Chuadanga', nameBn: 'চুয়াডাঙ্গা', divisionBn: 'খুলনা', lat: 23.6402, lng: 88.8418 },
+  { id: 'jhenaidah', nameEn: 'Jhenaidah', nameBn: 'ঝিনাইদহ', divisionBn: 'খুলনা', lat: 23.545, lng: 89.1726 },
+  { id: 'magura', nameEn: 'Magura', nameBn: 'মাগুরা', divisionBn: 'খুলনা', lat: 23.429, lng: 89.4364 },
+  { id: 'meherpur', nameEn: 'Meherpur', nameBn: 'মেহেরপুর', divisionBn: 'খুলনা', lat: 23.8052, lng: 88.6724 },
+  { id: 'narail', nameEn: 'Narail', nameBn: 'নড়াইল', divisionBn: 'খুলনা', lat: 23.1163, lng: 89.584 },
+  // Barishal Division
+  { id: 'barishal', nameEn: 'Barishal', nameBn: 'বরিশাল', divisionBn: 'বরিশাল', lat: 22.7, lng: 90.37 },
+  { id: 'patuakhali', nameEn: 'Patuakhali', nameBn: 'পটুয়াখালী', divisionBn: 'বরিশাল', lat: 22.3596, lng: 90.3299 },
+  { id: 'bhola', nameEn: 'Bhola', nameBn: 'ভোলা', divisionBn: 'বরিশাল', lat: 22.6859, lng: 90.6482 },
+  { id: 'pirojpur', nameEn: 'Pirojpur', nameBn: 'পিরোজপুর', divisionBn: 'বরিশাল', lat: 22.5841, lng: 89.972 },
+  { id: 'barguna', nameEn: 'Barguna', nameBn: 'বরগুনা', divisionBn: 'বরিশাল', lat: 22.0953, lng: 90.1121 },
+  { id: 'jhalokati', nameEn: 'Jhalokati', nameBn: 'ঝালকাঠি', divisionBn: 'বরিশাল', lat: 22.5721, lng: 90.187 },
+  // Rangpur Division
+  { id: 'rangpur', nameEn: 'Rangpur', nameBn: 'রংপুর', divisionBn: 'রংপুর', lat: 25.75, lng: 89.25 },
+  { id: 'dinajpur', nameEn: 'Dinajpur', nameBn: 'দিনাজপুর', divisionBn: 'রংপুর', lat: 25.63, lng: 88.65 },
+  { id: 'gaibandha', nameEn: 'Gaibandha', nameBn: 'গাইবান্ধা', divisionBn: 'রংপুর', lat: 25.3288, lng: 89.5408 },
+  { id: 'kurigram', nameEn: 'Kurigram', nameBn: 'কুড়িগ্রাম', divisionBn: 'রংপুর', lat: 25.8054, lng: 89.6362 },
+  { id: 'panchagarh', nameEn: 'Panchagarh', nameBn: 'পঞ্চগড়', divisionBn: 'রংপুর', lat: 26.3411, lng: 88.5542 },
+  { id: 'lalmonirhat', nameEn: 'Lalmonirhat', nameBn: 'লালমনিরহাট', divisionBn: 'রংপুর', lat: 25.9923, lng: 89.2847 },
+  { id: 'nilphamari', nameEn: 'Nilphamari', nameBn: 'নীলফামারী', divisionBn: 'রংপুর', lat: 25.8483, lng: 88.9414 },
+  { id: 'thakurgaon', nameEn: 'Thakurgaon', nameBn: 'ঠাকুরগাঁও', divisionBn: 'রংপুর', lat: 26.0418, lng: 88.4283 },
+  // Mymensingh Division
+  { id: 'mymensingh', nameEn: 'Mymensingh', nameBn: 'ময়মনসিংহ', divisionBn: 'ময়মনসিংহ', lat: 24.75, lng: 90.4 },
+  { id: 'jamalpur', nameEn: 'Jamalpur', nameBn: 'জামালপুর', divisionBn: 'ময়মনসিংহ', lat: 24.9375, lng: 89.9378 },
+  { id: 'sherpur', nameEn: 'Sherpur', nameBn: 'শেরপুর', divisionBn: 'ময়মনসিংহ', lat: 25.0205, lng: 90.0153 },
+  { id: 'netrokona', nameEn: 'Netrokona', nameBn: 'নেত্রকোণা', divisionBn: 'ময়মনসিংহ', lat: 24.8709, lng: 90.7279 },
 ];
 
 /** Districts with their own city page (/namaz-somoy/:id) + sitemap entry. */
-export const CITY_PAGE_DISTRICT_IDS = ['dhaka', 'chattogram', 'sylhet', 'cumilla'];
+export const CITY_PAGE_DISTRICT_IDS = ['dhaka', 'gazipur', 'narayanganj', 'tangail', 'faridpur', 'narsingdi', 'manikganj', 'munshiganj', 'kishoreganj', 'gopalganj', 'madaripur', 'rajbari', 'shariatpur', 'chattogram', 'cumilla', 'coxsbazar', 'feni', 'brahmanbaria', 'noakhali', 'chandpur', 'rangamati', 'bandarban', 'khagrachari', 'lakshmipur', 'sylhet', 'moulvibazar', 'habiganj', 'sunamganj', 'rajshahi', 'bogura', 'pabna', 'sirajganj', 'naogaon', 'chapai', 'joypurhat', 'natore', 'khulna', 'jashore', 'kushtia', 'satkhira', 'bagerhat', 'chuadanga', 'jhenaidah', 'magura', 'meherpur', 'narail', 'barishal', 'patuakhali', 'bhola', 'pirojpur', 'barguna', 'jhalokati', 'rangpur', 'dinajpur', 'gaibandha', 'kurigram', 'panchagarh', 'lalmonirhat', 'nilphamari', 'thakurgaon', 'mymensingh', 'jamalpur', 'sherpur', 'netrokona'];
 
 export function getDistrict(id: string | null | undefined): PrayerDistrict {
   return PRAYER_DISTRICTS.find((d) => d.id === id) ?? PRAYER_DISTRICTS[0];

@@ -36,6 +36,9 @@ export const BANGLADESH_DISTRICTS: DistrictLocation[] = [
   { id: 'munshiganj', nameEn: 'Munshiganj', nameBn: 'মুন্সীগঞ্জ', divisionEn: 'Dhaka', divisionBn: 'ঢাকা', lat: 23.5422, lng: 90.5305, dhakaOffsetMin: 0 },
   { id: 'kishoreganj', nameEn: 'Kishoreganj', nameBn: 'কিশোরগঞ্জ', divisionEn: 'Dhaka', divisionBn: 'ঢাকা', lat: 24.4449, lng: 90.7766, dhakaOffsetMin: -2 },
   { id: 'gopalganj', nameEn: 'Gopalganj', nameBn: 'গোপালগঞ্জ', divisionEn: 'Dhaka', divisionBn: 'ঢাকা', lat: 23.0051, lng: 89.8266, dhakaOffsetMin: 2 },
+  { id: 'madaripur', nameEn: 'Madaripur', nameBn: 'মাদারীপুর', divisionEn: 'Dhaka', divisionBn: 'ঢাকা', lat: 23.2393, lng: 90.187, dhakaOffsetMin: 1 },
+  { id: 'rajbari', nameEn: 'Rajbari', nameBn: 'রাজবাড়ী', divisionEn: 'Dhaka', divisionBn: 'ঢাকা', lat: 23.7151, lng: 89.5875, dhakaOffsetMin: 3 },
+  { id: 'shariatpur', nameEn: 'Shariatpur', nameBn: 'শরিয়তপুর', divisionEn: 'Dhaka', divisionBn: 'ঢাকা', lat: 23.2423, lng: 90.4348, dhakaOffsetMin: 0 },
 
   // Chattogram Division
   { id: 'chattogram', nameEn: 'Chattogram', nameBn: 'চট্টগ্রাম', divisionEn: 'Chattogram', divisionBn: 'চট্টগ্রাম', lat: 22.3569, lng: 91.7832, dhakaOffsetMin: -5 },
@@ -46,6 +49,9 @@ export const BANGLADESH_DISTRICTS: DistrictLocation[] = [
   { id: 'noakhali', nameEn: 'Noakhali', nameBn: 'নোয়াখালী', divisionEn: 'Chattogram', divisionBn: 'চট্টগ্রাম', lat: 22.8696, lng: 91.0993, dhakaOffsetMin: -3 },
   { id: 'chandpur', nameEn: 'Chandpur', nameBn: 'চাঁদপুর', divisionEn: 'Chattogram', divisionBn: 'চট্টগ্রাম', lat: 23.2333, lng: 90.6667, dhakaOffsetMin: -1 },
   { id: 'rangamati', nameEn: 'Rangamati', nameBn: 'রাঙ্গামাটি', divisionEn: 'Chattogram', divisionBn: 'চট্টগ্রাম', lat: 22.6533, lng: 92.1753, dhakaOffsetMin: -6 },
+  { id: 'bandarban', nameEn: 'Bandarban', nameBn: 'বান্দরবান', divisionEn: 'Chattogram', divisionBn: 'চট্টগ্রাম', lat: 21.8311, lng: 92.3686, dhakaOffsetMin: -8 },
+  { id: 'khagrachari', nameEn: 'Khagrachari', nameBn: 'খাগড়াছড়ি', divisionEn: 'Chattogram', divisionBn: 'চট্টগ্রাম', lat: 23.1322, lng: 91.949, dhakaOffsetMin: -6 },
+  { id: 'lakshmipur', nameEn: 'Lakshmipur', nameBn: 'লক্ষ্মীপুর', divisionEn: 'Chattogram', divisionBn: 'চট্টগ্রাম', lat: 22.9447, lng: 90.8282, dhakaOffsetMin: -2 },
 
   // Sylhet Division
   { id: 'sylhet', nameEn: 'Sylhet', nameBn: 'সিলেট', divisionEn: 'Sylhet', divisionBn: 'সিলেট', lat: 24.8949, lng: 91.8687, dhakaOffsetMin: -6 },
@@ -60,6 +66,8 @@ export const BANGLADESH_DISTRICTS: DistrictLocation[] = [
   { id: 'sirajganj', nameEn: 'Sirajganj', nameBn: 'সিরাজগঞ্জ', divisionEn: 'Rajshahi', divisionBn: 'রাজশাহী', lat: 24.4534, lng: 89.7008, dhakaOffsetMin: 3 },
   { id: 'naogaon', nameEn: 'Naogaon', nameBn: 'নওগাঁ', divisionEn: 'Rajshahi', divisionBn: 'রাজশাহী', lat: 24.7936, lng: 88.9318, dhakaOffsetMin: 6 },
   { id: 'chapai', nameEn: 'Chapainawabganj', nameBn: 'চাঁপাইনবাবগঞ্জ', divisionEn: 'Rajshahi', divisionBn: 'রাজশাহী', lat: 24.5965, lng: 88.2776, dhakaOffsetMin: 8 },
+  { id: 'joypurhat', nameEn: 'Joypurhat', nameBn: 'জয়পুরহাট', divisionEn: 'Rajshahi', divisionBn: 'রাজশাহী', lat: 25.0947, lng: 89.0945, dhakaOffsetMin: 5 },
+  { id: 'natore', nameEn: 'Natore', nameBn: 'নাটোর', divisionEn: 'Rajshahi', divisionBn: 'রাজশাহী', lat: 24.4102, lng: 89.0076, dhakaOffsetMin: 6 },
 
   // Khulna Division
   { id: 'khulna', nameEn: 'Khulna', nameBn: 'খুলনা', divisionEn: 'Khulna', divisionBn: 'খুলনা', lat: 22.8456, lng: 89.5403, dhakaOffsetMin: 3 },
@@ -68,12 +76,18 @@ export const BANGLADESH_DISTRICTS: DistrictLocation[] = [
   { id: 'satkhira', nameEn: 'Satkhira', nameBn: 'সাতক্ষীরা', divisionEn: 'Khulna', divisionBn: 'খুলনা', lat: 22.7185, lng: 89.0705, dhakaOffsetMin: 5 },
   { id: 'bagerhat', nameEn: 'Bagerhat', nameBn: 'বাগেরহাট', divisionEn: 'Khulna', divisionBn: 'খুলনা', lat: 22.6516, lng: 89.7859, dhakaOffsetMin: 2 },
   { id: 'chuadanga', nameEn: 'Chuadanga', nameBn: 'চুয়াডাঙ্গা', divisionEn: 'Khulna', divisionBn: 'খুলনা', lat: 23.6402, lng: 88.8418, dhakaOffsetMin: 6 },
+  { id: 'jhenaidah', nameEn: 'Jhenaidah', nameBn: 'ঝিনাইদহ', divisionEn: 'Khulna', divisionBn: 'খুলনা', lat: 23.545, lng: 89.1726, dhakaOffsetMin: 5 },
+  { id: 'magura', nameEn: 'Magura', nameBn: 'মাগুরা', divisionEn: 'Khulna', divisionBn: 'খুলনা', lat: 23.429, lng: 89.4364, dhakaOffsetMin: 4 },
+  { id: 'meherpur', nameEn: 'Meherpur', nameBn: 'মেহেরপুর', divisionEn: 'Khulna', divisionBn: 'খুলনা', lat: 23.8052, lng: 88.6724, dhakaOffsetMin: 7 },
+  { id: 'narail', nameEn: 'Narail', nameBn: 'নড়াইল', divisionEn: 'Khulna', divisionBn: 'খুলনা', lat: 23.1163, lng: 89.584, dhakaOffsetMin: 3 },
 
   // Barishal Division
   { id: 'barishal', nameEn: 'Barishal', nameBn: 'বরিশাল', divisionEn: 'Barishal', divisionBn: 'বরিশাল', lat: 22.7010, lng: 90.3535, dhakaOffsetMin: 0 },
   { id: 'patuakhali', nameEn: 'Patuakhali', nameBn: 'পটুয়াখালী', divisionEn: 'Barishal', divisionBn: 'বরিশাল', lat: 22.3596, lng: 90.3299, dhakaOffsetMin: 0 },
   { id: 'bhola', nameEn: 'Bhola', nameBn: 'ভোলা', divisionEn: 'Barishal', divisionBn: 'বরিশাল', lat: 22.6859, lng: 90.6482, dhakaOffsetMin: -1 },
   { id: 'pirojpur', nameEn: 'Pirojpur', nameBn: 'পিরোজপুর', divisionEn: 'Barishal', divisionBn: 'বরিশাল', lat: 22.5841, lng: 89.9720, dhakaOffsetMin: 2 },
+  { id: 'barguna', nameEn: 'Barguna', nameBn: 'বরগুনা', divisionEn: 'Barishal', divisionBn: 'বরিশাল', lat: 22.0953, lng: 90.1121, dhakaOffsetMin: 1 },
+  { id: 'jhalokati', nameEn: 'Jhalokati', nameBn: 'ঝালকাঠি', divisionEn: 'Barishal', divisionBn: 'বরিশাল', lat: 22.5721, lng: 90.187, dhakaOffsetMin: 1 },
 
   // Rangpur Division
   { id: 'rangpur', nameEn: 'Rangpur', nameBn: 'রংপুর', divisionEn: 'Rangpur', divisionBn: 'রংপুর', lat: 25.7439, lng: 89.2752, dhakaOffsetMin: 4 },
@@ -81,6 +95,9 @@ export const BANGLADESH_DISTRICTS: DistrictLocation[] = [
   { id: 'gaibandha', nameEn: 'Gaibandha', nameBn: 'গাইবান্ধা', divisionEn: 'Rangpur', divisionBn: 'রংপুর', lat: 25.3288, lng: 89.5408, dhakaOffsetMin: 3 },
   { id: 'kurigram', nameEn: 'Kurigram', nameBn: 'কুড়িগ্রাম', divisionEn: 'Rangpur', divisionBn: 'রংপুর', lat: 25.8054, lng: 89.6362, dhakaOffsetMin: 3 },
   { id: 'panchagarh', nameEn: 'Panchagarh', nameBn: 'পঞ্চগড়', divisionEn: 'Rangpur', divisionBn: 'রংপুর', lat: 26.3411, lng: 88.5542, dhakaOffsetMin: 8 },
+  { id: 'lalmonirhat', nameEn: 'Lalmonirhat', nameBn: 'লালমনিরহাট', divisionEn: 'Rangpur', divisionBn: 'রংপুর', lat: 25.9923, lng: 89.2847, dhakaOffsetMin: 5 },
+  { id: 'nilphamari', nameEn: 'Nilphamari', nameBn: 'নীলফামারী', divisionEn: 'Rangpur', divisionBn: 'রংপুর', lat: 25.8483, lng: 88.9414, dhakaOffsetMin: 6 },
+  { id: 'thakurgaon', nameEn: 'Thakurgaon', nameBn: 'ঠাকুরগাঁও', divisionEn: 'Rangpur', divisionBn: 'রংপুর', lat: 26.0418, lng: 88.4283, dhakaOffsetMin: 8 },
 
   // Mymensingh Division
   { id: 'mymensingh', nameEn: 'Mymensingh', nameBn: 'ময়মনসিংহ', divisionEn: 'Mymensingh', divisionBn: 'ময়মনসিংহ', lat: 24.7471, lng: 90.4203, dhakaOffsetMin: 0 },

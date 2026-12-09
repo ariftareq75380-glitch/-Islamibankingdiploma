@@ -561,7 +561,9 @@ export default function App() {
       setActiveTab('namaz-somoy');
       const d = getDistrict(city && isPrayerDistrictId(city) ? city : null);
       updateSEOMetadata({
-        title: `আজকের নামাজের সময় ${d.nameBn} | সেহরি ও ইফতারের সময়`,
+        title: city && isPrayerDistrictId(city)
+          ? `${d.nameBn} জেলার নামাজের সময়, সেহরি ও ইফতারের সময়`
+          : `আজকের নামাজের সময় ${d.nameBn} | সেহরি ও ইফতারের সময়`,
         description: `আজকের ফজর, যোহর, আসর, মাগরিব ও এশার ওয়াক্ত, সেহরির শেষ সময় ও ইফতারের সময় — ${d.nameBn} ও বাংলাদেশের সব জেলার জন্য। হানাফী মাযহাব, ফজর ১৮°।`,
         canonicalPath: city && isPrayerDistrictId(city) ? `/namaz-somoy/${city}` : '/namaz-somoy'
       });
@@ -1055,7 +1057,9 @@ export default function App() {
       setActiveTab('namaz-somoy');
       const d = getDistrict(city && isPrayerDistrictId(city) ? city : null);
       updateSEOMetadata({
-        title: `আজকের নামাজের সময় ${d.nameBn} | সেহরি ও ইফতারের সময়`,
+        title: city && isPrayerDistrictId(city)
+          ? `${d.nameBn} জেলার নামাজের সময়, সেহরি ও ইফতারের সময়`
+          : `আজকের নামাজের সময় ${d.nameBn} | সেহরি ও ইফতারের সময়`,
         description: `আজকের ফজর, যোহর, আসর, মাগরিব ও এশার ওয়াক্ত, সেহরির শেষ সময় ও ইফতারের সময় — ${d.nameBn} ও বাংলাদেশের সব জেলার জন্য। হানাফী মাযহাব, ফজর ১৮°।`,
         canonicalPath: city && isPrayerDistrictId(city) ? `/namaz-somoy/${city}` : '/namaz-somoy'
       });

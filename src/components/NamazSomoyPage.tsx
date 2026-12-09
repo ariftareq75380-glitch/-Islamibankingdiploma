@@ -1,9 +1,11 @@
 /**
  * /namaz-somoy — today's 5 waqts + Sehri end + Iftar.
- * Dhaka default; district selector (16 districts, persisted in localStorage
+ * Dhaka default; district selector (64 districts, persisted in localStorage
  * under the same key the navbar strip/modal use: ikl_selected_district_id).
- * City pages (/namaz-somoy/:city) are thin wrappers: same component with
- * initialDistrictId preset. Works year-round, not only in Ramadan.
+ * City pages (/namaz-somoy/:district) are thin wrappers: same component with
+ * initialDistrictId preset — one page per district, titled
+ * "<জেলা> জেলার নামাজের সময়, সেহরি ও ইফতারের সময়". Works year-round,
+ * not only in Ramadan.
  */
 import { useEffect, useMemo, useState } from 'react';
 import {
@@ -69,7 +71,10 @@ export default function NamazSomoyPage({ initialDistrictId, onNavigateUrl }: Nam
     ? Math.floor((Date.UTC(parts.y, parts.m - 1, parts.d) - Date.UTC(RAMADAN_2027.start.y, RAMADAN_2027.start.m - 1, RAMADAN_2027.start.d)) / 86400000) + 1
     : null;
 
-  const pageTitle = `আজকের নামাজের সময় ${district.nameBn} | সেহরি ও ইফতারের সময়`;
+  const isCityPage = !!initialDistrictId && isPrayerDistrictId(initialDistrictId);
+  const pageTitle = isCityPage
+    ? `${district.nameBn} জেলার নামাজের সময়, সেহরি ও ইফতারের সময়`
+    : `আজকের নামাজের সময় ${district.nameBn} | সেহরি ও ইফতারের সময়`;
   const canonicalPath = initialDistrictId && isPrayerDistrictId(initialDistrictId)
     ? `/namaz-somoy/${district.id}`
     : '/namaz-somoy';
@@ -130,7 +135,7 @@ export default function NamazSomoyPage({ initialDistrictId, onNavigateUrl }: Nam
           </nav>
           <p className="text-amber-300 text-xs sm:text-sm font-semibold tracking-wide mb-1">নামাজের সময় • সেহরি • ইফতার</p>
           <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold leading-snug">
-            আজকের নামাজের সময় {district.nameBn}
+            {isCityPage ? `${district.nameBn} জেলার নামাজের সময়` : `আজকের নামাজের সময় ${district.nameBn}`}
           </h1>
           <p className="mt-2 text-emerald-100/90 text-sm sm:text-base">{formatDhakaDateLine(now)}</p>
           {inRamadan && rozaNo !== null && (
@@ -214,20 +219,35 @@ export default function NamazSomoyPage({ initialDistrictId, onNavigateUrl }: Nam
           >
             রমজান ক্যালেন্ডার ২০২৭ দেখুন →
           </a>
-          {['dhaka', 'chattogram', 'sylhet', 'cumilla'].filter((id) => id !== district.id).map((id) => {
-            const d = getDistrict(id);
-            return (
-              <a
-                key={id}
-                href={`/namaz-somoy/${id}`}
-                onClick={(e) => { e.preventDefault(); onNavigateUrl(`/namaz-somoy/${id}`); }}
-                className="bg-white border border-stone-300 hover:border-emerald-700 text-emerald-900 text-sm font-semibold px-4 py-2.5 rounded-full"
-              >
-                {d.nameBn}র সময়
-              </a>
-            );
-          })}
         </div>
+
+        {/* All 64 districts — grouped by division */}
+        <section className="bg-white border border-stone-200 rounded-2xl p-4 sm:p-6">
+          <h2 className="text-lg font-bold text-emerald-950">বাংলাদেশের সব জেলার নামাজের সময়</h2>
+          <p className="mt-1 text-sm text-stone-600">আপনার জেলায় ক্লিক করুন — সেহরি, ইফতার ও পাঁচ ওয়াক্তের সময় দেখুন।</p>
+          {[...new Set(PRAYER_DISTRICTS.map((d) => d.divisionBn))].map((div) => (
+            <div key={div} className="mt-4">
+              <h3 className="text-sm font-bold text-emerald-800 mb-2">{div} বিভাগ</h3>
+              <div className="flex flex-wrap gap-2">
+                {PRAYER_DISTRICTS.filter((d) => d.divisionBn === div).map((d) => (
+                  <a
+                    key={d.id}
+                    href={`/namaz-somoy/${d.id}`}
+                    onClick={(e) => { e.preventDefault(); onNavigateUrl(`/namaz-somoy/${d.id}`); }}
+                    aria-current={d.id === district.id ? 'page' : undefined}
+                    className={
+                      d.id === district.id
+                        ? 'bg-emerald-800 text-white text-sm font-bold px-3 py-1.5 rounded-full'
+                        : 'bg-white border border-stone-300 hover:border-emerald-700 text-emerald-900 text-sm font-semibold px-3 py-1.5 rounded-full'
+                    }
+                  >
+                    {d.nameBn}
+                  </a>
+                ))}
+              </div>
+            </div>
+          ))}
+        </section>
 
         {/* FAQ */}
         <section className="bg-white border border-stone-200 rounded-2xl p-4 sm:p-6">

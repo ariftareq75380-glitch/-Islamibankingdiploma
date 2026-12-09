@@ -1,6 +1,6 @@
 /**
  * /ramadan-calendar-2027 — full 30-day Sehri/Iftar table for Ramadan 1448.
- * Dhaka default + district selector (16 districts, same localStorage key as
+ * Dhaka default + district selector (64 districts, same localStorage key as
  * the navbar strip/modal). Dates are EXPECTED (moon-sighting dependent):
  * 1 Ramadan 1448 expected Tue 9 Feb 2027; Eid-ul-Fitr expected 10–11 Mar 2027.
  * The 30th row exists for the 30-day case; if Ramadan is 29 days, the last

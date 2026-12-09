@@ -94,6 +94,7 @@
 import { faqData } from './faqData.js';
 import { relatedLinks } from './relatedLinks.js';
 import {
+  PRAYER_DISTRICTS,
   getDistrict,
   isPrayerDistrictId,
   getDhakaParts,
@@ -486,14 +487,23 @@ function buildPrayerBody({ district, parts, times, pageUrl }) {
   const faqsHtml = PRAYER_FAQS.map(
     (f) => `      <h2>${escapeHtml(f.q)}</h2>\n      <p>${escapeHtml(f.a)}</p>`,
   ).join('\n');
-  const cityLinks = ['dhaka', 'chattogram', 'sylhet', 'cumilla']
-    .filter((id) => id !== district.id)
-    .map((id) => {
-      const d = getDistrict(id);
-      return `      <li><a href="${SITE_URL}/namaz-somoy/${id}">আজকের নামাজের সময় ${escapeHtml(d.nameBn)}</a></li>`;
+  // Links to every district page, grouped by division — crawler
+  // discovery for all 64 /namaz-somoy/:district pages.
+  const isCityPage = pageUrl !== `${SITE_URL}/namaz-somoy`;
+  const heading = isCityPage
+    ? `${escapeHtml(district.nameBn)} জেলার নামাজের সময়, সেহরি ও ইফতারের সময়`
+    : `আজকের নামাজের সময় ${escapeHtml(district.nameBn)} | সেহরি ও ইফতারের সময়`;
+  const divisionOrder = [...new Set(PRAYER_DISTRICTS.map((d) => d.divisionBn))];
+  const districtLinks = divisionOrder
+    .map((div) => {
+      const items = PRAYER_DISTRICTS.filter((d) => d.divisionBn === div && d.id !== district.id)
+        .map((d) => `      <li><a href="${SITE_URL}/namaz-somoy/${d.id}">${escapeHtml(d.nameBn)} জেলার নামাজের সময়</a></li>`)
+        .join('\n');
+      return items ? `    <h2>${escapeHtml(div)} বিভাগ</h2>\n    <ul>\n${items}\n    </ul>` : '';
     })
+    .filter(Boolean)
     .join('\n');
-  return `    <h1>আজকের নামাজের সময় ${escapeHtml(district.nameBn)} | সেহরি ও ইফতারের সময়</h1>
+  return `    <h1>${heading}</h1>
     <p>${escapeHtml(dateLine)} • ${escapeHtml(hijriLine)}</p>
     <h2>সেহরি ও ইফতার — ${escapeHtml(district.nameBn)}</h2>
     <p>সেহরির শেষ সময়: <strong>${escapeHtml(formatTimeBn(times.sehriEnd))}</strong> • ইফতারের সময়: <strong>${escapeHtml(formatTimeBn(times.iftar))}</strong></p>
@@ -502,9 +512,7 @@ ${rowsHtml}
     </table>
     <p>হিসাবের পদ্ধতি: ফজর ও এশা ১৮ ডিগ্রি (কারাচি পদ্ধতি), আসর হানাফী মাযহাব, সময় অঞ্চল এশিয়া/ঢাকা। সেহরির শেষ সময় = ফজর শুরু; ইফতার = মাগরিব (সূর্যাস্ত)। ইসলামিক ফাউন্ডেশনের প্রকাশিত সময়সূচিতে সামান্য সতর্কতামূলক ব্যবধান রাখা হয় — চূড়ান্ত হিসাবে নিজ এলাকার মসজিদ বা ইসলামিক ফাউন্ডেশনের সময়সূচি অনুসরণ করুন। এই পেজের সময় ইসলামিক ফাউন্ডেশনের অফিসিয়াল চার্ট নয়।</p>
     <h2>অন্যান্য জেলা</h2>
-    <ul>
-${cityLinks}
-    </ul>
+${districtLinks}
     <p><a href="${SITE_URL}/ramadan-calendar-2027">রমজান ক্যালেন্ডার ২০২৭ — ৩০ দিনের সেহরি ও ইফতার</a></p>
 ${faqsHtml}
     <p><a href="${escapeAttr(pageUrl)}">আজকের নামাজের সময় ${escapeHtml(district.nameBn)}</a></p>`;
@@ -1563,7 +1571,9 @@ export default async function handler(req, res) {
       bodyHtml = buildRamadanBody({ district, rows, pageUrl });
     } else {
       const times = getDayTimes(district, parts.y, parts.m, parts.d);
-      title = `আজকের নামাজের সময় ${district.nameBn} | সেহরি ও ইফতারের সময়`;
+      title = cityParam
+        ? `${district.nameBn} জেলার নামাজের সময়, সেহরি ও ইফতারের সময়`
+        : `আজকের নামাজের সময় ${district.nameBn} | সেহরি ও ইফতারের সময়`;
       description = trimDescription(
         `আজ ${getGregorianLineBn(parts.y, parts.m, parts.d)} ${district.nameBn} — ফজর ${formatTimeBn(times.fajr)}, সেহরির শেষ সময় ${formatTimeBn(times.sehriEnd)}, ইফতার ${formatTimeBn(times.iftar)}। হানাফী মাযহাব, ফজর ১৮°।`,
       );
