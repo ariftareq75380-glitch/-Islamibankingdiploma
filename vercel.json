@@ -17,7 +17,7 @@
       "permanent": true
     },
     {
-      "source": "/(banking|diploma|previous-questions|islamic-studies|quran-hadith|fiqh-fatwa|pdf-library|articles|mock-test|quiz|faq|job-circulars|education-news|bookmarks-view|about|contact|submit-article|privacy|disclaimer|zakat-calculator|namaz-somoy|ramadan-calendar-2027|dua|islamic-names|ajker-hadis|bisoy-ayat-hadis|admin|login|subject)/",
+      "source": "/(banking|diploma|previous-questions|islamic-studies|quran-hadith|fiqh-fatwa|pdf-library|articles|mock-test|quiz|faq|job-circulars|education-news|bookmarks-view|about|contact|submit-article|privacy|disclaimer|zakat-calculator|namaz-somoy|ramadan-calendar-2027|dua|islamic-names|hajj-umrah|ajker-hadis|bisoy-ayat-hadis|admin|login|subject)/",
       "destination": "/$1",
       "permanent": true
     },
@@ -39,6 +39,11 @@
     {
       "source": "/dua/:slug/",
       "destination": "/dua/:slug",
+      "permanent": true
+    },
+    {
+      "source": "/hajj-umrah/:slug/",
+      "destination": "/hajj-umrah/:slug",
       "permanent": true
     },
     {
@@ -545,6 +550,28 @@
       "destination": "/api/og?page=dua"
     },
     {
+      "source": "/hajj-umrah/:slug",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(WhatsApp|whatsapp|facebookexternalhit|FacebookExternalHit|Twitterbot|twitterbot|TelegramBot|telegrambot|LinkedInBot|linkedinbot|Slackbot|slackbot|Googlebot|googlebot|Bingbot|bingbot|GPTBot|gptbot|ClaudeBot|claudebot|PerplexityBot|perplexitybot|YandexBot|yandexbot|Applebot|applebot|Baiduspider|baiduspider|DuckDuckBot|duckduckbot|CCBot|ccbot).*"
+        }
+      ],
+      "destination": "/api/og?page=hajj-umrah&slug=:slug"
+    },
+    {
+      "source": "/hajj-umrah",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(WhatsApp|whatsapp|facebookexternalhit|FacebookExternalHit|Twitterbot|twitterbot|TelegramBot|telegrambot|LinkedInBot|linkedinbot|Slackbot|slackbot|Googlebot|googlebot|Bingbot|bingbot|GPTBot|gptbot|ClaudeBot|claudebot|PerplexityBot|perplexitybot|YandexBot|yandexbot|Applebot|applebot|Baiduspider|baiduspider|DuckDuckBot|duckduckbot|CCBot|ccbot).*"
+        }
+      ],
+      "destination": "/api/og?page=hajj-umrah"
+    },
+    {
       "source": "/sitemap.xml",
       "destination": "/api/sitemap"
     },
@@ -557,7 +584,7 @@
       "destination": "/api/rss"
     },
     {
-      "source": "/(banking|diploma|previous-questions|islamic-studies|quran-hadith|fiqh-fatwa|pdf-library|articles|mock-test|quiz|faq|job-circulars|education-news|bookmarks-view|about|contact|submit-article|privacy|disclaimer|zakat-calculator|namaz-somoy|ramadan-calendar-2027|dua|islamic-names|ajker-hadis|bisoy-ayat-hadis|admin|login|subject)",
+      "source": "/(banking|diploma|previous-questions|islamic-studies|quran-hadith|fiqh-fatwa|pdf-library|articles|mock-test|quiz|faq|job-circulars|education-news|bookmarks-view|about|contact|submit-article|privacy|disclaimer|zakat-calculator|namaz-somoy|ramadan-calendar-2027|dua|islamic-names|hajj-umrah|ajker-hadis|bisoy-ayat-hadis|admin|login|subject)",
       "destination": "/index.html"
     },
     {
@@ -593,7 +620,7 @@
       "destination": "/index.html"
     },
     {
-      "source": "/(banking|diploma|previous-questions|islamic-studies|quran-hadith|fiqh-fatwa|pdf-library|articles|mock-test|quiz|faq|job-circulars|education-news|bookmarks-view|about|contact|submit-article|privacy|disclaimer|zakat-calculator|namaz-somoy|ramadan-calendar-2027|dua|islamic-names|ajker-hadis|bisoy-ayat-hadis|admin|login|subject)/",
+      "source": "/(banking|diploma|previous-questions|islamic-studies|quran-hadith|fiqh-fatwa|pdf-library|articles|mock-test|quiz|faq|job-circulars|education-news|bookmarks-view|about|contact|submit-article|privacy|disclaimer|zakat-calculator|namaz-somoy|ramadan-calendar-2027|dua|islamic-names|hajj-umrah|ajker-hadis|bisoy-ayat-hadis|admin|login|subject)/",
       "destination": "/index.html"
     },
     {
@@ -618,6 +645,14 @@
     },
     {
       "source": "/bisoy-ayat-hadis/:slug/",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/hajj-umrah/:slug",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/hajj-umrah/:slug/",
       "destination": "/index.html"
     }
   ]

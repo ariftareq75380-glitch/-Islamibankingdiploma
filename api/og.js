@@ -122,6 +122,7 @@ import { duas, getDuaBySlug, isDuaSlug } from './duaData.js';
 import { getTodayHadiths } from './dailyHadithData.js';
 import { bisoyTopics, bisoyIndex, getBisoyTopicBySlug, isBisoyTopicSlug } from './bisoyData.js';
 import { islamicNames, getLetterPages, getNamesByGender, getNamesByGenderLetter, genderLabel, letterPageTitle, isLetterPage } from './namesData.js';
+import { hajjHub, hajjSteps, getHajjStepBySlug, isHajjStepSlug, getPrevHajjStep, getNextHajjStep } from './hajjData.js';
 
 const SITE_URL = 'https://islamibankingdiploma-4f7m.vercel.app';
 const SUPABASE_URL = 'https://cdgkjgjltlrihipnvpxb.supabase.co';
@@ -654,6 +655,136 @@ function buildNamesListBody({ names, pageUrl, backUrl, backLabel }) {
   return `${itemsHtml}
     <p><a href="${escapeAttr(backUrl)}">${escapeHtml(backLabel)}</a></p>
     <p><a href="${escapeAttr(pageUrl)}">ইসলামিক নাম</a></p>`;
+}
+
+/**
+ * Hajj & Umrah guide pages for crawlers: WebPage + BreadcrumbList +
+ * FAQPage (step pages carry their FAQs; the hub carries its own).
+ * Content comes from api/hajjData.js exactly as stored — references
+ * are shown with their verified source, never re-worded; a null
+ * arabicBlock shows no Arabic block at all. Dua content is not
+ * duplicated here: step pages link out to /dua/<slug> instead.
+ */
+function buildHajjJsonLd({ title, description, pageUrl, breadcrumbName, faqs, isHub }) {
+  const graph = [
+    {
+      '@type': 'WebPage',
+      '@id': pageUrl,
+      name: title,
+      description,
+      url: pageUrl,
+      inLanguage: ['bn', 'en'],
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: isHub
+        ? [
+            { '@type': 'ListItem', position: 1, name: 'হোম', item: `${SITE_URL}/` },
+            { '@type': 'ListItem', position: 2, name: breadcrumbName, item: pageUrl },
+          ]
+        : [
+            { '@type': 'ListItem', position: 1, name: 'হোম', item: `${SITE_URL}/` },
+            { '@type': 'ListItem', position: 2, name: 'হজ্জ ও ওমরাহ গাইড', item: `${SITE_URL}/hajj-umrah` },
+            { '@type': 'ListItem', position: 3, name: breadcrumbName, item: pageUrl },
+          ],
+    },
+  ];
+  if (faqs && faqs.length > 0) {
+    graph.push({
+      '@type': 'FAQPage',
+      mainEntity: faqs.map((item) => ({
+        '@type': 'Question',
+        name: item.q,
+        acceptedAnswer: { '@type': 'Answer', text: item.a },
+      })),
+    });
+  }
+  const json = JSON.stringify({
+    '@context': 'https://schema.org',
+    '@graph': graph,
+  }).replace(/<\//g, '<\\/');
+  return json;
+}
+
+function buildHajjHubBody({ pageUrl }) {
+  const stepsHtml = hajjSteps
+    .map(
+      (s) =>
+        `      <li><a href="${SITE_URL}/hajj-umrah/${s.slug}">${escapeHtml(s.titleBn)}</a> — ${escapeHtml(s.intro)}</li>`,
+    )
+    .join('\n');
+  const faqsHtml = (hajjHub.faqs || [])
+    .map((f) => `      <h2>${escapeHtml(f.q)}</h2>\n      <p>${escapeHtml(f.a)}</p>`)
+    .join('\n');
+  return `    <h1>হজ্জ ও ওমরাহ গাইড | ধাপে ধাপে হজ্জের নিয়ম, দোয়া ও প্রয়োজনীয় তথ্য</h1>
+    <p>${escapeHtml(hajjHub.intro)}</p>
+    <h2>হজ্জের ধাপক্রম</h2>
+    <ol>
+${stepsHtml}
+    </ol>
+    <h2>হজ্জ ২০২৭ — সম্ভাব্য তারিখ</h2>
+    <p>${escapeHtml(hajjHub.dates2027)}</p>
+    <h2>খরচ কত?</h2>
+    <p>${escapeHtml(hajjHub.costNote)}</p>
+    <h2>সচরাচর জিজ্ঞাসা</h2>
+${faqsHtml}
+    <p><a href="${escapeAttr(pageUrl)}">হজ্জ ও ওমরাহ গাইড</a></p>`;
+}
+
+function buildHajjStepBody({ step, pageUrl }) {
+  const stepsHtml = step.steps
+    .map((s, i) => `      <li>${escapeHtml(s)}</li>`)
+    .join('\n');
+  const arabicHtml = step.arabicBlock
+    ? `    <h2>${escapeHtml(step.arabicBlock.label)}</h2>
+    <p>${escapeHtml(step.arabicBlock.arabic)}</p>
+    <p>${escapeHtml(step.arabicBlock.transliteration)}</p>
+    <p>${escapeHtml(step.arabicBlock.meaning)}</p>
+    <p>উৎস: ${escapeHtml(step.arabicBlock.source)}</p>`
+    : '';
+  const refsHtml = (step.references || [])
+    .map(
+      (r) =>
+        `${r.arabic ? `      <p>${escapeHtml(r.arabic)}</p>\n` : ''}      <p>${escapeHtml(r.translation)}</p>\n      <p>উৎস: ${escapeHtml(r.source)}</p>`,
+    )
+    .join('\n');
+  const duasHtml = (step.duaLinks || [])
+    .map((d) => `      <li><a href="${SITE_URL}/dua/${d.slug}">${escapeHtml(d.label)}</a></li>`)
+    .join('\n');
+  const mistakesHtml = step.mistakes
+    .map((m) => `      <li>${escapeHtml(m)}</li>`)
+    .join('\n');
+  const faqsHtml = (step.faqs || [])
+    .map((f) => `      <h2>${escapeHtml(f.q)}</h2>\n      <p>${escapeHtml(f.a)}</p>`)
+    .join('\n');
+  const prev = getPrevHajjStep(step);
+  const next = getNextHajjStep(step);
+  const navHtml = [
+    prev ? `      <li><a href="${SITE_URL}/hajj-umrah/${prev.slug}">আগের ধাপ: ${escapeHtml(prev.shortTitle)}</a></li>` : '',
+    next ? `      <li><a href="${SITE_URL}/hajj-umrah/${next.slug}">পরের ধাপ: ${escapeHtml(next.shortTitle)}</a></li>` : '',
+  ]
+    .filter(Boolean)
+    .join('\n');
+  return `    <h1>${escapeHtml(step.titleBn)} | হজ্জ ও ওমরাহ গাইড</h1>
+    <p>${escapeHtml(step.intro)}</p>
+    <h2>যা করতে হবে (ধাপে ধাপে)</h2>
+    <ol>
+${stepsHtml}
+    </ol>
+${arabicHtml}
+${refsHtml ? `    <h2>কুরআন ও হাদীসের দলিল</h2>\n${refsHtml}` : ''}
+${duasHtml ? `    <h2>এই ধাপের দোয়া</h2>\n    <ul>\n${duasHtml}\n    </ul>` : ''}
+    <h2>সাধারণ ভুলগুলো</h2>
+    <ul>
+${mistakesHtml}
+    </ul>
+${faqsHtml}
+    <h2>আরও ধাপ</h2>
+    <ul>
+${navHtml}
+    </ul>
+    <p><a href="${SITE_URL}/hajj-umrah">হজ্জ ও ওমরাহ গাইডে ফিরুন</a></p>
+    <p><a href="${escapeAttr(pageUrl)}">${escapeHtml(step.titleBn)}</a></p>`;
 }
 
 /**
@@ -1766,6 +1897,71 @@ export default async function handler(req, res) {
       hubName: 'ইসলামিক নাম',
       hubUrl: `${SITE_URL}/islamic-names`,
       bodyHtml: `    <h1>${escapeHtml(title)}</h1>\n    <p>${escapeHtml(description.trim().replace(/\s+/g, ' '))}</p>\n${buildNamesListBody({ names, pageUrl, backUrl: `${SITE_URL}/islamic-names/${genderParam}`, backLabel: `${genderLabel(genderParam)} সব নাম দেখুন` })}`,
+    });
+    return;
+  }
+  // Hajj & Umrah guide for search + social crawlers: /hajj-umrah
+  // (hub) and /hajj-umrah/:slug (step pages). An unknown slug is a
+  // hard 404 (the SPA 404s it too — it never falls back to the hub).
+  if (page === 'hajj-umrah') {
+    const slugParam = url.searchParams.get('slug') || '';
+    if (slugParam && !isHajjStepSlug(slugParam)) {
+      sendNotFound(res, `${SITE_URL}/hajj-umrah/${slugParam}`);
+      return;
+    }
+    const sendHajjPage = ({ title, description, pageUrl, breadcrumbName, faqs, isHub, bodyHtml }) => {
+      const html = renderPage({
+        title,
+        description,
+        pageUrl,
+        ogType: 'website',
+        imageUrl: SITE_IMAGE,
+        imageWidth: SITE_IMAGE_WIDTH,
+        imageHeight: SITE_IMAGE_HEIGHT,
+        jsonLd: buildHajjJsonLd({
+          title,
+          description: description.trim().replace(/\s+/g, ' '),
+          pageUrl,
+          breadcrumbName,
+          faqs: faqs || [],
+          isHub,
+        }),
+        bodyHtml,
+      });
+      res.status(200);
+      res.setHeader('Content-Type', 'text/html; charset=utf-8');
+      res.setHeader('Cache-Control', 'public, max-age=3600');
+      res.send(html);
+    };
+    if (!slugParam) {
+      const pageUrl = `${SITE_URL}/hajj-umrah`;
+      const title = 'হজ্জ ও ওমরাহ গাইড | ধাপে ধাপে হজ্জের নিয়ম, দোয়া ও প্রয়োজনীয় তথ্য';
+      const description = trimDescription(
+        'হজ্জ ও ওমরাহর ধাপে ধাপে গাইড — ইহরাম, তাওয়াফ, সাঈ, মিনা, আরাফাত, মুজদালিফা, জামারাত, কুরবানি ও বিদায়ী তাওয়াফ; প্রয়োজনীয় কাগজপত্র, প্যাকিং তালিকা, সাধারণ ভুল ও প্রশ্নোত্তরসহ। হজ্জ ২০২৭ সম্ভাব্য ১৪–১৯ মে।',
+      );
+      sendHajjPage({
+        title,
+        description,
+        pageUrl,
+        breadcrumbName: 'হজ্জ ও ওমরাহ গাইড',
+        faqs: hajjHub.faqs,
+        isHub: true,
+        bodyHtml: buildHajjHubBody({ pageUrl }),
+      });
+      return;
+    }
+    const step = getHajjStepBySlug(slugParam);
+    const pageUrl = `${SITE_URL}/hajj-umrah/${step.slug}`;
+    const title = `${step.titleBn} | হজ্জ ও ওমরাহ গাইড`;
+    const description = trimDescription(`${step.titleBn} — ${step.intro}`);
+    sendHajjPage({
+      title,
+      description,
+      pageUrl,
+      breadcrumbName: step.titleBn,
+      faqs: step.faqs,
+      isHub: false,
+      bodyHtml: buildHajjStepBody({ step, pageUrl }),
     });
     return;
   }

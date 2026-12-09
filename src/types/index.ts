@@ -154,6 +154,7 @@ export type ActiveTab =
   | 'ramadan-calendar-2027'
   | 'dua'
   | 'islamic-names'
+  | 'hajj-umrah'
   | 'ajker-hadis'
   | 'bisoy-ayat-hadis'
   | 'admin'

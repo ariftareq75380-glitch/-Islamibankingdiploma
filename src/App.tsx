@@ -21,6 +21,7 @@ import PrayerTimesHomeCard from './components/PrayerTimesHomeCard';
 import { DuaHomeSection } from './components/DuaHomeSection';
 import { HadithHomeSection } from './components/HadithHomeSection';
 import { IslamicNamesHomeSection } from './components/IslamicNamesHomeSection';
+import { HajjUmrahHomeSection } from './components/HajjUmrahHomeSection';
 import { getDistrict, isPrayerDistrictId } from './utils/ramadanTimes';
 import { getDuaBySlug, isDuaSlug } from './data/duas';
 import { getBisoyTopicBySlug, isBisoyTopicSlug } from './data/bisoyTopics';
@@ -30,6 +31,15 @@ import {
   namesRouteDescription,
   namesRouteCanonicalPath,
 } from './data/islamicNames';
+import {
+  HAJJ_HUB_TITLE,
+  HAJJ_HUB_DESCRIPTION,
+  getHajjStepBySlug,
+  isHajjStepSlug,
+  hajjStepTitle,
+  hajjStepDescription,
+  hajjStepCanonicalPath,
+} from './data/hajjUmrah';
 import { SubjectHubPage } from './components/SubjectHubPage';
 import { getSubjectByCode, isSubjectCode } from './data/subjects';
 import { WriteForUsBanner } from './components/WriteForUsBanner';
@@ -57,6 +67,7 @@ const ZakatCalculator = lazy(() => import('./components/ZakatCalculator').then((
 const NamazSomoyPage = lazy(() => import('./components/NamazSomoyPage'));
 const DuaLibraryPage = lazy(() => import('./components/DuaLibraryPage'));
 const IslamicNamesPage = lazy(() => import('./components/IslamicNamesPage'));
+const HajjUmrahPage = lazy(() => import('./components/HajjUmrahPage'));
 const DailyHadithPage = lazy(() => import('./components/DailyHadithPage'));
 const BisoyHadithPage = lazy(() => import('./components/BisoyHadithPage'));
 const RamadanCalendarPage = lazy(() => import('./components/RamadanCalendarPage'));
@@ -151,6 +162,9 @@ export default function App() {
   // Islamic names state: the sub-path after /islamic-names ('', 'chele',
   // 'meye', 'chele/aa', ...), null when not on the names pages.
   const [namesSubpath, setNamesSubpath] = useState<string | null>(null);
+  // Hajj & Umrah guide state: the slug of the open step
+  // (/hajj-umrah/:slug), null for the hub.
+  const [hajjSlug, setHajjSlug] = useState<string | null>(null);
   // Where the article reader returns to on back: a subject hub path when the
   // article was opened from a hub, null otherwise (home / list fallback).
   const [articleReturnPath, setArticleReturnPath] = useState<string | null>(null);
@@ -640,6 +654,40 @@ export default function App() {
       });
       return;
     }
+    // Hajj & Umrah guide: /hajj-umrah (hub) and /hajj-umrah/:slug
+    // (step pages). An unknown slug is a real 404 — never fall back to
+    // the hub (the prerender 404s it too).
+    if (segments[0] === 'hajj-umrah') {
+      const slug = segments[1] || null;
+      setSelectedArticleForRead(null);
+      if (slug && !isHajjStepSlug(slug)) {
+        setHajjSlug(null);
+        setActiveTab('not-found');
+        updateSEOMetadata({
+          title: 'পৃষ্ঠাটি পাওয়া যায়নি (৪০৪) | ইসলামী ব্যাংকিং ডিপ্লোমা',
+          canonicalPath: '/',
+          robots: 'noindex, follow'
+        });
+        return;
+      }
+      setHajjSlug(slug);
+      setActiveTab('hajj-umrah');
+      if (slug) {
+        const step = getHajjStepBySlug(slug);
+        updateSEOMetadata({
+          title: step ? hajjStepTitle(step) : HAJJ_HUB_TITLE,
+          description: step ? hajjStepDescription(step) : HAJJ_HUB_DESCRIPTION,
+          canonicalPath: step ? hajjStepCanonicalPath(step) : '/hajj-umrah'
+        });
+      } else {
+        updateSEOMetadata({
+          title: HAJJ_HUB_TITLE,
+          description: HAJJ_HUB_DESCRIPTION,
+          canonicalPath: '/hajj-umrah'
+        });
+      }
+      return;
+    }
     // Daily hadith: /ajker-hadis (one page; the content is date-driven).
     if (segments[0] === 'ajker-hadis') {
       setSelectedArticleForRead(null);
@@ -807,7 +855,7 @@ export default function App() {
       'home', 'banking', 'diploma', 'previous-questions', 'islamic-studies',
       'quran-hadith', 'fiqh-fatwa', 'pdf-library', 'articles', 'mock-test', 'quiz',
       'faq', 'job-circulars', 'education-news', 'bookmarks-view', 'about', 'contact', 'submit-article', 'privacy', 'disclaimer',
-      'zakat-calculator', 'namaz-somoy', 'ramadan-calendar-2027', 'dua', 'islamic-names', 'ajker-hadis', 'bisoy-ayat-hadis', 'admin', 'login'
+      'zakat-calculator', 'namaz-somoy', 'ramadan-calendar-2027', 'dua', 'islamic-names', 'hajj-umrah', 'ajker-hadis', 'bisoy-ayat-hadis', 'admin', 'login'
     ];
     if (validTabs.includes(pathname as ActiveTab)) {
       setActiveTab(pathname as ActiveTab);
@@ -925,6 +973,13 @@ export default function App() {
         title: 'ইসলামিক নাম | ছেলে ও মেয়েদের অর্থসহ ইসলামিক নামের তালিকা',
         description: 'ছেলে ও মেয়েদের ১২০টি যাচাই করা ইসলামিক নাম — বাংলা নাম, আরবি, অর্থ ও উৎসসহ। অক্ষর ধরে বা খুঁজে পছন্দের নাম বের করুন।',
         canonicalPath: '/islamic-names'
+      });
+    } else if (tab === 'hajj-umrah') {
+      setHajjSlug(null);
+      updateSEOMetadata({
+        title: HAJJ_HUB_TITLE,
+        description: HAJJ_HUB_DESCRIPTION,
+        canonicalPath: '/hajj-umrah'
       });
     } else if (tab === 'ajker-hadis') {
       updateSEOMetadata({
@@ -1122,6 +1177,36 @@ export default function App() {
           description: namesRouteDescription(route),
           canonicalPath: namesRouteCanonicalPath(route)
         });
+      }
+    } else if (cleanPath === 'hajj-umrah' || cleanPath.startsWith('hajj-umrah/')) {
+      // Hajj & Umrah guide: /hajj-umrah (hub) and /hajj-umrah/:slug.
+      // Unknown slug → 404, never the hub.
+      const slug = cleanPath.split('/')[1] || null;
+      if (slug && !isHajjStepSlug(slug)) {
+        setHajjSlug(null);
+        setActiveTab('not-found');
+        updateSEOMetadata({
+          title: 'পৃষ্ঠাটি পাওয়া যায়নি (৪০৪) | ইসলামী ব্যাংকিং ডিপ্লোমা',
+          canonicalPath: '/',
+          robots: 'noindex, follow'
+        });
+      } else {
+        setHajjSlug(slug);
+        setActiveTab('hajj-umrah');
+        if (slug) {
+          const step = getHajjStepBySlug(slug);
+          updateSEOMetadata({
+            title: step ? hajjStepTitle(step) : HAJJ_HUB_TITLE,
+            description: step ? hajjStepDescription(step) : HAJJ_HUB_DESCRIPTION,
+            canonicalPath: step ? hajjStepCanonicalPath(step) : '/hajj-umrah'
+          });
+        } else {
+          updateSEOMetadata({
+            title: HAJJ_HUB_TITLE,
+            description: HAJJ_HUB_DESCRIPTION,
+            canonicalPath: '/hajj-umrah'
+          });
+        }
       }
     } else if (cleanPath === 'ajker-hadis') {
       setActiveTab('ajker-hadis');
@@ -1408,6 +1493,9 @@ export default function App() {
 
                 {/* 0c. Islamic names band — directly below the hadith band. */}
                 <IslamicNamesHomeSection lang={lang} onNavigateUrl={handleNavigateUrl} />
+
+                {/* 0d. Hajj & Umrah guide band — directly below the names band. */}
+                <HajjUmrahHomeSection lang={lang} onNavigateUrl={handleNavigateUrl} />
 
                 {/* 1. Light hero: short title, search bar, quick chips */}
                 <HeroSection
@@ -1818,6 +1906,13 @@ export default function App() {
         {activeTab === 'islamic-names' && (
           <Suspense fallback={<LazyViewFallback />}>
             <IslamicNamesPage lang={lang} subpath={namesSubpath} onNavigateUrl={handleNavigateUrl} />
+          </Suspense>
+        )}
+
+        {/* 8b3. HAJJ & UMRAH GUIDE VIEWS */}
+        {activeTab === 'hajj-umrah' && (
+          <Suspense fallback={<LazyViewFallback />}>
+            <HajjUmrahPage lang={lang} slug={hajjSlug} onNavigateUrl={handleNavigateUrl} />
           </Suspense>
         )}
 

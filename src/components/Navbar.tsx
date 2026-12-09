@@ -21,7 +21,8 @@ import {
   ChevronDown,
   Calculator,
   HandHeart,
-  Baby
+  Baby,
+  Landmark
 } from 'lucide-react';
 import { ActiveTab, Article } from '../types';
 import { toBengaliNumerals } from '../utils/dateUtils';
@@ -778,6 +779,31 @@ export const Navbar: React.FC<NavbarProps> = ({
                       </div>
                       <div className="text-[10px] text-stone-500">
                         {lang === 'bn' ? 'ছেলে ও মেয়েদের অর্থসহ যাচাই করা নাম' : 'Open /islamic-names'}
+                      </div>
+                    </div>
+                  </div>
+                  <ChevronRight className="w-3.5 h-3.5 text-stone-400" />
+                </button>
+
+                {/* Hajj & Umrah Guide Link (10 Dec 2026 — the guide sits
+                    in the primary menu alongside the Dua Library) */}
+                <button
+                  onClick={() => {
+                    handleNavigate('/hajj-umrah', 'hajj-umrah');
+                    setMobileMenuOpen(false);
+                  }}
+                  className="w-full text-left px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center justify-between min-h-[42px] cursor-pointer text-stone-800 hover:bg-stone-50 border border-stone-200/80"
+                >
+                  <div className="flex items-center gap-2.5">
+                    <div className="p-1.5 rounded-lg bg-emerald-50 text-emerald-700">
+                      <Landmark className="w-4 h-4" />
+                    </div>
+                    <div>
+                      <div className="font-bold text-stone-900 leading-snug">
+                        {lang === 'bn' ? 'হজ্জ ও ওমরাহ গাইড' : 'Hajj & Umrah Guide'}
+                      </div>
+                      <div className="text-[10px] text-stone-500">
+                        {lang === 'bn' ? 'ধাপে ধাপে হজ্জের নিয়ম — ইহরাম থেকে বিদায়ী তাওয়াফ' : 'Open /hajj-umrah'}
                       </div>
                     </div>
                   </div>

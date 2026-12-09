@@ -27,6 +27,7 @@ const SUPABASE_KEY = 'sb_publishable_LOWfR5rUGwFsaj68oam1Mw_B2zwlyCF';
 
 const SLUG_RE = /^[a-z0-9][a-z0-9-]{0,119}$/;
 import { getLetterPages } from './namesData.js';
+import { hajjSteps } from './hajjData.js';
 import { PRAYER_DISTRICTS } from './ramadanTimes.js';
 // The seed "Article test" article: the app hides it from public lists
 // (src/services/storage.ts filters out slug 'article-publish'), so the
@@ -150,6 +151,14 @@ const NAMES_URLS = (() => {
   }
   return urls;
 })();
+
+// Hajj & Umrah guide (/hajj-umrah hub + 9 step pages) — built
+// dynamically from api/hajjData.js, so a step added to the data appears
+// here automatically. lastmod 2026-12-10 = launch date.
+const HAJJ_URLS = [
+  { loc: `${SITE_URL}/hajj-umrah`, lastmod: '2026-12-10' },
+  ...hajjSteps.map((s) => ({ loc: `${SITE_URL}/hajj-umrah/${s.slug}`, lastmod: '2026-12-10' })),
+];
 
 // Subject hub pages (/subject/101 ... /subject/206) — the same static-page
 // treatment as the other routes: weekly, 0.85. They live in the SPA, so
@@ -299,6 +308,11 @@ export default async function handler(req, res) {
     urls.push(u);
   }
   for (const u of NAMES_URLS) {
+    if (seen.has(u.loc)) continue;
+    seen.add(u.loc);
+    urls.push(u);
+  }
+  for (const u of HAJJ_URLS) {
     if (seen.has(u.loc)) continue;
     seen.add(u.loc);
     urls.push(u);
