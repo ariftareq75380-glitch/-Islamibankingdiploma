@@ -5,9 +5,10 @@ import { gregorianDateParts, toBengaliNumerals } from '../utils/dateUtils';
 
 // Homepage "আজকের হাদীস" section — the DuaHomeSection card is the model
 // (soft gold-to-green gradient card, gold icon tile, green icon).
-// One featured hadith in full (big Arabic → meaning → gold source line);
-// the other three as compact rows (theme badge + first line of meaning).
-// Never 4 full Arabic blocks on the homepage — that would be a wall.
+// SIMPLIFIED 9 Dec 2026 (owner's order, homepage looked cluttered):
+// only ONE featured hadith in full (big Arabic → meaning → gold source
+// line) + the "সব হাদীস দেখুন" button to /ajker-hadis. The other three
+// hadiths of the day live only on /ajker-hadis (unchanged).
 // Date-driven: when today's entry is not published yet, the latest
 // available day shows WITH its own date (never a wrong "আজকের" label).
 function formatDateBn(isoDate: string): string {
@@ -32,7 +33,7 @@ interface HadithHomeSectionProps {
 
 export const HadithHomeSection: React.FC<HadithHomeSectionProps> = ({ lang, onNavigateUrl }) => {
   const { entry, isToday } = getTodayHadiths();
-  const [featured, ...rest] = entry.hadiths;
+  const featured = entry.hadiths[0];
   if (!featured) return null;
   const dateLabel = formatDateBn(entry.date);
 
@@ -82,24 +83,6 @@ export const HadithHomeSection: React.FC<HadithHomeSectionProps> = ({ lang, onNa
             <div className="mt-2">
               <SourceLine hadith={featured} />
             </div>
-          </div>
-
-          {/* The other three — compact rows */}
-          <div className="mt-2 space-y-2">
-            {rest.map((h) => (
-              <button
-                key={h.source}
-                onClick={() => onNavigateUrl('/ajker-hadis')}
-                className="w-full text-left bg-white/50 hover:bg-white/80 border border-stone-200/70 rounded-xl px-3 py-2.5 transition-colors cursor-pointer"
-              >
-                <span className="inline-block px-2 py-0.5 rounded-full bg-[#EAF4E8] border border-[#C8E0C2] text-emerald-900 text-[11px] font-bold">
-                  {h.theme}
-                </span>
-                <span className="block mt-1 text-sm leading-relaxed text-stone-700 line-clamp-1">
-                  {h.bengali}
-                </span>
-              </button>
-            ))}
           </div>
         </div>
       </div>
