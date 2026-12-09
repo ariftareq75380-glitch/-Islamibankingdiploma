@@ -1,5 +1,5 @@
 /**
- * দোয়ার ভান্ডার — 30 verified duas.
+ * দোয়ার ভান্ডার — 40 verified duas.
  * Source of truth: src/data/duas.json (researched + verified content;
  * Arabic and references are used as-is, never re-worded).
  * The server copy api/duaData.js is generated from this JSON by

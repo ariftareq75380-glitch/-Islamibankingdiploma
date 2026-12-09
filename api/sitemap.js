@@ -62,9 +62,9 @@ const STATIC_URLS = [
 ];
 
 
-// Dua library (/dua hub + 30 dua pages) — static, lastmod 2026-12-08.
+// Dua library (/dua hub + 40 dua pages) — static, lastmod 2026-12-08 (hub + new pages 2026-12-09).
 const DUA_URLS = [
-  { loc: `${SITE_URL}/dua`, lastmod: '2026-12-08' },
+  { loc: `${SITE_URL}/dua`, lastmod: '2026-12-09' },
   { loc: `${SITE_URL}/dua/ghumer-dua`, lastmod: '2026-12-08' },
   { loc: `${SITE_URL}/dua/ghum-theke-othar-dua`, lastmod: '2026-12-08' },
   { loc: `${SITE_URL}/dua/khawar-ager-dua`, lastmod: '2026-12-08' },
@@ -95,6 +95,16 @@ const DUA_URLS = [
   { loc: `${SITE_URL}/dua/gyan-briddhir-dua`, lastmod: '2026-12-08' },
   { loc: `${SITE_URL}/dua/bajare-dhokar-dua`, lastmod: '2026-12-08' },
   { loc: `${SITE_URL}/dua/rager-somoyer-dua`, lastmod: '2026-12-08' },
+  { loc: `${SITE_URL}/dua/ayatul-kursi`, lastmod: '2026-12-09' },
+  { loc: `${SITE_URL}/dua/tin-kul`, lastmod: '2026-12-09' },
+  { loc: `${SITE_URL}/dua/istikhara-dua`, lastmod: '2026-12-09' },
+  { loc: `${SITE_URL}/dua/brishtir-dua`, lastmod: '2026-12-09' },
+  { loc: `${SITE_URL}/dua/soforer-dua`, lastmod: '2026-12-09' },
+  { loc: `${SITE_URL}/dua/inna-lillahi-dua`, lastmod: '2026-12-09' },
+  { loc: `${SITE_URL}/dua/bodnojorer-dua`, lastmod: '2026-12-09' },
+  { loc: `${SITE_URL}/dua/byathar-dua`, lastmod: '2026-12-09' },
+  { loc: `${SITE_URL}/dua/sontaner-jonno-dua`, lastmod: '2026-12-09' },
+  { loc: `${SITE_URL}/dua/mriter-jonno-dua`, lastmod: '2026-12-09' },
 ];
 
 // Subject hub pages (/subject/101 ... /subject/206) — the same static-page
