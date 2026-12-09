@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { 
   ArrowLeft, 
   ArrowRight,
@@ -31,6 +31,12 @@ import { ArticleBodySkeleton } from './ArticleDetailSkeleton';
 import { StorageService } from '../services/storage';
 import { hasRealPdfFile, resourceKeyForPdfUrl } from '../utils/pdfUtils';
 import { toBengaliNumerals } from '../utils/dateUtils';
+
+// Lucide "Download" icon as inline SVG, for count lines injected into the
+// article body DOM (React components cannot render inside
+// dangerouslySetInnerHTML). Same paths as the lucide-react Download icon.
+const BODY_DOWNLOAD_ICON_SVG =
+  '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>';
 
 interface ArticleDetailViewProps {
   article: Article;
@@ -79,6 +85,16 @@ export const ArticleDetailView: React.FC<ArticleDetailViewProps> = ({
   // Real download count for this article's attached PDF (null = counting
   // tables not set up yet, so the line stays hidden).
   const [downloadCount, setDownloadCount] = useState<number | null>(null);
+
+  // Download counts for PDF links inside the article body itself. Articles
+  // with two or more books (like the NTRCA question bank) have no single
+  // attached pdfUrl — their download buttons are <a> links in the body
+  // HTML. Keyed by the shared base file name, so the article buttons and
+  // the library cards count together. A key is absent until its count
+  // loads; a null from the service means the counting tables are not set
+  // up yet, so no line is shown for that book.
+  const bodyRef = useRef<HTMLDivElement | null>(null);
+  const [bodyPdfCounts, setBodyPdfCounts] = useState<Record<string, number>>({});
 
   // The attached PDF's shared count key — the same base file name as the
   // library copy of the same book, so both entry points count together.
@@ -292,6 +308,82 @@ export const ArticleDetailView: React.FC<ArticleDetailViewProps> = ({
       return `<${tag}${attrs || ''} id="${tocItems[idx].id}">`;
     });
   }, [rawContent, tocItems]);
+
+  // Body PDF links: record a download when a visitor clicks a PDF link
+  // inside the article body, and load each book's real count. The click
+  // is fire-and-forget — the link opens immediately, never waits for the
+  // recording. Only links to real PDF files are touched; every other
+  // link in the body is left alone.
+  useEffect(() => {
+    if (bodyLoading) return;
+    const root = bodyRef.current;
+    if (!root || !isHtmlContent(rawContent)) return;
+    let cancelled = false;
+    const links = Array.from(root.querySelectorAll('a[href]'))
+      .map((el) => {
+        const href = el.getAttribute('href') || '';
+        if (!hasRealPdfFile(href) || !/\.pdf([?#]|$)/i.test(href)) return null;
+        const key = resourceKeyForPdfUrl(href);
+        return key ? { el: el as HTMLAnchorElement, key } : null;
+      })
+      .filter((x): x is { el: HTMLAnchorElement; key: string } => x !== null);
+    // One listener and one count per book, even if a link repeats.
+    const seen = new Set<string>();
+    const unique = links.filter(({ key }) => {
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    });
+    const load = (key: string) => {
+      StorageService.getPdfDownloadCount(key).then((count) => {
+        if (!cancelled && count !== null) {
+          setBodyPdfCounts((prev) => (prev[key] === count ? prev : { ...prev, [key]: count }));
+        }
+      });
+    };
+    unique.forEach(({ key }) => load(key));
+    const handlers = unique.map(({ el, key }) => {
+      const onClick = () => {
+        StorageService.recordPdfDownload(key);
+      };
+      el.addEventListener('click', onClick);
+      return { el, onClick };
+    });
+    const onRecorded = (e: Event) => {
+      const key = (e as CustomEvent<{ key?: string }>).detail?.key;
+      if (key && seen.has(key)) load(key);
+    };
+    window.addEventListener('ikl:pdf-download-recorded', onRecorded);
+    return () => {
+      cancelled = true;
+      handlers.forEach(({ el, onClick }) => el.removeEventListener('click', onClick));
+      window.removeEventListener('ikl:pdf-download-recorded', onRecorded);
+    };
+  }, [htmlWithTocIds, bodyLoading, article.slug]);
+
+  // Show each body PDF's count line directly under its download button.
+  // The buttons live inside dangerouslySetInnerHTML, so the lines are
+  // injected as DOM siblings (marked .ikl-body-download-count) and
+  // removed on cleanup — React never owns them.
+  useEffect(() => {
+    const root = bodyRef.current;
+    if (!root) return;
+    root.querySelectorAll('.ikl-body-download-count').forEach((n) => n.remove());
+    Object.entries(bodyPdfCounts).forEach(([key, count]) => {
+      const link = Array.from(root.querySelectorAll('a[href]')).find((el) => {
+        const href = el.getAttribute('href') || '';
+        return hasRealPdfFile(href) && resourceKeyForPdfUrl(href) === key;
+      });
+      if (!link) return;
+      const line = document.createElement('span');
+      line.className =
+        'ikl-body-download-count flex items-center justify-center gap-1 text-xs text-emerald-800 font-semibold mt-1';
+      line.innerHTML = `${BODY_DOWNLOAD_ICON_SVG}<span>${
+        lang === 'bn' ? `${toBengaliNumerals(count)} বার ডাউনলোড হয়েছে` : `${count} downloads`
+      }</span>`;
+      link.insertAdjacentElement('afterend', line);
+    });
+  }, [bodyPdfCounts, htmlWithTocIds, lang]);
 
   // TOC state: open on desktop, folded on mobile (matches the demo's
   // "mobile-এ ভাঁজ করা থাকে" copy). The current section is highlighted as
@@ -591,6 +683,7 @@ export const ArticleDetailView: React.FC<ArticleDetailViewProps> = ({
           if (isHtmlContent(rawContent)) {
             return (
               <div
+                ref={bodyRef}
                 className="article-html-content text-stone-800"
                 dangerouslySetInnerHTML={{ __html: sanitizeHtmlForRender(htmlWithTocIds) }}
               />
