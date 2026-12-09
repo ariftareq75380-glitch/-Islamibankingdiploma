@@ -190,6 +190,14 @@ export const Footer: React.FC<FooterProps> = ({
               </li>
               <li>
                 <button
+                  onClick={() => goToUrl('/islamic-names')}
+                  className="hover:text-white transition-colors text-stone-300 py-1"
+                >
+                  {lang === 'bn' ? 'ইসলামিক নাম' : 'Islamic Names'}
+                </button>
+              </li>
+              <li>
+                <button
                   onClick={() => goToUrl('/ajker-hadis')}
                   className="hover:text-white transition-colors text-stone-300 py-1"
                 >

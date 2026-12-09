@@ -20,9 +20,16 @@ import { HomeLinkBlock } from './components/HomeLinkBlock';
 import PrayerTimesHomeCard from './components/PrayerTimesHomeCard';
 import { DuaHomeSection } from './components/DuaHomeSection';
 import { HadithHomeSection } from './components/HadithHomeSection';
+import { IslamicNamesHomeSection } from './components/IslamicNamesHomeSection';
 import { getDistrict, isPrayerDistrictId } from './utils/ramadanTimes';
 import { getDuaBySlug, isDuaSlug } from './data/duas';
 import { getBisoyTopicBySlug, isBisoyTopicSlug } from './data/bisoyTopics';
+import {
+  resolveNamesRoute,
+  namesRouteTitle,
+  namesRouteDescription,
+  namesRouteCanonicalPath,
+} from './data/islamicNames';
 import { SubjectHubPage } from './components/SubjectHubPage';
 import { getSubjectByCode, isSubjectCode } from './data/subjects';
 import { WriteForUsBanner } from './components/WriteForUsBanner';
@@ -49,6 +56,7 @@ import { Footer } from './components/Footer';
 const ZakatCalculator = lazy(() => import('./components/ZakatCalculator').then((m) => ({ default: m.ZakatCalculator })));
 const NamazSomoyPage = lazy(() => import('./components/NamazSomoyPage'));
 const DuaLibraryPage = lazy(() => import('./components/DuaLibraryPage'));
+const IslamicNamesPage = lazy(() => import('./components/IslamicNamesPage'));
 const DailyHadithPage = lazy(() => import('./components/DailyHadithPage'));
 const BisoyHadithPage = lazy(() => import('./components/BisoyHadithPage'));
 const RamadanCalendarPage = lazy(() => import('./components/RamadanCalendarPage'));
@@ -140,6 +148,9 @@ export default function App() {
   // Bisoy ayat-hadith state: the slug of the open topic
   // (/bisoy-ayat-hadis/:slug), null for the hub.
   const [bisoySlug, setBisoySlug] = useState<string | null>(null);
+  // Islamic names state: the sub-path after /islamic-names ('', 'chele',
+  // 'meye', 'chele/aa', ...), null when not on the names pages.
+  const [namesSubpath, setNamesSubpath] = useState<string | null>(null);
   // Where the article reader returns to on back: a subject hub path when the
   // article was opened from a hub, null otherwise (home / list fallback).
   const [articleReturnPath, setArticleReturnPath] = useState<string | null>(null);
@@ -600,6 +611,33 @@ export default function App() {
       }
       return;
     }
+    // Islamic names: /islamic-names (hub), /islamic-names/chele|meye
+    // (gender pages) and /islamic-names/chele|meye/:letter (letter
+    // pages). An invalid sub-path is a real 404 — never fall back to
+    // the hub (the prerender 404s it too).
+    if (segments[0] === 'islamic-names') {
+      const subpath = segments.slice(1).join('/');
+      setSelectedArticleForRead(null);
+      const route = resolveNamesRoute(subpath);
+      if (!route) {
+        setNamesSubpath(null);
+        setActiveTab('not-found');
+        updateSEOMetadata({
+          title: 'পৃষ্ঠাটি পাওয়া যায়নি (৪০৪) | ইসলামী ব্যাংকিং ডিপ্লোমা',
+          canonicalPath: '/',
+          robots: 'noindex, follow'
+        });
+        return;
+      }
+      setNamesSubpath(subpath);
+      setActiveTab('islamic-names');
+      updateSEOMetadata({
+        title: namesRouteTitle(route),
+        description: namesRouteDescription(route),
+        canonicalPath: namesRouteCanonicalPath(route)
+      });
+      return;
+    }
     // Daily hadith: /ajker-hadis (one page; the content is date-driven).
     if (segments[0] === 'ajker-hadis') {
       setSelectedArticleForRead(null);
@@ -767,7 +805,7 @@ export default function App() {
       'home', 'banking', 'diploma', 'previous-questions', 'islamic-studies',
       'quran-hadith', 'fiqh-fatwa', 'pdf-library', 'articles', 'mock-test', 'quiz',
       'faq', 'job-circulars', 'education-news', 'bookmarks-view', 'about', 'contact', 'submit-article', 'privacy', 'disclaimer',
-      'zakat-calculator', 'namaz-somoy', 'ramadan-calendar-2027', 'dua', 'ajker-hadis', 'bisoy-ayat-hadis', 'admin', 'login'
+      'zakat-calculator', 'namaz-somoy', 'ramadan-calendar-2027', 'dua', 'islamic-names', 'ajker-hadis', 'bisoy-ayat-hadis', 'admin', 'login'
     ];
     if (validTabs.includes(pathname as ActiveTab)) {
       setActiveTab(pathname as ActiveTab);
@@ -878,6 +916,13 @@ export default function App() {
         title: 'দোয়ার ভান্ডার | প্রতিদিনের দোয়া, আরবি, উচ্চারণ ও অর্থসহ',
         description: 'প্রতিদিনের দোয়া, সকাল-সন্ধ্যার জিকির, নামাজ, বিপদ ও রমজানের ৪০টি যাচাই করা দোয়া — আরবি, উচ্চারণ, অর্থ ও সহিহ উৎসসহ।',
         canonicalPath: '/dua'
+      });
+    } else if (tab === 'islamic-names') {
+      setNamesSubpath('');
+      updateSEOMetadata({
+        title: 'ইসলামিক নাম | ছেলে ও মেয়েদের অর্থসহ ইসলামিক নামের তালিকা',
+        description: 'ছেলে ও মেয়েদের ১২০টি যাচাই করা ইসলামিক নাম — বাংলা নাম, আরবি, অর্থ ও উৎসসহ। অক্ষর ধরে বা খুঁজে পছন্দের নাম বের করুন।',
+        canonicalPath: '/islamic-names'
       });
     } else if (tab === 'ajker-hadis') {
       updateSEOMetadata({
@@ -1051,6 +1096,28 @@ export default function App() {
             canonicalPath: '/dua'
           });
         }
+      }
+    } else if (cleanPath === 'islamic-names' || cleanPath.startsWith('islamic-names/')) {
+      // Islamic names: hub / gender / letter pages. Unknown sub-path → 404,
+      // never the hub.
+      const subpath = cleanPath.slice('islamic-names'.length).replace(/^\/+/, '');
+      const route = resolveNamesRoute(subpath);
+      if (!route) {
+        setNamesSubpath(null);
+        setActiveTab('not-found');
+        updateSEOMetadata({
+          title: 'পৃষ্ঠাটি পাওয়া যায়নি (৪০৪) | ইসলামী ব্যাংকিং ডিপ্লোমা',
+          canonicalPath: '/',
+          robots: 'noindex, follow'
+        });
+      } else {
+        setNamesSubpath(subpath);
+        setActiveTab('islamic-names');
+        updateSEOMetadata({
+          title: namesRouteTitle(route),
+          description: namesRouteDescription(route),
+          canonicalPath: namesRouteCanonicalPath(route)
+        });
       }
     } else if (cleanPath === 'ajker-hadis') {
       setActiveTab('ajker-hadis');
@@ -1334,6 +1401,9 @@ export default function App() {
 
                 {/* 0b. Today's hadith band — directly below the dua band. */}
                 <HadithHomeSection lang={lang} onNavigateUrl={handleNavigateUrl} />
+
+                {/* 0c. Islamic names band — directly below the hadith band. */}
+                <IslamicNamesHomeSection lang={lang} onNavigateUrl={handleNavigateUrl} />
 
                 {/* 1. Light hero: short title, search bar, quick chips */}
                 <HeroSection
@@ -1737,6 +1807,13 @@ export default function App() {
         {activeTab === 'dua' && (
           <Suspense fallback={<LazyViewFallback />}>
             <DuaLibraryPage lang={lang} slug={duaSlug} onNavigateUrl={handleNavigateUrl} />
+          </Suspense>
+        )}
+
+        {/* 8b2. ISLAMIC NAMES VIEWS */}
+        {activeTab === 'islamic-names' && (
+          <Suspense fallback={<LazyViewFallback />}>
+            <IslamicNamesPage lang={lang} subpath={namesSubpath} onNavigateUrl={handleNavigateUrl} />
           </Suspense>
         )}
 

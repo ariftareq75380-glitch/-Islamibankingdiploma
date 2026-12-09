@@ -120,6 +120,7 @@ import {
 import { duas, getDuaBySlug, isDuaSlug } from './duaData.js';
 import { getTodayHadiths } from './dailyHadithData.js';
 import { bisoyTopics, bisoyIndex, getBisoyTopicBySlug, isBisoyTopicSlug } from './bisoyData.js';
+import { islamicNames, getLetterPages, getNamesByGender, getNamesByGenderLetter, genderLabel, letterPageTitle, isLetterPage } from './namesData.js';
 
 const SITE_URL = 'https://islamibankingdiploma-4f7m.vercel.app';
 const SUPABASE_URL = 'https://cdgkjgjltlrihipnvpxb.supabase.co';
@@ -605,6 +606,46 @@ ${relatedHtml}
     </ul>
     <p><a href="${SITE_URL}/dua">দোয়ার ভান্ডারে ফিরুন</a></p>
     <p><a href="${escapeAttr(pageUrl)}">${escapeHtml(dua.titleBn)}</a></p>`;
+}
+
+/**
+ * Islamic names pages for crawlers: WebPage + BreadcrumbList (reuses
+ * buildHadithJsonLd — it is generic). Meanings/Arabic are shown exactly
+ * as stored in api/namesData.js; a null source shows no source line at
+ * all, instead of a guessed one.
+ */
+function buildNamesHubBody({ pageUrl }) {
+  const boys = getNamesByGender('chele').length;
+  const girls = getNamesByGender('meye').length;
+  const letterLinks = getLetterPages()
+    .map(
+      (pg) =>
+        `      <li><a href="${SITE_URL}/islamic-names/${pg.gender}/${pg.letterSlug}">${escapeHtml(letterPageTitle(pg.gender, pg.letter))}</a> — ${pg.count}টি নাম</li>`,
+    )
+    .join('\n');
+  return `    <h1>ইসলামিক নাম | ছেলে ও মেয়েদের অর্থসহ ইসলামিক নামের তালিকা</h1>
+    <p>ছেলে ও মেয়েদের ${islamicNames.length}টি যাচাই করা ইসলামিক নাম — বাংলা নাম, আরবি, অর্থ ও উৎসসহ। ${boys}টি ছেলেদের নাম ও ${girls}টি মেয়েদের নাম।</p>
+    <h2>ছেলেদের ইসলামিক নাম</h2>
+    <p><a href="${SITE_URL}/islamic-names/chele">ছেলেদের সব নাম দেখুন</a></p>
+    <h2>মেয়েদের ইসলামিক নাম</h2>
+    <p><a href="${SITE_URL}/islamic-names/meye">মেয়েদের সব নাম দেখুন</a></p>
+    <h2>অক্ষর দিয়ে খুঁজুন</h2>
+    <ul>
+${letterLinks}
+    </ul>
+    <p><a href="${escapeAttr(pageUrl)}">ইসলামিক নাম</a></p>`;
+}
+
+function buildNamesListBody({ names, pageUrl, backUrl, backLabel }) {
+  const itemsHtml = names
+    .map(
+      (n) =>
+        `      <h2>${escapeHtml(n.nameBn)}</h2>\n      <p>${escapeHtml(n.arabic)}</p>\n      <p>অর্থ: ${escapeHtml(n.meaning)}</p>${n.source ? `\n      <p>উৎস: ${escapeHtml(n.source)}</p>` : ''}`,
+    )
+    .join('\n');
+  return `${itemsHtml}
+    <p><a href="${escapeAttr(backUrl)}">${escapeHtml(backLabel)}</a></p>
+    <p><a href="${escapeAttr(pageUrl)}">ইসলামিক নাম</a></p>`;
 }
 
 /**
@@ -1620,6 +1661,102 @@ export default async function handler(req, res) {
     res.setHeader('Content-Type', 'text/html; charset=utf-8');
     res.setHeader('Cache-Control', 'public, max-age=3600');
     res.send(html);
+    return;
+  }
+  // Islamic names for search + social crawlers: /islamic-names (hub),
+  // /islamic-names/chele|meye (gender pages) and
+  // /islamic-names/chele|meye/:letter (letter pages). An invalid gender,
+  // an unknown letter, or a letter with no names is a hard 404 (the SPA
+  // 404s it too — it never falls back to the hub).
+  if (page === 'islamic-names') {
+    const genderParam = url.searchParams.get('gender') || '';
+    const letterParam = url.searchParams.get('letter') || '';
+    const sendNamesPage = ({ title, description, pageUrl, breadcrumbName, isHub, hubName, hubUrl, bodyHtml }) => {
+      const html = renderPage({
+        title,
+        description,
+        pageUrl,
+        ogType: 'website',
+        imageUrl: SITE_IMAGE,
+        imageWidth: SITE_IMAGE_WIDTH,
+        imageHeight: SITE_IMAGE_HEIGHT,
+        jsonLd: buildHadithJsonLd({
+          title,
+          description: description.trim().replace(/\s+/g, ' '),
+          pageUrl,
+          breadcrumbName,
+          isHub,
+          hubName,
+          hubUrl,
+        }),
+        bodyHtml,
+      });
+      res.status(200);
+      res.setHeader('Content-Type', 'text/html; charset=utf-8');
+      res.setHeader('Cache-Control', 'public, max-age=3600');
+      res.send(html);
+    };
+    if (!genderParam && !letterParam) {
+      const pageUrl = `${SITE_URL}/islamic-names`;
+      const title = 'ইসলামিক নাম | ছেলে ও মেয়েদের অর্থসহ ইসলামিক নামের তালিকা';
+      const description = trimDescription(
+        `ছেলে ও মেয়েদের ${islamicNames.length}টি যাচাই করা ইসলামিক নাম — বাংলা নাম, আরবি, অর্থ ও উৎসসহ। অক্ষর ধরে বা খুঁজে পছন্দের নাম বের করুন।`,
+      );
+      sendNamesPage({
+        title,
+        description,
+        pageUrl,
+        breadcrumbName: 'ইসলামিক নাম',
+        isHub: true,
+        bodyHtml: buildNamesHubBody({ pageUrl }),
+      });
+      return;
+    }
+    if (genderParam !== 'chele' && genderParam !== 'meye') {
+      sendNotFound(res, `${SITE_URL}/islamic-names`);
+      return;
+    }
+    const genderNames = getNamesByGender(genderParam);
+    if (!letterParam) {
+      const pageUrl = `${SITE_URL}/islamic-names/${genderParam}`;
+      const title = `${genderLabel(genderParam)} ইসলামিক নাম | অর্থসহ`;
+      const description = trimDescription(
+        `${genderLabel(genderParam)} ${genderNames.length}টি যাচাই করা ইসলামিক নাম — বাংলা নাম, আরবি, অর্থ ও উৎসসহ।`,
+      );
+      sendNamesPage({
+        title,
+        description,
+        pageUrl,
+        breadcrumbName: `${genderLabel(genderParam)} ইসলামিক নাম`,
+        isHub: false,
+        hubName: 'ইসলামিক নাম',
+        hubUrl: `${SITE_URL}/islamic-names`,
+        bodyHtml: `    <h1>${escapeHtml(title)}</h1>\n    <p>${escapeHtml(description.trim().replace(/\s+/g, ' '))}</p>\n${buildNamesListBody({ names: genderNames, pageUrl, backUrl: `${SITE_URL}/islamic-names`, backLabel: 'সব ইসলামিক নাম' })}`,
+      });
+      return;
+    }
+    if (!isLetterPage(genderParam, letterParam)) {
+      sendNotFound(res, `${SITE_URL}/islamic-names/${genderParam}/${letterParam}`);
+      return;
+    }
+    const names = getNamesByGenderLetter(genderParam, letterParam);
+    const letterTitle = letterPageTitle(genderParam, names[0].letter);
+    const pageUrl = `${SITE_URL}/islamic-names/${genderParam}/${letterParam}`;
+    const title = `${letterTitle} | অর্থসহ`;
+    const sample = names.slice(0, 3).map((n) => n.nameBn).join(', ');
+    const description = trimDescription(
+      `${letterTitle} — ${names.length}টি যাচাই করা নাম: ${sample}সহ আরও অনেক — বাংলা নাম, আরবি ও অর্থসহ।`,
+    );
+    sendNamesPage({
+      title,
+      description,
+      pageUrl,
+      breadcrumbName: letterTitle,
+      isHub: false,
+      hubName: 'ইসলামিক নাম',
+      hubUrl: `${SITE_URL}/islamic-names`,
+      bodyHtml: `    <h1>${escapeHtml(title)}</h1>\n    <p>${escapeHtml(description.trim().replace(/\s+/g, ' '))}</p>\n${buildNamesListBody({ names, pageUrl, backUrl: `${SITE_URL}/islamic-names/${genderParam}`, backLabel: `${genderLabel(genderParam)} সব নাম দেখুন` })}`,
+    });
     return;
   }
   // Daily hadith + bisoy ayat-hadith for search + social crawlers:

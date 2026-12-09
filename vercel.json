@@ -17,7 +17,7 @@
       "permanent": true
     },
     {
-      "source": "/(banking|diploma|previous-questions|islamic-studies|quran-hadith|fiqh-fatwa|pdf-library|articles|mock-test|quiz|faq|job-circulars|education-news|bookmarks-view|about|contact|submit-article|privacy|disclaimer|zakat-calculator|namaz-somoy|ramadan-calendar-2027|dua|ajker-hadis|bisoy-ayat-hadis|admin|login|subject)/",
+      "source": "/(banking|diploma|previous-questions|islamic-studies|quran-hadith|fiqh-fatwa|pdf-library|articles|mock-test|quiz|faq|job-circulars|education-news|bookmarks-view|about|contact|submit-article|privacy|disclaimer|zakat-calculator|namaz-somoy|ramadan-calendar-2027|dua|islamic-names|ajker-hadis|bisoy-ayat-hadis|admin|login|subject)/",
       "destination": "/$1",
       "permanent": true
     },
@@ -44,6 +44,16 @@
     {
       "source": "/bisoy-ayat-hadis/:slug/",
       "destination": "/bisoy-ayat-hadis/:slug",
+      "permanent": true
+    },
+    {
+      "source": "/islamic-names/:gender/",
+      "destination": "/islamic-names/:gender",
+      "permanent": true
+    },
+    {
+      "source": "/islamic-names/:gender/:letter/",
+      "destination": "/islamic-names/:gender/:letter",
       "permanent": true
     }
   ],
@@ -480,6 +490,39 @@
       "destination": "/api/og?page=bisoy-ayat-hadis"
     },
     {
+      "source": "/islamic-names/:gender/:letter",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(WhatsApp|whatsapp|facebookexternalhit|FacebookExternalHit|Twitterbot|twitterbot|TelegramBot|telegrambot|LinkedInBot|linkedinbot|Slackbot|slackbot|Googlebot|googlebot|Bingbot|bingbot|GPTBot|gptbot|ClaudeBot|claudebot|PerplexityBot|perplexitybot|YandexBot|yandexbot|Applebot|applebot|Baiduspider|baiduspider|DuckDuckBot|duckduckbot|CCBot|ccbot).*"
+        }
+      ],
+      "destination": "/api/og?page=islamic-names&gender=:gender&letter=:letter"
+    },
+    {
+      "source": "/islamic-names/:gender",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(WhatsApp|whatsapp|facebookexternalhit|FacebookExternalHit|Twitterbot|twitterbot|TelegramBot|telegrambot|LinkedInBot|linkedinbot|Slackbot|slackbot|Googlebot|googlebot|Bingbot|bingbot|GPTBot|gptbot|ClaudeBot|claudebot|PerplexityBot|perplexitybot|YandexBot|yandexbot|Applebot|applebot|Baiduspider|baiduspider|DuckDuckBot|duckduckbot|CCBot|ccbot).*"
+        }
+      ],
+      "destination": "/api/og?page=islamic-names&gender=:gender"
+    },
+    {
+      "source": "/islamic-names",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(WhatsApp|whatsapp|facebookexternalhit|FacebookExternalHit|Twitterbot|twitterbot|TelegramBot|telegrambot|LinkedInBot|linkedinbot|Slackbot|slackbot|Googlebot|googlebot|Bingbot|bingbot|GPTBot|gptbot|ClaudeBot|claudebot|PerplexityBot|perplexitybot|YandexBot|yandexbot|Applebot|applebot|Baiduspider|baiduspider|DuckDuckBot|duckduckbot|CCBot|ccbot).*"
+        }
+      ],
+      "destination": "/api/og?page=islamic-names"
+    },
+    {
       "source": "/dua/:slug",
       "has": [
         {
@@ -514,7 +557,7 @@
       "destination": "/api/rss"
     },
     {
-      "source": "/(banking|diploma|previous-questions|islamic-studies|quran-hadith|fiqh-fatwa|pdf-library|articles|mock-test|quiz|faq|job-circulars|education-news|bookmarks-view|about|contact|submit-article|privacy|disclaimer|zakat-calculator|namaz-somoy|ramadan-calendar-2027|dua|ajker-hadis|bisoy-ayat-hadis|admin|login|subject)",
+      "source": "/(banking|diploma|previous-questions|islamic-studies|quran-hadith|fiqh-fatwa|pdf-library|articles|mock-test|quiz|faq|job-circulars|education-news|bookmarks-view|about|contact|submit-article|privacy|disclaimer|zakat-calculator|namaz-somoy|ramadan-calendar-2027|dua|islamic-names|ajker-hadis|bisoy-ayat-hadis|admin|login|subject)",
       "destination": "/index.html"
     },
     {
@@ -530,11 +573,27 @@
       "destination": "/index.html"
     },
     {
+      "source": "/islamic-names/:gender",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/islamic-names/:gender/:letter",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/islamic-names/:gender/",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/islamic-names/:gender/:letter/",
+      "destination": "/index.html"
+    },
+    {
       "source": "/subject/(101|102|103|104|105|106|201|202|203|204|205|206)",
       "destination": "/index.html"
     },
     {
-      "source": "/(banking|diploma|previous-questions|islamic-studies|quran-hadith|fiqh-fatwa|pdf-library|articles|mock-test|quiz|faq|job-circulars|education-news|bookmarks-view|about|contact|submit-article|privacy|disclaimer|zakat-calculator|namaz-somoy|ramadan-calendar-2027|dua|ajker-hadis|bisoy-ayat-hadis|admin|login|subject)/",
+      "source": "/(banking|diploma|previous-questions|islamic-studies|quran-hadith|fiqh-fatwa|pdf-library|articles|mock-test|quiz|faq|job-circulars|education-news|bookmarks-view|about|contact|submit-article|privacy|disclaimer|zakat-calculator|namaz-somoy|ramadan-calendar-2027|dua|islamic-names|ajker-hadis|bisoy-ayat-hadis|admin|login|subject)/",
       "destination": "/index.html"
     },
     {

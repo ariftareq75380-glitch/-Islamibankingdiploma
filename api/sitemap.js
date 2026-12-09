@@ -26,6 +26,7 @@ const SUPABASE_URL = 'https://cdgkjgjltlrihipnvpxb.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_LOWfR5rUGwFsaj68oam1Mw_B2zwlyCF';
 
 const SLUG_RE = /^[a-z0-9][a-z0-9-]{0,119}$/;
+import { getLetterPages } from './namesData.js';
 // The seed "Article test" article: the app hides it from public lists
 // (src/services/storage.ts filters out slug 'article-publish'), so the
 // sitemap must not list it either.
@@ -126,6 +127,24 @@ const HADITH_URLS = [
   { loc: `${SITE_URL}/bisoy-ayat-hadis/lokkho-uddeshyo`, lastmod: '2026-12-08' },
   { loc: `${SITE_URL}/bisoy-ayat-hadis/dawat`, lastmod: '2026-12-09' },
 ];
+
+// Islamic names (/islamic-names hub + 2 gender pages + letter pages) —
+// built dynamically from api/namesData.js, so every daily batch of 10
+// new names appears here automatically (new letter pages included).
+// lastmod 2026-12-10 = launch date; the daily cron updates it per batch.
+const NAMES_URLS = (() => {
+  const urls = [{ loc: `${SITE_URL}/islamic-names`, lastmod: '2026-12-10' }];
+  for (const gender of ['chele', 'meye']) {
+    urls.push({ loc: `${SITE_URL}/islamic-names/${gender}`, lastmod: '2026-12-10' });
+  }
+  for (const pg of getLetterPages()) {
+    urls.push({
+      loc: `${SITE_URL}/islamic-names/${pg.gender}/${pg.letterSlug}`,
+      lastmod: '2026-12-10',
+    });
+  }
+  return urls;
+})();
 
 // Subject hub pages (/subject/101 ... /subject/206) — the same static-page
 // treatment as the other routes: weekly, 0.85. They live in the SPA, so
@@ -265,6 +284,11 @@ export default async function handler(req, res) {
     urls.push(u);
   }
   for (const u of HADITH_URLS) {
+    if (seen.has(u.loc)) continue;
+    seen.add(u.loc);
+    urls.push(u);
+  }
+  for (const u of NAMES_URLS) {
     if (seen.has(u.loc)) continue;
     seen.add(u.loc);
     urls.push(u);
