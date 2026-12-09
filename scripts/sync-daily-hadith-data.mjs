@@ -1,4 +1,4 @@
-// Regenerates api/dailyHadithData.js from src/data/dailyHadiths.json (the
+// Regenerates server-data/dailyHadithData.js from src/data/dailyHadiths.json (the
 // single source of truth for the daily-hadith series, also imported by
 // src/data/dailyHadiths.ts).
 // Runs automatically as `prebuild` before `bun run build`, so the server
@@ -17,7 +17,7 @@ const out = `// GENERATED FILE — do not edit by hand.
 // src/data/dailyHadiths.ts). Regenerate with:
 //   node scripts/sync-daily-hadith-data.mjs
 // (runs automatically as \`prebuild\` before \`bun run build\`).
-// Kept as a plain JS module inside api/ so the serverless function can
+// Kept as a plain JS module inside server-data/ so the serverless function can
 // import it without a JSON import, which Vercel's runtime rejects.
 // NOTE: grading strings are displayed exactly as stored — a null grading
 // means no grade was verified, so no badge is shown (never invent one).
@@ -58,6 +58,6 @@ export function getHadithsByDay(day) {
 }
 `;
 
-writeFileSync(join(root, 'api/dailyHadithData.js'), out, 'utf8');
+writeFileSync(join(root, 'server-data/dailyHadithData.js'), out, 'utf8');
 const total = days.reduce((n, d) => n + d.hadiths.length, 0);
-console.log(`api/dailyHadithData.js regenerated (${days.length} days, ${total} hadiths).`);
+console.log(`server-data/dailyHadithData.js regenerated (${days.length} days, ${total} hadiths).`);

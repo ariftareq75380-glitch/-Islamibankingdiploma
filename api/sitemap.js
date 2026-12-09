@@ -26,9 +26,9 @@ const SUPABASE_URL = 'https://cdgkjgjltlrihipnvpxb.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_LOWfR5rUGwFsaj68oam1Mw_B2zwlyCF';
 
 const SLUG_RE = /^[a-z0-9][a-z0-9-]{0,119}$/;
-import { getLetterPages } from './namesData.js';
-import { hajjSteps } from './hajjData.js';
-import { PRAYER_DISTRICTS } from './ramadanTimes.js';
+import { getLetterPages } from '../server-data/namesData.js';
+import { hajjSteps } from '../server-data/hajjData.js';
+import { PRAYER_DISTRICTS } from '../server-data/ramadanTimes.js';
 // The seed "Article test" article: the app hides it from public lists
 // (src/services/storage.ts filters out slug 'article-publish'), so the
 // sitemap must not list it either.
@@ -62,7 +62,7 @@ const STATIC_URLS = [
 
 
 // District prayer-times pages (/namaz-somoy/:district, all 64 districts) —
-// built dynamically from api/ramadanTimes.js, so a district added to the
+// built dynamically from server-data/ramadanTimes.js, so a district added to the
 // data appears here automatically. lastmod 2026-12-09 = 64-district launch.
 const NAMAZ_URLS = PRAYER_DISTRICTS.map((d) => ({
   loc: `${SITE_URL}/namaz-somoy/${d.id}`,
@@ -135,7 +135,7 @@ const HADITH_URLS = [
 ];
 
 // Islamic names (/islamic-names hub + 2 gender pages + letter pages) —
-// built dynamically from api/namesData.js, so every daily batch of 10
+// built dynamically from server-data/namesData.js, so every daily batch of 10
 // new names appears here automatically (new letter pages included).
 // lastmod 2026-12-10 = launch date; the daily cron updates it per batch.
 const NAMES_URLS = (() => {
@@ -153,7 +153,7 @@ const NAMES_URLS = (() => {
 })();
 
 // Hajj & Umrah guide (/hajj-umrah hub + 9 step pages) — built
-// dynamically from api/hajjData.js, so a step added to the data appears
+// dynamically from server-data/hajjData.js, so a step added to the data appears
 // here automatically. lastmod 2026-12-10 = launch date.
 const HAJJ_URLS = [
   { loc: `${SITE_URL}/hajj-umrah`, lastmod: '2026-12-10' },

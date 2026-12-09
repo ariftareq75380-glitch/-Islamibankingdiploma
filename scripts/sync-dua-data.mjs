@@ -1,4 +1,4 @@
-// Regenerates api/duaData.js from src/data/duas.json (the single source of
+// Regenerates server-data/duaData.js from src/data/duas.json (the single source of
 // truth for the Dua library, also imported by src/data/duas.ts).
 // Runs automatically as `prebuild` before `bun run build`, so the server
 // copy can never drift from the JSON. Run by hand with:
@@ -15,7 +15,7 @@ const out = `// GENERATED FILE — do not edit by hand.
 // src/data/duas.ts). Regenerate with:
 //   node scripts/sync-dua-data.mjs
 // (runs automatically as \`prebuild\` before \`bun run build\`).
-// Kept as a plain JS module inside api/ so the serverless function can
+// Kept as a plain JS module inside server-data/ so the serverless function can
 // import it without a JSON import, which Vercel's runtime rejects.
 // NOTE: grading strings are displayed exactly as stored — disputed
 // gradings (e.g. barite-dhokar-dua, chad-dekhar-dua, bajare-dhokar-dua)
@@ -33,5 +33,5 @@ export function isDuaSlug(slug) {
 }
 `;
 
-writeFileSync(join(root, 'api/duaData.js'), out, 'utf8');
-console.log(`api/duaData.js regenerated (${duas.length} duas).`);
+writeFileSync(join(root, 'server-data/duaData.js'), out, 'utf8');
+console.log(`server-data/duaData.js regenerated (${duas.length} duas).`);

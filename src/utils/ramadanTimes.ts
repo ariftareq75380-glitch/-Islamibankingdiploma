@@ -18,7 +18,7 @@
  * cross-checked 8 Dec 2026. Run `node scripts/validate-ramadan-times.mjs`
  * after `npm install` — it exits non-zero if any anchor fails.)
  *
- * Server twin: api/ramadanTimes.js (plain JS) — keep the two in sync:
+ * Server twin: server-data/ramadanTimes.js (plain JS) — keep the two in sync:
  * same districts, same method, same Ramadan dates, same FAQs.
  *
  * DISTRICTS (64, all of Bangladesh, 9 Dec 2026): the original 16 entries
@@ -387,7 +387,7 @@ export function formatDhakaDateLine(now: Date = new Date()): string {
 }
 
 // ---------------------------------------------------------------------------
-// FAQs — shared wording with the server twin (api/ramadanTimes.js) and with
+// FAQs — shared wording with the server twin (server-data/ramadanTimes.js) and with
 // the FAQPage JSON-LD. Honest answers only; no invented dalil or IFB quote.
 // ---------------------------------------------------------------------------
 export interface PrayerFaq {

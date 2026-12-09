@@ -2,7 +2,7 @@
  * দোয়ার ভান্ডার — 40 verified duas.
  * Source of truth: src/data/duas.json (researched + verified content;
  * Arabic and references are used as-is, never re-worded).
- * The server copy api/duaData.js is generated from this JSON by
+ * The server copy server-data/duaData.js is generated from this JSON by
  * scripts/sync-dua-data.mjs (runs in `prebuild`), so the prerender
  * (api/og.js) can never drift from what the SPA shows.
  */

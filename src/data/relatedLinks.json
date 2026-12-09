@@ -1,5 +1,5 @@
 {
-  "_comment": "Internal-linking map (SEO): which pages link to the 17 Discovered – currently not indexed pages. Single source of truth — the SPA imports this JSON directly, and api/relatedLinks.js is generated from it by scripts/sync-related-links.mjs (runs as prebuild) for api/og.js. Slugs must match the stored article slugs exactly. (BFIU slug fixed 2026-11-30: bfiu-circuler-26 → bfiu-circular-26 via SQL; the cover file is still named bfiu-circuler-26.svg.)",
+  "_comment": "Internal-linking map (SEO): which pages link to the 17 Discovered – currently not indexed pages. Single source of truth — the SPA imports this JSON directly, and server-data/relatedLinks.js is generated from it by scripts/sync-related-links.mjs (runs as prebuild) for api/og.js. Slugs must match the stored article slugs exactly. (BFIU slug fixed 2026-11-30: bfiu-circuler-26 → bfiu-circular-26 via SQL; the cover file is still named bfiu-circuler-26.svg.)",
   "articleLinks": {
     "dib-part-1-code-106-model-answers": [
       {

@@ -9,7 +9,7 @@
  *     api/og.js: skip the 'article-publish' seed and rows with
  *     is_published explicitly false), grouped by category, with title,
  *     link, one-line summary and published date;
- *   - "Subject hubs" — the 12 DIB subject hubs from api/subjectHubs.js;
+ *   - "Subject hubs" — the 12 DIB subject hubs from server-data/subjectHubs.js;
  *   - "Frequently asked questions" — from src/data/faq.json.
  *
  * Nothing is invented: every entry comes from the live Supabase rows
@@ -21,7 +21,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
-import { SUBJECTS } from '../api/subjectHubs.js';
+import { SUBJECTS } from '../server-data/subjectHubs.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(__dirname, '..');

@@ -1,0 +1,1265 @@
+// GENERATED FILE — do not edit by hand.
+// Source of truth: src/data/islamicNames.json (also imported by
+// src/data/islamicNames.ts). Regenerate with:
+//   node scripts/sync-names-data.mjs
+// (runs automatically as `prebuild` before `bun run build`).
+// Kept as a plain JS module inside server-data/ so the serverless function can
+// import it without a JSON import, which Vercel's runtime rejects.
+// NOTE: meanings are stored exactly as verified — never invent a meaning
+// or an Arabic spelling. A name whose meaning/Arabic could not be
+// verified is left out of the JSON entirely; source is null when no
+// source is known (the UI/SEO simply omit the source line).
+export const islamicNames = [
+  {
+    "arabic": "مُحَمَّد",
+    "gender": "chele",
+    "letter": "ম",
+    "letterSlug": "m",
+    "meaning": "প্রশংসিত",
+    "nameBn": "মুহাম্মদ",
+    "slug": "muhammad",
+    "source": "নবীর নাম — কুরআনে আছে"
+  },
+  {
+    "arabic": "أَحْمَد",
+    "gender": "chele",
+    "letter": "আ",
+    "letterSlug": "aa",
+    "meaning": "অধিক প্রশংসিত",
+    "nameBn": "আহমদ",
+    "slug": "ahmad",
+    "source": "নবীর নাম — কুরআনে আছে"
+  },
+  {
+    "arabic": "عَبْدُ الله",
+    "gender": "chele",
+    "letter": "আ",
+    "letterSlug": "aa",
+    "meaning": "আল্লাহর বান্দা",
+    "nameBn": "আব্দুল্লাহ",
+    "slug": "abdullah",
+    "source": "সাহাবীর নাম"
+  },
+  {
+    "arabic": "عَبْدُ الرَّحْمَن",
+    "gender": "chele",
+    "letter": "আ",
+    "letterSlug": "aa",
+    "meaning": "পরম দয়ালুর বান্দা",
+    "nameBn": "আব্দুর রহমান",
+    "slug": "abdur-rahman",
+    "source": "সাহাবীর নাম"
+  },
+  {
+    "arabic": "عَبْدُ الْعَزِيز",
+    "gender": "chele",
+    "letter": "আ",
+    "letterSlug": "aa",
+    "meaning": "পরাক্রমশালীর বান্দা",
+    "nameBn": "আব্দুল আজিজ",
+    "slug": "abdul-aziz",
+    "source": "আল্লাহর গুণবাচক নাম থেকে"
+  },
+  {
+    "arabic": "عَبْدُ الْكَرِيم",
+    "gender": "chele",
+    "letter": "আ",
+    "letterSlug": "aa",
+    "meaning": "দানশীলের বান্দা",
+    "nameBn": "আব্দুল করিম",
+    "slug": "abdul-karim",
+    "source": "আল্লাহর গুণবাচক নাম থেকে"
+  },
+  {
+    "arabic": "عَبْدُ الْمَلِك",
+    "gender": "chele",
+    "letter": "আ",
+    "letterSlug": "aa",
+    "meaning": "বাদশাহের বান্দা",
+    "nameBn": "আব্দুল মালিক",
+    "slug": "abdul-malik",
+    "source": "আল্লাহর গুণবাচক নাম থেকে"
+  },
+  {
+    "arabic": "عَبْدُ الْقَادِر",
+    "gender": "chele",
+    "letter": "আ",
+    "letterSlug": "aa",
+    "meaning": "সর্বশক্তিমানের বান্দা",
+    "nameBn": "আব্দুল কাদির",
+    "slug": "abdul-qadir",
+    "source": "আল্লাহর গুণবাচক নাম থেকে"
+  },
+  {
+    "arabic": "عَبْدُ اللَّطِيف",
+    "gender": "chele",
+    "letter": "আ",
+    "letterSlug": "aa",
+    "meaning": "সূক্ষ্মদর্শীর বান্দা",
+    "nameBn": "আব্দুল লতিফ",
+    "slug": "abdul-latif",
+    "source": "আল্লাহর গুণবাচক নাম থেকে"
+  },
+  {
+    "arabic": "عَبْدُ الْحَكِيم",
+    "gender": "chele",
+    "letter": "আ",
+    "letterSlug": "aa",
+    "meaning": "প্রজ্ঞাময়ের বান্দা",
+    "nameBn": "আব্দুল হাকিম",
+    "slug": "abdul-hakim",
+    "source": "আল্লাহর গুণবাচক নাম থেকে"
+  },
+  {
+    "arabic": "عَلِيّ",
+    "gender": "chele",
+    "letter": "আ",
+    "letterSlug": "aa",
+    "meaning": "উচ্চ, মহান",
+    "nameBn": "আলী",
+    "slug": "ali",
+    "source": "সাহাবীর নাম"
+  },
+  {
+    "arabic": "عُمَر",
+    "gender": "chele",
+    "letter": "উ",
+    "letterSlug": "u",
+    "meaning": "দীর্ঘজীবী, সমৃদ্ধ",
+    "nameBn": "উমর",
+    "slug": "umar",
+    "source": "সাহাবীর নাম"
+  },
+  {
+    "arabic": "بِلَال",
+    "gender": "chele",
+    "letter": "ব",
+    "letterSlug": "b",
+    "meaning": "সতেজ, ভেজা",
+    "nameBn": "বিলাল",
+    "slug": "bilal",
+    "source": "সাহাবীর নাম — নবীজির মুয়াজ্জিন"
+  },
+  {
+    "arabic": "سَلْمَان",
+    "gender": "chele",
+    "letter": "স",
+    "letterSlug": "s",
+    "meaning": "নিরাপদ, শান্তিপূর্ণ",
+    "nameBn": "সালমান",
+    "slug": "salman",
+    "source": "সাহাবীর নাম"
+  },
+  {
+    "arabic": "حَمْزَة",
+    "gender": "chele",
+    "letter": "হ",
+    "letterSlug": "h",
+    "meaning": "সিংহ, দৃঢ়",
+    "nameBn": "হামজা",
+    "slug": "hamza",
+    "source": "সাহাবীর নাম"
+  },
+  {
+    "arabic": "عَبَّاس",
+    "gender": "chele",
+    "letter": "আ",
+    "letterSlug": "aa",
+    "meaning": "সিংহ",
+    "nameBn": "আব্বাস",
+    "slug": "abbas",
+    "source": "সাহাবীর নাম"
+  },
+  {
+    "arabic": "حَسَن",
+    "gender": "chele",
+    "letter": "হ",
+    "letterSlug": "h",
+    "meaning": "সুন্দর, উত্তম",
+    "nameBn": "হাসান",
+    "slug": "hasan",
+    "source": "নবীজির নাতি"
+  },
+  {
+    "arabic": "حُسَيْن",
+    "gender": "chele",
+    "letter": "হ",
+    "letterSlug": "h",
+    "meaning": "সুন্দর, ছোট সুন্দর",
+    "nameBn": "হুসাইন",
+    "slug": "husayn",
+    "source": "নবীজির নাতি"
+  },
+  {
+    "arabic": "طَلْحَة",
+    "gender": "chele",
+    "letter": "ত",
+    "letterSlug": "ta",
+    "meaning": "এক প্রকার গাছের নাম",
+    "nameBn": "তালহা",
+    "slug": "talha",
+    "source": "সাহাবীর নাম"
+  },
+  {
+    "arabic": "الزُّبَيْر",
+    "gender": "chele",
+    "letter": "জ",
+    "letterSlug": "j",
+    "meaning": "শক্তিশালী, দৃঢ়",
+    "nameBn": "জুবাইর",
+    "slug": "zubayr",
+    "source": "সাহাবীর নাম"
+  },
+  {
+    "arabic": "خَالِد",
+    "gender": "chele",
+    "letter": "খ",
+    "letterSlug": "kh",
+    "meaning": "চিরস্থায়ী, অমর",
+    "nameBn": "খালিদ",
+    "slug": "khalid",
+    "source": "সাহাবীর নাম"
+  },
+  {
+    "arabic": "طَارِق",
+    "gender": "chele",
+    "letter": "ত",
+    "letterSlug": "ta",
+    "meaning": "ভোরের তারা",
+    "nameBn": "তারিক",
+    "slug": "tariq",
+    "source": "সাহাবীর নাম — কুরআনে আছে (সূরা আত-তারিক)"
+  },
+  {
+    "arabic": "سَعْد",
+    "gender": "chele",
+    "letter": "স",
+    "letterSlug": "s",
+    "meaning": "সৌভাগ্য, সুখ",
+    "nameBn": "সাদ",
+    "slug": "saad",
+    "source": "সাহাবীর নাম"
+  },
+  {
+    "arabic": "أَنَس",
+    "gender": "chele",
+    "letter": "আ",
+    "letterSlug": "aa",
+    "meaning": "বন্ধুত্ব, ভালোবাসা",
+    "nameBn": "আনাস",
+    "slug": "anas",
+    "source": "সাহাবীর নাম"
+  },
+  {
+    "arabic": "عَمَّار",
+    "gender": "chele",
+    "letter": "আ",
+    "letterSlug": "aa",
+    "meaning": "দীর্ঘজীবী, নির্মাণকারী",
+    "nameBn": "আম্মার",
+    "slug": "ammar",
+    "source": "সাহাবীর নাম"
+  },
+  {
+    "arabic": "زَيْد",
+    "gender": "chele",
+    "letter": "জ",
+    "letterSlug": "j",
+    "meaning": "বৃদ্ধি, প্রাচুর্য",
+    "nameBn": "জায়েদ",
+    "slug": "zayd",
+    "source": "সাহাবীর নাম — কুরআনে আছে (সূরা আহযাব ৩৭)"
+  },
+  {
+    "arabic": "جَعْفَر",
+    "gender": "chele",
+    "letter": "জ",
+    "letterSlug": "j",
+    "meaning": "প্রবাহমান নদী",
+    "nameBn": "জাফর",
+    "slug": "jafar",
+    "source": "সাহাবীর নাম"
+  },
+  {
+    "arabic": "أُسَامَة",
+    "gender": "chele",
+    "letter": "উ",
+    "letterSlug": "u",
+    "meaning": "সিংহ",
+    "nameBn": "উসামা",
+    "slug": "usama",
+    "source": "সাহাবীর নাম"
+  },
+  {
+    "arabic": "مُعَاذ",
+    "gender": "chele",
+    "letter": "ম",
+    "letterSlug": "m",
+    "meaning": "আশ্রয়প্রাপ্ত",
+    "nameBn": "মুআজ",
+    "slug": "muadh",
+    "source": "সাহাবীর নাম"
+  },
+  {
+    "arabic": "عَارِف",
+    "gender": "chele",
+    "letter": "আ",
+    "letterSlug": "aa",
+    "meaning": "জ্ঞানী, জ্ঞাত",
+    "nameBn": "আরিফ",
+    "slug": "arif",
+    "source": null
+  },
+  {
+    "arabic": "عِمْرَان",
+    "gender": "chele",
+    "letter": "ই",
+    "letterSlug": "i",
+    "meaning": "সমৃদ্ধি, দীর্ঘজীবী",
+    "nameBn": "ইমরান",
+    "slug": "imran",
+    "source": "কুরআনে আছে (সূরা আলে ইমরান)"
+  },
+  {
+    "arabic": "لُقْمَان",
+    "gender": "chele",
+    "letter": "ল",
+    "letterSlug": "l",
+    "meaning": "জ্ঞানী",
+    "nameBn": "লুকমান",
+    "slug": "luqman",
+    "source": "কুরআনে আছে (সূরা লুকমান)"
+  },
+  {
+    "arabic": "رَيْحَان",
+    "gender": "chele",
+    "letter": "র",
+    "letterSlug": "r",
+    "meaning": "সুগন্ধি ফুল, সুরভিত উদ্ভিদ",
+    "nameBn": "রায়হান",
+    "slug": "rayhan",
+    "source": "কুরআনে আছে (সূরা আর-রহমান ১২)"
+  },
+  {
+    "arabic": "أَيُّوب",
+    "gender": "chele",
+    "letter": "আ",
+    "letterSlug": "aa",
+    "meaning": "ধৈর্যশীল",
+    "nameBn": "আয়ুব",
+    "slug": "ayyub",
+    "source": "নবীর নাম — কুরআনে আছে"
+  },
+  {
+    "arabic": "يُونُس",
+    "gender": "chele",
+    "letter": "ই",
+    "letterSlug": "i",
+    "meaning": "ঘুঘু, কপোত",
+    "nameBn": "ইউনুস",
+    "slug": "yunus",
+    "source": "নবীর নাম — কুরআনে আছে"
+  },
+  {
+    "arabic": "إِدْرِيس",
+    "gender": "chele",
+    "letter": "ই",
+    "letterSlug": "i",
+    "meaning": "অধ্যয়নকারী, জ্ঞানী",
+    "nameBn": "ইদরিস",
+    "slug": "idris",
+    "source": "নবীর নাম — কুরআনে আছে"
+  },
+  {
+    "arabic": "صَالِح",
+    "gender": "chele",
+    "letter": "স",
+    "letterSlug": "s",
+    "meaning": "সৎ, নেককার",
+    "nameBn": "সালেহ",
+    "slug": "saleh",
+    "source": "নবীর নাম — কুরআনে আছে"
+  },
+  {
+    "arabic": "يَحْيَى",
+    "gender": "chele",
+    "letter": "ই",
+    "letterSlug": "i",
+    "meaning": "জীবিত, বেঁচে থাকা",
+    "nameBn": "ইয়াহইয়া",
+    "slug": "yahya",
+    "source": "নবীর নাম — কুরআনে আছে"
+  },
+  {
+    "arabic": "زَكَرِيَّا",
+    "gender": "chele",
+    "letter": "জ",
+    "letterSlug": "j",
+    "meaning": "আল্লাহ স্মরণ করেছেন",
+    "nameBn": "জাকারিয়া",
+    "slug": "zakariya",
+    "source": "নবীর নাম — কুরআনে আছে"
+  },
+  {
+    "arabic": "دَاوُد",
+    "gender": "chele",
+    "letter": "দ",
+    "letterSlug": "da",
+    "meaning": "প্রিয়, ভালোবাসার",
+    "nameBn": "দাউদ",
+    "slug": "dawud",
+    "source": "নবীর নাম — কুরআনে আছে"
+  },
+  {
+    "arabic": "سُلَيْمَان",
+    "gender": "chele",
+    "letter": "স",
+    "letterSlug": "s",
+    "meaning": "শান্তিময়",
+    "nameBn": "সুলাইমান",
+    "slug": "sulayman",
+    "source": "নবীর নাম — কুরআনে আছে"
+  },
+  {
+    "arabic": "آدَم",
+    "gender": "chele",
+    "letter": "আ",
+    "letterSlug": "aa",
+    "meaning": "মাটি থেকে সৃষ্ট মানব",
+    "nameBn": "আদম",
+    "slug": "adam",
+    "source": "নবীর নাম — কুরআনে আছে"
+  },
+  {
+    "arabic": "يُوسُف",
+    "gender": "chele",
+    "letter": "ই",
+    "letterSlug": "i",
+    "meaning": "আল্লাহ বৃদ্ধি করেন",
+    "nameBn": "ইউসুফ",
+    "slug": "yusuf",
+    "source": "নবীর নাম — কুরআনে আছে"
+  },
+  {
+    "arabic": "مُوسَى",
+    "gender": "chele",
+    "letter": "ম",
+    "letterSlug": "m",
+    "meaning": "পানি থেকে তোলা",
+    "nameBn": "মূসা",
+    "slug": "musa",
+    "source": "নবীর নাম — কুরআনে আছে"
+  },
+  {
+    "arabic": "إِبْرَاهِيم",
+    "gender": "chele",
+    "letter": "ই",
+    "letterSlug": "i",
+    "meaning": "আল্লাহর বন্ধু",
+    "nameBn": "ইবরাহিম",
+    "slug": "ibrahim",
+    "source": "নবীর নাম — কুরআনে আছে"
+  },
+  {
+    "arabic": "إِسْمَاعِيل",
+    "gender": "chele",
+    "letter": "ই",
+    "letterSlug": "i",
+    "meaning": "আল্লাহ শুনেছেন",
+    "nameBn": "ইসমাইল",
+    "slug": "ismail",
+    "source": "নবীর নাম — কুরআনে আছে"
+  },
+  {
+    "arabic": "إِسْحَاق",
+    "gender": "chele",
+    "letter": "ই",
+    "letterSlug": "i",
+    "meaning": "হাসি, আনন্দ",
+    "nameBn": "ইসহাক",
+    "slug": "ishaq",
+    "source": "নবীর নাম — কুরআনে আছে"
+  },
+  {
+    "arabic": "أَمِير",
+    "gender": "chele",
+    "letter": "আ",
+    "letterSlug": "aa",
+    "meaning": "নেতা, শাসক",
+    "nameBn": "আমির",
+    "slug": "amir",
+    "source": null
+  },
+  {
+    "arabic": "فَرْحَان",
+    "gender": "chele",
+    "letter": "ফ",
+    "letterSlug": "ph",
+    "meaning": "আনন্দিত, খুশি",
+    "nameBn": "ফারহান",
+    "slug": "farhan",
+    "source": null
+  },
+  {
+    "arabic": "رَاشِد",
+    "gender": "chele",
+    "letter": "র",
+    "letterSlug": "r",
+    "meaning": "সঠিক পথে পরিচালিত",
+    "nameBn": "রাশিদ",
+    "slug": "rashid",
+    "source": null
+  },
+  {
+    "arabic": "كَمَال",
+    "gender": "chele",
+    "letter": "ক",
+    "letterSlug": "k",
+    "meaning": "পূর্ণতা, শ্রেষ্ঠত্ব",
+    "nameBn": "কামাল",
+    "slug": "kamal",
+    "source": null
+  },
+  {
+    "arabic": "جَمَال",
+    "gender": "chele",
+    "letter": "জ",
+    "letterSlug": "j",
+    "meaning": "সৌন্দর্য",
+    "nameBn": "জামাল",
+    "slug": "jamal",
+    "source": null
+  },
+  {
+    "arabic": "نَاصِر",
+    "gender": "chele",
+    "letter": "ন",
+    "letterSlug": "n",
+    "meaning": "সাহায্যকারী",
+    "nameBn": "নাসির",
+    "slug": "nasir",
+    "source": null
+  },
+  {
+    "arabic": "حَبِيب",
+    "gender": "chele",
+    "letter": "হ",
+    "letterSlug": "h",
+    "meaning": "প্রিয়, বন্ধু",
+    "nameBn": "হাবিব",
+    "slug": "habib",
+    "source": null
+  },
+  {
+    "arabic": "كَرِيم",
+    "gender": "chele",
+    "letter": "ক",
+    "letterSlug": "k",
+    "meaning": "দানশীল, মহানুভব",
+    "nameBn": "করিম",
+    "slug": "karim",
+    "source": "আল্লাহর গুণবাচক নাম থেকে"
+  },
+  {
+    "arabic": "رَحِيم",
+    "gender": "chele",
+    "letter": "র",
+    "letterSlug": "r",
+    "meaning": "দয়ালু",
+    "nameBn": "রহিম",
+    "slug": "rahim",
+    "source": "আল্লাহর গুণবাচক নাম থেকে"
+  },
+  {
+    "arabic": "سَامِي",
+    "gender": "chele",
+    "letter": "স",
+    "letterSlug": "s",
+    "meaning": "উচ্চ, মহৎ",
+    "nameBn": "সামি",
+    "slug": "sami",
+    "source": null
+  },
+  {
+    "arabic": "وَلِيد",
+    "gender": "chele",
+    "letter": "ও",
+    "letterSlug": "o",
+    "meaning": "নবজাতক শিশু",
+    "nameBn": "ওয়ালিদ",
+    "slug": "walid",
+    "source": null
+  },
+  {
+    "arabic": "فَيْصَل",
+    "gender": "chele",
+    "letter": "ফ",
+    "letterSlug": "ph",
+    "meaning": "বিচারক, সিদ্ধান্তদাতা",
+    "nameBn": "ফয়সাল",
+    "slug": "faisal",
+    "source": null
+  },
+  {
+    "arabic": "يس",
+    "gender": "chele",
+    "letter": "ই",
+    "letterSlug": "i",
+    "meaning": "হে মানুষ",
+    "nameBn": "ইয়াসিন",
+    "slug": "yasin",
+    "source": "কুরআনে আছে (সূরা ইয়াসিন)"
+  },
+  {
+    "arabic": "مَرْيَم",
+    "gender": "meye",
+    "letter": "ম",
+    "letterSlug": "m",
+    "meaning": "পবিত্র, ইবাদতকারী নারী",
+    "nameBn": "মারইয়াম",
+    "slug": "maryam",
+    "source": "কুরআনে আছে (সূরা মারইয়াম)"
+  },
+  {
+    "arabic": "فَاطِمَة",
+    "gender": "meye",
+    "letter": "ফ",
+    "letterSlug": "ph",
+    "meaning": "যে শিশুকে দুধ ছাড়িয়েছে",
+    "nameBn": "ফাতিমা",
+    "slug": "fatima",
+    "source": "নবীজির কন্যা"
+  },
+  {
+    "arabic": "عَائِشَة",
+    "gender": "meye",
+    "letter": "আ",
+    "letterSlug": "aa",
+    "meaning": "সুখে জীবনযাপনকারী",
+    "nameBn": "আয়েশা",
+    "slug": "aisha",
+    "source": "সাহাবিয়ার নাম — উম্মুল মুমিনিন"
+  },
+  {
+    "arabic": "خَدِيجَة",
+    "gender": "meye",
+    "letter": "খ",
+    "letterSlug": "kh",
+    "meaning": "অকালে জন্ম নেওয়া শিশু",
+    "nameBn": "খাদিজা",
+    "slug": "khadija",
+    "source": "সাহাবিয়ার নাম — উম্মুল মুমিনিন"
+  },
+  {
+    "arabic": "حَفْصَة",
+    "gender": "meye",
+    "letter": "হ",
+    "letterSlug": "h",
+    "meaning": "সিংহের ছানা",
+    "nameBn": "হাফসা",
+    "slug": "hafsa",
+    "source": "সাহাবিয়ার নাম — উম্মুল মুমিনিন"
+  },
+  {
+    "arabic": "زَيْنَب",
+    "gender": "meye",
+    "letter": "জ",
+    "letterSlug": "j",
+    "meaning": "সুগন্ধি গাছের ফুল",
+    "nameBn": "জয়নব",
+    "slug": "zaynab",
+    "source": "সাহাবিয়ার নাম — উম্মুল মুমিনিন"
+  },
+  {
+    "arabic": "رُقَيَّة",
+    "gender": "meye",
+    "letter": "র",
+    "letterSlug": "r",
+    "meaning": "মর্যাদা, উন্নতি",
+    "nameBn": "রুকাইয়া",
+    "slug": "ruqayya",
+    "source": "সাহাবিয়ার নাম — নবীজির কন্যা"
+  },
+  {
+    "arabic": "أُمُّ كُلْثُوم",
+    "gender": "meye",
+    "letter": "উ",
+    "letterSlug": "u",
+    "meaning": "কুলসুমের মা (কুলসুম — গোলগাল মুখ)",
+    "nameBn": "উম্মে কুলসুম",
+    "slug": "umm-kulthum",
+    "source": "সাহাবিয়ার নাম — নবীজির কন্যা"
+  },
+  {
+    "arabic": "أَسْمَاء",
+    "gender": "meye",
+    "letter": "আ",
+    "letterSlug": "aa",
+    "meaning": "উচ্চ মর্যাদাসম্পন্ন",
+    "nameBn": "আসমা",
+    "slug": "asma",
+    "source": "সাহাবিয়ার নাম"
+  },
+  {
+    "arabic": "سُمَيَّة",
+    "gender": "meye",
+    "letter": "স",
+    "letterSlug": "s",
+    "meaning": "উচ্চ মর্যাদা",
+    "nameBn": "সুমাইয়া",
+    "slug": "sumayya",
+    "source": "সাহাবিয়ার নাম — প্রথম শহীদ নারী"
+  },
+  {
+    "arabic": "نُسَيْبَة",
+    "gender": "meye",
+    "letter": "ন",
+    "letterSlug": "n",
+    "meaning": "আত্মীয়তার সম্পর্কযুক্ত",
+    "nameBn": "নুসাইবা",
+    "slug": "nusayba",
+    "source": "সাহাবিয়ার নাম"
+  },
+  {
+    "arabic": "صَفِيَّة",
+    "gender": "meye",
+    "letter": "স",
+    "letterSlug": "s",
+    "meaning": "বিশুদ্ধ, নির্বাচিত",
+    "nameBn": "সাফিয়া",
+    "slug": "safiya",
+    "source": "সাহাবিয়ার নাম — উম্মুল মুমিনিন"
+  },
+  {
+    "arabic": "جُوَيْرِيَة",
+    "gender": "meye",
+    "letter": "জ",
+    "letterSlug": "j",
+    "meaning": "ছোট মেয়ে",
+    "nameBn": "জুওয়াইরিয়া",
+    "slug": "juwayriya",
+    "source": "সাহাবিয়ার নাম — উম্মুল মুমিনিন"
+  },
+  {
+    "arabic": "مَيْمُونَة",
+    "gender": "meye",
+    "letter": "ম",
+    "letterSlug": "m",
+    "meaning": "শুভ, সৌভাগ্যবতী",
+    "nameBn": "মাইমুনা",
+    "slug": "maymunah",
+    "source": "সাহাবিয়ার নাম — উম্মুল মুমিনিন"
+  },
+  {
+    "arabic": "سَوْدَة",
+    "gender": "meye",
+    "letter": "স",
+    "letterSlug": "s",
+    "meaning": "কালো রঙের",
+    "nameBn": "সাওদা",
+    "slug": "sawda",
+    "source": "সাহাবিয়ার নাম — উম্মুল মুমিনিন"
+  },
+  {
+    "arabic": "أُمُّ سَلَمَة",
+    "gender": "meye",
+    "letter": "উ",
+    "letterSlug": "u",
+    "meaning": "সালামার মা (সালামা — নিরাপত্তা)",
+    "nameBn": "উম্মে সালামা",
+    "slug": "umm-salama",
+    "source": "সাহাবিয়ার নাম — উম্মুল মুমিনিন"
+  },
+  {
+    "arabic": "هَاجَر",
+    "gender": "meye",
+    "letter": "হ",
+    "letterSlug": "h",
+    "meaning": "পাথর",
+    "nameBn": "হাজেরা",
+    "slug": "hajar",
+    "source": "নবী ইসমাইল (আ.)-এর মা"
+  },
+  {
+    "arabic": "سَارَة",
+    "gender": "meye",
+    "letter": "স",
+    "letterSlug": "s",
+    "meaning": "রাজকন্যা, আনন্দদায়িনী",
+    "nameBn": "সারা",
+    "slug": "sarah",
+    "source": "নবী ইবরাহিম (আ.)-এর স্ত্রী"
+  },
+  {
+    "arabic": "آسِيَة",
+    "gender": "meye",
+    "letter": "আ",
+    "letterSlug": "aa",
+    "meaning": "সান্ত্বনাদায়িনী",
+    "nameBn": "আসিয়া",
+    "slug": "asia",
+    "source": "ফেরাউনের স্ত্রী — কুরআনে আছে"
+  },
+  {
+    "arabic": "آمِنَة",
+    "gender": "meye",
+    "letter": "আ",
+    "letterSlug": "aa",
+    "meaning": "নিরাপদ, বিশ্বস্ত",
+    "nameBn": "আমিনা",
+    "slug": "amina",
+    "source": "নবীজির মা"
+  },
+  {
+    "arabic": "حَلِيمَة",
+    "gender": "meye",
+    "letter": "হ",
+    "letterSlug": "h",
+    "meaning": "ধৈর্যশীল, সহনশীল",
+    "nameBn": "হালিমা",
+    "slug": "halima",
+    "source": "নবীজির দুধ-মা"
+  },
+  {
+    "arabic": "بَرَكَة",
+    "gender": "meye",
+    "letter": "ব",
+    "letterSlug": "b",
+    "meaning": "বরকত, কল্যাণ",
+    "nameBn": "বারাকাহ",
+    "slug": "barakah",
+    "source": null
+  },
+  {
+    "arabic": "سَلْمَى",
+    "gender": "meye",
+    "letter": "স",
+    "letterSlug": "s",
+    "meaning": "নিরাপদ, সুস্থ",
+    "nameBn": "সালমা",
+    "slug": "salma",
+    "source": null
+  },
+  {
+    "arabic": "سَنَاء",
+    "gender": "meye",
+    "letter": "স",
+    "letterSlug": "s",
+    "meaning": "উজ্জ্বলতা, জ্যোতি",
+    "nameBn": "সানা",
+    "slug": "sana",
+    "source": null
+  },
+  {
+    "arabic": "نُور",
+    "gender": "meye",
+    "letter": "ন",
+    "letterSlug": "n",
+    "meaning": "আলো",
+    "nameBn": "নূর",
+    "slug": "noor",
+    "source": "কুরআনে আছে"
+  },
+  {
+    "arabic": "إِيمَان",
+    "gender": "meye",
+    "letter": "ঈ",
+    "letterSlug": "ii",
+    "meaning": "ঈমান, বিশ্বাস",
+    "nameBn": "ঈমান",
+    "slug": "iman",
+    "source": "কুরআনে আছে"
+  },
+  {
+    "arabic": "هُدًى",
+    "gender": "meye",
+    "letter": "হ",
+    "letterSlug": "h",
+    "meaning": "হেদায়েত, সঠিক পথ",
+    "nameBn": "হুদা",
+    "slug": "huda",
+    "source": "কুরআনে আছে"
+  },
+  {
+    "arabic": "تَقْوَى",
+    "gender": "meye",
+    "letter": "ত",
+    "letterSlug": "ta",
+    "meaning": "আল্লাহভীতি, পরহেজগারি",
+    "nameBn": "তাকওয়া",
+    "slug": "taqwa",
+    "source": "কুরআনে আছে"
+  },
+  {
+    "arabic": "جَنَّة",
+    "gender": "meye",
+    "letter": "জ",
+    "letterSlug": "j",
+    "meaning": "জান্নাত, বাগান",
+    "nameBn": "জান্নাত",
+    "slug": "jannat",
+    "source": "কুরআনে আছে"
+  },
+  {
+    "arabic": "رَحْمَة",
+    "gender": "meye",
+    "letter": "র",
+    "letterSlug": "r",
+    "meaning": "রহমত, দয়া",
+    "nameBn": "রহমা",
+    "slug": "rahma",
+    "source": "কুরআনে আছে"
+  },
+  {
+    "arabic": "كَرِيمَة",
+    "gender": "meye",
+    "letter": "ক",
+    "letterSlug": "k",
+    "meaning": "দানশীল, সম্মানিত",
+    "nameBn": "কারিমা",
+    "slug": "karima",
+    "source": null
+  },
+  {
+    "arabic": "لَطِيفَة",
+    "gender": "meye",
+    "letter": "ল",
+    "letterSlug": "l",
+    "meaning": "কোমল, দয়ালু",
+    "nameBn": "লতিফা",
+    "slug": "latifa",
+    "source": null
+  },
+  {
+    "arabic": "عَفِيفَة",
+    "gender": "meye",
+    "letter": "আ",
+    "letterSlug": "aa",
+    "meaning": "পবিত্র, সতী",
+    "nameBn": "আফিফা",
+    "slug": "afifa",
+    "source": null
+  },
+  {
+    "arabic": "عَزِيزَة",
+    "gender": "meye",
+    "letter": "আ",
+    "letterSlug": "aa",
+    "meaning": "সম্মানিত, প্রিয়",
+    "nameBn": "আজিজা",
+    "slug": "aziza",
+    "source": null
+  },
+  {
+    "arabic": "بَسْمَة",
+    "gender": "meye",
+    "letter": "ব",
+    "letterSlug": "b",
+    "meaning": "হাসি, মুচকি হাসি",
+    "nameBn": "বাসমা",
+    "slug": "basma",
+    "source": null
+  },
+  {
+    "arabic": "فَرَح",
+    "gender": "meye",
+    "letter": "ফ",
+    "letterSlug": "ph",
+    "meaning": "আনন্দ, খুশি",
+    "nameBn": "ফারাহ",
+    "slug": "farah",
+    "source": null
+  },
+  {
+    "arabic": "هَنَاء",
+    "gender": "meye",
+    "letter": "হ",
+    "letterSlug": "h",
+    "meaning": "সুখ, আনন্দ",
+    "nameBn": "হানা",
+    "slug": "hana",
+    "source": null
+  },
+  {
+    "arabic": "جَمِيلَة",
+    "gender": "meye",
+    "letter": "জ",
+    "letterSlug": "j",
+    "meaning": "সুন্দরী",
+    "nameBn": "জামিলা",
+    "slug": "jamila",
+    "source": null
+  },
+  {
+    "arabic": "كَامِلَة",
+    "gender": "meye",
+    "letter": "ক",
+    "letterSlug": "k",
+    "meaning": "পূর্ণাঙ্গ, পরিপূর্ণ",
+    "nameBn": "কামিলা",
+    "slug": "kamila",
+    "source": null
+  },
+  {
+    "arabic": "لَيْلَى",
+    "gender": "meye",
+    "letter": "ল",
+    "letterSlug": "l",
+    "meaning": "রাত",
+    "nameBn": "লায়লা",
+    "slug": "layla",
+    "source": null
+  },
+  {
+    "arabic": "مَهَا",
+    "gender": "meye",
+    "letter": "ম",
+    "letterSlug": "m",
+    "meaning": "সুন্দর চোখ (হরিণীর চোখের মতো)",
+    "nameBn": "মাহা",
+    "slug": "maha",
+    "source": null
+  },
+  {
+    "arabic": "قَمَر",
+    "gender": "meye",
+    "letter": "ক",
+    "letterSlug": "k",
+    "meaning": "চাঁদ",
+    "nameBn": "কামার",
+    "slug": "qamar",
+    "source": "কুরআনে আছে"
+  },
+  {
+    "arabic": "رَانِيَة",
+    "gender": "meye",
+    "letter": "র",
+    "letterSlug": "r",
+    "meaning": "তাকিয়ে থাকা, মনোযোগী",
+    "nameBn": "রানিয়া",
+    "slug": "rania",
+    "source": null
+  },
+  {
+    "arabic": "سَعْدِيَّة",
+    "gender": "meye",
+    "letter": "স",
+    "letterSlug": "s",
+    "meaning": "সৌভাগ্যবতী",
+    "nameBn": "সাদিয়া",
+    "slug": "sadiya",
+    "source": null
+  },
+  {
+    "arabic": "طَاهِرَة",
+    "gender": "meye",
+    "letter": "ত",
+    "letterSlug": "ta",
+    "meaning": "পবিত্র",
+    "nameBn": "তাহিরা",
+    "slug": "tahira",
+    "source": null
+  },
+  {
+    "arabic": "وَفَاء",
+    "gender": "meye",
+    "letter": "ও",
+    "letterSlug": "o",
+    "meaning": "বিশ্বস্ততা, প্রতিশ্রুতি রক্ষা",
+    "nameBn": "ওয়াফা",
+    "slug": "wafa",
+    "source": null
+  },
+  {
+    "arabic": "يَاسْمِين",
+    "gender": "meye",
+    "letter": "ই",
+    "letterSlug": "i",
+    "meaning": "জুঁই ফুল",
+    "nameBn": "ইয়াসমিন",
+    "slug": "yasmin",
+    "source": null
+  },
+  {
+    "arabic": "زَهْرَاء",
+    "gender": "meye",
+    "letter": "জ",
+    "letterSlug": "j",
+    "meaning": "উজ্জ্বল, প্রস্ফুটিত",
+    "nameBn": "জাহরা",
+    "slug": "zahra",
+    "source": null
+  },
+  {
+    "arabic": "أَمِيرَة",
+    "gender": "meye",
+    "letter": "আ",
+    "letterSlug": "aa",
+    "meaning": "রাজকন্যা, নেত্রী",
+    "nameBn": "আমিরা",
+    "slug": "amira",
+    "source": null
+  },
+  {
+    "arabic": "هِبَة",
+    "gender": "meye",
+    "letter": "হ",
+    "letterSlug": "h",
+    "meaning": "উপহার, দান",
+    "nameBn": "হিবা",
+    "slug": "hiba",
+    "source": null
+  },
+  {
+    "arabic": "عِنَايَة",
+    "gender": "meye",
+    "letter": "ই",
+    "letterSlug": "i",
+    "meaning": "যত্ন, মনোযোগ",
+    "nameBn": "ইনায়া",
+    "slug": "inaya",
+    "source": null
+  },
+  {
+    "arabic": "لِينَا",
+    "gender": "meye",
+    "letter": "ল",
+    "letterSlug": "l",
+    "meaning": "কোমল, নমনীয়",
+    "nameBn": "লিনা",
+    "slug": "lina",
+    "source": null
+  },
+  {
+    "arabic": "مُنًى",
+    "gender": "meye",
+    "letter": "ম",
+    "letterSlug": "m",
+    "meaning": "আকাঙ্ক্ষা, ইচ্ছা",
+    "nameBn": "মুনা",
+    "slug": "muna",
+    "source": null
+  },
+  {
+    "arabic": "نَبِيلَة",
+    "gender": "meye",
+    "letter": "ন",
+    "letterSlug": "n",
+    "meaning": "সম্মানিত, মহৎ",
+    "nameBn": "নাবিলা",
+    "slug": "nabila",
+    "source": null
+  },
+  {
+    "arabic": "رَابِعَة",
+    "gender": "meye",
+    "letter": "র",
+    "letterSlug": "r",
+    "meaning": "চতুর্থ",
+    "nameBn": "রাবেয়া",
+    "slug": "rabeya",
+    "source": null
+  },
+  {
+    "arabic": "صَبِيحَة",
+    "gender": "meye",
+    "letter": "স",
+    "letterSlug": "s",
+    "meaning": "সুন্দর, প্রভাতী",
+    "nameBn": "সাবিহা",
+    "slug": "sabiha",
+    "source": null
+  },
+  {
+    "arabic": "أَنِيسَة",
+    "gender": "meye",
+    "letter": "আ",
+    "letterSlug": "aa",
+    "meaning": "বন্ধুত্বপূর্ণ, মিষ্টভাষী",
+    "nameBn": "আনিসা",
+    "slug": "anisa",
+    "source": null
+  },
+  {
+    "arabic": "فَهِيمَة",
+    "gender": "meye",
+    "letter": "ফ",
+    "letterSlug": "ph",
+    "meaning": "বুদ্ধিমতী",
+    "nameBn": "ফাহিমা",
+    "slug": "fahima",
+    "source": null
+  },
+  {
+    "arabic": "تَسْنِيم",
+    "gender": "meye",
+    "letter": "ত",
+    "letterSlug": "ta",
+    "meaning": "জান্নাতের একটি ঝরনা",
+    "nameBn": "তাসনিম",
+    "slug": "tasnim",
+    "source": "কুরআনে আছে (সূরা মুতাফফিফিন ২৭)"
+  },
+  {
+    "arabic": "سِدْرَة",
+    "gender": "meye",
+    "letter": "স",
+    "letterSlug": "s",
+    "meaning": "কুল গাছ (বরই গাছ)",
+    "nameBn": "সিদরা",
+    "slug": "sidra",
+    "source": "কুরআনে আছে (সিদরাতুল মুনতাহা)"
+  }
+];
+
+export const LETTER_SLUG_MAP = {
+  'অ': 'a', 'আ': 'aa', 'ই': 'i', 'ঈ': 'ii', 'উ': 'u', 'ঊ': 'uu',
+  'এ': 'e', 'ঐ': 'oi', 'ও': 'o', 'ঔ': 'ou',
+  'ক': 'k', 'খ': 'kh', 'গ': 'g', 'ঘ': 'gh', 'চ': 'ch', 'ছ': 'chh',
+  'জ': 'j', 'ঝ': 'jh', 'ট': 't', 'ঠ': 'th', 'ড': 'd', 'ঢ': 'dh',
+  'ত': 'ta', 'থ': 'tha', 'দ': 'da', 'ধ': 'dha', 'ন': 'n',
+  'প': 'p', 'ফ': 'ph', 'ব': 'b', 'ভ': 'bh', 'ম': 'm',
+  'য': 'y', 'র': 'r', 'ল': 'l', 'শ': 'sh', 'স': 's', 'হ': 'h',
+};
+
+export const LETTER_ORDER = Object.keys(LETTER_SLUG_MAP);
+
+export function genderLabel(gender) {
+  return gender === 'chele' ? 'ছেলেদের' : gender === 'meye' ? 'মেয়েদের' : '';
+}
+
+export function letterPageTitle(gender, letter) {
+  return `${letter} দিয়ে ${genderLabel(gender)} ইসলামিক নাম`;
+}
+
+export function getNamesByGender(gender) {
+  return islamicNames.filter((n) => n.gender === gender);
+}
+
+export function getNamesByGenderLetter(gender, letterSlug) {
+  return islamicNames.filter((n) => n.gender === gender && n.letterSlug === letterSlug);
+}
+
+/** Every (gender, letter) pair that actually has names — the letter pages. */
+export function getLetterPages() {
+  const seen = new Map();
+  for (const n of islamicNames) {
+    const key = `${n.gender}/${n.letterSlug}`;
+    if (!seen.has(key)) {
+      seen.set(key, { gender: n.gender, letter: n.letter, letterSlug: n.letterSlug, count: 0 });
+    }
+    seen.get(key).count += 1;
+  }
+  const order = (p) => LETTER_ORDER.indexOf(p.letter);
+  return [...seen.values()].sort((a, b) =>
+    a.gender === b.gender ? order(a) - order(b) : a.gender === 'chele' ? -1 : 1,
+  );
+}
+
+export function isLetterPage(gender, letterSlug) {
+  return (
+    (gender === 'chele' || gender === 'meye') &&
+    typeof letterSlug === 'string' &&
+    islamicNames.some((n) => n.gender === gender && n.letterSlug === letterSlug)
+  );
+}

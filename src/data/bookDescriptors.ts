@@ -1,6 +1,6 @@
 // Hub book badges + one-line descriptors — the "which book is which" labels
 // for the subject hub cards (src/components/SubjectHubPage.tsx) and the
-// crawler prerender (api/og.js buildSubjectHubBody, via api/subjectHubs.js).
+// crawler prerender (api/og.js buildSubjectHubBody, via server-data/subjectHubs.js).
 //
 // Why this file exists: on a hub, the Bengali + English versions of a book
 // sit side by side with near-identical titles (e.g. /subject/106 box 2

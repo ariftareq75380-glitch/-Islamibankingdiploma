@@ -4,7 +4,7 @@
  * delivered 2026-11-28 … 2026-12-09; 252 ayahs + 207 hadiths = 459
  * items; bank-error fixes per spec §5 already applied — see
  * ~/workspace/daily-bisoy-ayat-hadis/data-audit.md).
- * The server copy api/bisoyData.js is generated from this JSON by
+ * The server copy server-data/bisoyData.js is generated from this JSON by
  * scripts/sync-bisoy-data.mjs (runs in `prebuild`), so the prerender
  * (api/og.js) can never drift from what the SPA shows.
  *

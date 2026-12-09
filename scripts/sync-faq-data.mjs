@@ -1,4 +1,4 @@
-// Regenerates api/faqData.js from src/data/faq.json (the single source of
+// Regenerates server-data/faqData.js from src/data/faq.json (the single source of
 // truth for the FAQ, also imported by src/components/FaqSection.tsx).
 // Runs automatically as `prebuild` before `bun run build`, so the server
 // copy can never drift from the JSON. Run by hand with:
@@ -15,10 +15,10 @@ const out = `// GENERATED FILE — do not edit by hand.
 // src/components/FaqSection.tsx). Regenerate with:
 //   node scripts/sync-faq-data.mjs
 // (runs automatically as \`prebuild\` before \`bun run build\`).
-// Kept as a plain JS module inside api/ so the serverless function can
+// Kept as a plain JS module inside server-data/ so the serverless function can
 // import it without a JSON import, which Vercel's runtime rejects.
 export const faqData = ${JSON.stringify(faq, null, 2)};
 `;
 
-writeFileSync(join(root, 'api/faqData.js'), out, 'utf8');
-console.log(`api/faqData.js regenerated (${faq.length} FAQ items).`);
+writeFileSync(join(root, 'server-data/faqData.js'), out, 'utf8');
+console.log(`server-data/faqData.js regenerated (${faq.length} FAQ items).`);

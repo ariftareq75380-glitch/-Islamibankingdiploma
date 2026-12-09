@@ -1,4 +1,4 @@
-// Regenerates api/namesData.js from src/data/islamicNames.json (the single
+// Regenerates server-data/namesData.js from src/data/islamicNames.json (the single
 // source of truth for the Islamic names library, also imported by
 // src/data/islamicNames.ts).
 // Runs automatically as `prebuild` before `bun run build`, so the server
@@ -16,7 +16,7 @@ const out = `// GENERATED FILE — do not edit by hand.
 // src/data/islamicNames.ts). Regenerate with:
 //   node scripts/sync-names-data.mjs
 // (runs automatically as \`prebuild\` before \`bun run build\`).
-// Kept as a plain JS module inside api/ so the serverless function can
+// Kept as a plain JS module inside server-data/ so the serverless function can
 // import it without a JSON import, which Vercel's runtime rejects.
 // NOTE: meanings are stored exactly as verified — never invent a meaning
 // or an Arabic spelling. A name whose meaning/Arabic could not be
@@ -77,5 +77,5 @@ export function isLetterPage(gender, letterSlug) {
 }
 `;
 
-writeFileSync(join(root, 'api/namesData.js'), out, 'utf8');
-console.log(`api/namesData.js regenerated (${names.length} names).`);
+writeFileSync(join(root, 'server-data/namesData.js'), out, 'utf8');
+console.log(`server-data/namesData.js regenerated (${names.length} names).`);

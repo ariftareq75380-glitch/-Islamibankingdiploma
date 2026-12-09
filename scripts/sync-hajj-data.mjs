@@ -1,4 +1,4 @@
-// Regenerates api/hajjData.js from src/data/hajjUmrah.json (the single
+// Regenerates server-data/hajjData.js from src/data/hajjUmrah.json (the single
 // source of truth for the Hajj & Umrah guide, also imported by
 // src/data/hajjUmrah.ts).
 // Runs automatically as `prebuild` before `bun run build`, so the server
@@ -16,7 +16,7 @@ const out = `// GENERATED FILE — do not edit by hand.
 // src/data/hajjUmrah.ts). Regenerate with:
 //   node scripts/sync-hajj-data.mjs
 // (runs automatically as \`prebuild\` before \`bun run build\`).
-// Kept as a plain JS module inside api/ so the serverless function can
+// Kept as a plain JS module inside server-data/ so the serverless function can
 // import it without a JSON import, which Vercel's runtime rejects.
 // NOTE: references are stored exactly as verified — never invent a dalil,
 // ayah/hadith number or grading. Package prices are deliberately absent
@@ -44,5 +44,5 @@ export function getNextHajjStep(step) {
 }
 `;
 
-writeFileSync(join(root, 'api/hajjData.js'), out, 'utf8');
-console.log(`api/hajjData.js regenerated (${data.steps.length} steps).`);
+writeFileSync(join(root, 'server-data/hajjData.js'), out, 'utf8');
+console.log(`server-data/hajjData.js regenerated (${data.steps.length} steps).`);

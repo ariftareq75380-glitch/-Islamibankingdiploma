@@ -10,7 +10,7 @@
  * headings (GEO fix, 5 Dec 2026 — AI crawlers that do not run JS must be
  * able to quote the articles), a visible published/updated line, and the
  * same "আরও পড়ুন" related-reading links the SPA shows
- * (from api/relatedLinks.js), and the home body carries the same "আরও দেখুন"
+ * (from server-data/relatedLinks.js), and the home body carries the same "আরও দেখুন"
  * links as the homepage block — so the internal links Googlebot sees match
  * what visitors see.
  *
@@ -34,7 +34,7 @@
  *
  * The same function also serves /faq to search crawlers (vercel.json
  * rewrites /faq for Googlebot/Bingbot to /api/og?faq=1). It returns the
- * FAQ page's own title and FAQPage JSON-LD built from api/faqData.js —
+ * FAQ page's own title and FAQPage JSON-LD built from server-data/faqData.js —
  * a plain JS module generated from src/data/faq.json, the same source
  * FaqSection.tsx renders — with the questions and answers visible in
  * the body so the markup matches what a visitor sees.
@@ -60,7 +60,7 @@
  * (the 5 FAQs from src/data/subjectFaqs.ts, the same source the SPA
  * renders) and a visible body with the hub's 4 boxes' real outbound
  * links, derived from the live articles with the SPA's own slug/tag
- * mapping (api/subjectHubs.js, bundled from src/data/subjects.ts).
+ * mapping (server-data/subjectHubs.js, bundled from src/data/subjects.ts).
  * Before this, Googlebot got the SPA fallback for hubs and the FAQPage
  * JSON-LD was client-side only, so the 12 hubs sat in "Discovered –
  * currently not indexed" with nothing to crawl.
@@ -91,8 +91,8 @@
  * in building this function.
  */
 
-import { faqData } from './faqData.js';
-import { relatedLinks } from './relatedLinks.js';
+import { faqData } from '../server-data/faqData.js';
+import { relatedLinks } from '../server-data/relatedLinks.js';
 import {
   PRAYER_DISTRICTS,
   getDistrict,
@@ -106,7 +106,7 @@ import {
   getHijriLineBn,
   PRAYER_FAQS,
   RAMADAN_FAQS,
-} from './ramadanTimes.js';
+} from '../server-data/ramadanTimes.js';
 import {
   getSubjectByCode,
   getSubjectFaqs,
@@ -117,12 +117,12 @@ import {
   getBookBadges,
   getBookDescriptor,
   bookTypeLabel,
-} from './subjectHubs.js';
-import { duas, getDuaBySlug, isDuaSlug } from './duaData.js';
-import { getTodayHadiths } from './dailyHadithData.js';
-import { bisoyTopics, bisoyIndex, getBisoyTopicBySlug, isBisoyTopicSlug } from './bisoyData.js';
-import { islamicNames, getLetterPages, getNamesByGender, getNamesByGenderLetter, genderLabel, letterPageTitle, isLetterPage } from './namesData.js';
-import { hajjHub, hajjSteps, getHajjStepBySlug, isHajjStepSlug, getPrevHajjStep, getNextHajjStep } from './hajjData.js';
+} from '../server-data/subjectHubs.js';
+import { duas, getDuaBySlug, isDuaSlug } from '../server-data/duaData.js';
+import { getTodayHadiths } from '../server-data/dailyHadithData.js';
+import { bisoyTopics, bisoyIndex, getBisoyTopicBySlug, isBisoyTopicSlug } from '../server-data/bisoyData.js';
+import { islamicNames, getLetterPages, getNamesByGender, getNamesByGenderLetter, genderLabel, letterPageTitle, isLetterPage } from '../server-data/namesData.js';
+import { hajjHub, hajjSteps, getHajjStepBySlug, isHajjStepSlug, getPrevHajjStep, getNextHajjStep } from '../server-data/hajjData.js';
 
 const SITE_URL = 'https://islamibankingdiploma-4f7m.vercel.app';
 const SUPABASE_URL = 'https://cdgkjgjltlrihipnvpxb.supabase.co';
@@ -397,7 +397,7 @@ function escapeHtml(value) {
 }
 
 /**
- * Build the FAQPage JSON-LD for /faq from api/faqData.js (generated from
+ * Build the FAQPage JSON-LD for /faq from server-data/faqData.js (generated from
  * src/data/faq.json — the same source FaqSection.tsx renders).
  * Bengali is used: it is the site's default language and the version a
  * first-load visitor sees. The JSON is escaped the same way as the
@@ -437,7 +437,7 @@ function buildFaqBody() {
 /**
  * Prayer-times pages for crawlers: WebPage + BreadcrumbList + FAQPage.
  * FAQ answers are the same Bengali strings the SPA shows
- * (api/ramadanTimes.js — the single source of truth for both).
+ * (server-data/ramadanTimes.js — the single source of truth for both).
  */
 function buildPrayerJsonLd({ title, description, pageUrl, breadcrumbName, faqs }) {
   const json = JSON.stringify({
@@ -523,7 +523,7 @@ ${faqsHtml}
  * Dua library pages for crawlers: WebPage + BreadcrumbList + FAQPage
  * (the dua's own FAQs). The hub gets WebPage + BreadcrumbList only —
  * it has no real FAQs of its own. Grading strings are shown exactly as
- * stored in api/duaData.js (disputed gradings are never simplified to
+ * stored in server-data/duaData.js (disputed gradings are never simplified to
  * "সহিহ"); a null hisnulMuslimNo shows no number at all.
  */
 function buildDuaJsonLd({ title, description, pageUrl, breadcrumbName, faqs, isHub }) {
@@ -620,7 +620,7 @@ ${relatedHtml}
 /**
  * Islamic names pages for crawlers: WebPage + BreadcrumbList (reuses
  * buildHadithJsonLd — it is generic). Meanings/Arabic are shown exactly
- * as stored in api/namesData.js; a null source shows no source line at
+ * as stored in server-data/namesData.js; a null source shows no source line at
  * all, instead of a guessed one.
  */
 function buildNamesHubBody({ pageUrl }) {
@@ -660,7 +660,7 @@ function buildNamesListBody({ names, pageUrl, backUrl, backLabel }) {
 /**
  * Hajj & Umrah guide pages for crawlers: WebPage + BreadcrumbList +
  * FAQPage (step pages carry their FAQs; the hub carries its own).
- * Content comes from api/hajjData.js exactly as stored — references
+ * Content comes from server-data/hajjData.js exactly as stored — references
  * are shown with their verified source, never re-worded; a null
  * arabicBlock shows no Arabic block at all. Dua content is not
  * duplicated here: step pages link out to /dua/<slug> instead.
@@ -790,7 +790,7 @@ ${navHtml}
 /**
  * Hadith pages for crawlers: WebPage + BreadcrumbList (no FAQPage —
  * these pages have no FAQs). Grading strings are shown exactly as
- * stored in api/dailyHadithData.js / api/bisoyData.js; a null grading
+ * stored in server-data/dailyHadithData.js / server-data/bisoyData.js; a null grading
  * shows no grade at all, and a null translation shows no translation
  * line. Fabricated narrations are dropped, not badged (Ibn Majah 65
  * was removed from the iman topic before publishing).
@@ -1252,7 +1252,7 @@ function formatPrerenderDate(value) {
  * line (visible dates, not just JSON-LD — audit G-DATES), the first
  * ~600 words of the article body with its headings, the self-link, and
  * the same "আরও পড়ুন" related-reading links a human visitor sees in
- * ArticleDetailView (from api/relatedLinks.js). Articles with no
+ * ArticleDetailView (from server-data/relatedLinks.js). Articles with no
  * entries keep the old self-link-only tail.
  */
 function buildArticleBody({ title, pageUrl, slug, body, publishedDate, updatedAt }) {
@@ -1337,7 +1337,7 @@ async function fetchPublishedArticles() {
  * mirroring the client-side schema the SPA sets for the same hub
  * (src/components/SubjectHubPage.tsx via src/utils/seo.ts): the same
  * title, the same breadcrumb trail, and the same 5 FAQs from
- * src/data/subjectFaqs.ts (via api/subjectHubs.js).
+ * src/data/subjectFaqs.ts (via server-data/subjectHubs.js).
  */
 function buildSubjectHubJsonLd({ title, description, pageUrl, breadcrumbName, faqs }) {
   const json = JSON.stringify({
@@ -1378,7 +1378,7 @@ function buildSubjectHubJsonLd({ title, description, pageUrl, breadcrumbName, fa
  * Visible body for a subject hub page, so Googlebot sees the same 5 boxes,
  * exam-pattern table and FAQs a human visitor sees in SubjectHubPage.
  * The box links are derived from the live articles with the same
- * slug/tag mapping helpers the SPA uses (api/subjectHubs.js, bundled
+ * slug/tag mapping helpers the SPA uses (server-data/subjectHubs.js, bundled
  * from src/data/subjects.ts) — subjects with no published content show
  * the same "শীঘ্রই আসছে" note instead of invented links. The static
  * links (PDF library, previous questions, /diploma, home) are always

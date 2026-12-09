@@ -14,7 +14,7 @@
  * CAUTION: UrduPoint's Rangpur Shia page shows 05:15/18:02 — that is Fiqa
  * Jafria, NOT the Hanafi anchor. Do not "fix" the anchors from that page.
  */
-import { getDistrict, getDayTimes, formatTime24, getRamadanCalendar2027 } from '../api/ramadanTimes.js';
+import { getDistrict, getDayTimes, formatTime24, getRamadanCalendar2027 } from '../server-data/ramadanTimes.js';
 
 const ANCHORS = [
   { id: 'dhaka', sehri: '05:19', iftar: '17:50' },

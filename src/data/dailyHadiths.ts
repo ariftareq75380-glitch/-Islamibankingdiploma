@@ -4,7 +4,7 @@
  * Day 22 = 2026-12-09; 22 days × 4 = 88 hadiths; Arabic + Bengali
  * recovered verbatim from the 06:00 WhatsApp messages — see
  * ~/workspace/daily-hadith/data-audit.md).
- * The server copy api/dailyHadithData.js is generated from this JSON by
+ * The server copy server-data/dailyHadithData.js is generated from this JSON by
  * scripts/sync-daily-hadith-data.mjs (runs in `prebuild`), so the
  * prerender (api/og.js) can never drift from what the SPA shows.
  * Grading is displayed exactly as stored — null means no grade was

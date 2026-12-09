@@ -2,7 +2,7 @@
  * ইসলামিক নাম — ১২০টি যাচাই করা নাম (৬০ ছেলে + ৬০ মেয়ে)।
  * Source of truth: src/data/islamicNames.json (verified content; Arabic
  * and meanings are used as-is, never re-worded).
- * The server copy api/namesData.js is generated from this JSON by
+ * The server copy server-data/namesData.js is generated from this JSON by
  * scripts/sync-names-data.mjs (runs in `prebuild`), so the prerender
  * (api/og.js) can never drift from what the SPA shows.
  * Meanings are standard Arabic-dictionary / widely attested name-book

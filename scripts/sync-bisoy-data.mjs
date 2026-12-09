@@ -1,4 +1,4 @@
-// Regenerates api/bisoyData.js from src/data/bisoyTopics.json (the single
+// Regenerates server-data/bisoyData.js from src/data/bisoyTopics.json (the single
 // source of truth for the bisoy ayat-hadith library, also imported by
 // src/data/bisoyTopics.ts).
 // Runs automatically as `prebuild` before `bun run build`, so the server
@@ -17,7 +17,7 @@ const out = `// GENERATED FILE — do not edit by hand.
 // src/data/bisoyTopics.ts). Regenerate with:
 //   node scripts/sync-bisoy-data.mjs
 // (runs automatically as \`prebuild\` before \`bun run build\`).
-// Kept as a plain JS module inside api/ so the serverless function can
+// Kept as a plain JS module inside server-data/ so the serverless function can
 // import it without a JSON import, which Vercel's runtime rejects.
 // NOTE: grading strings are displayed exactly as stored — "দা'ঈফ" items
 // keep an honest Da'if badge; a null grading shows no badge (never
@@ -40,9 +40,9 @@ export function isBisoyTopicSlug(slug) {
 }
 `;
 
-writeFileSync(join(root, 'api/bisoyData.js'), out, 'utf8');
+writeFileSync(join(root, 'server-data/bisoyData.js'), out, 'utf8');
 const ayat = topics.reduce((n, t) => n + t.ayatCount, 0);
 const hadith = topics.reduce((n, t) => n + t.hadithCount, 0);
 console.log(
-  `api/bisoyData.js regenerated (${topics.length} topics, ${index.length} index entries, ${ayat} ayahs + ${hadith} hadiths).`,
+  `server-data/bisoyData.js regenerated (${topics.length} topics, ${index.length} index entries, ${ayat} ayahs + ${hadith} hadiths).`,
 );

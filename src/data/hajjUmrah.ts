@@ -2,7 +2,7 @@
  * হজ্জ ও ওমরাহ গাইড — /hajj-umrah hub + /hajj-umrah/:slug step pages.
  * Source of truth: src/data/hajjUmrah.json (verified content; Arabic,
  * references and gradings are used as-is, never re-worded).
- * The server copy api/hajjData.js is generated from this JSON by
+ * The server copy server-data/hajjData.js is generated from this JSON by
  * scripts/sync-hajj-data.mjs (runs in `prebuild`), so the prerender
  * (api/og.js) can never drift from what the SPA shows.
  *

@@ -13,7 +13,7 @@ interface FaqItem {
   answerEn: string;
 }
 
-// Shared data source (src/data/faq.json) — the server copy (api/faqData.js)
+// Shared data source (src/data/faq.json) — the server copy (server-data/faqData.js)
 // is generated from this file by scripts/sync-faq-data.mjs (prebuild).
 const faqData: FaqItem[] = faqDataJson as FaqItem[];
 

@@ -1,11 +1,11 @@
-// Regenerates api/subjectHubs.js from src/data/subjects.ts,
+// Regenerates server-data/subjectHubs.js from src/data/subjects.ts,
 // src/data/subjectFaqs.ts and src/data/bookDescriptors.ts (the single
 // source of truth for the DIB subject catalogue, the slug/tag -> subject
 // mapping helpers, the per-subject FAQs, and the hub book badges +
 // descriptors — also imported by src/components/SubjectHubPage.tsx and
 // the homepage subject cards). The TS sources are bundled with esbuild (a
 // devDependency already in the repo), so the mapping code and the 60 FAQs
-// in api/ are always the exact code/data the SPA renders — never a
+// in server-data/ are always the exact code/data the SPA renders — never a
 // hand-maintained copy. Runs automatically as `prebuild` before
 // `npm run build`, so the server copy can never drift. Run by hand with:
 //   node scripts/sync-subject-hubs.mjs
@@ -53,20 +53,20 @@ const out = `// GENERATED FILE — do not edit by hand.
 // + src/data/bookDescriptors.ts
 // (also imported by src/components/SubjectHubPage.tsx).
 // Bundled with esbuild from the TS sources, so the slug/tag mapping
-// helpers and the 60 FAQs in api/ are always the exact code/data the
+// helpers and the 60 FAQs in server-data/ are always the exact code/data the
 // SPA renders. Regenerate with:
 //   node scripts/sync-subject-hubs.mjs
 // (runs automatically as \`prebuild\` before \`npm run build\`).
-// Kept as a plain JS module inside api/ so the serverless function can
+// Kept as a plain JS module inside server-data/ so the serverless function can
 // import it without a TS transpilation step.
 ${bundled}`;
 
-writeFileSync(join(root, 'api/subjectHubs.js'), out, 'utf8');
+writeFileSync(join(root, 'server-data/subjectHubs.js'), out, 'utf8');
 
 const { SUBJECTS, SUBJECT_FAQS } = await import(
-  join(root, 'api/subjectHubs.js') + `?v=${Date.now()}`
+  join(root, 'server-data/subjectHubs.js') + `?v=${Date.now()}`
 );
 const faqCount = Object.values(SUBJECT_FAQS).reduce((n, list) => n + list.length, 0);
 console.log(
-  `api/subjectHubs.js regenerated (${SUBJECTS.length} subjects, ${faqCount} FAQs).`,
+  `server-data/subjectHubs.js regenerated (${SUBJECTS.length} subjects, ${faqCount} FAQs).`,
 );

@@ -16,7 +16,7 @@
  *   - complete guides (Bengali vs English, site-wide guide first)
  *   - past question banks (codes 101–106)
  *   - other articles, grouped by category
- * plus the 12 subject hubs (from api/subjectHubs.js) and the FAQs
+ * plus the 12 subject hubs (from server-data/subjectHubs.js) and the FAQs
  * (from src/data/faq.json, question + one-line answer).
  *
  * Nothing is invented: every entry comes from the live Supabase rows
@@ -33,7 +33,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
-import { SUBJECTS } from '../api/subjectHubs.js';
+import { SUBJECTS } from '../server-data/subjectHubs.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(__dirname, '..');
