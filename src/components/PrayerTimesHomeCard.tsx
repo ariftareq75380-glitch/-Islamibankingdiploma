@@ -1,5 +1,5 @@
 /**
- * Homepage card — today's Sehri/Iftar + next-waqt countdown.
+ * Homepage card — today's Sehri/Iftar + live waqt countdown.
  * Placed FIRST on the homepage (owner's order 8 Dec 2026), before the hero.
  * District comes from the same localStorage key the navbar strip/modal use
  * (ikl_selected_district_id); it also listens for the strip's
@@ -7,8 +7,10 @@
  * the visitor changes the district in the strip. Visitors can also change
  * the district right in the card (select in the header) — the choice is
  * saved to localStorage and broadcast so the strip/full page stay in sync.
- * The countdown pill reads "ইফতার হতে: X বাকি" whenever Maghrib is next
- * (Iftar = Maghrib), and "সেহরির শেষ হতে" when Fajr is next.
+ * The countdown pill counts to the end of the waqt that is running right
+ * now ("ফজর শেষ হতে", "এশা শেষ হতে", ...), or to the next prayer's start
+ * between waqts; "সেহরির শেষ হতে" only before Fajr, "ইফতার হতে" in
+ * Ramadan when Maghrib is next — see getWaqtCountdown in ramadanTimes.
  */
 import { useEffect, useMemo, useState, type ChangeEvent, type MouseEvent } from 'react';
 import { ChevronDown } from 'lucide-react';
@@ -19,7 +21,7 @@ import {
   isPrayerDistrictId,
   getDhakaParts,
   getDayTimes,
-  getNextWaqt,
+  getWaqtCountdown,
   isExpectedRamadan,
   formatTimeBn,
   formatCountdownBn,
@@ -81,20 +83,15 @@ export default function PrayerTimesHomeCard({ onNavigateUrl }: PrayerTimesHomeCa
     () => getDayTimes(district, parts.y, parts.m, parts.d),
     [district, parts.y, parts.m, parts.d],
   );
-  const next = useMemo(() => getNextWaqt(times, now), [times, now]);
   const inRamadan = isExpectedRamadan(parts.y, parts.m, parts.d);
+  const next = useMemo(() => getWaqtCountdown(times, now, inRamadan), [times, now, inRamadan]);
   const rozaNo = inRamadan
     ? Math.floor((Date.UTC(parts.y, parts.m - 1, parts.d) - Date.UTC(RAMADAN_2027.start.y, RAMADAN_2027.start.m - 1, RAMADAN_2027.start.d)) / 86400000) + 1
     : null;
 
-  // Iftar is Maghrib, so whenever Maghrib is the next waqt the pill counts
-  // down to Iftar ("ইফতার হতে: X বাকি"); Fajr counts down to Sehri's end.
-  const countdownLabel =
-    next.key === 'fajr'
-      ? 'সেহরির শেষ হতে'
-      : next.key === 'maghrib'
-        ? 'ইফতার হতে'
-        : `${next.labelBn} শুরু হতে`;
+  // Countdown pill: getWaqtCountdown already returns the right label
+  // ("ফজর শেষ হতে", "এশা শেষ হতে", "সেহরির শেষ হতে" only pre-Fajr...).
+  const countdownLabel = next.label;
 
   const go = (path: string) => (e: MouseEvent<HTMLAnchorElement>) => {
     e.preventDefault();
@@ -102,11 +99,11 @@ export default function PrayerTimesHomeCard({ onNavigateUrl }: PrayerTimesHomeCa
   };
 
   return (
-    <section className="max-w-7xl mx-auto px-4 sm:px-6 mt-6" aria-label="নামাজের সময় ও সেহরি-ইফতার">
+    <section className="max-w-7xl mx-auto px-4 sm:px-6 mt-6" aria-label="সেহরি, ইফতার ও নামাজের সময়সূচী">
       <div className="bg-white border border-stone-200 rounded-2xl overflow-hidden shadow-sm">
         <div className="bg-emerald-950 text-white px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 className="text-lg sm:text-xl font-bold">নামাজের সময় ও সেহরি-ইফতার</h2>
+            <h2 className="text-lg sm:text-xl font-bold">সেহরি, ইফতার ও নামাজের সময়সূচী</h2>
             <p className="text-xs text-emerald-200/90 mt-0.5 flex flex-wrap items-center gap-x-1">
               <span className="relative inline-flex items-center">
                 <select

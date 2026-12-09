@@ -14,6 +14,7 @@ import {
   getDhakaParts,
   getDayTimes,
   getNextWaqt,
+  getWaqtCountdown,
   isExpectedRamadan,
   formatTimeBn,
   formatCountdownBn,
@@ -103,12 +104,10 @@ export default function NamazSomoyPage({ initialDistrictId, onNavigateUrl }: Nam
     }
   };
 
-  const countdownLabel =
-    next.key === 'fajr'
-      ? 'সেহরির শেষ হতে'
-      : next.key === 'maghrib' && inRamadan
-        ? 'ইফতার হতে'
-        : `${next.labelBn} শুরু হতে`;
+  // Countdown pill counts to the end of the running waqt (getWaqtCountdown);
+  // `next` (getNextWaqt) is still used for the "পরের ওয়াক্ত" line below.
+  const countdown = useMemo(() => getWaqtCountdown(times, now, inRamadan), [times, now, inRamadan]);
+  const countdownLabel = countdown.label;
 
   const waqts = [
     { label: 'ফজর', time: times.fajr, note: 'সেহরির শেষ সময়' },
@@ -162,7 +161,7 @@ export default function NamazSomoyPage({ initialDistrictId, onNavigateUrl }: Nam
             {countdownLabel} • পরের ওয়াক্ত: {next.labelBn} ({formatTimeBn(next.at)})
           </p>
           <p className="mt-1 text-2xl sm:text-3xl font-bold text-emerald-950 tabular-nums">
-            {formatCountdownBn(next.at.getTime() - now.getTime())} বাকি
+            {formatCountdownBn(countdown.at.getTime() - now.getTime())} বাকি
           </p>
         </div>
 

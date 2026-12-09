@@ -196,6 +196,52 @@ export function getNextWaqt(times: DayTimes, now: Date = new Date()): NextWaqt {
   return { key: 'fajr', labelBn: 'ফজর', at: tomorrow.fajr };
 }
 
+export interface WaqtCountdown {
+  /** Pill label, e.g. 'ফজর শেষ হতে' — without the trailing ': X বাকি'. */
+  label: string;
+  /** The instant the countdown runs to. */
+  at: Date;
+}
+
+/**
+ * What the countdown pill should count to at `now`.
+ *
+ * FIX (9 Dec 2026 — owner's screenshot): the old pill always counted to the
+ * NEXT waqt's start, so from Isha until Fajr it showed "সেহরির শেষ হতে
+ * ~৯-১০ ঘণ্টা বাকি" at 7pm — technically the time to tomorrow's Fajr, but
+ * wrong: at 7pm the running waqt is Isha, not Sehri. Sehri's countdown
+ * only belongs in the pre-dawn hours.
+ *
+ * Rule — count to the end of the waqt that is running right now, or to the
+ * start of the next prayer when between waqts:
+ * - before Fajr ......... "সেহরির শেষ হতে" (at Fajr — Sehri ends at Fajr)
+ * - Fajr waqt ........... "ফজর শেষ হতে" (at sunrise)
+ * - sunrise → Dhuhr ..... "যোহর শুরু হতে" (at Dhuhr)
+ * - Dhuhr waqt .......... "যোহর শেষ হতে" (at Asr)
+ * - Asr waqt ............ "ইফতার হতে" in Ramadan (at Maghrib), else "আসর শেষ হতে"
+ * - Maghrib waqt ........ "মাগরিব শেষ হতে" (at Isha)
+ * - Isha waqt ........... "এশা শেষ হতে" (at tomorrow's Fajr)
+ */
+export function getWaqtCountdown(
+  times: DayTimes,
+  now: Date = new Date(),
+  inRamadan: boolean = false,
+): WaqtCountdown {
+  const t = now.getTime();
+  if (t < times.fajr.getTime()) return { label: 'সেহরির শেষ হতে', at: times.fajr };
+  if (t < times.sunrise.getTime()) return { label: 'ফজর শেষ হতে', at: times.sunrise };
+  if (t < times.dhuhr.getTime()) return { label: 'যোহর শুরু হতে', at: times.dhuhr };
+  if (t < times.asr.getTime()) return { label: 'যোহর শেষ হতে', at: times.asr };
+  if (t < times.maghrib.getTime()) {
+    return inRamadan
+      ? { label: 'ইফতার হতে', at: times.maghrib }
+      : { label: 'আসর শেষ হতে', at: times.maghrib };
+  }
+  if (t < times.isha.getTime()) return { label: 'মাগরিব শেষ হতে', at: times.isha };
+  const tomorrow = getDayTimes(times.district, times.y, times.m, times.d + 1);
+  return { label: 'এশা শেষ হতে', at: tomorrow.fajr };
+}
+
 // ---------------------------------------------------------------------------
 // Ramadan 2027 (1448) — EXPECTED dates, moon-sighting dependent.
 // 1 Ramadan 1448 expected Tue 9 Feb 2027 (first Taraweeh Mon 8 Feb evening).
