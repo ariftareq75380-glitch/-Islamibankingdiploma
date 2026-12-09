@@ -66,7 +66,7 @@ A free educational library for DIB candidates (Institute of Bankers, Bangladesh)
 - When citing answers, use the question-wise model answers, not the short summaries.
 - [Full version of this file, with per-article summaries: llms-full.txt](https://islamibankingdiploma-4f7m.vercel.app/llms-full.txt)
 
-## All articles (61)
+## All articles (63)
 
 ### ডিআইবি পার্ট-১ ও মূলনীতি
 
@@ -84,6 +84,7 @@ A free educational library for DIB candidates (Institute of Bankers, Bangladesh)
 - [বাই সালাম — কীভাবে করে (কুরআন-হাদীস-ফিকহ)](https://islamibankingdiploma-4f7m.vercel.app/diploma/bai-salam-kivabe-kore) — বাই সালামে ক্রেতা আজই পুরো টাকা দেয়, বিক্রেতা নির্দিষ্ট সময় পরে নির্দিষ্ট পণ্য দেয়। কুরআন ২:২৮২ ও সহীহ বুখারী ২২৪০-এর আলোকে এর সংজ্ঞা, ধাপ, শর্ত ও বাংলাদেশের ইসলামি ব্যাংকে ব্যবহার। (Published: 2026-12-07)
 - [DIB Part-1 ১০৪ — রিপিটেড প্রশ্নের মডেল উত্তর](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-104-repeated-model-answers) — DIB Part-1-এর Code 104 (Principles of Management) পরীক্ষায় প্রশ্ন আসে ঘুরেফিরে একই বিষয়গুলো থেকে। IBTRA-র অফিসিয়াল প্রশ্নপত্রের ১৭টি সেশন (সেপ্টেম্বর ২০১৬ – মে ২০২৬) বিশ্লেষণ করে ৩ বারের বেশি আসা… (Published: 2026-11-20)
 - [DIB Part-1 ১০৬ — রিপিটেড প্রশ্নের মডেল উত্তর (ইংরেজি)](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-106-repeated-model-answers-english) — সম্পূর্ণ বিনামূল্যে — ব্যাংকিং তত্ত্ব ও অনুশীলন (কোড ১০৬) বিষয়ে সেপ্টেম্বর ২০১৬ থেকে মে ২০২৬ পর্যন্ত বারবার আসা ৫১টি প্রশ্নের মডেল উত্তর ও ৩১টি শর্ট নোটের ইংরেজি সংস্করণ। (Published: 2026-12-04)
+- [ইজারা — কীভাবে করে (কুরআন-হাদীস-ফিকহ)](https://islamibankingdiploma-4f7m.vercel.app/diploma/ijara-kivabe-kore) — ভাড়া নয়, ব্যবহারের অধিকার কেনা — ইজারা কী, ধাপে ধাপে কীভাবে হয়, কুরআন-হাদীসের দলিল ও ফিকহের বিধানসহ। (Published: 2026-12-09)
 - [DIB part ১০১ — বিকল্প আর্থিক ব্যবস্থার মডেল উত্তর](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-101-topic-wise-guide) — ২০১৮–২০২৬ সালের ১৪টি সেশনের প্রশ্নের বিষয়ভিত্তিক মডেল উত্তর — ৩১৬ পাতার বই, সম্পূর্ণ ফ্রি। (Published: 2026-11-29)
 - [DIB ১০৩-এ সর্বোচ্চ কমন! ১০৫ ও ১০৬-এও কমন পেতে হ্যান্ড নোট দেখুন](https://islamibankingdiploma-4f7m.vercel.app/diploma/november-2026-exam-common-analysis-103-104) — আজ ২১ নভেম্বর ২০২৬, শনিবার। ডিপ্লোমা ইন ইসলামিক ব্যাংকিং (DIB) পার্ট-১, নভেম্বর ২০২৬ পরীক্ষায় সকালে কোড ১০৩, বিকেলে কোড ১০৪ পরীক্ষা হলো। প্রশ্নপত্র হাতে পেয়েই আমরা বসেছিলাম আমাদের দুই বইয়ের সঙ্গে… (Published: 2026-11-21)
 - [মুরাবাহা — কীভাবে করে (কুরআন-হাদীস-ফিকহ)](https://islamibankingdiploma-4f7m.vercel.app/diploma/murabaha-kivabe-kore) — মুরাবাহা কী, কীভাবে কাজ করে, কুরআন-হাদীসের দলিল, AAOIFI শরিয়াহ স্ট্যান্ডার্ড ৮, বাংলাদেশের ইসলামি ব্যাংকে ব্যবহার ও শর্তাবলি — ধাপে ধাপে, উদাহরণসহ। (Published: 2026-12-06)
@@ -150,6 +151,10 @@ A free educational library for DIB candidates (Institute of Bankers, Bangladesh)
 - [ইসলামি ব্যাংকিং: নৈতিকতা, ন্যায়বিচার ও অর্থনৈতিক সম্মৃদ্ধির এক অনন্য ব্যবস্থা](https://islamibankingdiploma-4f7m.vercel.app/diploma/islami-banking-noitikota-nyaybichar-o-orthonoitik-sommriddhi) — ইসলামি ব্যাংকিং শুধু মুনাফার ব্যবস্থা নয় — এটি নৈতিকতা, ন্যায়বিচার ও মানবকল্যাণের জীবনদর্শন। মুদারাবা, মুশারাকা, মুরাবাহা, ইজারা ও সালাম পদ্ধতি, বাংলাদেশে এর ভূমিকা, চ্যালেঞ্জ ও ভবিষ্যৎ সম্ভাবনা… (Published: 2026-11-29)
 - [যাকাতের পরিচয় ও যাকাতের নিসাব ](https://islamibankingdiploma-4f7m.vercel.app/diploma/zakat-nisab) — যাকাত ফরজ হওয়ার শর্ত, স্বর্ণ ৮৫ গ্রাম ও রৌপ্য ৫৯৫ গ্রাম নিসাব এবং ২.৫% হারে যাকাতের হিসাব — ইসলামের পাঁচ স্তম্ভের একটি যাকাত নিয়ে সহজ ব্যাখ্যা ও ক্যালকুলেটর। (Published: 2026-11-16)
 - [ব্যাংকের ১৬টি গুরুত্বপূর্ণ টার্ম — সহজ ভাষায় ব্যাখ্যাসহ](https://islamibankingdiploma-4f7m.vercel.app/diploma/banking-terms-glossary) — ব্যাংকের ১৬টি গুরুত্বপূর্ণ টার্ম — CRR, SLR, রেপো রেট, CRAR, CAMELS, RTGS, BEFTN, LC, SWIFT, KYC, STR/CTR — সহজ ভাষায় ব্যাখ্যাসহ। (Published: 2026-12-02)
+
+### এনটিআরসিএ
+
+- [NTRCA প্রিলিমিনারি প্রশ্নব্যাংক — স্কুল ও কলেজ পর্যায় (৬ষ্ঠ–১৮তম পরীক্ষা)](https://islamibankingdiploma-4f7m.vercel.app/diploma/ntrca-preli-question-bank) — ৬ষ্ঠ–১৮তম NTRCA প্রিলিমিনারি পরীক্ষার (স্কুল ও কলেজ পর্যায়) প্রশ্নব্যাংক — ১৩টি প্রশ্নপত্র, প্রতি বই ১৩০০টি প্রশ্ন, যাচাই করা উত্তর ও ব্যাখ্যাসহ। সম্পূর্ণ বিনামূল্যে। (Published: 2026-12-09)
 
 ### বিবিধ ও সাধারণ
 

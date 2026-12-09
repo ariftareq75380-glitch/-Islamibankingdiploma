@@ -1372,6 +1372,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
           'Islamic Economics & Banking': 'islamic-economics',
           'Islamic Essays & Research': 'islamic-essays',
           'Islamic Topics': 'islamic-essays',
+          'NTRCA': 'ntrca',
         };
         const mapped = menuByCategory[full.category || ''];
         if (mapped) {

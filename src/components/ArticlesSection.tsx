@@ -20,7 +20,8 @@ export const VALID_ARTICLE_MENU_CATEGORIES = [
   'bfiu',
   'islamic-economics',
   'islamic-essays',
-  'miscellaneous'
+  'miscellaneous',
+  'ntrca'
 ] as const;
 
 export type ArticleMenuCategoryKey = typeof VALID_ARTICLE_MENU_CATEGORIES[number];
@@ -61,6 +62,12 @@ export const ARTICLE_MENU_META: Record<ArticleMenuCategoryKey, { en: string; bn:
     bn: 'বিবিধ',
     descEn: 'Exam tips, preparation roadmaps, and career development guidance',
     descBn: 'পরীক্ষা প্রস্তুতি কৌশল, ৬০ দিনের মাস্টার প্ল্যান ও সাধারণ দিকনির্দেশনা'
+  },
+  'ntrca': {
+    en: 'NTRCA',
+    bn: 'এনটিআরসিএ',
+    descEn: 'NTRCA preliminary question bank — school and college level, 6th–18th exams',
+    descBn: 'এনটিআরসিএ প্রিলিমিনারি প্রশ্নব্যাংক — স্কুল ও কলেজ পর্যায়, ৬ষ্ঠ–১৮তম পরীক্ষা'
   }
 };
 

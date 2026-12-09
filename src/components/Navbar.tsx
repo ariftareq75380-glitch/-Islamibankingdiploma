@@ -277,9 +277,13 @@ export const Navbar: React.FC<NavbarProps> = ({
   // (DES-1: 9 links overflowed, clipping FAQ / "লেখা পাঠান" / tools).
   // job-circulars, education-news and faq live in the drawer instead.
   // Quiz hidden 4 Dec 2026 (paused for now — restore the line below to bring it back).
-  const primaryDesktopLinks = [
+  // NTRCA added 9 Dec 2026 (owner's order): links straight to the
+  // NTRCA question-bank article via `href` (no 'ntrca' tab/route exists).
+  const primaryDesktopLinks: { tab: ActiveTab; labelBn: string; labelEn: string; isNew?: boolean; isGoldButton?: boolean; href?: string }[] = [
     { tab: 'home' as ActiveTab, labelBn: 'হোম', labelEn: 'Home' },
     { tab: 'previous-questions' as ActiveTab, labelBn: 'বিগত প্রশ্ন', labelEn: 'Past Papers' },
+    // NTRCA question bank (school + college, 6th–18th) — direct article link.
+    { tab: 'diploma' as ActiveTab, labelBn: 'এনটিআরসিএ', labelEn: 'NTRCA', href: '/diploma/ntrca-preli-question-bank' },
     { tab: 'mock-test' as ActiveTab, labelBn: 'মডেল টেস্ট', labelEn: 'Mock Test', isNew: true },
     { tab: 'zakat-calculator' as ActiveTab, labelBn: 'যাকাত ক্যালকুলেটর', labelEn: 'Zakat Calculator' },
     { tab: 'dua' as ActiveTab, labelBn: 'দোয়ার ভান্ডার', labelEn: 'Dua Library' },
@@ -295,7 +299,7 @@ export const Navbar: React.FC<NavbarProps> = ({
     <>
       <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-stone-200/90 shadow-2xs">
       {/* Main Top Navigation Header */}
-      <div className="max-w-7xl mx-auto px-3 sm:px-4 lg:px-8">
+      <div className="max-w-7xl mx-auto px-3 sm:px-4 lg:px-4">
         <div className="flex items-center justify-between gap-2 sm:gap-4 h-15 sm:h-16">
           
           {/* Left: Menu Button + Logo & Brand Wordmark Area */}
@@ -342,7 +346,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           {/* Desktop Primary Nav */}
           <nav 
             ref={dropdownRef}
-            className="hidden xl:flex items-center gap-2 xl:gap-3 text-xs xl:text-sm font-medium text-stone-600"
+            className="hidden xl:flex items-center gap-1 xl:gap-2 text-xs xl:text-sm font-medium text-stone-600"
             aria-label="Main Navigation"
           >
             {/* 1. DIB Exam Dropdown */}
@@ -355,7 +359,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 type="button"
                 onClick={() => handleDropdownToggle('dib-exam')}
                 aria-expanded={activeDropdown === 'dib-exam'}
-                className="py-1 px-2 rounded-lg hover:text-[#14532D] hover:bg-emerald-50/70 transition-colors flex items-center gap-1 font-bengali font-semibold text-stone-700 cursor-pointer whitespace-nowrap shrink-0"
+                className="py-1 px-1.5 rounded-lg hover:text-[#14532D] hover:bg-emerald-50/70 transition-colors flex items-center gap-1 font-bengali font-semibold text-stone-700 cursor-pointer whitespace-nowrap shrink-0"
               >
                 <span>{lang === 'bn' ? 'ডিআইবি পরীক্ষা' : 'DIB Exam'}</span>
                 <ChevronDown className={`w-3.5 h-3.5 text-stone-400 transition-transform ${activeDropdown === 'dib-exam' ? 'rotate-180' : ''}`} />
@@ -406,7 +410,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             {/* 2. PDF Corner Direct Link */}
             <button
               onClick={() => handleNavigate('/pdf-library', 'pdf-library')}
-              className={`transition-colors whitespace-nowrap shrink-0 py-1 px-2 rounded-lg flex items-center gap-1.5 font-bengali cursor-pointer ${
+              className={`transition-colors whitespace-nowrap shrink-0 py-1 px-1.5 rounded-lg flex items-center gap-1.5 font-bengali cursor-pointer ${
                 activeTab === 'pdf-library'
                   ? 'text-[#047857] font-bold bg-emerald-50/80 border-b-2 border-[#047857]'
                   : 'text-stone-700 hover:text-[#14532D] hover:bg-emerald-50/70 font-semibold'
@@ -426,7 +430,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 type="button"
                 onClick={() => handleDropdownToggle('articles')}
                 aria-expanded={activeDropdown === 'articles'}
-                className="py-1 px-2 rounded-lg hover:text-[#14532D] hover:bg-emerald-50/70 transition-colors flex items-center gap-1 font-bengali font-semibold text-stone-700 cursor-pointer whitespace-nowrap shrink-0"
+                className="py-1 px-1.5 rounded-lg hover:text-[#14532D] hover:bg-emerald-50/70 transition-colors flex items-center gap-1 font-bengali font-semibold text-stone-700 cursor-pointer whitespace-nowrap shrink-0"
               >
                 <span>{lang === 'bn' ? 'আর্টিকেলসমূহ' : 'Articles'}</span>
                 <ChevronDown className={`w-3.5 h-3.5 text-stone-400 transition-transform ${activeDropdown === 'articles' ? 'rotate-180' : ''}`} />
@@ -488,7 +492,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               item.isGoldButton ? (
                 <button
                   key={item.tab}
-                  onClick={() => handleNavigate(`/${item.tab === 'home' ? '' : item.tab}`, item.tab)}
+                  onClick={() => handleNavigate(item.href ?? `/${item.tab === 'home' ? '' : item.tab}`, item.tab)}
                   className="transition-colors whitespace-nowrap shrink-0 px-3 py-1.5 rounded-full bg-[#D4AF37] hover:bg-[#c9a227] text-[#14532D] text-xs font-bold shadow-xs flex items-center gap-1.5 font-bengali cursor-pointer"
                 >
                   <PenLine className="w-3.5 h-3.5" />
@@ -497,7 +501,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               ) : (
               <button
                 key={item.tab}
-                onClick={() => handleNavigate(`/${item.tab === 'home' ? '' : item.tab}`, item.tab)}
+                onClick={() => handleNavigate(item.href ?? `/${item.tab === 'home' ? '' : item.tab}`, item.tab)}
                 className={`transition-colors whitespace-nowrap shrink-0 py-1 flex items-center gap-1 font-bengali cursor-pointer ${
                   activeTab === item.tab
                     ? 'text-[#047857] font-bold border-b-2 border-[#047857]'
@@ -769,6 +773,31 @@ export const Navbar: React.FC<NavbarProps> = ({
                       </div>
                       <div className="text-[10px] text-stone-500">
                         {lang === 'bn' ? 'এনটিআরসিএ ও শিক্ষা বিষয়ক যাচাই করা খবর' : 'Open /education-news'}
+                      </div>
+                    </div>
+                  </div>
+                  <ChevronRight className="w-3.5 h-3.5 text-stone-400" />
+                </button>
+
+                {/* NTRCA Link (owner's order 9 Dec 2026 — question-bank
+                    article: school + college, 6th–18th exams) */}
+                <button
+                  onClick={() => {
+                    handleNavigate('/diploma/ntrca-preli-question-bank', 'diploma');
+                    setMobileMenuOpen(false);
+                  }}
+                  className="w-full text-left px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center justify-between min-h-[42px] cursor-pointer text-stone-800 hover:bg-stone-50 border border-stone-200/80"
+                >
+                  <div className="flex items-center gap-2.5">
+                    <div className="p-1.5 rounded-lg bg-emerald-50 text-emerald-700">
+                      <GraduationCap className="w-4 h-4" />
+                    </div>
+                    <div>
+                      <div className="font-bold text-stone-900 leading-snug">
+                        {lang === 'bn' ? 'এনটিআরসিএ (NTRCA)' : 'NTRCA'}
+                      </div>
+                      <div className="text-[10px] text-stone-500">
+                        {lang === 'bn' ? 'প্রিলিমিনারি প্রশ্নব্যাংক — স্কুল ও কলেজ পর্যায়' : 'Open /diploma/ntrca-preli-question-bank'}
                       </div>
                     </div>
                   </div>

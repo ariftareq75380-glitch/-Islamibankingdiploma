@@ -93,7 +93,7 @@ A free educational library for DIB candidates (Institute of Bankers, Bangladesh)
 ## Complete guides (English) — DIB Part 1 (0)
 
 
-## Past question banks (all codes 101–106, Sep 2016–May 2026) (6)
+## Past question banks (all codes 101–106, Sep 2016–May 2026) (7)
 
 - [ডিআইবি কোড ১০১ — বিগত সালের প্রশ্ন](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-101-question-bank)
 - [ডিআইবি কোড ১০২ — বিগত সালের প্রশ্নপত্র (সেপ্টেম্বর ২০১৬–মে ২০২৬)](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-102-question-bank)
@@ -101,6 +101,7 @@ A free educational library for DIB candidates (Institute of Bankers, Bangladesh)
 - [ডিআইবি কোড ১০৪ — বিগত সালের প্রশ্ন](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-104-question-bank)
 - [ডিআইবি কোড ১০৫ — বিগত সালের প্রশ্ন](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-105-question-bank)
 - [ডিআইবি কোড ১০৬ — বিগত সালের প্রশ্ন](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-106-question-bank)
+- [NTRCA প্রিলিমিনারি প্রশ্নব্যাংক — স্কুল ও কলেজ পর্যায় (৬ষ্ঠ–১৮তম পরীক্ষা)](https://islamibankingdiploma-4f7m.vercel.app/diploma/ntrca-preli-question-bank)
 
 ## Subject hubs (DIB Part 1 & Part 2)
 
@@ -117,10 +118,11 @@ A free educational library for DIB candidates (Institute of Bankers, Bangladesh)
 - [Code 205 — ই-ব্যাংকিং (DIB Part 2)](https://islamibankingdiploma-4f7m.vercel.app/subject/205)
 - [Code 206 — ক্ষুদ্রঋণ ও পল্লী ব্যাংকিং: প্রচলিত ও ইসলামী (DIB Part 2)](https://islamibankingdiploma-4f7m.vercel.app/subject/206)
 
-## Other articles (34)
+## Other articles (35)
 
 ### ডিআইবি পার্ট-১ ও মূলনীতি
 
+- [ইজারা — কীভাবে করে (কুরআন-হাদীস-ফিকহ)](https://islamibankingdiploma-4f7m.vercel.app/diploma/ijara-kivabe-kore)
 - [বাই মুআজ্জাল — কীভাবে করে (কুরআন-হাদীস-ফিকহ)](https://islamibankingdiploma-4f7m.vercel.app/diploma/bai-muajjal-kivabe-kore)
 - [বাই সালাম — কীভাবে করে (কুরআন-হাদীস-ফিকহ)](https://islamibankingdiploma-4f7m.vercel.app/diploma/bai-salam-kivabe-kore)
 - [মুরাবাহা — কীভাবে করে (কুরআন-হাদীস-ফিকহ)](https://islamibankingdiploma-4f7m.vercel.app/diploma/murabaha-kivabe-kore)

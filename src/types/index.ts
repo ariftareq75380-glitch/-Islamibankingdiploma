@@ -58,7 +58,8 @@ export type ArticleMenuCategory =
   | 'dib-part-2' 
   | 'islamic-economics' 
   | 'islamic-essays' 
-  | 'miscellaneous';
+  | 'miscellaneous'
+  | 'ntrca';
 
 export interface Article {
   id: string;
@@ -82,7 +83,7 @@ export interface Article {
   relatedResourceIds?: string[];
   status?: 'published' | 'draft';
   isDraft?: boolean;
-  menuCategory?: 'dib-part-1' | 'dib-part-2' | 'islamic-economics' | 'islamic-essays' | 'miscellaneous';
+  menuCategory?: 'dib-part-1' | 'dib-part-2' | 'islamic-economics' | 'islamic-essays' | 'miscellaneous' | 'ntrca';
   publishedAt?: string | null;
   pdfId?: string | null;
   pdfUrl?: string | null;
