@@ -197,7 +197,7 @@ A free educational library for DIB candidates (Institute of Bankers, Bangladesh)
 - When citing answers, use the question-wise model answers, not the short summaries.
 - [Full version of this file, with per-article summaries: llms-full.txt](https://islamibankingdiploma-4f7m.vercel.app/llms-full.txt)
 
-## All articles (63)
+## All articles (75)
 
 ### ডিআইবি পার্ট-১ ও মূলনীতি
 
@@ -236,6 +236,21 @@ A free educational library for DIB candidates (Institute of Bankers, Bangladesh)
 - [DIB part ১০৬ — ২০২৩–২০২৫ সালের প্রশ্নের মডেল উত্তর](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-106-model-answers-2023-2025) — ২০২৩–২০২৫ সালের ৬টি প্রশ্নপত্রের ৪২টি মূল প্রশ্ন ও ৪৮টি শর্ট নোটের মডেল উত্তর — সাল অনুযায়ী সাজানো, প্রথমে ২০২৫, তারপর ২০২৪, তারপর ২০২৩। (Published: 2026-11-26)
 - [DIB Part-1 ১০২ — রিপিটেড প্রশ্নের মডেল উত্তর (ইংরেজি)](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-102-repeated-model-answers-english) — সম্পূর্ণ বিনামূল্যে — অর্থনীতির মূলনীতি: প্রচলিত ও ইসলামী (কোড ১০২) বিষয়ে সেপ্টেম্বর ২০১৬ থেকে মে ২০২৬ পর্যন্ত ১৭টি সেশনের বারবার আসা ৩৯টি প্রশ্নের মডেল উত্তর ও ১৫টি শর্ট নোট। (Published: 2026-12-05)
 - [ডিআইবি কোড ১০৪ — বিগত সালের প্রশ্ন](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-104-question-bank) — ডিআইবি পার্ট-১ কোড ১০৪ ব্যবস্থাপনার মূলনীতি বিষয়ের সেপ্টেম্বর ২০১৬ থেকে মে ২০২৬ পর্যন্ত ১৭ সেশনের বিগত সালের প্রশ্নপত্র — মোট ১৩৬টি প্রশ্ন, ৩৭৭টি অংশ ও ১৩৬টি শর্ট নোট, ৩৮ পৃষ্ঠা। সম্পূর্ণ… (Published: 2026-12-04)
+
+### নিয়োগ বিজ্ঞপ্তি
+
+- [ভূমি মন্ত্রণালয় সার্ভেয়ার নিয়োগ বিজ্ঞপ্তি ২০২৬ — ৩০২ পদ](https://islamibankingdiploma-4f7m.vercel.app/diploma/bhumi-montronaloy-surveyor-niyog-biggopti-2026) — ভূমি মন্ত্রণালয়ে সার্ভেয়ার পদে ৩০২ জনকে নিয়োগ দেওয়া হবে। অনলাইনে আবেদনের শেষ তারিখ ১২ জানুয়ারি ২০২৭। (Published: 2026-12-10)
+- [মাদ্রাসা শিক্ষা অধিদপ্তর নিয়োগ বিজ্ঞপ্তি ২০২৬ — ৬ পদ](https://islamibankingdiploma-4f7m.vercel.app/diploma/madrasa-shikkha-odhidoptor-niyog-biggopti-2026) — মাদ্রাসা শিক্ষা অধিদপ্তরে বিভিন্ন পদে ৬ জনকে নিয়োগ দেওয়া হবে। অনলাইনে আবেদনের শেষ তারিখ ৩১ ডিসেম্বর ২০২৬। (Published: 2026-12-10)
+- [বাংলাদেশ প্রতিযোগিতা কমিশন নিয়োগ বিজ্ঞপ্তি ২০২৬ — ৩ পদ](https://islamibankingdiploma-4f7m.vercel.app/diploma/protijogita-commission-niyog-biggopti-2026) — বাংলাদেশ প্রতিযোগিতা কমিশনে সহকারী পরিচালক পদে ৩ জনকে নিয়োগ দেওয়া হবে। অনলাইনে আবেদনের শেষ তারিখ ০৫ জানুয়ারি ২০২৭। (Published: 2026-12-10)
+- [কর অঞ্চল-২৩ নিয়োগ বিজ্ঞপ্তি ২০২৬ — ৬৩ পদ](https://islamibankingdiploma-4f7m.vercel.app/diploma/kor-onchol-23-niyog-biggopti-2026) — কর কমিশনারের কার্যালয়, কর অঞ্চল-২৩, ঢাকায় বিভিন্ন পদে ৬৩ জনকে নিয়োগ দেওয়া হবে। অনলাইনে আবেদনের শেষ তারিখ ২৩ ডিসেম্বর ২০২৬। (Published: 2026-12-10)
+- [কর অঞ্চল-সিলেট নিয়োগ বিজ্ঞপ্তি ২০২৬ — ৩৬ পদ](https://islamibankingdiploma-4f7m.vercel.app/diploma/kor-onchol-sylhet-niyog-biggopti-2026) — কর কমিশনারের কার্যালয়, কর অঞ্চল-সিলেটে বিভিন্ন পদে ৩৬ জনকে নিয়োগ দেওয়া হবে। অনলাইনে আবেদনের শেষ তারিখ ২২ ডিসেম্বর ২০২৬। (Published: 2026-12-10)
+- [পটুয়াখালী বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয় নিয়োগ বিজ্ঞপ্তি ২০২৬ — ২৪ পদ](https://islamibankingdiploma-4f7m.vercel.app/diploma/pstu-niyog-biggopti-2026) — পটুয়াখালী বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয়ে বিভিন্ন পদে ২৪ জনকে নিয়োগ দেওয়া হবে। ডাকযোগে বা সরাসরি আবেদনের শেষ তারিখ ১৫ ডিসেম্বর ২০২৬। (Published: 2026-12-10)
+- [বাংলাদেশ পুলিশ ক্যাডেট সাব-ইন্সপেক্টর নিয়োগ বিজ্ঞপ্তি ২০২৬](https://islamibankingdiploma-4f7m.vercel.app/diploma/police-cadet-si-niyog-biggopti-2026) — বাংলাদেশ পুলিশে ক্যাডেট সাব-ইন্সপেক্টর (নিরস্ত্র) পদে নিয়োগের বিজ্ঞপ্তি প্রকাশিত হয়েছে। অনলাইনে আবেদনের শেষ তারিখ ২৬ ডিসেম্বর ২০২৬। (Published: 2026-12-10)
+- [দুদক নিয়োগ বিজ্ঞপ্তি ২০২৬ — ১৫৯ পদ](https://islamibankingdiploma-4f7m.vercel.app/diploma/dudok-niyog-biggopti-2026) — দুর্নীতি দমন কমিশনে বিভিন্ন পদে ১৫৯ জনকে নিয়োগ দেওয়া হবে। অনলাইনে আবেদনের শেষ তারিখ ৩১ ডিসেম্বর ২০২৬। (Published: 2026-12-10)
+- [রেঞ্জ ডিআইজি চট্টগ্রাম নিয়োগ বিজ্ঞপ্তি ২০২৬ — ৪ পদ](https://islamibankingdiploma-4f7m.vercel.app/diploma/dig-ctg-police-niyog-biggopti-2026) — রেঞ্জ ডিআইজি'র কার্যালয়, বাংলাদেশ পুলিশ, চট্টগ্রামে বিভিন্ন পদে ৪ জনকে নিয়োগ দেওয়া হবে। অনলাইনে আবেদনের শেষ তারিখ ০৮ জানুয়ারি ২০২৭। (Published: 2026-12-10)
+- [জনস্বাস্থ্য প্রকৌশল অধিদপ্তর নিয়োগ বিজ্ঞপ্তি ২০২৬ — ২১ পদ](https://islamibankingdiploma-4f7m.vercel.app/diploma/dphe-niyog-biggopti-2026) — জনস্বাস্থ্য প্রকৌশল অধিদপ্তর (ডিপিএইচই), ঢাকায় বিভিন্ন পদে ২১ জনকে নিয়োগ দেওয়া হবে। অনলাইনে আবেদনের শেষ তারিখ ১২ জানুয়ারি ২০২৭। (Published: 2026-12-10)
+- [স্বাস্থ্য প্রকৌশল অধিদপ্তর নিয়োগ বিজ্ঞপ্তি ২০২৬ — ১১২ পদ](https://islamibankingdiploma-4f7m.vercel.app/diploma/hed-niyog-biggopti-2026) — স্বাস্থ্য প্রকৌশল অধিদপ্তর (এইচইডি)-তে বিভিন্ন পদে ১১২ জনকে নিয়োগ দেওয়া হবে। অনলাইনে আবেদনের শেষ তারিখ ৩১ ডিসেম্বর ২০২৬। (Published: 2026-12-10)
+- [বাংলাদেশ সেনাবাহিনী ধর্মীয় পরামর্শদানকারী নিয়োগ বিজ্ঞপ্তি ২০২৬ — ১৩৬ পদ](https://islamibankingdiploma-4f7m.vercel.app/diploma/senabahini-dhormio-poramorshodata-niyog-biggopti-2026) — বাংলাদেশ সেনাবাহিনীতে ধর্মীয় পরামর্শদানকারী কর্মকর্তা পদে ১৩৬ জনকে নিয়োগ দেওয়া হবে। অনলাইনে আবেদনের শেষ তারিখ ০৮ জানুয়ারি ২০২৭। (Published: 2026-12-10)
 
 ### শিক্ষা সংবাদ
 

@@ -249,7 +249,22 @@ A free educational library for DIB candidates (Institute of Bankers, Bangladesh)
 - [Code 205 — ই-ব্যাংকিং (DIB Part 2)](https://islamibankingdiploma-4f7m.vercel.app/subject/205)
 - [Code 206 — ক্ষুদ্রঋণ ও পল্লী ব্যাংকিং: প্রচলিত ও ইসলামী (DIB Part 2)](https://islamibankingdiploma-4f7m.vercel.app/subject/206)
 
-## Other articles (35)
+## Other articles (47)
+
+### নিয়োগ বিজ্ঞপ্তি
+
+- [ভূমি মন্ত্রণালয় সার্ভেয়ার নিয়োগ বিজ্ঞপ্তি ২০২৬ — ৩০২ পদ](https://islamibankingdiploma-4f7m.vercel.app/diploma/bhumi-montronaloy-surveyor-niyog-biggopti-2026)
+- [রেঞ্জ ডিআইজি চট্টগ্রাম নিয়োগ বিজ্ঞপ্তি ২০২৬ — ৪ পদ](https://islamibankingdiploma-4f7m.vercel.app/diploma/dig-ctg-police-niyog-biggopti-2026)
+- [জনস্বাস্থ্য প্রকৌশল অধিদপ্তর নিয়োগ বিজ্ঞপ্তি ২০২৬ — ২১ পদ](https://islamibankingdiploma-4f7m.vercel.app/diploma/dphe-niyog-biggopti-2026)
+- [দুদক নিয়োগ বিজ্ঞপ্তি ২০২৬ — ১৫৯ পদ](https://islamibankingdiploma-4f7m.vercel.app/diploma/dudok-niyog-biggopti-2026)
+- [স্বাস্থ্য প্রকৌশল অধিদপ্তর নিয়োগ বিজ্ঞপ্তি ২০২৬ — ১১২ পদ](https://islamibankingdiploma-4f7m.vercel.app/diploma/hed-niyog-biggopti-2026)
+- [কর অঞ্চল-২৩ নিয়োগ বিজ্ঞপ্তি ২০২৬ — ৬৩ পদ](https://islamibankingdiploma-4f7m.vercel.app/diploma/kor-onchol-23-niyog-biggopti-2026)
+- [কর অঞ্চল-সিলেট নিয়োগ বিজ্ঞপ্তি ২০২৬ — ৩৬ পদ](https://islamibankingdiploma-4f7m.vercel.app/diploma/kor-onchol-sylhet-niyog-biggopti-2026)
+- [মাদ্রাসা শিক্ষা অধিদপ্তর নিয়োগ বিজ্ঞপ্তি ২০২৬ — ৬ পদ](https://islamibankingdiploma-4f7m.vercel.app/diploma/madrasa-shikkha-odhidoptor-niyog-biggopti-2026)
+- [বাংলাদেশ পুলিশ ক্যাডেট সাব-ইন্সপেক্টর নিয়োগ বিজ্ঞপ্তি ২০২৬](https://islamibankingdiploma-4f7m.vercel.app/diploma/police-cadet-si-niyog-biggopti-2026)
+- [বাংলাদেশ প্রতিযোগিতা কমিশন নিয়োগ বিজ্ঞপ্তি ২০২৬ — ৩ পদ](https://islamibankingdiploma-4f7m.vercel.app/diploma/protijogita-commission-niyog-biggopti-2026)
+- [পটুয়াখালী বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয় নিয়োগ বিজ্ঞপ্তি ২০২৬ — ২৪ পদ](https://islamibankingdiploma-4f7m.vercel.app/diploma/pstu-niyog-biggopti-2026)
+- [বাংলাদেশ সেনাবাহিনী ধর্মীয় পরামর্শদানকারী নিয়োগ বিজ্ঞপ্তি ২০২৬ — ১৩৬ পদ](https://islamibankingdiploma-4f7m.vercel.app/diploma/senabahini-dhormio-poramorshodata-niyog-biggopti-2026)
 
 ### ডিআইবি পার্ট-১ ও মূলনীতি
 
