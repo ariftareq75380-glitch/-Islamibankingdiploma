@@ -12,16 +12,21 @@ import { Navbar } from './components/Navbar';
 import { PrayerAndDateStrip } from './components/PrayerAndDateStrip';
 import { HeroSection } from './components/HeroSection';
 import { DiplomaExamSection } from './components/DiplomaExamSection';
-import { HighlightedArticlesSection, RecentArticlesSection } from './components/HomeArticleSections';
+// HIDDEN 10 Dec 2026 — homepage declutter; restore with the section:
+// import { HighlightedArticlesSection, RecentArticlesSection } from './components/HomeArticleSections';
 import { SubjectCardsSection } from './components/SubjectCardsSection';
-import { CategoryArticleSection } from './components/CategoryArticleSection';
+// HIDDEN 10 Dec 2026 — homepage declutter; restore with the section:
+// import { CategoryArticleSection } from './components/CategoryArticleSection';
 import { PdfLibraryStrip } from './components/PdfLibraryStrip';
-import { HomeLinkBlock } from './components/HomeLinkBlock';
+// HIDDEN 10 Dec 2026 — homepage declutter; restore with the section:
+// import { HomeLinkBlock } from './components/HomeLinkBlock';
 import PrayerTimesHomeCard from './components/PrayerTimesHomeCard';
 import { DuaHomeSection } from './components/DuaHomeSection';
 import { HadithHomeSection } from './components/HadithHomeSection';
-import { IslamicNamesHomeSection } from './components/IslamicNamesHomeSection';
-import { HajjUmrahHomeSection } from './components/HajjUmrahHomeSection';
+// HIDDEN 10 Dec 2026 — homepage declutter; restore with the section:
+// import { IslamicNamesHomeSection } from './components/IslamicNamesHomeSection';
+// HIDDEN 10 Dec 2026 — homepage declutter; restore with the section:
+// import { HajjUmrahHomeSection } from './components/HajjUmrahHomeSection';
 import { getDistrict, isPrayerDistrictId } from './utils/ramadanTimes';
 import { getDuaBySlug, isDuaSlug } from './data/duas';
 import { getBisoyTopicBySlug, isBisoyTopicSlug } from './data/bisoyTopics';
@@ -1347,24 +1352,21 @@ export default function App() {
       .sort((a, b) => a.en.localeCompare(b.en));
   }, [publishedResources]);
 
-  // Homepage category sections (live data only — never hardcoded lists).
-  // Islamic Economics: menuCategory 'islamic-economics' OR the display
-  // category 'Islamic Economics & Banking' (older posts carry no
-  // menuCategory flag). Islamic Writing: menuCategory 'islamic-essays'
-  // plus guest-authored pieces in the Islamic Economics category (a
-  // non-Admin author there means a submitted guest essay).
-  const islamicEconomicsArticles = useMemo(() => {
-    return publishedArticles.filter(a =>
-      a.menuCategory === 'islamic-economics' || a.category === 'Islamic Economics & Banking'
-    );
-  }, [publishedArticles]);
-
-  const islamicWritingArticles = useMemo(() => {
-    return publishedArticles.filter(a =>
-      a.menuCategory === 'islamic-essays' ||
-      (a.author !== 'Admin' && a.category === 'Islamic Economics & Banking')
-    );
-  }, [publishedArticles]);
+  // HIDDEN 10 Dec 2026 — homepage declutter: the two category sections
+  // below are hidden from the homepage, so these lists are unused for now.
+  // Restore together with the CategoryArticleSection blocks.
+  // const islamicEconomicsArticles = useMemo(() => {
+  //   return publishedArticles.filter(a =>
+  //     a.menuCategory === 'islamic-economics' || a.category === 'Islamic Economics & Banking'
+  //   );
+  // }, [publishedArticles]);
+  //
+  // const islamicWritingArticles = useMemo(() => {
+  //   return publishedArticles.filter(a =>
+  //     a.menuCategory === 'islamic-essays' ||
+  //     (a.author !== 'Admin' && a.category === 'Islamic Economics & Banking')
+  //   );
+  // }, [publishedArticles]);
 
   // Bookmarked Resources
   const bookmarkedResources = useMemo(() => {
@@ -1482,22 +1484,10 @@ export default function App() {
                     homepage opens, before the hero. */}
                 <PrayerTimesHomeCard lang={lang} onNavigateUrl={handleNavigateUrl} />
 
-                {/* 0a. Dua library band (owner's order 8 Dec 2026 — the library
-                    must be findable by everyone): compact section directly
-                    below the prayer card, before the hero. Prayer card stays
-                    first; hero does not move. */}
-                <DuaHomeSection lang={lang} onNavigateUrl={handleNavigateUrl} />
-
-                {/* 0b. Today's hadith band — directly below the dua band. */}
-                <HadithHomeSection lang={lang} onNavigateUrl={handleNavigateUrl} />
-
-                {/* 0c. Islamic names band — directly below the hadith band. */}
-                <IslamicNamesHomeSection lang={lang} onNavigateUrl={handleNavigateUrl} />
-
-                {/* 0d. Hajj & Umrah guide band — directly below the names band. */}
-                <HajjUmrahHomeSection lang={lang} onNavigateUrl={handleNavigateUrl} />
-
-                {/* 1. Light hero: short title, search bar, quick chips */}
+                {/* 1. Light hero: short title, search bar, quick chips.
+                    MOVED UP 10 Dec 2026 (homepage declutter, owner order) —
+                    it was buried 5th under the dua/hadith/names/hajj bands;
+                    the title + search belong right under the prayer card. */}
                 <HeroSection
                   searchQuery={searchQuery}
                   setSearchQuery={setSearchQuery}
@@ -1540,24 +1530,61 @@ export default function App() {
 
                 {/* 2c. (moved 8 Dec 2026 — PrayerTimesHomeCard is now section 0, first on the page) */}
 
-                {/* 3. Highlighted Section: up to six articles where featured is true; hidden if none */}
-                <HighlightedArticlesSection
+                {/* 3. Dua library band — MOVED DOWN 10 Dec 2026 (declutter):
+                    was 0a directly under the prayer card; now sits after the
+                    core DIB content so the homepage opens with prayer + hero
+                    + subjects first. Gold-green gradient card kept. */}
+                <DuaHomeSection lang={lang} onNavigateUrl={handleNavigateUrl} />
+
+                {/* 4. Today's hadith band — directly below the dua band.
+                    MOVED DOWN 10 Dec 2026 with the dua band (was 0b).
+                    Emerald tint (was the same gold gradient as Dua). */}
+                <HadithHomeSection lang={lang} onNavigateUrl={handleNavigateUrl} />
+
+                {/* HIDDEN 10 Dec 2026 — homepage declutter, owner order:
+                    IslamicNamesHomeSection removed from the homepage for now.
+                    /islamic-names route + Navbar link stay live. To restore:
+                    re-import IslamicNamesHomeSection and uncomment below. */}
+                {/* <IslamicNamesHomeSection lang={lang} onNavigateUrl={handleNavigateUrl} /> */}
+
+                {/* HIDDEN 10 Dec 2026 — homepage declutter, owner order:
+                    HajjUmrahHomeSection removed from the homepage for now
+                    (Hajj is May 2027 — not needed on the homepage yet).
+                    /hajj-umrah route + Navbar link stay live. To restore:
+                    re-import HajjUmrahHomeSection and uncomment below. */}
+                {/* <HajjUmrahHomeSection lang={lang} onNavigateUrl={handleNavigateUrl} /> */}
+
+                {/* HIDDEN 10 Dec 2026 — homepage declutter, owner order:
+                    HighlightedArticlesSection removed from the homepage.
+                    Audit (live data): 8 featured articles; the 6 shown were
+                    all DIB guide / model-answer / BFIU pieces already
+                    surfaced by the SubjectCardsSection + subject hubs — and
+                    one of the 6 slots showed the placeholder "আর্টিকেল
+                    পাবলিশ" seed article. No article was touched. */}
+                {/* <HighlightedArticlesSection
                   articles={publishedArticles}
                   onOpenArticle={handleOpenArticle}
                   onNavigateUrl={handleNavigateUrl}
                   lang={lang}
-                />
+                /> */}
 
-                {/* 4. Recent Articles Section: 3 newest articles by publishedAt with "সব লেখা দেখুন" link to /articles */}
-                <RecentArticlesSection
+                {/* HIDDEN 10 Dec 2026 — homepage declutter, owner order:
+                    RecentArticlesSection removed — exact duplicate of the
+                    job-circulars band below: the 3 newest articles are all
+                    Job Circulars (10 Dec 2026), the same 3 rows, same order. */}
+                {/* <RecentArticlesSection
                   articles={publishedArticles}
                   onOpenArticle={handleOpenArticle}
                   onNavigateUrl={handleNavigateUrl}
                   lang={lang}
-                />
+                /> */}
 
-                {/* 5. Islamic Economics: live articles in the Islamic Economics & Banking category */}
-                <CategoryArticleSection
+                {/* HIDDEN 10 Dec 2026 — homepage declutter, owner order:
+                    Islamic Economics category section removed from the
+                    homepage (6 live articles — heavy block). Articles stay
+                    live in /articles + subject hubs. To restore: re-import
+                    CategoryArticleSection and uncomment below. */}
+                {/* <CategoryArticleSection
                   id="islamic-economics"
                   eyebrow={lang === 'bn' ? 'ইসলামী অর্থনীতি' : 'Islamic Economics'}
                   title={lang === 'bn' ? 'ইসলামী অর্থনীতি' : 'Islamic Economics'}
@@ -1571,10 +1598,14 @@ export default function App() {
                   viewAllLabel={lang === 'bn' ? 'সব দেখুন' : 'View All'}
                   variant="cards"
                   lang={lang}
-                />
+                /> */}
 
-                {/* 6. Islamic Writing: essays + guest-authored pieces, with subject-hub rows */}
-                <CategoryArticleSection
+                {/* HIDDEN 10 Dec 2026 — homepage declutter, owner order:
+                    Islamic Writing category section removed from the homepage
+                    (3 live articles — heavy block). Articles stay live in
+                    /articles + subject hubs. To restore: re-import
+                    CategoryArticleSection and uncomment below. */}
+                {/* <CategoryArticleSection
                   id="islamic-writings"
                   eyebrow={lang === 'bn' ? 'ইসলামী লেখা' : 'Islamic Writings'}
                   title={lang === 'bn' ? 'ইসলামী লেখা' : 'Islamic Writings'}
@@ -1604,6 +1635,25 @@ export default function App() {
                   ]}
                   showSubmitNote
                   lang={lang}
+                /> */}
+
+                {/* 5. Recent Job Circulars: up to 3 newest "নিয়োগ বিজ্ঞপ্তি" articles; hidden entirely when none yet */}
+                <JobCircularsHomeSection
+                  articles={publishedArticles}
+                  onOpenArticle={handleOpenArticle}
+                  onNavigateUrl={handleNavigateUrl}
+                  lang={lang}
+                />
+
+                {/* 6. Recent Education News: up to 3 newest "শিক্ষা সংবাদ" articles; honest empty-state line when none yet.
+                    KEPT 10 Dec 2026 (declutter audit): 6 real articles live
+                    (newest 26 Nov 2026) — NTRCA / teacher-recruitment news
+                    the audience follows; compact 3-card rows only. */}
+                <EducationNewsHomeSection
+                  articles={publishedArticles}
+                  onOpenArticle={handleOpenArticle}
+                  onNavigateUrl={handleNavigateUrl}
+                  lang={lang}
                 />
 
                 {/* 7. PDF library strip: 5 most recent downloadable PDFs */}
@@ -1614,27 +1664,16 @@ export default function App() {
                   lang={lang}
                 />
 
-                {/* 7b. আরও দেখুন — internal links to unindexed pages (SEO) */}
-                <HomeLinkBlock lang={lang} />
+                {/* HIDDEN 10 Dec 2026 — homepage declutter, owner order:
+                    HomeLinkBlock ("আরও দেখুন" SEO link dump) removed from
+                    the homepage — visible noise, not content. The links
+                    still exist in the sitemap, llms.txt and the Googlebot
+                    prerender (api/og.js buildHomeBody). To restore:
+                    re-import HomeLinkBlock and uncomment below. */}
+                {/* <HomeLinkBlock lang={lang} /> */}
 
-                {/* 8. Write for Us banner — guest-writing invite */}
+                {/* 8. Write for Us banner — guest-writing invite (last, slim) */}
                 <WriteForUsBanner
-                  onNavigateUrl={handleNavigateUrl}
-                  lang={lang}
-                />
-
-                {/* 9. Recent Job Circulars: up to 3 newest "নিয়োগ বিজ্ঞপ্তি" articles; hidden entirely when none yet */}
-                <JobCircularsHomeSection
-                  articles={publishedArticles}
-                  onOpenArticle={handleOpenArticle}
-                  onNavigateUrl={handleNavigateUrl}
-                  lang={lang}
-                />
-
-                {/* 10. Recent Education News: up to 3 newest "শিক্ষা সংবাদ" articles; honest empty-state line when none yet */}
-                <EducationNewsHomeSection
-                  articles={publishedArticles}
-                  onOpenArticle={handleOpenArticle}
                   onNavigateUrl={handleNavigateUrl}
                   lang={lang}
                 />

@@ -170,8 +170,12 @@ export const JobCircularsHomeSection: React.FC<JobCircularsProps> = ({
     }
   };
 
+  // Pale amber wash (10 Dec 2026 declutter): the circulars band must catch
+  // the eye while scrolling and read apart from the white Education News
+  // band right below it. Cards keep their dark-green headers; the rest of
+  // the page stays calm/white.
   return (
-    <section className="py-10 sm:py-14 bg-white border-b border-stone-200 font-sans">
+    <section className="py-10 sm:py-14 bg-[#FDFAED] border-b border-stone-200 font-sans">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-3">
           <div>

@@ -4,11 +4,14 @@ import { getTodayHadiths, type DailyHadith } from '../data/dailyHadiths';
 import { gregorianDateParts, toBengaliNumerals } from '../utils/dateUtils';
 
 // Homepage "আজকের হাদীস" section — the DuaHomeSection card is the model
-// (soft gold-to-green gradient card, gold icon tile, green icon).
+// (soft gradient card, icon tile, green icon).
 // SIMPLIFIED 9 Dec 2026 (owner's order, homepage looked cluttered):
 // only ONE featured hadith in full (big Arabic → meaning → gold source
 // line) + the "সব হাদীস দেখুন" button to /ajker-hadis. The other three
 // hadiths of the day live only on /ajker-hadis (unchanged).
+// TINT 10 Dec 2026 (homepage declutter): emerald-dominant gradient —
+// Dua keeps the gold gradient, Hadith gets its own green identity so the
+// two bands don't look identical while scrolling.
 // Date-driven: when today's entry is not published yet, the latest
 // available day shows WITH its own date (never a wrong "আজকের" label).
 function formatDateBn(isoDate: string): string {
@@ -43,10 +46,10 @@ export const HadithHomeSection: React.FC<HadithHomeSectionProps> = ({ lang, onNa
       aria-label={lang === 'bn' ? 'আজকের হাদীস' : "Today's Hadith"}
     >
       <div className="max-w-7xl mx-auto">
-        <div className="bg-gradient-to-br from-amber-50 via-[#FCF8E9] to-emerald-50 border border-[#E7D9A8] rounded-2xl shadow-sm px-4 py-4">
+        <div className="bg-gradient-to-br from-emerald-50 via-[#EDF6EC] to-teal-50 border border-[#BFDCC3] rounded-2xl shadow-sm px-4 py-4">
           <div className="flex items-center justify-between gap-3">
             <div className="flex items-center gap-2.5 min-w-0">
-              <span className="w-9 h-9 rounded-xl bg-[#F5E6B8] border border-[#E3C878] flex items-center justify-center shrink-0">
+              <span className="w-9 h-9 rounded-xl bg-[#D8EBD9] border border-[#A9CBAE] flex items-center justify-center shrink-0">
                 <BookOpen className="w-5 h-5 text-[#047857]" />
               </span>
               <div className="min-w-0">
@@ -70,8 +73,8 @@ export const HadithHomeSection: React.FC<HadithHomeSectionProps> = ({ lang, onNa
           </div>
 
           {/* Featured hadith — full */}
-          <div className="mt-3 bg-white/70 border border-[#E7D9A8] rounded-xl px-4 py-3">
-            <span className="inline-block px-2.5 py-1 rounded-full bg-[#FDF3D0] border border-[#EAD9A0] text-amber-800 text-[11px] font-bold">
+          <div className="mt-3 bg-white/70 border border-[#BFDCC3] rounded-xl px-4 py-3">
+            <span className="inline-block px-2.5 py-1 rounded-full bg-[#E4F1E3] border border-[#BFDCC3] text-emerald-800 text-[11px] font-bold">
               {featured.theme}
             </span>
             {featured.arabic && (
