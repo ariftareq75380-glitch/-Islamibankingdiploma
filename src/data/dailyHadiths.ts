@@ -1,7 +1,7 @@
 /**
  * আজকের হাদীস — দৈনিক ৪-হাদীস WhatsApp সিরিজের সাইট-রূপ।
  * Source of truth: src/data/dailyHadiths.json (Day 1 = 2026-11-18,
- * Day 22 = 2026-12-09; 22 days × 4 = 88 hadiths; Arabic + Bengali
+ * Day 23 = 2026-12-10; 23 days × 4 = 92 hadiths; Arabic + Bengali
  * recovered verbatim from the 06:00 WhatsApp messages — see
  * ~/workspace/daily-hadith/data-audit.md).
  * The server copy server-data/dailyHadithData.js is generated from this JSON by
