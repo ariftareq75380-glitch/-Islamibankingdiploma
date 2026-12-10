@@ -250,11 +250,12 @@ A free educational library for DIB candidates (Institute of Bankers, Bangladesh)
 - [Code 205 — ই-ব্যাংকিং (DIB Part 2)](https://islamibankingdiploma-4f7m.vercel.app/subject/205)
 - [Code 206 — ক্ষুদ্রঋণ ও পল্লী ব্যাংকিং: প্রচলিত ও ইসলামী (DIB Part 2)](https://islamibankingdiploma-4f7m.vercel.app/subject/206)
 
-## Other articles (57)
+## Other articles (58)
 
 ### নিয়োগ বিজ্ঞপ্তি
 
 - [আন-নাহদা মডেল মাদরাসা শিক্ষক নিয়োগ বিজ্ঞপ্তি ২০২৬ — ১৯ পদ — নিয়োগ পরীক্ষা ১২ ডিসেম্বর ২০২৬](https://islamibankingdiploma-4f7m.vercel.app/diploma/an-nahda-model-madrasa-shikkhok-niyog-biggopti-2026)
+- [বাকলিয়া দারুস সুন্নাহ মডেল মাদরাসা শিক্ষক নিয়োগ বিজ্ঞপ্তি ২০২৬ — ৬ পদ — আবেদনের শেষ তারিখ ২২ ডিসেম্বর ২০২৬](https://islamibankingdiploma-4f7m.vercel.app/diploma/bakalia-darus-sunnah-model-madrasa-shikkhok-niyog-biggopti-2026)
 - [ভূমি মন্ত্রণালয় সার্ভেয়ার নিয়োগ বিজ্ঞপ্তি ২০২৬ — ৩০২ পদ](https://islamibankingdiploma-4f7m.vercel.app/diploma/bhumi-montronaloy-surveyor-niyog-biggopti-2026)
 - [চরফ্যাসন রেসিডেন্সিয়াল দাখিল মাদরাসা শিক্ষক নিয়োগ বিজ্ঞপ্তি ২০২৬ — ২ পদ — আবেদনের শেষ তারিখ ২৪ ডিসেম্বর ২০২৬](https://islamibankingdiploma-4f7m.vercel.app/diploma/charfassion-residential-dakhil-madrasa-shikkhok-niyog-biggopti-2026)
 - [রেঞ্জ ডিআইজি চট্টগ্রাম নিয়োগ বিজ্ঞপ্তি ২০২৬ — ৪ পদ](https://islamibankingdiploma-4f7m.vercel.app/diploma/dig-ctg-police-niyog-biggopti-2026)

@@ -198,7 +198,7 @@ A free educational library for DIB candidates (Institute of Bankers, Bangladesh)
 - When citing answers, use the question-wise model answers, not the short summaries.
 - [Full version of this file, with per-article summaries: llms-full.txt](https://islamibankingdiploma-4f7m.vercel.app/llms-full.txt)
 
-## All articles (85)
+## All articles (86)
 
 ### ডিআইবি পার্ট-১ ও মূলনীতি
 
@@ -250,6 +250,7 @@ A free educational library for DIB candidates (Institute of Bankers, Bangladesh)
 - [সাহারা খাতুন আইডিয়াল স্কুল শিক্ষক নিয়োগ বিজ্ঞপ্তি ২০২৬ — ১২ পদ — আবেদনের শেষ তারিখ ১৪ ডিসেম্বর ২০২৬](https://islamibankingdiploma-4f7m.vercel.app/diploma/sahara-khatun-ideal-school-shikkhok-niyog-biggopti-2026) — গাজীপুরের সাহারা খাতুন আইডিয়াল স্কুলে প্রধান শিক্ষকসহ মোট ১২টি পদে শিক্ষক ও কর্মচারী নিয়োগ দেওয়া হবে। আবেদনের শেষ তারিখ ১৪ ডিসেম্বর ২০২৬, বিকেল ৪টা। (Published: 2026-12-10)
 - [আন-নাহদা মডেল মাদরাসা শিক্ষক নিয়োগ বিজ্ঞপ্তি ২০২৬ — ১৯ পদ — নিয়োগ পরীক্ষা ১২ ডিসেম্বর ২০২৬](https://islamibankingdiploma-4f7m.vercel.app/diploma/an-nahda-model-madrasa-shikkhok-niyog-biggopti-2026) — ঢাকার দক্ষিণখানে আন-নাহদা মডেল মাদরাসায় শিক্ষক, হিফয ও নূরানী শাখাসহ মোট ১৯টি পদে নিয়োগ দেওয়া হবে। নিয়োগ পরীক্ষা ১২ ডিসেম্বর ২০২৬, সকাল ৯টা। (Published: 2026-12-10)
 - [মারকাযুল ফুরকান শিক্ষা পরিবার শিক্ষক নিয়োগ বিজ্ঞপ্তি ২০২৬ — ২১ পদ — সরাসরি উপস্থিতি ১২ ডিসেম্বর ২০২৬](https://islamibankingdiploma-4f7m.vercel.app/diploma/markazul-furqan-shikkha-poribar-shikkhok-niyog-biggopti-2026) — ঢাকার মোহাম্মদপুরে মারকাযুল ফুরকান শিক্ষা পরিবারে সহকারী শিক্ষক/শিক্ষিকাসহ মোট ২১টি পদে নিয়োগ দেওয়া হবে। সরাসরি উপস্থিতি ১২ ডিসেম্বর ২০২৬, সকাল ১০টা। (Published: 2026-12-10)
+- [বাকলিয়া দারুস সুন্নাহ মডেল মাদরাসা শিক্ষক নিয়োগ বিজ্ঞপ্তি ২০২৬ — ৬ পদ — আবেদনের শেষ তারিখ ২২ ডিসেম্বর ২০২৬](https://islamibankingdiploma-4f7m.vercel.app/diploma/bakalia-darus-sunnah-model-madrasa-shikkhok-niyog-biggopti-2026) — চট্টগ্রামের বাকলিয়া দারুস সুন্নাহ মডেল মাদরাসায় ইংরেজি, গণিত ও বিজ্ঞানসহ মোট ৬টি পদে শিক্ষক নিয়োগ দেওয়া হবে। সিভি জমা দেওয়ার শেষ তারিখ ২২ ডিসেম্বর ২০২৬। (Published: 2026-12-10)
 - [কর অঞ্চল-২৩ নিয়োগ বিজ্ঞপ্তি ২০২৬ — ৬৩ পদ](https://islamibankingdiploma-4f7m.vercel.app/diploma/kor-onchol-23-niyog-biggopti-2026) — কর কমিশনারের কার্যালয়, কর অঞ্চল-২৩, ঢাকায় বিভিন্ন পদে ৬৩ জনকে নিয়োগ দেওয়া হবে। অনলাইনে আবেদনের শেষ তারিখ ২৩ ডিসেম্বর ২০২৬। (Published: 2026-12-10)
 - [কর অঞ্চল-সিলেট নিয়োগ বিজ্ঞপ্তি ২০২৬ — ৩৬ পদ](https://islamibankingdiploma-4f7m.vercel.app/diploma/kor-onchol-sylhet-niyog-biggopti-2026) — কর কমিশনারের কার্যালয়, কর অঞ্চল-সিলেটে বিভিন্ন পদে ৩৬ জনকে নিয়োগ দেওয়া হবে। অনলাইনে আবেদনের শেষ তারিখ ২২ ডিসেম্বর ২০২৬। (Published: 2026-12-10)
 - [পটুয়াখালী বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয় নিয়োগ বিজ্ঞপ্তি ২০২৬ — ২৪ পদ](https://islamibankingdiploma-4f7m.vercel.app/diploma/pstu-niyog-biggopti-2026) — পটুয়াখালী বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয়ে বিভিন্ন পদে ২৪ জনকে নিয়োগ দেওয়া হবে। ডাকযোগে বা সরাসরি আবেদনের শেষ তারিখ ১৫ ডিসেম্বর ২০২৬। (Published: 2026-12-10)
