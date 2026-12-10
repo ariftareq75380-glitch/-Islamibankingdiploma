@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { Crown, Medal, Trophy } from 'lucide-react';
 import { fetchTopAttempts, type LeaderboardEntry } from '../utils/examAttempts';
 import { toBengaliNumerals } from '../utils/dateUtils';
@@ -10,6 +10,18 @@ interface ExamLeaderboardProps {
   highlightDeviceId?: string | null;
   /** ফলাফল পেজ থেকে আসা আমার অবস্থান (#N) — থাকলে নিচে দেখাবে। */
   myRank?: number | null;
+  /**
+   * insert-এর পর বদলালে তালিকা আবার fetch হবে। ফলাফল স্ক্রিন মাউন্ট
+   * হওয়ার সময় insert এখনো শেষ হয়নি — তাই প্রথম fetch খালি আসে;
+   * এই কী বদলে দিলেই নতুন fetch হয় (বাগ-ফিক্স, ডিসেম্বর ২০২৬)।
+   */
+  refreshKey?: number;
+  /**
+   * নিজের এন্ট্রি optimistic ভাবে দেখানো — insert চলাকালীনই সারি
+   * দেখাবে; fetch-এর আসল সারি এলে device_id মিলিয়ে একটাই থাকবে।
+   * সেরা N-এর বাইরে গেলে দেখাবে না (শুধু স্লাইসের ভেতরে থাকলে)।
+   */
+  pendingEntry?: LeaderboardEntry | null;
   lang: 'bn' | 'en';
 }
 
@@ -35,6 +47,8 @@ export const ExamLeaderboard: React.FC<ExamLeaderboardProps> = ({
   limit,
   highlightDeviceId,
   myRank,
+  refreshKey,
+  pendingEntry,
   lang,
 }) => {
   const [entries, setEntries] = useState<LeaderboardEntry[]>([]);
@@ -54,7 +68,25 @@ export const ExamLeaderboard: React.FC<ExamLeaderboardProps> = ({
     return () => {
       alive = false;
     };
-  }, [examSlug, limit]);
+  }, [examSlug, limit, refreshKey]);
+
+  /**
+   * দেখানোর তালিকা: fetch-এর সারি + (থাকলে) নিজের optimistic সারি —
+   * একই ডিভাইসের সারি দুবার নয়; স্কোর/সময় ক্রমে সাজিয়ে সেরা N-টাই নেওয়া।
+   */
+  const displayed = useMemo(() => {
+    const list = [...entries];
+    if (pendingEntry && !list.some((e) => e.device_id === pendingEntry.device_id)) {
+      list.push(pendingEntry);
+    }
+    list.sort(
+      (a, b) =>
+        b.score - a.score ||
+        a.time_seconds - b.time_seconds ||
+        (a.created_at < b.created_at ? -1 : a.created_at > b.created_at ? 1 : 0),
+    );
+    return list.slice(0, limit);
+  }, [entries, pendingEntry, limit]);
 
   return (
     <div className="font-bengali">
@@ -73,7 +105,7 @@ export const ExamLeaderboard: React.FC<ExamLeaderboardProps> = ({
         <p className="text-xs text-stone-500 py-3 text-center">
           {lang === 'bn' ? 'মেধাতালিকা এখন লোড হয়নি — পরে আবার দেখুন।' : 'Leaderboard could not be loaded.'}
         </p>
-      ) : entries.length === 0 ? (
+      ) : displayed.length === 0 ? (
         <p className="text-xs text-stone-500 py-3 text-center">
           {lang === 'bn'
             ? 'এখনো কেউ এই পরীক্ষা দেয়নি — আপনিই প্রথম হোন!'
@@ -81,7 +113,7 @@ export const ExamLeaderboard: React.FC<ExamLeaderboardProps> = ({
         </p>
       ) : (
         <ol className="space-y-1.5">
-          {entries.map((e, i) => {
+          {displayed.map((e, i) => {
             const rank = i + 1;
             const isMine = highlightDeviceId ? e.device_id === highlightDeviceId : false;
             return (

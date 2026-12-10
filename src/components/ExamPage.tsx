@@ -18,6 +18,7 @@ import {
   fetchMyRank,
   getDeviceId,
   submitAttemptIfBetter,
+  type LeaderboardEntry,
   type SubmitOutcome,
 } from '../utils/examAttempts';
 import { toBengaliNumerals } from '../utils/dateUtils';
@@ -31,6 +32,19 @@ interface ExamPageProps {
 }
 
 type Phase = 'intro' | 'running' | 'result';
+
+/**
+ * ফলাফল sessionStorage-এ রাখা হয় — রিলোড করলেও ফলাফল স্ক্রিনটাই
+ * দেখাবে (ট্যাব বন্ধ করলে মুছে যাবে; "আবার দিন"/নতুন পরীক্ষায় মুছে যায়)।
+ */
+interface StoredResult {
+  name: string;
+  answers: Record<string, number>;
+  result: ReturnType<typeof calculateExamScore>;
+  timeUsed: number;
+  submitOutcome?: SubmitOutcome | null;
+  myRank?: number | null;
+}
 
 function formatTimer(seconds: number): string {
   const m = Math.floor(Math.max(0, seconds) / 60);
@@ -52,6 +66,68 @@ export const ExamPage: React.FC<ExamPageProps> = ({ exam, lang, onNavigateUrl })
   const [submitOutcome, setSubmitOutcome] = useState<SubmitOutcome | null>(null);
   const [myRank, setMyRank] = useState<number | null>(null);
   const [deviceId] = useState(() => getDeviceId());
+  /** insert শেষ হলে বাড়ে — ExamLeaderboard তখন তালিকা আবার fetch করে। */
+  const [leaderboardRefresh, setLeaderboardRefresh] = useState(0);
+  /** নিজের সারি insert চলাকালীনই দেখানো (fetch-এর আসল সারি এলে মিলে যাবে)। */
+  const [pendingEntry, setPendingEntry] = useState<LeaderboardEntry | null>(null);
+
+  const resultKey = `exam-result:${exam.slug}`;
+
+  const persistResult = (extra: Partial<StoredResult>) => {
+    try {
+      const prev = JSON.parse(window.sessionStorage.getItem(resultKey) ?? '{}') as Partial<StoredResult>;
+      window.sessionStorage.setItem(resultKey, JSON.stringify({ ...prev, ...extra }));
+    } catch {
+      // storage না থাকলে ফলাফল তবু স্ক্রিনে দেখাবে — শুধু রিলোডে থাকবে না।
+    }
+  };
+
+  const clearStoredResult = () => {
+    try {
+      window.sessionStorage.removeItem(resultKey);
+    } catch {
+      // ignore
+    }
+  };
+
+  // রিলোডে সংরক্ষিত ফলাফল ফিরিয়ে আনা (শুধু এই পরীক্ষার, শুধু একবার)।
+  const restoredSlugRef = useRef<string | null>(null);
+  useEffect(() => {
+    if (restoredSlugRef.current === exam.slug) return;
+    restoredSlugRef.current = exam.slug;
+    try {
+      const raw = window.sessionStorage.getItem(resultKey);
+      if (!raw) return;
+      const stored = JSON.parse(raw) as StoredResult;
+      if (!stored || typeof stored !== 'object') return;
+      if (!stored.result || typeof stored.result.score !== 'number') return;
+      if (!stored.answers || typeof stored.answers !== 'object') return;
+      if (typeof stored.name !== 'string') return;
+      setName(stored.name);
+      setAnswers(stored.answers);
+      setResult(stored.result);
+      setTimeUsed(typeof stored.timeUsed === 'number' ? stored.timeUsed : 0);
+      if (stored.submitOutcome && typeof stored.submitOutcome.submitted === 'boolean') {
+        setSubmitOutcome(stored.submitOutcome);
+        if (stored.submitOutcome.submitted) {
+          setPendingEntry({
+            id: 'me-optimistic',
+            exam_slug: exam.slug,
+            name: stored.name.trim(),
+            score: stored.result.score,
+            total: stored.result.total,
+            time_seconds: typeof stored.timeUsed === 'number' ? stored.timeUsed : 0,
+            device_id: deviceId,
+            created_at: new Date().toISOString(),
+          });
+        }
+      }
+      if (typeof stored.myRank === 'number') setMyRank(stored.myRank);
+      setPhase('result');
+    } catch {
+      // ভাঙা সংরক্ষণ থাকলে শুরুর পেজই দেখাবে।
+    }
+  }, [exam.slug, resultKey, deviceId]);
 
   const currentQ = exam.questions[currentIndex];
   const answeredCount = useMemo(() => Object.keys(answers).length, [answers]);
@@ -59,12 +135,24 @@ export const ExamPage: React.FC<ExamPageProps> = ({ exam, lang, onNavigateUrl })
   const doSubmit = () => {
     const r = calculateExamScore(exam, answers);
     const used = totalSeconds - timeLeft;
+    const trimmedName = name.trim();
     setResult(r);
     setTimeUsed(used);
     setPhase('result');
     setShowConfirm(false);
+    // নিজের সারি এখনই দেখানো — insert শেষ হলে fetch-এর আসল সারি এসে মিলবে।
+    setPendingEntry({
+      id: 'me-optimistic',
+      exam_slug: exam.slug,
+      name: trimmedName,
+      score: r.score,
+      total: r.total,
+      time_seconds: used,
+      device_id: deviceId,
+      created_at: new Date().toISOString(),
+    });
+    persistResult({ name: trimmedName, answers, result: r, timeUsed: used, submitOutcome: null, myRank: null });
     // Leaderboard (best-effort): a failed insert never blocks the result.
-    const trimmedName = name.trim();
     submitAttemptIfBetter({
       examSlug: exam.slug,
       name: trimmedName,
@@ -74,7 +162,16 @@ export const ExamPage: React.FC<ExamPageProps> = ({ exam, lang, onNavigateUrl })
       deviceId,
     }).then((outcome) => {
       setSubmitOutcome(outcome);
-      fetchMyRank(exam.slug, r.score, used).then((rank) => setMyRank(rank));
+      persistResult({ submitOutcome: outcome });
+      // জমা হয়নি (আগের সেরা ভালো / এরর) হলে optimistic সারি সরিয়ে নেওয়া।
+      if (!outcome.submitted) setPendingEntry(null);
+      // বাগ-ফিক্স: insert শেষ হওয়ার পর তালিকা আবার fetch করা — নইলে
+      // ফলাফল স্ক্রিনে insert-এর আগের খালি তালিকাই থেকে যেত।
+      setLeaderboardRefresh((k) => k + 1);
+      fetchMyRank(exam.slug, r.score, used).then((rank) => {
+        setMyRank(rank);
+        persistResult({ myRank: rank });
+      });
     });
   };
   const submitRef = useRef(doSubmit);
@@ -113,6 +210,8 @@ export const ExamPage: React.FC<ExamPageProps> = ({ exam, lang, onNavigateUrl })
     setResult(null);
     setSubmitOutcome(null);
     setMyRank(null);
+    setPendingEntry(null);
+    clearStoredResult();
     setPhase('running');
   };
 
@@ -123,6 +222,8 @@ export const ExamPage: React.FC<ExamPageProps> = ({ exam, lang, onNavigateUrl })
     setResult(null);
     setSubmitOutcome(null);
     setMyRank(null);
+    setPendingEntry(null);
+    clearStoredResult();
     setPhase('intro');
   };
 
@@ -307,6 +408,8 @@ export const ExamPage: React.FC<ExamPageProps> = ({ exam, lang, onNavigateUrl })
             limit={10}
             highlightDeviceId={deviceId}
             myRank={myRank}
+            refreshKey={leaderboardRefresh}
+            pendingEntry={pendingEntry}
             lang={lang}
           />
         </div>
