@@ -69,9 +69,9 @@ const NAMAZ_URLS = PRAYER_DISTRICTS.map((d) => ({
   lastmod: '2026-12-09',
 }));
 
-// Dua library (/dua hub + 40 dua pages) — static, lastmod 2026-12-08 (hub + new pages 2026-12-09).
+// Dua library (/dua hub + 50 dua pages) — static, lastmod 2026-12-08 (hub + new pages 2026-12-10).
 const DUA_URLS = [
-  { loc: `${SITE_URL}/dua`, lastmod: '2026-12-09' },
+  { loc: `${SITE_URL}/dua`, lastmod: '2026-12-10' },
   { loc: `${SITE_URL}/dua/ghumer-dua`, lastmod: '2026-12-08' },
   { loc: `${SITE_URL}/dua/ghum-theke-othar-dua`, lastmod: '2026-12-08' },
   { loc: `${SITE_URL}/dua/khawar-ager-dua`, lastmod: '2026-12-08' },
@@ -112,6 +112,16 @@ const DUA_URLS = [
   { loc: `${SITE_URL}/dua/byathar-dua`, lastmod: '2026-12-09' },
   { loc: `${SITE_URL}/dua/sontaner-jonno-dua`, lastmod: '2026-12-09' },
   { loc: `${SITE_URL}/dua/mriter-jonno-dua`, lastmod: '2026-12-09' },
+  { loc: `${SITE_URL}/dua/ghume-bhoy-pele-dua`, lastmod: '2026-12-10' },
+  { loc: `${SITE_URL}/dua/kobor-jiyaroter-dua`, lastmod: '2026-12-10' },
+  { loc: `${SITE_URL}/dua/tahajjuder-dua`, lastmod: '2026-12-10' },
+  { loc: `${SITE_URL}/dua/arogger-dua`, lastmod: '2026-12-10' },
+  { loc: `${SITE_URL}/dua/sondhar-jikir`, lastmod: '2026-12-10' },
+  { loc: `${SITE_URL}/dua/notun-poshaker-dua`, lastmod: '2026-12-10' },
+  { loc: `${SITE_URL}/dua/dudh-khawar-porer-dua`, lastmod: '2026-12-10' },
+  { loc: `${SITE_URL}/dua/brishti-thamar-dua`, lastmod: '2026-12-10' },
+  { loc: `${SITE_URL}/dua/subhanallahi-wa-bihamdihi`, lastmod: '2026-12-10' },
+  { loc: `${SITE_URL}/dua/fol-khawar-dua`, lastmod: '2026-12-10' },
 ];
 
 // Hadith pages (/ajker-hadis + /bisoy-ayat-hadis hub + 12 topic pages) —
