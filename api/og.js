@@ -873,7 +873,7 @@ function buildBisoyTopicBody({ topic, pageUrl }) {
           const grade = it.kind === 'hadith' && it.grading ? ` — ${it.grading}` : '';
           return `      <p>${it.arabic ? `${escapeHtml(it.arabic)}` : ''}</p>
 ${it.translation ? `      <p>${escapeHtml(it.translation)}</p>` : ''}
-      <p>${escapeHtml(source)}${escapeHtml(grade)}</p>`;
+${source ? `      <p>${escapeHtml(source)}${escapeHtml(grade)}</p>` : ''}`;
         })
         .join('\n');
       return `    <h2>${escapeHtml(sub.heading)}</h2>\n${itemsHtml}`;
