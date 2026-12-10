@@ -277,6 +277,16 @@ function trimDescription(text, max = 155) {
  * /images/thumbs/*.svg has a same-name .jpg (38/38 as of Dec 2026);
  * keep them in sync when adding a cover, or the og:image will 404 —
  * this function cannot check the file at runtime (serverless).
+ *
+ * Same rule for same-origin /images/*.webp covers (the default banner
+ * and the category images): WhatsApp does not reliably render .webp
+ * og:images, so the same-name .jpg twin is served instead. Every
+ * /images/*.webp ships with a same-name .jpg (4/4 as of Dec 2026) —
+ * 19 live articles carry the default banner .webp as their cover, and
+ * without this swap they all fell back to the generic site hero image,
+ * so their share cards looked like the homepage card. Remote
+ * (e.g. Supabase-hosted) .webp covers have no .jpg twin and are left
+ * to the fallback.
  */
 const THUMB_IMAGE_WIDTH = 1200;
 const THUMB_IMAGE_HEIGHT = 630;
@@ -296,6 +306,12 @@ function pickImage(cover) {
       width: THUMB_IMAGE_WIDTH,
       height: THUMB_IMAGE_HEIGHT,
     };
+  }
+  // Same-origin /images/*.webp → same-name .jpg (see the note above).
+  // No dims here: the twin's size is not known to this function, and
+  // no dims is safer than wrong dims.
+  if (clean.startsWith(`${SITE_URL}/images/`) && /\.webp$/i.test(clean)) {
+    return { url: candidate.replace(/\.webp(?=[?#]|$)/i, '.jpg') };
   }
   if (/^https?:\/\/.+\.(jpe?g|png)$/i.test(clean)) {
     // A generated thumb JPG has known 1200x630 dims; any other JPG/PNG
