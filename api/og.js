@@ -123,6 +123,7 @@ import { getTodayHadiths } from '../server-data/dailyHadithData.js';
 import { bisoyTopics, bisoyIndex, getBisoyTopicBySlug, isBisoyTopicSlug } from '../server-data/bisoyData.js';
 import { islamicNames, getLetterPages, getNamesByGender, getNamesByGenderLetter, genderLabel, letterPageTitle, isLetterPage } from '../server-data/namesData.js';
 import { hajjHub, hajjSteps, getHajjStepBySlug, isHajjStepSlug, getPrevHajjStep, getNextHajjStep } from '../server-data/hajjData.js';
+import { examMeta, getExamMetaBySlug, isExamSlug } from '../server-data/examData.js';
 
 const SITE_URL = 'https://islamibankingdiploma-4f7m.vercel.app';
 const SUPABASE_URL = 'https://cdgkjgjltlrihipnvpxb.supabase.co';
@@ -908,6 +909,36 @@ ${relatedHtml}
     </ul>
     <p><a href="${SITE_URL}/bisoy-ayat-hadis">সব বিষয় দেখুন</a></p>
     <p><a href="${escapeAttr(pageUrl)}">${escapeHtml(topic.searchTitle)}</a></p>`;
+}
+
+// Latin digits → Bengali digits (og.js has no shared numeral helper;
+// the prerendered bodies must read like the rest of the site).
+function toBnDigits(value) {
+  return String(value).replace(/\d/g, (d) => '০১২৩৪৫৬৭৮৯'[Number(d)]);
+}
+
+function buildExamHubBody({ pageUrl }) {
+  const examsHtml = examMeta
+    .map(
+      (e) =>
+        `      <li><a href="${SITE_URL}/exam/${e.slug}">${escapeHtml(e.titleBn)}</a> — ${toBnDigits(e.questionCount)}টি প্রশ্ন · ${toBnDigits(e.durationMinutes)} মিনিট · পাস ${toBnDigits(e.passPercent)}%</li>`,
+    )
+    .join('\n');
+  return `    <h1>পরীক্ষা কেন্দ্র | MCQ মক টেস্ট, টাইমার ও মেধাতালিকা</h1>
+    <p>যাচাই করা প্রশ্নে MCQ মক টেস্ট — সময় ধরে পরীক্ষা দিন, স্কোর ও সঠিক উত্তর দেখুন, মেধাতালিকায় নিজের জায়গা খুঁজুন। অ্যাকাউন্ট লাগে না।</p>
+    <h2>পরীক্ষা</h2>
+    <ul>
+${examsHtml}
+    </ul>
+    <p><a href="${escapeAttr(pageUrl)}">পরীক্ষা কেন্দ্র</a></p>`;
+}
+
+function buildExamPageBody({ exam, pageUrl }) {
+  return `    <h1>${escapeHtml(exam.titleBn)} | পরীক্ষা কেন্দ্র</h1>
+    <p>${escapeHtml(exam.descriptionBn)}</p>
+    <p>${toBnDigits(exam.questionCount)}টি প্রশ্ন · ${toBnDigits(exam.durationMinutes)} মিনিট · পাস ${toBnDigits(exam.passPercent)}% · নেগেটিভ মার্কিং ${toBnDigits(exam.negativeMarking)}। উৎস: ${escapeHtml(exam.sourceBn)}।</p>
+    <p><a href="${SITE_URL}/exam">সব পরীক্ষা দেখুন</a></p>
+    <p><a href="${escapeAttr(pageUrl)}">${escapeHtml(exam.titleBn)}</a></p>`;
 }
 
 function buildRamadanBody({ district, rows, pageUrl }) {
@@ -2074,6 +2105,71 @@ export default async function handler(req, res) {
         hubUrl: `${SITE_URL}/bisoy-ayat-hadis`,
       }),
       bodyHtml: buildBisoyTopicBody({ topic, pageUrl }),
+    });
+    res.status(200);
+    res.setHeader('Content-Type', 'text/html; charset=utf-8');
+    res.setHeader('Cache-Control', 'public, max-age=3600');
+    res.send(html);
+    return;
+  }
+  // /exam (hub) + /exam/:slug. An unknown slug is a hard 404 (the SPA
+  // 404s it too — it never falls back to the hub). The prerender lists
+  // exam meta only — questions and correct-answer keys are never rendered.
+  if (page === 'exam') {
+    const slugParam = url.searchParams.get('slug') || '';
+    if (slugParam && !isExamSlug(slugParam)) {
+      sendNotFound(res, `${SITE_URL}/exam/${slugParam}`);
+      return;
+    }
+    if (!slugParam) {
+      const pageUrl = `${SITE_URL}/exam`;
+      const title = 'পরীক্ষা কেন্দ্র | MCQ মক টেস্ট, টাইমার ও মেধাতালিকা';
+      const description = trimDescription(
+        'যাচাই করা প্রশ্নে MCQ মক টেস্ট — সময় ধরে পরীক্ষা দিন, স্কোর ও সঠিক উত্তর দেখুন, মেধাতালিকায় নিজের জায়গা খুঁজুন। অ্যাকাউন্ট লাগে না।',
+      );
+      const html = renderPage({
+        title,
+        description,
+        pageUrl,
+        ogType: 'website',
+        imageUrl: SITE_IMAGE,
+        imageWidth: SITE_IMAGE_WIDTH,
+        imageHeight: SITE_IMAGE_HEIGHT,
+        jsonLd: buildStaticPageJsonLd({
+          title,
+          description: description.trim().replace(/\s+/g, ' '),
+          pageUrl,
+          isHome: false,
+        }),
+        bodyHtml: buildExamHubBody({ pageUrl }),
+      });
+      res.status(200);
+      res.setHeader('Content-Type', 'text/html; charset=utf-8');
+      res.setHeader('Cache-Control', 'public, max-age=3600');
+      res.send(html);
+      return;
+    }
+    const exam = getExamMetaBySlug(slugParam);
+    const pageUrl = `${SITE_URL}/exam/${exam.slug}`;
+    const title = `${exam.titleBn} | পরীক্ষা কেন্দ্র`;
+    const description = trimDescription(
+      `${exam.descriptionBn} ${toBnDigits(exam.questionCount)}টি প্রশ্ন · ${toBnDigits(exam.durationMinutes)} মিনিট · পাস ${toBnDigits(exam.passPercent)}%।`,
+    );
+    const html = renderPage({
+      title,
+      description,
+      pageUrl,
+      ogType: 'website',
+      imageUrl: SITE_IMAGE,
+      imageWidth: SITE_IMAGE_WIDTH,
+      imageHeight: SITE_IMAGE_HEIGHT,
+      jsonLd: buildStaticPageJsonLd({
+        title,
+        description: description.trim().replace(/\s+/g, ' '),
+        pageUrl,
+        isHome: false,
+      }),
+      bodyHtml: buildExamPageBody({ exam, pageUrl }),
     });
     res.status(200);
     res.setHeader('Content-Type', 'text/html; charset=utf-8');

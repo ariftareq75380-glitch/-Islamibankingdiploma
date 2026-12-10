@@ -22,7 +22,8 @@ import {
   Calculator,
   HandHeart,
   Baby,
-  Landmark
+  Landmark,
+  ClipboardList
 } from 'lucide-react';
 import { ActiveTab, Article } from '../types';
 import { toBengaliNumerals } from '../utils/dateUtils';
@@ -281,12 +282,14 @@ export const Navbar: React.FC<NavbarProps> = ({
   // Quiz hidden 4 Dec 2026 (paused for now — restore the line below to bring it back).
   // NTRCA added 9 Dec 2026 (owner's order): links straight to the
   // NTRCA question-bank article via `href` (no 'ntrca' tab/route exists).
+  // Exam portal added 10 Dec 2026 (owner's order) — it replaces the old
+  // 'মডেল টেস্ট' primary link; /mock-test route itself stays alive.
   const primaryDesktopLinks: { tab: ActiveTab; labelBn: string; labelEn: string; isNew?: boolean; isGoldButton?: boolean; href?: string }[] = [
     { tab: 'home' as ActiveTab, labelBn: 'হোম', labelEn: 'Home' },
     { tab: 'previous-questions' as ActiveTab, labelBn: 'বিগত প্রশ্ন', labelEn: 'Past Papers' },
     // NTRCA question bank (school + college, 6th–18th) — direct article link.
     { tab: 'diploma' as ActiveTab, labelBn: 'এনটিআরসিএ', labelEn: 'NTRCA', href: '/diploma/ntrca-preli-question-bank' },
-    { tab: 'mock-test' as ActiveTab, labelBn: 'মডেল টেস্ট', labelEn: 'Mock Test', isNew: true },
+    { tab: 'exam' as ActiveTab, labelBn: 'পরীক্ষা', labelEn: 'Exam', isNew: true },
     { tab: 'zakat-calculator' as ActiveTab, labelBn: 'যাকাত ক্যালকুলেটর', labelEn: 'Zakat Calculator' },
     { tab: 'dua' as ActiveTab, labelBn: 'দোয়ার ভান্ডার', labelEn: 'Dua Library' },
     { tab: 'bisoy-ayat-hadis' as ActiveTab, labelBn: 'আয়াত-হাদীস', labelEn: 'Ayat & Hadith' },
@@ -804,6 +807,32 @@ export const Navbar: React.FC<NavbarProps> = ({
                       </div>
                       <div className="text-[10px] text-stone-500">
                         {lang === 'bn' ? 'ধাপে ধাপে হজ্জের নিয়ম — ইহরাম থেকে বিদায়ী তাওয়াফ' : 'Open /hajj-umrah'}
+                      </div>
+                    </div>
+                  </div>
+                  <ChevronRight className="w-3.5 h-3.5 text-stone-400" />
+                </button>
+
+                {/* Exam Portal Link (10 Dec 2026 — MCQ exam portal with
+                    timer, score review and account-free leaderboard) */}
+                <button
+                  onClick={() => {
+                    handleNavigate('/exam', 'exam');
+                    setMobileMenuOpen(false);
+                  }}
+                  className="w-full text-left px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center justify-between min-h-[42px] cursor-pointer text-stone-800 hover:bg-stone-50 border-2 border-[#D4AF37]/50"
+                >
+                  <div className="flex items-center gap-2.5">
+                    <div className="p-1.5 rounded-lg bg-emerald-50 text-emerald-700">
+                      <ClipboardList className="w-4 h-4" />
+                    </div>
+                    <div>
+                      <div className="font-bold text-stone-900 leading-snug flex items-center gap-1.5">
+                        {lang === 'bn' ? 'পরীক্ষা কেন্দ্র' : 'Exam Portal'}
+                        <span className="text-[9px] font-bold text-white bg-emerald-700 px-1.5 py-0.5 rounded-full">নতুন</span>
+                      </div>
+                      <div className="text-[10px] text-stone-500">
+                        {lang === 'bn' ? 'MCQ মক টেস্ট — টাইমার, স্কোর ও মেধাতালিকা' : 'Open /exam'}
                       </div>
                     </div>
                   </div>

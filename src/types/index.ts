@@ -157,6 +157,7 @@ export type ActiveTab =
   | 'hajj-umrah'
   | 'ajker-hadis'
   | 'bisoy-ayat-hadis'
+  | 'exam'
   | 'admin'
   | 'login'
   | 'not-found'

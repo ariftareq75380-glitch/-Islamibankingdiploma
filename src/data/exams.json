@@ -1,0 +1,314 @@
+[
+  {
+    "slug": "ntrca-school-17th-18th-20-mcq",
+    "titleBn": "NTRCA স্কুল পর্যায় — ১৭তম ও ১৮তম (২০টি MCQ)",
+    "titleEn": "NTRCA School Level — 17th & 18th (20 MCQs)",
+    "descriptionBn": "১৭তম (২০২৩) ও ১৮তম (২০২৪) শিক্ষক নিবন্ধন প্রিলিমিনারি পরীক্ষার যাচাই করা প্রশ্ন থেকে ২০টি MCQ — বাংলা, ইংরেজি, গণিত ও সাধারণ জ্ঞান।",
+    "durationMinutes": 20,
+    "negativeMarking": 0.25,
+    "passPercent": 40,
+    "sourceBn": "NTRCA প্রিলিমিনারি প্রশ্নব্যাংক (৬ষ্ঠ–১৮তম) — যাচাই করা প্রশ্ন",
+    "questions": [
+      {
+        "id": "17th-1",
+        "paper": "17th",
+        "qNo": 1,
+        "subject": "বাংলা",
+        "question": "অঘোষ অল্পপ্রাণ ধ্বনি কোনটি?",
+        "options": [
+          "'চ' ধ্বনি",
+          "'ছ' ধ্বনি",
+          "'জ' ধ্বনি",
+          "'ঝ' ধ্বনি"
+        ],
+        "correctIndex": 0,
+        "explanation": "প্রতি বর্গের প্রথম বর্ণ অঘোষ অল্পপ্রাণ; চ-বর্গের প্রথম বর্ণ 'চ'। 'ছ' অঘোষ মহাপ্রাণ, 'জ' ঘোষ অল্পপ্রাণ, 'ঝ' ঘোষ মহাপ্রাণ।"
+      },
+      {
+        "id": "17th-9",
+        "paper": "17th",
+        "qNo": 9,
+        "subject": "বাংলা",
+        "question": "ণ-ত্ব বিধি অনুসারে কোন বানানটি শুদ্ধ?",
+        "options": [
+          "পূর্বাহ্ণ",
+          "মধ্যাহ্ণ",
+          "অপরাহ্ন",
+          "সায়াহ্ণ"
+        ],
+        "correctIndex": 0,
+        "explanation": "শুদ্ধ বানান পূর্বাহ্ণ, মধ্যাহ্ন, অপরাহ্ণ, সায়াহ্ন; অপশনগুলোর মধ্যে শুধু পূর্বাহ্ণই শুদ্ধ।"
+      },
+      {
+        "id": "17th-17",
+        "paper": "17th",
+        "qNo": 17,
+        "subject": "বাংলা",
+        "question": "'মুজিববর্ষ' কোন সমাস?",
+        "options": [
+          "দ্বন্দ্ব সমাস",
+          "দ্বিগু সমাস",
+          "কর্মধারয় সমাস",
+          "অব্যয়ীভাব সমাস"
+        ],
+        "correctIndex": 2,
+        "explanation": "'মুজিব নামের বর্ষ'—পূর্বপদ-পরপদ বিশেষণ-বিশেষ্য সম্পর্ক; মধ্যপদলোপী কর্মধারয়।"
+      },
+      {
+        "id": "17th-26",
+        "paper": "17th",
+        "qNo": 26,
+        "subject": "English",
+        "question": "If I had tried again —",
+        "options": [
+          "I could solve the problem.",
+          "I could have solved the problem.",
+          "I could solved the problem.",
+          "I could have solve the problem."
+        ],
+        "correctIndex": 1,
+        "explanation": "Third conditional: If + past perfect → could/would have + past participle।"
+      },
+      {
+        "id": "17th-34",
+        "paper": "17th",
+        "qNo": 34,
+        "subject": "English",
+        "question": "The verb form of 'strong' is —",
+        "options": [
+          "strength",
+          "strong",
+          "strengthen",
+          "stronger"
+        ],
+        "correctIndex": 2,
+        "explanation": "Strong (adjective) → Strengthen (verb); Strength (noun), Stronger (comparative)।"
+      },
+      {
+        "id": "17th-42",
+        "paper": "17th",
+        "qNo": 42,
+        "subject": "English",
+        "question": "Without working hard, you can not succeed. (Compound)",
+        "options": [
+          "Work hard and you can not succeed.",
+          "Work hard or you can not succeed.",
+          "Work hard and you can succeed.",
+          "You work hard and you can succeed."
+        ],
+        "correctIndex": 1,
+        "explanation": "Simple থেকে compound-এ নেতিবাচক শর্ত বোঝাতে 'or' ব্যবহৃত হয়।"
+      },
+      {
+        "id": "17th-51",
+        "paper": "17th",
+        "qNo": 51,
+        "subject": "গণিত",
+        "question": "পিতা ও পুত্রের বয়সের গড় ৩০ বছর। ৬ বছর পরে তাদের বয়সের অনুপাত ৫ : ১ হলে, পুত্রের বর্তমান বয়স কত বছর?",
+        "options": [
+          "৫",
+          "৬",
+          "৮",
+          "৯"
+        ],
+        "correctIndex": 1,
+        "explanation": "মোট বয়স ৩০×২=৬০। ৬ বছর পর মোট ৬০+১২=৭২; অনুপাত ৫:১ হলে পুত্রের বয়স ৭২÷৬=১২; বর্তমান ১২−৬=৬ বছর।"
+      },
+      {
+        "id": "17th-63",
+        "paper": "17th",
+        "qNo": 63,
+        "subject": "গণিত",
+        "question": "যদি (a/b)ˣ⁻³ = (b/a)ˣ⁻⁵ হয়, তবে x এর মান কত?",
+        "options": [
+          "8",
+          "5",
+          "4",
+          "3"
+        ],
+        "correctIndex": 2,
+        "explanation": "(b/a)ˣ⁻⁵ = (a/b)⁵⁻ˣ; তাই x − 3 = 5 − x; 2x = 8; x = 4।"
+      },
+      {
+        "id": "17th-76",
+        "paper": "17th",
+        "qNo": 76,
+        "subject": "সাধারণ জ্ঞান",
+        "question": "বাংলাদেশের একমাত্র পাহাড়ি দ্বীপ কোনটি?",
+        "options": [
+          "কুতুবদিয়া",
+          "ভোলা",
+          "মহেশখালী",
+          "সেন্টমার্টিন"
+        ],
+        "correctIndex": 2,
+        "explanation": "কক্সবাজারের মহেশখালী বাংলাদেশের একমাত্র পাহাড়বিশিষ্ট দ্বীপ; এখানে আদিনাথ মন্দির আছে।"
+      },
+      {
+        "id": "17th-88",
+        "paper": "17th",
+        "qNo": 88,
+        "subject": "সাধারণ জ্ঞান",
+        "question": "অ্যান্তোনিও গুতেরেস জাতিসংঘের কততম মহাসচিব?",
+        "options": [
+          "অষ্টম",
+          "নবম",
+          "দশম",
+          "একাদশ"
+        ],
+        "correctIndex": 1,
+        "explanation": "পর্তুগালের অ্যান্তোনিও গুতেরেস জাতিসংঘের ৯ম মহাসচিব; দায়িত্ব নেন ১ জানুয়ারি ২০১৭।"
+      },
+      {
+        "id": "18th-1",
+        "paper": "18th",
+        "qNo": 1,
+        "subject": "বাংলা",
+        "question": "কোনটি চলিত ভাষার নিজস্ব বিশেষ বৈশিষ্ট্য?",
+        "options": [
+          "তৎসম শব্দের বহুলতা",
+          "তদ্ভব শব্দের বহুলতা",
+          "প্রাচীনতা",
+          "অমার্জিততা"
+        ],
+        "correctIndex": 1,
+        "explanation": "চলিত ভাষায় তদ্ভব, দেশি ও বিদেশি শব্দ বেশি ব্যবহৃত হয় এবং সর্বনাম ও ক্রিয়াপদ সংক্ষিপ্ত হয়। সাধু ভাষায় তৎসম শব্দ বেশি থাকে।"
+      },
+      {
+        "id": "18th-9",
+        "paper": "18th",
+        "qNo": 9,
+        "subject": "বাংলা",
+        "question": "কোন বানানটি শুদ্ধ?",
+        "options": [
+          "শ্রদ্ধাঞ্ছলী",
+          "দারিদ্রতা",
+          "বৈশিষ্ট",
+          "উপর্যুক্ত"
+        ],
+        "correctIndex": 3,
+        "explanation": "'উপর্যুক্ত' বানানটি শুদ্ধ (উপরি + উক্ত)। শুদ্ধ রূপ: শ্রদ্ধাঞ্জলি, দারিদ্র্য/দরিদ্রতা, বৈশিষ্ট্য।"
+      },
+      {
+        "id": "18th-17",
+        "paper": "18th",
+        "qNo": 17,
+        "subject": "বাংলা",
+        "question": "'কৌমুদী' শব্দের প্রতিশব্দ হলো —",
+        "options": [
+          "চাঁদ",
+          "জ্যোৎস্না",
+          "পদ্মফুল",
+          "মুকুল"
+        ],
+        "correctIndex": 1,
+        "explanation": "'কৌমুদী' জ্যোৎস্নার সমার্থক। কুমুদ/কুমুদী = পদ্ম; কুমুদনাথ = চাঁদ।"
+      },
+      {
+        "id": "18th-26",
+        "paper": "18th",
+        "qNo": 26,
+        "subject": "English",
+        "question": "'Pass out' means —",
+        "options": [
+          "die",
+          "faint",
+          "disappear",
+          "cross"
+        ],
+        "correctIndex": 1,
+        "explanation": "'Pass out' অর্থ অজ্ঞান হওয়া, জ্ঞান হারানো।"
+      },
+      {
+        "id": "18th-34",
+        "paper": "18th",
+        "qNo": 34,
+        "subject": "English",
+        "question": "He advised me ___ (give) smoking.",
+        "options": [
+          "giving up",
+          "to give up",
+          "from giving up",
+          "in giving up"
+        ],
+        "correctIndex": 1,
+        "explanation": "'Advise'-এর পরে অন্য verb এলে infinitive (to + base form) বসে। পূর্ণ বাক্য: He advised me to give up smoking."
+      },
+      {
+        "id": "18th-42",
+        "paper": "18th",
+        "qNo": 42,
+        "subject": "English",
+        "question": "'কিছু করার আগে ভালো করে ভেবে নাও' — এর ইংরেজি অনুবাদ কোনটি?",
+        "options": [
+          "Think before you leap",
+          "Look before you do",
+          "Think before you do anything",
+          "Look before you leap"
+        ],
+        "correctIndex": 3,
+        "explanation": "'Look before you leap' প্রবাদটির অর্থ: কিছু করার আগে ভালো করে ভেবে নাও। বাংলা প্রবচন: ভাবিয়া করিও কাজ।"
+      },
+      {
+        "id": "18th-51",
+        "paper": "18th",
+        "qNo": 51,
+        "subject": "গণিত",
+        "question": "লাবিব, রামিম ও জিদানের বয়সের গড় অপেক্ষা লাবিব, রামিম ও শাফিনের বয়সের গড় ৫ বছর কম। শাফিনের বয়স ২০ বছর হলে জিদানের বয়স কত?",
+        "options": [
+          "২০ বছর",
+          "২৫ বছর",
+          "৩০ বছর",
+          "৩৫ বছর"
+        ],
+        "correctIndex": 3,
+        "explanation": "(লাবিব+রামিম+জিদান)/৩ − (লাবিব+রামিম+শাফিন)/৩ = ৫। সরল করলে জিদান − শাফিন = ১৫। তাই জিদান = ২০ + ১৫ = ৩৫ বছর।"
+      },
+      {
+        "id": "18th-63",
+        "paper": "18th",
+        "qNo": 63,
+        "subject": "গণিত",
+        "question": "log₁₀x = −2 হলে x এর মান কত?",
+        "options": [
+          "0.01",
+          "0.001",
+          "0.05",
+          "0.005"
+        ],
+        "correctIndex": 0,
+        "explanation": "log₁₀x = −2 হলে x = 10⁻² = ১/১০০ = ০.০১।"
+      },
+      {
+        "id": "18th-76",
+        "paper": "18th",
+        "qNo": 76,
+        "subject": "সাধারণ জ্ঞান",
+        "question": "বঙ্গবন্ধু টানেলের দৈর্ঘ্য কত?",
+        "options": [
+          "৩.৩০ কিমি",
+          "৩.৩১ কিমি",
+          "৩.৩২ কিমি",
+          "৩.৩৩ কিমি"
+        ],
+        "correctIndex": 2,
+        "explanation": "বঙ্গবন্ধু টানেল (কর্ণফুলী টানেল) দক্ষিণ এশিয়ার নদীর তলদেশ দিয়ে যাওয়া প্রথম টানেল। মূল দৈর্ঘ্য ৩.৩২ কিমি; এপ্রোচ সড়কসহ মোট প্রায় ৯.৩৯ কিমি।"
+      },
+      {
+        "id": "18th-88",
+        "paper": "18th",
+        "qNo": 88,
+        "subject": "সাধারণ জ্ঞান",
+        "question": "'ফিফা বিশ্বকাপ ২০২৬' কোথায় অনুষ্ঠিত হবে?",
+        "options": [
+          "যুক্তরাষ্ট্র, কানাডা, মেক্সিকো",
+          "জেনেভা, রাশিয়া, ফ্রান্স",
+          "ভিয়েনা, অস্ট্রিয়া, ভেনেজুয়েলা",
+          "কাতার, দুবাই, বাহরাইন"
+        ],
+        "correctIndex": 0,
+        "explanation": "ফিফা বিশ্বকাপের ২৩তম আসর ২০২৬ সালে যৌথভাবে যুক্তরাষ্ট্র, কানাডা ও মেক্সিকোতে অনুষ্ঠিত হয়; প্রথমবার দলের সংখ্যা ৩২ থেকে বেড়ে ৪৮ হয়।"
+      }
+    ]
+  }
+]

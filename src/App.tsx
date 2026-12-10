@@ -45,6 +45,7 @@ import {
   hajjStepDescription,
   hajjStepCanonicalPath,
 } from './data/hajjUmrah';
+import { getExamBySlug, isExamSlug } from './data/exams';
 import { SubjectHubPage } from './components/SubjectHubPage';
 import { getSubjectByCode, isSubjectCode } from './data/subjects';
 import { WriteForUsBanner } from './components/WriteForUsBanner';
@@ -75,6 +76,8 @@ const IslamicNamesPage = lazy(() => import('./components/IslamicNamesPage'));
 const HajjUmrahPage = lazy(() => import('./components/HajjUmrahPage'));
 const DailyHadithPage = lazy(() => import('./components/DailyHadithPage'));
 const BisoyHadithPage = lazy(() => import('./components/BisoyHadithPage'));
+const ExamHubPage = lazy(() => import('./components/ExamHubPage').then((m) => ({ default: m.ExamHubPage })));
+const ExamPage = lazy(() => import('./components/ExamPage').then((m) => ({ default: m.ExamPage })));
 const RamadanCalendarPage = lazy(() => import('./components/RamadanCalendarPage'));
 const PracticeMockTest = lazy(() => import('./components/PracticeMockTest').then((m) => ({ default: m.PracticeMockTest })));
 const BookmarksView = lazy(() => import('./components/BookmarksView').then((m) => ({ default: m.BookmarksView })));
@@ -170,6 +173,9 @@ export default function App() {
   // Hajj & Umrah guide state: the slug of the open step
   // (/hajj-umrah/:slug), null for the hub.
   const [hajjSlug, setHajjSlug] = useState<string | null>(null);
+  // Exam portal state: the slug of the open exam (/exam/:slug), null
+  // for the hub.
+  const [examSlug, setExamSlug] = useState<string | null>(null);
   // Where the article reader returns to on back: a subject hub path when the
   // article was opened from a hub, null otherwise (home / list fallback).
   const [articleReturnPath, setArticleReturnPath] = useState<string | null>(null);
@@ -738,6 +744,39 @@ export default function App() {
       }
       return;
     }
+    // MCQ exam portal: /exam (hub) and /exam/:slug. An unknown slug is
+    // a real 404 — never fall back to the hub (the prerender 404s it too).
+    if (segments[0] === 'exam') {
+      const slug = segments[1] || null;
+      setSelectedArticleForRead(null);
+      if (slug && !isExamSlug(slug)) {
+        setExamSlug(null);
+        setActiveTab('not-found');
+        updateSEOMetadata({
+          title: 'পৃষ্ঠাটি পাওয়া যায়নি (৪০৪) | ইসলামী ব্যাংকিং ডিপ্লোমা',
+          canonicalPath: '/',
+          robots: 'noindex, follow'
+        });
+        return;
+      }
+      setExamSlug(slug);
+      setActiveTab('exam');
+      if (slug) {
+        const exam = getExamBySlug(slug);
+        updateSEOMetadata({
+          title: `${exam?.titleBn} | পরীক্ষা কেন্দ্র`,
+          description: `${exam?.descriptionBn} ${toBengaliNumerals(exam?.questions.length ?? 0)}টি প্রশ্ন · ${toBengaliNumerals(exam?.durationMinutes ?? 0)} মিনিট · পাস ${toBengaliNumerals(exam?.passPercent ?? 0)}%।`,
+          canonicalPath: `/exam/${slug}`
+        });
+      } else {
+        updateSEOMetadata({
+          title: 'পরীক্ষা কেন্দ্র | MCQ মক টেস্ট, টাইমার ও মেধাতালিকা',
+          description: 'যাচাই করা প্রশ্নে MCQ মক টেস্ট — সময় ধরে পরীক্ষা দিন, স্কোর ও সঠিক উত্তর দেখুন, মেধাতালিকায় নিজের জায়গা খুঁজুন। অ্যাকাউন্ট লাগে না।',
+          canonicalPath: '/exam'
+        });
+      }
+      return;
+    }
     if (segments.length >= 2) {
       const [section, slug] = segments;
       if (section === 'diploma' || section === 'articles') {
@@ -860,7 +899,7 @@ export default function App() {
       'home', 'banking', 'diploma', 'previous-questions', 'islamic-studies',
       'quran-hadith', 'fiqh-fatwa', 'pdf-library', 'articles', 'mock-test', 'quiz',
       'faq', 'job-circulars', 'education-news', 'bookmarks-view', 'about', 'contact', 'submit-article', 'privacy', 'disclaimer',
-      'zakat-calculator', 'namaz-somoy', 'ramadan-calendar-2027', 'dua', 'islamic-names', 'hajj-umrah', 'ajker-hadis', 'bisoy-ayat-hadis', 'admin', 'login'
+      'zakat-calculator', 'namaz-somoy', 'ramadan-calendar-2027', 'dua', 'islamic-names', 'hajj-umrah', 'ajker-hadis', 'bisoy-ayat-hadis', 'exam', 'admin', 'login'
     ];
     if (validTabs.includes(pathname as ActiveTab)) {
       setActiveTab(pathname as ActiveTab);
@@ -998,6 +1037,13 @@ export default function App() {
         title: 'বিষয়ভিত্তিক আয়াত ও হাদীস | ৫৩২টি বিষয়ে কুরআন ও হাদীস',
         description: 'বিষয়ভিত্তিক আয়াত ও হাদীস — ৫৩২টি বিষয়ের সংকলন। ঈমান, তাওহিদ, সালাত, যাকাত, সাওম, হজসহ ১৩টি বিষয় প্রকাশিত — আরবি, অনুবাদ ও যাচাই করা উৎসসহ।',
         canonicalPath: '/bisoy-ayat-hadis'
+      });
+    } else if (tab === 'exam') {
+      setExamSlug(null);
+      updateSEOMetadata({
+        title: 'পরীক্ষা কেন্দ্র | MCQ মক টেস্ট, টাইমার ও মেধাতালিকা',
+        description: 'যাচাই করা প্রশ্নে MCQ মক টেস্ট — সময় ধরে পরীক্ষা দিন, স্কোর ও সঠিক উত্তর দেখুন, মেধাতালিকায় নিজের জায়গা খুঁজুন। অ্যাকাউন্ট লাগে না।',
+        canonicalPath: '/exam'
       });
     } else if (tab === 'zakat-calculator') {
       updateSEOMetadata({
@@ -1247,6 +1293,36 @@ export default function App() {
             title: 'বিষয়ভিত্তিক আয়াত ও হাদীস | ৫৩২টি বিষয়ে কুরআন ও হাদীস',
             description: 'বিষয়ভিত্তিক আয়াত ও হাদীস — ৫৩২টি বিষয়ের সংকলন। ঈমান, তাওহিদ, সালাত, যাকাত, সাওম, হজসহ ১৩টি বিষয় প্রকাশিত — আরবি, অনুবাদ ও যাচাই করা উৎসসহ।',
             canonicalPath: '/bisoy-ayat-hadis'
+          });
+        }
+      }
+    } else if (cleanPath === 'exam' || cleanPath.startsWith('exam/')) {
+      // MCQ exam portal: /exam (hub) and /exam/:slug. Unknown slug → 404,
+      // never the hub.
+      const slug = cleanPath.split('/')[1] || null;
+      if (slug && !isExamSlug(slug)) {
+        setExamSlug(null);
+        setActiveTab('not-found');
+        updateSEOMetadata({
+          title: 'পৃষ্ঠাটি পাওয়া যায়নি (৪০৪) | ইসলামী ব্যাংকিং ডিপ্লোমা',
+          canonicalPath: '/',
+          robots: 'noindex, follow'
+        });
+      } else {
+        setExamSlug(slug);
+        setActiveTab('exam');
+        if (slug) {
+          const exam = getExamBySlug(slug);
+          updateSEOMetadata({
+            title: `${exam?.titleBn} | পরীক্ষা কেন্দ্র`,
+            description: `${exam?.descriptionBn} ${toBengaliNumerals(exam?.questions.length ?? 0)}টি প্রশ্ন · ${toBengaliNumerals(exam?.durationMinutes ?? 0)} মিনিট · পাস ${toBengaliNumerals(exam?.passPercent ?? 0)}%।`,
+            canonicalPath: `/exam/${slug}`
+          });
+        } else {
+          updateSEOMetadata({
+            title: 'পরীক্ষা কেন্দ্র | MCQ মক টেস্ট, টাইমার ও মেধাতালিকা',
+            description: 'যাচাই করা প্রশ্নে MCQ মক টেস্ট — সময় ধরে পরীক্ষা দিন, স্কোর ও সঠিক উত্তর দেখুন, মেধাতালিকায় নিজের জায়গা খুঁজুন। অ্যাকাউন্ট লাগে না।',
+            canonicalPath: '/exam'
           });
         }
       }
@@ -1964,6 +2040,19 @@ export default function App() {
         {activeTab === 'bisoy-ayat-hadis' && (
           <Suspense fallback={<LazyViewFallback />}>
             <BisoyHadithPage lang={lang} slug={bisoySlug} onNavigateUrl={handleNavigateUrl} />
+          </Suspense>
+        )}
+
+        {/* 8d. MCQ EXAM PORTAL VIEWS — /exam (hub) and /exam/:slug.
+            Unknown slugs 404 in the router, so examSlug here always
+            resolves; the fallback to the hub is a belt-and-braces guard. */}
+        {activeTab === 'exam' && (
+          <Suspense fallback={<LazyViewFallback />}>
+            {examSlug && getExamBySlug(examSlug) ? (
+              <ExamPage exam={getExamBySlug(examSlug)!} lang={lang} onNavigateUrl={handleNavigateUrl} />
+            ) : (
+              <ExamHubPage lang={lang} onNavigateUrl={handleNavigateUrl} />
+            )}
           </Suspense>
         )}
 

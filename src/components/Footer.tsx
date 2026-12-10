@@ -102,6 +102,14 @@ export const Footer: React.FC<FooterProps> = ({
               </li>
               <li>
                 <button
+                  onClick={() => setActiveTab('exam')}
+                  className="hover:text-white transition-colors text-stone-300 py-1"
+                >
+                  {lang === 'bn' ? 'পরীক্ষা কেন্দ্র (MCQ)' : 'Exam Portal (MCQ)'}
+                </button>
+              </li>
+              <li>
+                <button
                   onClick={() => setActiveTab('pdf-library')}
                   className="hover:text-white transition-colors text-stone-300 py-1"
                 >
