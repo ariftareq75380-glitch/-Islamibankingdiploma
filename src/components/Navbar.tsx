@@ -827,7 +827,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                         {lang === 'bn' ? 'নিয়োগ বিজ্ঞপ্তি (Job Circulars)' : 'Job Circulars'}
                       </div>
                       <div className="text-[10px] text-stone-500">
-                        {lang === 'bn' ? 'ব্যাংক চাকরির চলমান নিয়োগ বিজ্ঞপ্তি' : 'Open /job-circulars'}
+                        {lang === 'bn' ? 'সরকারি ও শিক্ষা খাতের চলমান নিয়োগ বিজ্ঞপ্তি' : 'Open /job-circulars'}
                       </div>
                     </div>
                   </div>

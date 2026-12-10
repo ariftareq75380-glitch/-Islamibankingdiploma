@@ -795,7 +795,7 @@ export default function App() {
       setSelectedArticleForRead(null);
       updateSEOMetadata({
         title: 'নিয়োগ বিজ্ঞপ্তি | ইসলামী ব্যাংকিং ডিপ্লোমা',
-        description: 'ইসলামী ব্যাংক ও বাংলাদেশ ব্যাংকের চলমান নিয়োগ বিজ্ঞপ্তি — পদ, পদসংখ্যা, আবেদনের শেষ তারিখ ও অফিসিয়াল আবেদনের লিংকসহ এক নজরে।',
+        description: 'সরকারি চাকরি ও শিক্ষা খাতের চলমান নিয়োগ বিজ্ঞপ্তি — পদ, পদসংখ্যা, আবেদনের শেষ তারিখ ও অফিসিয়াল আবেদনের লিংকসহ এক নজরে।',
         canonicalPath: '/job-circulars'
       });
       return;
@@ -1009,7 +1009,7 @@ export default function App() {
     } else if (tab === 'job-circulars') {
       updateSEOMetadata({
         title: 'নিয়োগ বিজ্ঞপ্তি | ইসলামী ব্যাংকিং ডিপ্লোমা',
-        description: 'ইসলামী ব্যাংক ও বাংলাদেশ ব্যাংকের চলমান নিয়োগ বিজ্ঞপ্তি — পদ, পদসংখ্যা, আবেদনের শেষ তারিখ ও অফিসিয়াল আবেদনের লিংকসহ এক নজরে।',
+        description: 'সরকারি চাকরি ও শিক্ষা খাতের চলমান নিয়োগ বিজ্ঞপ্তি — পদ, পদসংখ্যা, আবেদনের শেষ তারিখ ও অফিসিয়াল আবেদনের লিংকসহ এক নজরে।',
         canonicalPath: '/job-circulars'
       });
     } else if (tab === 'education-news') {

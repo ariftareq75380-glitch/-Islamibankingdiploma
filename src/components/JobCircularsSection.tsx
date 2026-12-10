@@ -70,15 +70,15 @@ export const JobCircularsPage: React.FC<JobCircularsProps> = ({
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 font-bengali">
       <div className="mb-6 border-b border-stone-200 pb-4">
         <span className="text-xs font-semibold text-emerald-800 uppercase tracking-wider">
-          {lang === 'bn' ? 'ব্যাংক চাকরি' : 'Bank Jobs'}
+          {lang === 'bn' ? 'সরকারি চাকরি' : 'Government Jobs'}
         </span>
         <h1 className="text-2xl sm:text-3xl font-bold text-stone-900 mt-1">
           {lang === 'bn' ? 'নিয়োগ বিজ্ঞপ্তি' : 'Job Circulars'}
         </h1>
         <p className="text-sm text-stone-600 mt-2 max-w-2xl leading-relaxed">
           {lang === 'bn'
-            ? 'ইসলামী ব্যাংক ও বাংলাদেশ ব্যাংকের চলমান নিয়োগ বিজ্ঞপ্তি — পদ, পদসংখ্যা, আবেদনের শেষ তারিখ ও অফিসিয়াল আবেদনের লিংকসহ এক নজরে।'
-            : 'Ongoing recruitment circulars from Islamic banks and Bangladesh Bank — post, vacancy, deadline and the official apply link at a glance.'}
+            ? 'সরকারি চাকরি ও শিক্ষা খাতের চলমান নিয়োগ বিজ্ঞপ্তি — পদ, পদসংখ্যা, আবেদনের শেষ তারিখ ও অফিসিয়াল আবেদনের লিংকসহ এক নজরে।'
+            : 'Ongoing government and education-sector recruitment circulars — post, vacancy, deadline and the official apply link at a glance.'}
         </p>
       </div>
 
@@ -177,7 +177,7 @@ export const JobCircularsHomeSection: React.FC<JobCircularsProps> = ({
           <div>
             <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[#047857] tracking-wider uppercase mb-1">
               <Briefcase className="w-3.5 h-3.5 text-[#D4AF37]" />
-              <span>{lang === 'bn' ? 'ব্যাংক চাকরি' : 'Bank Jobs'}</span>
+              <span>{lang === 'bn' ? 'সরকারি চাকরি' : 'Government Jobs'}</span>
             </div>
             <h2 className="text-xl sm:text-2xl lg:text-3xl font-bold tracking-tight text-stone-900">
               {lang === 'bn' ? 'সাম্প্রতিক নিয়োগ বিজ্ঞপ্তি' : 'Recent Job Circulars'}
