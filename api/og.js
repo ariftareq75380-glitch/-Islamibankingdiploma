@@ -136,6 +136,12 @@ const SITE_DESCRIPTION =
 const SITE_IMAGE = `${SITE_URL}/images/hero_islamic_library_1793322325013.jpg`;
 const SITE_IMAGE_WIDTH = 1376;
 const SITE_IMAGE_HEIGHT = 768;
+// Exam cover: a student taking an exam in a room (vector, 1200x630).
+// /exam and /exam/<slug> use this instead of the homepage hero, so the
+// exam share card no longer shows the homepage cover.
+const EXAM_IMAGE = `${SITE_URL}/images/exam-cover.jpg`;
+const EXAM_IMAGE_WIDTH = 1200;
+const EXAM_IMAGE_HEIGHT = 630;
 
 // Per-route title + description for the main non-article routes, served to
 // search crawlers via /api/og?page=<route> (see the vercel.json rewrites).
@@ -2132,9 +2138,9 @@ export default async function handler(req, res) {
         description,
         pageUrl,
         ogType: 'website',
-        imageUrl: SITE_IMAGE,
-        imageWidth: SITE_IMAGE_WIDTH,
-        imageHeight: SITE_IMAGE_HEIGHT,
+        imageUrl: EXAM_IMAGE,
+        imageWidth: EXAM_IMAGE_WIDTH,
+        imageHeight: EXAM_IMAGE_HEIGHT,
         jsonLd: buildStaticPageJsonLd({
           title,
           description: description.trim().replace(/\s+/g, ' '),
@@ -2160,9 +2166,9 @@ export default async function handler(req, res) {
       description,
       pageUrl,
       ogType: 'website',
-      imageUrl: SITE_IMAGE,
-      imageWidth: SITE_IMAGE_WIDTH,
-      imageHeight: SITE_IMAGE_HEIGHT,
+      imageUrl: EXAM_IMAGE,
+      imageWidth: EXAM_IMAGE_WIDTH,
+      imageHeight: EXAM_IMAGE_HEIGHT,
       jsonLd: buildStaticPageJsonLd({
         title,
         description: description.trim().replace(/\s+/g, ' '),
