@@ -12,12 +12,10 @@ import { Navbar } from './components/Navbar';
 import { PrayerAndDateStrip } from './components/PrayerAndDateStrip';
 import { HeroSection } from './components/HeroSection';
 import { DiplomaExamSection } from './components/DiplomaExamSection';
-// HIDDEN 10 Dec 2026 — homepage declutter; restore with the section:
-// import { HighlightedArticlesSection, RecentArticlesSection } from './components/HomeArticleSections';
+import { HighlightedArticlesSection } from './components/HomeArticleSections';
 import { SubjectCardsSection } from './components/SubjectCardsSection';
 // HIDDEN 10 Dec 2026 — homepage declutter; restore with the section:
 // import { CategoryArticleSection } from './components/CategoryArticleSection';
-import { PdfLibraryStrip } from './components/PdfLibraryStrip';
 // HIDDEN 10 Dec 2026 — homepage declutter; restore with the section:
 // import { HomeLinkBlock } from './components/HomeLinkBlock';
 import PrayerTimesHomeCard from './components/PrayerTimesHomeCard';
@@ -1326,6 +1324,34 @@ export default function App() {
           });
         }
       }
+    } else if (cleanPath.startsWith('diploma/') || cleanPath.startsWith('articles/')) {
+      // Article deep links: /diploma/:slug and /articles/:slug. This branch
+      // was missing, so these links fell through to handleSelectTabWithFilter
+      // with the full path as the tab — an invalid tab that renders a blank
+      // page (NTRCA menu bug, 11 Dec 2026: tap NTRCA → empty page, reload
+      // showed the article because boot-time syncRouteFromLocation matched
+      // it). Mirror syncRouteFromLocation's deep-link logic here.
+      const [section, slug] = cleanPath.split('/');
+      const matched = articles.find((a) => a.slug === slug || a.id === slug);
+      if (matched) {
+        setSelectedArticleForRead(matched);
+        ensureFullArticleContent(matched);
+        setActiveTab(section === 'articles' ? 'articles' : 'diploma');
+      } else {
+        const matchedRes = resources.find((r) => r.slug === slug || r.id === slug);
+        if (matchedRes) {
+          setSelectedPdfForPreview(matchedRes);
+          setActiveTab('diploma');
+        } else if (!resolveDeepLinkArticle(slug, section as 'diploma' | 'articles')) {
+          // Already attempted, or genuinely unknown slug: 404, like sync.
+          setActiveTab('not-found');
+          updateSEOMetadata({
+            title: 'পৃষ্ঠাটি পাওয়া যায়নি (৪০৪) | ইসলামী ব্যাংকিং ডিপ্লোমা',
+            canonicalPath: '/',
+            robots: 'noindex, follow',
+          });
+        }
+      }
     } else {
       handleSelectTabWithFilter((cleanPath || 'home') as ActiveTab);
     }
@@ -1630,19 +1656,16 @@ export default function App() {
                     re-import HajjUmrahHomeSection and uncomment below. */}
                 {/* <HajjUmrahHomeSection lang={lang} onNavigateUrl={handleNavigateUrl} /> */}
 
-                {/* HIDDEN 10 Dec 2026 — homepage declutter, owner order:
-                    HighlightedArticlesSection removed from the homepage.
-                    Audit (live data): 8 featured articles; the 6 shown were
-                    all DIB guide / model-answer / BFIU pieces already
-                    surfaced by the SubjectCardsSection + subject hubs — and
-                    one of the 6 slots showed the placeholder "আর্টিকেল
-                    পাবলিশ" seed article. No article was touched. */}
-                {/* <HighlightedArticlesSection
+                {/* RESTORED 11 Dec 2026, owner order: Highlighted Articles
+                    back on the homepage right after Hadith. The NTRCA
+                    question-bank article is now featured, so it leads the
+                    section (newest featured, 9 Dec 2026). */}
+                <HighlightedArticlesSection
                   articles={publishedArticles}
                   onOpenArticle={handleOpenArticle}
                   onNavigateUrl={handleNavigateUrl}
                   lang={lang}
-                /> */}
+                />
 
                 {/* HIDDEN 10 Dec 2026 — homepage declutter, owner order:
                     RecentArticlesSection removed — exact duplicate of the
@@ -1732,13 +1755,9 @@ export default function App() {
                   lang={lang}
                 />
 
-                {/* 7. PDF library strip: 5 most recent downloadable PDFs */}
-                <PdfLibraryStrip
-                  resources={publishedResources}
-                  onPreviewResource={handlePreviewResource}
-                  onNavigateUrl={handleNavigateUrl}
-                  lang={lang}
-                />
+                {/* REMOVED 11 Dec 2026, owner order: PDF library strip off
+                    the homepage (it duplicated the PDF library page).
+                    /pdf-library route + Navbar link stay live. */}
 
                 {/* HIDDEN 10 Dec 2026 — homepage declutter, owner order:
                     HomeLinkBlock ("আরও দেখুন" SEO link dump) removed from
