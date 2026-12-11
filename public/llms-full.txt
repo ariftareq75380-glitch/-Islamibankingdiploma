@@ -83,7 +83,7 @@ A free educational library for DIB candidates (Institute of Bankers, Bangladesh)
 - [Today's prayer times in Jamalpur (জামালপুর)](https://islamibankingdiploma-4f7m.vercel.app/namaz-somoy/jamalpur)
 - [Today's prayer times in Sherpur (শেরপুর)](https://islamibankingdiploma-4f7m.vercel.app/namaz-somoy/sherpur)
 - [Today's prayer times in Netrokona (নেত্রকোণা)](https://islamibankingdiploma-4f7m.vercel.app/namaz-somoy/netrokona)
-- [Dua library — 50 verified duas with Arabic, transliteration, meaning and source (দোয়ার ভান্ডার)](https://islamibankingdiploma-4f7m.vercel.app/dua)
+- [Dua library — 60 verified duas with Arabic, transliteration, meaning and source (দোয়ার ভান্ডার)](https://islamibankingdiploma-4f7m.vercel.app/dua)
 - [ঘুমানোর দোয়া](https://islamibankingdiploma-4f7m.vercel.app/dua/ghumer-dua)
 - [ঘুম থেকে ওঠার দোয়া](https://islamibankingdiploma-4f7m.vercel.app/dua/ghum-theke-othar-dua)
 - [খাওয়ার আগের দোয়া](https://islamibankingdiploma-4f7m.vercel.app/dua/khawar-ager-dua)
@@ -134,6 +134,16 @@ A free educational library for DIB candidates (Institute of Bankers, Bangladesh)
 - [বৃষ্টি থামার দোয়া](https://islamibankingdiploma-4f7m.vercel.app/dua/brishti-thamar-dua)
 - [সুবহানাল্লাহি ওয়া বিহামদিহি (১০০ বার)](https://islamibankingdiploma-4f7m.vercel.app/dua/subhanallahi-wa-bihamdihi)
 - [প্রথম ফল দেখলে পড়ার দোয়া](https://islamibankingdiploma-4f7m.vercel.app/dua/fol-khawar-dua)
+- [ইউনুস (আ.)-এর দোয়া](https://islamibankingdiploma-4f7m.vercel.app/dua/yunuser-dua)
+- [রাব্বানা আতিনা ফিদ্দুনইয়া দোয়া](https://islamibankingdiploma-4f7m.vercel.app/dua/rabbana-atina-dua)
+- [বিতরের কুনুতের দোয়া](https://islamibankingdiploma-4f7m.vercel.app/dua/kunuter-dua)
+- [তাশাহহুদের দোয়া (আত-তাহিয়্যাতু)](https://islamibankingdiploma-4f7m.vercel.app/dua/tashahhud-dua)
+- [সিজদার দোয়া](https://islamibankingdiploma-4f7m.vercel.app/dua/sijda-dua)
+- [জান্নাত চাওয়া ও জাহান্নাম থেকে আশ্রয়ের দোয়া](https://islamibankingdiploma-4f7m.vercel.app/dua/jannat-chaowar-dua)
+- [জানাযার দোয়া](https://islamibankingdiploma-4f7m.vercel.app/dua/janazar-dua)
+- [বিবাহের দোয়া (নবদম্পতির জন্য)](https://islamibankingdiploma-4f7m.vercel.app/dua/bibaher-dua)
+- [জাযাকাল্লাহু খাইরান (কৃতজ্ঞতা জানানোর দোয়া)](https://islamibankingdiploma-4f7m.vercel.app/dua/jazakallahu-khairan)
+- [মজলিসের কাফফারা (মজলিস থেকে ওঠার দোয়া)](https://islamibankingdiploma-4f7m.vercel.app/dua/majliser-kaffara)
 - [Islamic names — 120 verified names with Bengali name, Arabic, meaning and source (ইসলামিক নাম)](https://islamibankingdiploma-4f7m.vercel.app/islamic-names)
 - [ছেলেদের ইসলামিক নাম](https://islamibankingdiploma-4f7m.vercel.app/islamic-names/chele)
 - [মেয়েদের ইসলামিক নাম](https://islamibankingdiploma-4f7m.vercel.app/islamic-names/meye)
@@ -211,7 +221,7 @@ A free educational library for DIB candidates (Institute of Bankers, Bangladesh)
 - When citing answers, use the question-wise model answers, not the short summaries.
 - [Full version of this file, with per-article summaries: llms-full.txt](https://islamibankingdiploma-4f7m.vercel.app/llms-full.txt)
 
-## All articles (87)
+## All articles (88)
 
 ### ডিআইবি পার্ট-১ ও মূলনীতি
 
@@ -231,6 +241,7 @@ A free educational library for DIB candidates (Institute of Bankers, Bangladesh)
 - [DIB Part-1 ১০৪ — রিপিটেড প্রশ্নের মডেল উত্তর](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-104-repeated-model-answers) — DIB Part-1-এর Code 104 (Principles of Management) পরীক্ষায় প্রশ্ন আসে ঘুরেফিরে একই বিষয়গুলো থেকে। IBTRA-র অফিসিয়াল প্রশ্নপত্রের ১৭টি সেশন (সেপ্টেম্বর ২০১৬ – মে ২০২৬) বিশ্লেষণ করে ৩ বারের বেশি আসা… (Published: 2026-11-20)
 - [DIB Part-1 ১০৬ — রিপিটেড প্রশ্নের মডেল উত্তর (ইংরেজি)](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-106-repeated-model-answers-english) — সম্পূর্ণ বিনামূল্যে — ব্যাংকিং তত্ত্ব ও অনুশীলন (কোড ১০৬) বিষয়ে সেপ্টেম্বর ২০১৬ থেকে মে ২০২৬ পর্যন্ত বারবার আসা ৫১টি প্রশ্নের মডেল উত্তর ও ৩১টি শর্ট নোটের ইংরেজি সংস্করণ। (Published: 2026-12-04)
 - [ইজারা — কীভাবে করে (কুরআন-হাদীস-ফিকহ)](https://islamibankingdiploma-4f7m.vercel.app/diploma/ijara-kivabe-kore) — ভাড়া নয়, ব্যবহারের অধিকার কেনা — ইজারা কী, ধাপে ধাপে কীভাবে হয়, কুরআন-হাদীসের দলিল ও ফিকহের বিধানসহ। (Published: 2026-12-09)
+- [ওয়াকালা — ইসলামী ব্যাংকে কীভাবে ব্যবহৃত হয়](https://islamibankingdiploma-4f7m.vercel.app/diploma/wakala-kivabe-kore) — প্রতিনিধি নিয়োগের চুক্তি — ওয়াকালা কী, ধাপে ধাপে কীভাবে হয়, কুরআন-হাদীসের দলিল ও ফিকহের বিধানসহ। (Published: 2026-12-11)
 - [DIB part ১০১ — বিকল্প আর্থিক ব্যবস্থার মডেল উত্তর](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-101-topic-wise-guide) — ২০১৮–২০২৬ সালের ১৪টি সেশনের প্রশ্নের বিষয়ভিত্তিক মডেল উত্তর — ৩১৬ পাতার বই, সম্পূর্ণ ফ্রি। (Published: 2026-11-29)
 - [DIB ১০৩-এ সর্বোচ্চ কমন! ১০৫ ও ১০৬-এও কমন পেতে হ্যান্ড নোট দেখুন](https://islamibankingdiploma-4f7m.vercel.app/diploma/november-2026-exam-common-analysis-103-104) — আজ ২১ নভেম্বর ২০২৬, শনিবার। ডিপ্লোমা ইন ইসলামিক ব্যাংকিং (DIB) পার্ট-১, নভেম্বর ২০২৬ পরীক্ষায় সকালে কোড ১০৩, বিকেলে কোড ১০৪ পরীক্ষা হলো। প্রশ্নপত্র হাতে পেয়েই আমরা বসেছিলাম আমাদের দুই বইয়ের সঙ্গে… (Published: 2026-11-21)
 - [মুরাবাহা — কীভাবে করে (কুরআন-হাদীস-ফিকহ)](https://islamibankingdiploma-4f7m.vercel.app/diploma/murabaha-kivabe-kore) — মুরাবাহা কী, কীভাবে কাজ করে, কুরআন-হাদীসের দলিল, AAOIFI শরিয়াহ স্ট্যান্ডার্ড ৮, বাংলাদেশের ইসলামি ব্যাংকে ব্যবহার ও শর্তাবলি — ধাপে ধাপে, উদাহরণসহ। (Published: 2026-12-06)
@@ -326,7 +337,7 @@ A free educational library for DIB candidates (Institute of Bankers, Bangladesh)
 
 ### এনটিআরসিএ
 
-- [NTRCA প্রিলিমিনারি প্রশ্নব্যাংক — স্কুল ও কলেজ পর্যায় (৬ষ্ঠ–১৮তম পরীক্ষা)](https://islamibankingdiploma-4f7m.vercel.app/diploma/ntrca-preli-question-bank) — ৬ষ্ঠ–১৮তম NTRCA প্রিলিমিনারি পরীক্ষার (স্কুল ও কলেজ পর্যায়) প্রশ্নব্যাংক — ১৩টি প্রশ্নপত্র, প্রতি বই ১৩০০টি প্রশ্ন, যাচাই করা উত্তর ও ব্যাখ্যাসহ। সম্পূর্ণ বিনামূল্যে। (Published: 2026-12-09)
+- [NTRCA প্রিলিমিনারি প্রশ্নের সমাধান গাইড — স্কুল ও কলেজ পর্যায় (৬ষ্ঠ–১৮তম পরীক্ষা)](https://islamibankingdiploma-4f7m.vercel.app/diploma/ntrca-preli-question-bank) — ৬ষ্ঠ–১৮তম NTRCA প্রিলিমিনারি পরীক্ষার (স্কুল ও কলেজ পর্যায়) প্রশ্নব্যাংক — ১৩টি প্রশ্নপত্র, প্রতি বই ১৩০০টি প্রশ্ন, যাচাই করা উত্তর ও ব্যাখ্যাসহ। সম্পূর্ণ বিনামূল্যে। (Published: 2026-12-09)
 
 ### বিবিধ ও সাধারণ
 
