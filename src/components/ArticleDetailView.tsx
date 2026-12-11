@@ -715,7 +715,7 @@ export const ArticleDetailView: React.FC<ArticleDetailViewProps> = ({
                 if (paragraph.startsWith('> ')) {
                   return (
                     <blockquote key={idx} className="p-4 bg-emerald-50 border-l-4 border-emerald-800 italic text-stone-900 my-4 rounded-r-xl font-arabic text-base sm:text-lg">
-                      {paragraph.replace('> ', '')}
+                      {paragraph.split('\n').map((line) => line.replace(/^>\s?/, '')).join('\n')}
                     </blockquote>
                   );
                 }
