@@ -1,6 +1,6 @@
 import React from 'react';
 import { BookHeart, ChevronRight } from 'lucide-react';
-import { getDuaBySlug } from '../data/duas';
+import { getDuaIndexBySlug } from '../data/duaIndex';
 
 // Homepage dua section — boxed card directly below the prayer card
 // (owner's order 8 Dec 2026: the library must be findable by everyone;
@@ -29,7 +29,7 @@ interface DuaHomeSectionProps {
 
 export const DuaHomeSection: React.FC<DuaHomeSectionProps> = ({ lang, onNavigateUrl }) => {
   const quickDuas = QUICK_DUA_SLUGS
-    .map((slug) => getDuaBySlug(slug))
+    .map((slug) => getDuaIndexBySlug(slug))
     .filter((d): d is NonNullable<typeof d> => Boolean(d));
 
   return (

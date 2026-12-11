@@ -46,3 +46,49 @@ const hadith = topics.reduce((n, t) => n + t.hadithCount, 0);
 console.log(
   `server-data/bisoyData.js regenerated (${topics.length} topics, ${index.length} index entries, ${ayat} ayahs + ${hadith} hadiths).`,
 );
+
+// Slim router index — src/data/bisoyTopicIndex.ts. The App router only needs
+// slug/searchTitle/ayatCount/hadithCount (slug check + SEO title/description),
+// so it imports this ~2 KB index instead of src/data/bisoyTopics.ts (the
+// full ~908 KB bisoyTopics.json). The full topic bodies stay in
+// src/data/bisoyTopics.ts, imported only by the lazily loaded
+// BisoyHadithPage — so the homepage's main JS bundle no longer carries
+// them (PageSpeed mobile LCP/INP, Dec 2026). Regenerated here so it can
+// never drift from bisoyTopics.json (this script runs in `prebuild`
+// before every build).
+const slim = topics.map((t) => ({
+  slug: t.slug,
+  searchTitle: t.searchTitle,
+  ayatCount: t.ayatCount,
+  hadithCount: t.hadithCount,
+}));
+const indexOut = `// GENERATED FILE — do not edit by hand.
+// Source of truth: src/data/bisoyTopics.json (delivered topics only).
+// Regenerate with:
+//   node scripts/sync-bisoy-data.mjs
+// (runs automatically as \`prebuild\` before \`bun run build\`).
+// Slim index for the App router (slug check + SEO title/description):
+// only the fields routing needs. The full topic bodies (ayahs, hadiths,
+// subtopics) live in src/data/bisoyTopics.ts, imported only by the
+// lazily loaded BisoyHadithPage.
+export interface BisoyTopicIndexEntry {
+  slug: string;
+  searchTitle: string;
+  ayatCount: number;
+  hadithCount: number;
+}
+
+export const BISOY_TOPIC_INDEX: BisoyTopicIndexEntry[] = ${JSON.stringify(slim, null, 2)};
+
+export function getBisoyTopicIndexBySlug(slug: string | null | undefined): BisoyTopicIndexEntry | undefined {
+  if (!slug) return undefined;
+  return BISOY_TOPIC_INDEX.find((t) => t.slug === slug);
+}
+
+export function isBisoyTopicSlug(slug: string | null | undefined): slug is string {
+  return typeof slug === 'string' && BISOY_TOPIC_INDEX.some((t) => t.slug === slug);
+}
+`;
+
+writeFileSync(join(root, 'src/data/bisoyTopicIndex.ts'), indexOut, 'utf8');
+console.log(`src/data/bisoyTopicIndex.ts regenerated (${slim.length} topics).`);

@@ -51,6 +51,13 @@ interface EducationNewsProps {
   onOpenArticle: (article: Article) => void;
   onNavigateUrl?: (path: string) => void;
   lang: 'bn' | 'en';
+  // CLS guard (PageSpeed mobile, Dec 2026): false until the first live
+  // load has settled (App.tsx isLiveDataReady). While false the home
+  // section renders fixed-height skeleton cards in the live layout
+  // instead of the one-line empty state (the bundled fallback has no
+  // news, so the section would grow from one line to three cards when
+  // live data lands and shift everything below it). Defaults true.
+  dataReady?: boolean;
 }
 
 /**
@@ -154,9 +161,50 @@ export const EducationNewsHomeSection: React.FC<EducationNewsProps> = ({
   articles,
   onOpenArticle,
   onNavigateUrl,
-  lang
+  lang,
+  dataReady = true
 }) => {
   const news = React.useMemo(() => getEducationNews(articles).slice(0, 3), [articles]);
+
+  // Live data not in yet: three skeleton cards in the exact live layout
+  // (same section/container/grid classes, same card footprint) so the
+  // page height does not change when the real cards land.
+  if (!dataReady) {
+    return (
+      <section className="py-10 sm:py-14 bg-white border-b border-stone-200 font-sans" aria-hidden="true">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-3 animate-pulse">
+            <div>
+              <div className="h-3 w-28 bg-stone-200 rounded mb-1.5" />
+              <div className="h-7 w-64 max-w-[70vw] bg-stone-200 rounded" />
+            </div>
+            <div className="h-9 w-24 bg-stone-200 rounded-xl" />
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {[0, 1, 2].map((i) => (
+              <div
+                key={i}
+                className="bg-white rounded-2xl border border-stone-100 overflow-hidden min-h-[228px] animate-pulse"
+              >
+                <div className="p-5">
+                  <div className="h-3 w-24 bg-stone-200 rounded mb-2" />
+                  <div className="h-5 w-full bg-stone-200 rounded mb-2.5" />
+                  <div className="h-5 w-2/3 bg-stone-200 rounded mb-2.5" />
+                  <div className="h-3 w-full bg-stone-100 rounded mb-1.5" />
+                  <div className="h-3 w-full bg-stone-100 rounded mb-1.5" />
+                  <div className="h-3 w-3/4 bg-stone-100 rounded" />
+                </div>
+                <div className="p-4 border-t border-stone-100 bg-stone-50/60 flex items-center justify-between">
+                  <div className="h-3 w-20 bg-stone-200 rounded" />
+                  <div className="h-3 w-4 bg-stone-200 rounded" />
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    );
+  }
 
   const handleViewAll = (e: React.MouseEvent) => {
     e.preventDefault();

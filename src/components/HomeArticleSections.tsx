@@ -9,6 +9,14 @@ interface ArticleSectionProps {
   onOpenArticle: (article: Article) => void;
   onNavigateUrl?: (path: string) => void;
   lang: 'bn' | 'en';
+  // CLS guard (PageSpeed mobile, Dec 2026): false until the first live
+  // load has settled (App.tsx isLiveDataReady). While false the section
+  // renders fixed-height skeleton cards in the live layout instead of
+  // the bundled fallback's fewer cards — so the live swap replaces
+  // placeholders in place instead of growing the section and shifting
+  // everything below it. Defaults true: any other caller renders real
+  // content immediately.
+  dataReady?: boolean;
 }
 
 // Real per-article read counts from Supabase (null = analytics not set up yet).
@@ -37,7 +45,8 @@ const getArticleHref = (art: Article): string => {
 export const HighlightedArticlesSection: React.FC<ArticleSectionProps> = ({
   articles,
   onOpenArticle,
-  lang
+  lang,
+  dataReady = true
 }) => {
   const viewCounts = useArticleViewCounts(articles);
   // Up to six articles where featured is true, sorted by publishedAt descending.
@@ -53,6 +62,50 @@ export const HighlightedArticlesSection: React.FC<ArticleSectionProps> = ({
       })
       .slice(0, 6);
   }, [articles]);
+
+  // Live data not in yet: six skeleton cards in the exact live layout
+  // (same section/container/grid classes, same card footprint) so the
+  // page height does not change when the real cards land. The bundled
+  // fallback has only 3 featured articles — rendering those first and
+  // then growing to 6 was the homepage's biggest field-CLS source.
+  if (!dataReady) {
+    return (
+      <section className="py-8 sm:py-12 bg-linear-to-b from-[#14532D]/5 via-white to-white border-b border-stone-200 font-sans" aria-hidden="true">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex items-center gap-2 mb-6 animate-pulse">
+            <div className="h-8 w-8 rounded-lg bg-stone-200" />
+            <div>
+              <div className="h-3 w-24 bg-stone-200 rounded mb-1.5" />
+              <div className="h-6 w-56 max-w-[60vw] bg-stone-200 rounded" />
+            </div>
+          </div>
+          <div className="flex flex-wrap justify-center gap-6">
+            {[0, 1, 2, 3, 4, 5].map((i) => (
+              <div
+                key={i}
+                className="bg-white rounded-2xl border-2 border-stone-100 overflow-hidden w-full sm:basis-[calc(50%-0.75rem)] lg:basis-[calc(33.333%-1rem)] min-h-[240px] animate-pulse"
+              >
+                <div className="p-5 flex-1 flex flex-col justify-between h-full">
+                  <div>
+                    <div className="h-3 w-24 bg-stone-200 rounded mb-2" />
+                    <div className="h-5 w-full bg-stone-200 rounded mb-2" />
+                    <div className="h-5 w-2/3 bg-stone-200 rounded mb-4" />
+                    <div className="h-3 w-full bg-stone-100 rounded mb-1.5" />
+                    <div className="h-3 w-full bg-stone-100 rounded mb-1.5" />
+                    <div className="h-3 w-3/4 bg-stone-100 rounded mb-4" />
+                  </div>
+                  <div className="pt-3 border-t border-stone-100 flex items-center justify-between">
+                    <div className="h-3 w-20 bg-stone-200 rounded" />
+                    <div className="h-3 w-16 bg-stone-200 rounded" />
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    );
+  }
 
   // If none are featured, hide this section completely
   if (featuredArticles.length === 0) {

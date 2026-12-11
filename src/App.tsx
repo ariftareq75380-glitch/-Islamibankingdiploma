@@ -26,8 +26,8 @@ import { HadithHomeSection } from './components/HadithHomeSection';
 // HIDDEN 10 Dec 2026 — homepage declutter; restore with the section:
 // import { HajjUmrahHomeSection } from './components/HajjUmrahHomeSection';
 import { getDistrict, isPrayerDistrictId } from './utils/ramadanTimes';
-import { getDuaBySlug, isDuaSlug } from './data/duas';
-import { getBisoyTopicBySlug, isBisoyTopicSlug } from './data/bisoyTopics';
+import { getDuaIndexBySlug, isDuaSlug } from './data/duaIndex';
+import { getBisoyTopicIndexBySlug, isBisoyTopicSlug } from './data/bisoyTopicIndex';
 import {
   resolveNamesRoute,
   namesRouteTitle,
@@ -44,19 +44,14 @@ import {
   hajjStepCanonicalPath,
 } from './data/hajjUmrah';
 import { getExamBySlug, isExamSlug } from './data/exams';
-import { SubjectHubPage } from './components/SubjectHubPage';
 import { getSubjectByCode, isSubjectCode } from './data/subjects';
 import { WriteForUsBanner } from './components/WriteForUsBanner';
-import { DailyQuiz } from './components/DailyQuiz';
 import { hasRealPdfFile } from './utils/pdfUtils';
 import { toBengaliNumerals } from './utils/dateUtils';
-import { FaqSection } from './components/FaqSection';
 import { ResourceFilters } from './components/ResourceFilters';
 import { PdfCard } from './components/PdfCard';
-import { ArticlesSection } from './components/ArticlesSection';
 import { JobCircularsPage, JobCircularsHomeSection } from './components/JobCircularsSection';
 import { EducationNewsPage, EducationNewsHomeSection } from './components/EducationNewsSection';
-import { ArticleDetailView } from './components/ArticleDetailView';
 import { ArticleDetailSkeleton } from './components/ArticleDetailSkeleton';
 import { Footer } from './components/Footer';
 
@@ -86,6 +81,17 @@ const WordPressArchitectureModal = lazy(() => import('./components/WordPressArch
 const InformationalPages = lazy(() => import('./components/InformationalPages').then((m) => ({ default: m.InformationalPages })));
 const IslamicCalendarModal = lazy(() => import('./components/IslamicCalendarModal').then((m) => ({ default: m.IslamicCalendarModal })));
 const PrayerTimesModal = lazy(() => import('./components/PrayerTimesModal').then((m) => ({ default: m.PrayerTimesModal })));
+
+// Route-only views, lazy for the same reason: the article reader, the
+// articles list, subject hubs, FAQ and quiz are never on the homepage's
+// first paint, so their code stays out of the initial bundle (PageSpeed
+// mobile LCP/INP, Dec 2026). ArticleDetailView also pulls the related
+// article/cover helpers; FaqSection pulls faq.json + subjectFaqs.
+const ArticleDetailView = lazy(() => import('./components/ArticleDetailView').then((m) => ({ default: m.ArticleDetailView })));
+const ArticlesSection = lazy(() => import('./components/ArticlesSection').then((m) => ({ default: m.ArticlesSection })));
+const SubjectHubPage = lazy(() => import('./components/SubjectHubPage').then((m) => ({ default: m.SubjectHubPage })));
+const FaqSection = lazy(() => import('./components/FaqSection').then((m) => ({ default: m.FaqSection })));
+const DailyQuiz = lazy(() => import('./components/DailyQuiz').then((m) => ({ default: m.DailyQuiz })));
 
 // Shown while a lazily loaded tab view downloads its chunk.
 const LazyViewFallback = () => (
@@ -125,6 +131,17 @@ export default function App() {
   // True when the live load timed out and the page is showing the bundled
   // fallback (content.json) instead of fresh Supabase data.
   const [isDataStale, setIsDataStale] = useState<boolean>(false);
+  // True once the first loadAllData has settled — live data landed, or
+  // the load gave up and the bundled fallback is final for this visit.
+  // CLS guard (PageSpeed mobile, Dec 2026): the data-driven homepage
+  // sections (Highlighted Articles, Job Circulars, Education News) show
+  // fixed-height skeletons until this is true. Without it the fallback
+  // (7 articles, 3 featured, no circulars/news) renders first and the
+  // live swap ~1–15s later grows those sections, shifting everything
+  // below them — the field CLS 0.42. The skeleton slots match the live
+  // layout (6 highlighted cards, 3 circular/news cards), so the swap
+  // replaces placeholders in place instead of moving the page.
+  const [isLiveDataReady, setIsLiveDataReady] = useState<boolean>(false);
   // True while a single-article fetch for a deep link is in flight. The
   // loading screen stays up until it settles so a deep link is never
   // judged a 404 before Supabase has had its say. Initialised from the
@@ -400,6 +417,11 @@ export default function App() {
     }
     setBookmarks(StorageService.getBookmarks());
     setCompletedIds(StorageService.getCompletedResources());
+    // The data in state is now final for this visit (live, or fallback
+    // after the retry gave up) — the homepage skeletons can give way to
+    // the real sections. Set on every loadAllData completion; later
+    // manual refreshes re-set the same true value.
+    setIsLiveDataReady(true);
   };
 
   // The article slug from a /diploma/:slug or /articles/:slug deep link,
@@ -621,7 +643,7 @@ export default function App() {
       setDuaSlug(slug);
       setActiveTab('dua');
       if (slug) {
-        const dua = getDuaBySlug(slug);
+        const dua = getDuaIndexBySlug(slug);
         updateSEOMetadata({
           title: `${dua?.titleBn} | দোয়ার ভান্ডার`,
           description: `${dua?.titleBn} — ${dua?.meaning} উৎস: ${dua?.sourceCollection} ${dua?.sourceNumber} (${dua?.sourceGrading})।`,
@@ -727,7 +749,7 @@ export default function App() {
       setBisoySlug(slug);
       setActiveTab('bisoy-ayat-hadis');
       if (slug) {
-        const topic = getBisoyTopicBySlug(slug);
+        const topic = getBisoyTopicIndexBySlug(slug);
         updateSEOMetadata({
           title: `${topic?.searchTitle} | বিষয়ভিত্তিক আয়াত ও হাদীস`,
           description: `${topic?.searchTitle} — ${topic?.ayatCount}টি আয়াত ও ${topic?.hadithCount}টি হাদীস, আরবি, অনুবাদ ও যাচাই করা উৎসসহ।`,
@@ -1013,7 +1035,7 @@ export default function App() {
       setNamesSubpath('');
       updateSEOMetadata({
         title: 'ইসলামিক নাম | ছেলে ও মেয়েদের অর্থসহ ইসলামিক নামের তালিকা',
-        description: 'ছেলে ও মেয়েদের ১২০টি যাচাই করা ইসলামিক নাম — বাংলা নাম, আরবি, অর্থ ও উৎসসহ। অক্ষর ধরে বা খুঁজে পছন্দের নাম বের করুন।',
+        description: 'ছেলে ও মেয়েদের ১৩০টি যাচাই করা ইসলামিক নাম — বাংলা নাম, আরবি, অর্থ ও উৎসসহ। অক্ষর ধরে বা খুঁজে পছন্দের নাম বের করুন।',
         canonicalPath: '/islamic-names'
       });
     } else if (tab === 'hajj-umrah') {
@@ -1191,7 +1213,7 @@ export default function App() {
         setDuaSlug(slug);
         setActiveTab('dua');
         if (slug) {
-          const dua = getDuaBySlug(slug);
+          const dua = getDuaIndexBySlug(slug);
           updateSEOMetadata({
             title: `${dua?.titleBn} | দোয়ার ভান্ডার`,
             description: `${dua?.titleBn} — ${dua?.meaning} উৎস: ${dua?.sourceCollection} ${dua?.sourceNumber} (${dua?.sourceGrading})।`,
@@ -1280,7 +1302,7 @@ export default function App() {
         setBisoySlug(slug);
         setActiveTab('bisoy-ayat-hadis');
         if (slug) {
-          const topic = getBisoyTopicBySlug(slug);
+          const topic = getBisoyTopicIndexBySlug(slug);
           updateSEOMetadata({
             title: `${topic?.searchTitle} | বিষয়ভিত্তিক আয়াত ও হাদীস`,
             description: `${topic?.searchTitle} — ${topic?.ayatCount}টি আয়াত ও ${topic?.hadithCount}টি হাদীস, আরবি, অনুবাদ ও যাচাই করা উৎসসহ।`,
@@ -1557,6 +1579,7 @@ export default function App() {
             )}
         {/* STANDALONE ARTICLE / STUDY GUIDE VIEW WITH DISTINCT PERMANENT URL */}
         {selectedArticleForRead ? (
+          <Suspense fallback={<ArticleDetailSkeleton />}>
           <ArticleDetailView
             article={selectedArticleForRead}
             onBack={handleCloseArticle}
@@ -1576,6 +1599,7 @@ export default function App() {
             // an in-app open from a light list row (PERF-2).
             bodyLoading={bodyLoadingSlug === selectedArticleForRead.slug}
           />
+          </Suspense>
         ) : (
           <>
             {/* 1. HOMEPAGE VIEW */}
@@ -1665,6 +1689,7 @@ export default function App() {
                   onOpenArticle={handleOpenArticle}
                   onNavigateUrl={handleNavigateUrl}
                   lang={lang}
+                  dataReady={isLiveDataReady}
                 />
 
                 {/* HIDDEN 10 Dec 2026 — homepage declutter, owner order:
@@ -1742,6 +1767,7 @@ export default function App() {
                   onOpenArticle={handleOpenArticle}
                   onNavigateUrl={handleNavigateUrl}
                   lang={lang}
+                  dataReady={isLiveDataReady}
                 />
 
                 {/* 6. Recent Education News: up to 3 newest "শিক্ষা সংবাদ" articles; honest empty-state line when none yet.
@@ -1753,6 +1779,7 @@ export default function App() {
                   onOpenArticle={handleOpenArticle}
                   onNavigateUrl={handleNavigateUrl}
                   lang={lang}
+                  dataReady={isLiveDataReady}
                 />
 
                 {/* REMOVED 11 Dec 2026, owner order: PDF library strip off
@@ -1777,6 +1804,7 @@ export default function App() {
 
         {/* Subject hub pages: /subject/101 ... /subject/206 */}
         {activeTab === 'subject' && subjectCode && (
+          <Suspense fallback={<LazyViewFallback />}>
           <SubjectHubPage
             code={subjectCode}
             articles={publishedArticles}
@@ -1785,6 +1813,7 @@ export default function App() {
             onNavigateUrl={handleNavigateUrl}
             lang={lang}
           />
+          </Suspense>
         )}
 
         {/* 2. DEDICATED PRACTICE & MOCK TEST MODE */}
@@ -1799,10 +1828,12 @@ export default function App() {
 
         {/* 2b. DAILY QUIZ */}
         {activeTab === 'quiz' && (
+          <Suspense fallback={<LazyViewFallback />}>
           <DailyQuiz
             lang={lang}
             onBackToHome={() => handleSelectTabWithFilter('home')}
           />
+          </Suspense>
         )}
 
         {/* 3. DEDICATED BOOKMARKS VIEW */}
@@ -1824,10 +1855,12 @@ export default function App() {
 
         {/* 4. DEDICATED FAQ SECTION */}
         {activeTab === 'faq' && (
+          <Suspense fallback={<LazyViewFallback />}>
           <FaqSection
             lang={lang}
             onContactClick={() => setActiveTab('contact')}
           />
+          </Suspense>
         )}
 
         {/* 4b. JOB CIRCULARS LIST PAGE */}
@@ -1981,6 +2014,7 @@ export default function App() {
         {/* 6. ARTICLES STANDALONE VIEW */}
         {activeTab === 'articles' && (
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 font-bengali">
+            <Suspense fallback={<LazyViewFallback />}>
             <ArticlesSection
               articles={publishedArticles}
               resources={publishedResources}
@@ -1996,6 +2030,7 @@ export default function App() {
                 handleNavigateUrl(targetUrl);
               }}
             />
+            </Suspense>
           </div>
         )}
 
