@@ -1,7 +1,7 @@
 /**
- * বিষয়ভিত্তিক আয়াত ও হাদীস — ৫৩২ বিষয়ের সূচি + ডেলিভার্ড ১৩ টপিকের
- * পূর্ণ কনটেন্ট। Source of truth: src/data/bisoyTopics.json (Day 1–13
- * delivered 2026-11-28 … 2026-12-10; 294 ayahs + 248 hadiths = 542
+ * বিষয়ভিত্তিক আয়াত ও হাদীস — ৫৩২ বিষয়ের সূচি + ডেলিভার্ড ১৪ টপিকের
+ * পূর্ণ কনটেন্ট। Source of truth: src/data/bisoyTopics.json (Day 1–14
+ * delivered 2026-11-28 … 2026-12-11; 303 ayahs + 253 hadiths = 556
  * items; bank-error fixes per spec §5 already applied — see
  * ~/workspace/daily-bisoy-ayat-hadis/data-audit.md).
  * The server copy server-data/bisoyData.js is generated from this JSON by

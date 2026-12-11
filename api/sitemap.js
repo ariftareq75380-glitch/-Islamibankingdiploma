@@ -125,12 +125,12 @@ const DUA_URLS = [
   { loc: `${SITE_URL}/dua/fol-khawar-dua`, lastmod: '2026-12-10' },
 ];
 
-// Hadith pages (/ajker-hadis + /bisoy-ayat-hadis hub + 12 topic pages) —
+// Hadith pages (/ajker-hadis + /bisoy-ayat-hadis hub + 14 topic pages) —
 // static, lastmod = delivery date (hub + iman updated 2026-12-09: the
 // Ibn Majah 65 fabricated narration was removed from iman).
 const HADITH_URLS = [
   { loc: `${SITE_URL}/ajker-hadis`, lastmod: '2026-12-09' },
-  { loc: `${SITE_URL}/bisoy-ayat-hadis`, lastmod: '2026-12-10' },
+  { loc: `${SITE_URL}/bisoy-ayat-hadis`, lastmod: '2026-12-11' },
   { loc: `${SITE_URL}/bisoy-ayat-hadis/sohih-niyat`, lastmod: '2026-11-28' },
   { loc: `${SITE_URL}/bisoy-ayat-hadis/iman`, lastmod: '2026-12-09' },
   { loc: `${SITE_URL}/bisoy-ayat-hadis/tawhid`, lastmod: '2026-11-30' },
@@ -144,6 +144,7 @@ const HADITH_URLS = [
   { loc: `${SITE_URL}/bisoy-ayat-hadis/lokkho-uddeshyo`, lastmod: '2026-12-08' },
   { loc: `${SITE_URL}/bisoy-ayat-hadis/dawat`, lastmod: '2026-12-09' },
   { loc: `${SITE_URL}/bisoy-ayat-hadis/sangathan`, lastmod: '2026-12-10' },
+  { loc: `${SITE_URL}/bisoy-ayat-hadis/proshikkhon`, lastmod: '2026-12-11' },
 ];
 
 // Islamic names (/islamic-names hub + 2 gender pages + letter pages) —
