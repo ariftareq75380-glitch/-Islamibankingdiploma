@@ -83,7 +83,7 @@ A free educational library for DIB candidates (Institute of Bankers, Bangladesh)
 - [Today's prayer times in Jamalpur (জামালপুর)](https://islamibankingdiploma-4f7m.vercel.app/namaz-somoy/jamalpur)
 - [Today's prayer times in Sherpur (শেরপুর)](https://islamibankingdiploma-4f7m.vercel.app/namaz-somoy/sherpur)
 - [Today's prayer times in Netrokona (নেত্রকোণা)](https://islamibankingdiploma-4f7m.vercel.app/namaz-somoy/netrokona)
-- [Dua library — 60 verified duas with Arabic, transliteration, meaning and source (দোয়ার ভান্ডার)](https://islamibankingdiploma-4f7m.vercel.app/dua)
+- [Dua library — 70 verified duas with Arabic, transliteration, meaning and source (দোয়ার ভান্ডার)](https://islamibankingdiploma-4f7m.vercel.app/dua)
 - [ঘুমানোর দোয়া](https://islamibankingdiploma-4f7m.vercel.app/dua/ghumer-dua)
 - [ঘুম থেকে ওঠার দোয়া](https://islamibankingdiploma-4f7m.vercel.app/dua/ghum-theke-othar-dua)
 - [খাওয়ার আগের দোয়া](https://islamibankingdiploma-4f7m.vercel.app/dua/khawar-ager-dua)
@@ -144,6 +144,16 @@ A free educational library for DIB candidates (Institute of Bankers, Bangladesh)
 - [বিবাহের দোয়া (নবদম্পতির জন্য)](https://islamibankingdiploma-4f7m.vercel.app/dua/bibaher-dua)
 - [জাযাকাল্লাহু খাইরান (কৃতজ্ঞতা জানানোর দোয়া)](https://islamibankingdiploma-4f7m.vercel.app/dua/jazakallahu-khairan)
 - [মজলিসের কাফফারা (মজলিস থেকে ওঠার দোয়া)](https://islamibankingdiploma-4f7m.vercel.app/dua/majliser-kaffara)
+- [হাঁচি দিলে ও হাঁচির জবাবে কী বলবেন](https://islamibankingdiploma-4f7m.vercel.app/dua/hanchi-dile-dua)
+- [অসুস্থ ব্যক্তিকে দেখতে গিয়ে দোয়া](https://islamibankingdiploma-4f7m.vercel.app/dua/oshustho-dekhte-jawar-dua)
+- [বিপদগ্রস্ত কাউকে দেখলে দোয়া](https://islamibankingdiploma-4f7m.vercel.app/dua/bipodgrosto-dekhle-dua)
+- [সফর থেকে ফেরার দোয়া](https://islamibankingdiploma-4f7m.vercel.app/dua/sofor-theke-ferar-dua)
+- [দুই সিজদার মাঝখানের দোয়া](https://islamibankingdiploma-4f7m.vercel.app/dua/dui-sijdar-majher-dua)
+- [রুকু থেকে ওঠার দোয়া](https://islamibankingdiploma-4f7m.vercel.app/dua/ruku-theke-othar-dua)
+- [নামাজ শুরুর দোয়া (সানা)](https://islamibankingdiploma-4f7m.vercel.app/dua/namaz-shurur-dua-sana)
+- [রাব্বানা জালামনা — তওবার দোয়া](https://islamibankingdiploma-4f7m.vercel.app/dua/rabbana-zalamna-dua)
+- [খাওয়ার শুরুতে বিসমিল্লাহ ভুলে গেলে দোয়া](https://islamibankingdiploma-4f7m.vercel.app/dua/bismillah-bhule-gele-dua)
+- [শত্রু বা কোনো গোষ্ঠীর ভয়ে দোয়া](https://islamibankingdiploma-4f7m.vercel.app/dua/shotrur-bhoye-dua)
 - [Islamic names — 130 verified names with Bengali name, Arabic, meaning and source (ইসলামিক নাম)](https://islamibankingdiploma-4f7m.vercel.app/islamic-names)
 - [ছেলেদের ইসলামিক নাম](https://islamibankingdiploma-4f7m.vercel.app/islamic-names/chele)
 - [মেয়েদের ইসলামিক নাম](https://islamibankingdiploma-4f7m.vercel.app/islamic-names/meye)
@@ -230,7 +240,7 @@ A free educational library for DIB candidates (Institute of Bankers, Bangladesh)
 - When citing answers, use the question-wise model answers, not the short summaries.
 - [Full version of this file, with per-article summaries: llms-full.txt](https://islamibankingdiploma-4f7m.vercel.app/llms-full.txt)
 
-## All articles (106)
+## All articles (108)
 
 ### ডিআইবি পার্ট-১ ও মূলনীতি
 
@@ -271,6 +281,7 @@ A free educational library for DIB candidates (Institute of Bankers, Bangladesh)
 - [DIB part ১০৬ — ২০২৩–২০২৫ সালের প্রশ্নের মডেল উত্তর](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-106-model-answers-2023-2025) — ২০২৩–২০২৫ সালের ৬টি প্রশ্নপত্রের ৪২টি মূল প্রশ্ন ও ৪৮টি শর্ট নোটের মডেল উত্তর — সাল অনুযায়ী সাজানো, প্রথমে ২০২৫, তারপর ২০২৪, তারপর ২০২৩। (Published: 2026-11-26)
 - [DIB Part-1 ১০২ — রিপিটেড প্রশ্নের মডেল উত্তর (ইংরেজি)](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-102-repeated-model-answers-english) — সম্পূর্ণ বিনামূল্যে — অর্থনীতির মূলনীতি: প্রচলিত ও ইসলামী (কোড ১০২) বিষয়ে সেপ্টেম্বর ২০১৬ থেকে মে ২০২৬ পর্যন্ত ১৭টি সেশনের বারবার আসা ৩৯টি প্রশ্নের মডেল উত্তর ও ১৫টি শর্ট নোট। (Published: 2026-12-05)
 - [ডিআইবি কোড ১০৪ — বিগত সালের প্রশ্ন](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-104-question-bank) — ডিআইবি পার্ট-১ কোড ১০৪ ব্যবস্থাপনার মূলনীতি বিষয়ের সেপ্টেম্বর ২০১৬ থেকে মে ২০২৬ পর্যন্ত ১৭ সেশনের বিগত সালের প্রশ্নপত্র — মোট ১৩৬টি প্রশ্ন, ৩৭৭টি অংশ ও ১৩৬টি শর্ট নোট, ৩৮ পৃষ্ঠা। সম্পূর্ণ… (Published: 2026-12-04)
+- [করদে হাসানা — সুদমুক্ত উত্তম ঋণ কীভাবে করে (কুরআন-হাদীস-ফিকহ)](https://islamibankingdiploma-4f7m.vercel.app/diploma/qard-hasan-kivabe-kore) — করদে হাসানা মানে সুদমুক্ত উত্তম ঋণ — ঋণগ্রহীতা শুধু আসল টাকাই ফেরত দেয়, এক টাকাও বেশি নয়। সংজ্ঞা, ধাপে ধাপে পদ্ধতি, কুরআন-হাদীসের দলিল, ফিকহ ও বাংলাদেশের ইসলামি ব্যাংকে এর ব্যবহার। (Published: 2026-12-12)
 
 ### নিয়োগ বিজ্ঞপ্তি
 
@@ -365,6 +376,10 @@ A free educational library for DIB candidates (Institute of Bankers, Bangladesh)
 ### এনটিআরসিএ
 
 - [NTRCA প্রিলিমিনারি প্রশ্নের সমাধান গাইড — স্কুল ও কলেজ পর্যায় (৬ষ্ঠ–১৮তম পরীক্ষা)](https://islamibankingdiploma-4f7m.vercel.app/diploma/ntrca-preli-question-bank) — ৬ষ্ঠ–১৮তম NTRCA প্রিলিমিনারি পরীক্ষার (স্কুল ও কলেজ পর্যায়) প্রশ্নব্যাংক — ১৩টি প্রশ্নপত্র, প্রতি বই ১৩০০টি প্রশ্ন, যাচাই করা উত্তর ও ব্যাখ্যাসহ। সম্পূর্ণ বিনামূল্যে। (Published: 2026-12-09)
+
+### সমাধানকৃত প্রশ্নপত্র
+
+- [মেধা সিরিজ: বিসিএস, এনটিআরসিএ, প্রাইমারি প্রস্তুতির ৭টি ফ্রি বই](https://islamibankingdiploma-4f7m.vercel.app/diploma/medha-series-free-books) — বিষয়ভিত্তিক প্রশ্ন, উত্তর ও ব্যাখ্যার মেধা সিরিজের ৭টি বই — বাংলা, ইংরেজি, গণিত, সাধারণ জ্ঞান, বিজ্ঞান। মোট ৭,২১০টি প্রশ্ন, সম্পূর্ণ বিনামূল্যে ডাউনলোড করুন। (Published: 2026-12-12)
 
 ### বিবিধ ও সাধারণ
 

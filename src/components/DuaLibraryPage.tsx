@@ -89,7 +89,7 @@ export default function DuaLibraryPage({ slug, onNavigateUrl }: DuaLibraryPagePr
     } else {
       updateSEOMetadata({
         title: 'দোয়ার ভান্ডার | প্রতিদিনের দোয়া, আরবি, উচ্চারণ ও অর্থসহ',
-        description: 'প্রতিদিনের দোয়া, সকাল-সন্ধ্যার জিকির, নামাজ, বিপদ ও রমজানের ৬০টি যাচাই করা দোয়া — আরবি, উচ্চারণ, অর্থ ও সহিহ উৎসসহ।',
+        description: 'প্রতিদিনের দোয়া, সকাল-সন্ধ্যার জিকির, নামাজ, বিপদ ও রমজানের ৭০টি যাচাই করা দোয়া — আরবি, উচ্চারণ, অর্থ ও সহিহ উৎসসহ।',
         canonicalPath: '/dua',
         breadcrumbs: [
           { name: 'হোম', url: '/' },
@@ -205,7 +205,7 @@ export default function DuaLibraryPage({ slug, onNavigateUrl }: DuaLibraryPagePr
             <span className="mx-2">/</span>
             <span>দোয়ার ভান্ডার</span>
           </nav>
-          <p className="text-amber-300 text-xs sm:text-sm font-semibold tracking-wide mb-1">দোয়ার ভান্ডার • ৬০টি যাচাই করা দোয়া</p>
+          <p className="text-amber-300 text-xs sm:text-sm font-semibold tracking-wide mb-1">দোয়ার ভান্ডার • ৭০টি যাচাই করা দোয়া</p>
           <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold leading-snug">দোয়ার ভান্ডার</h1>
           <p className="mt-2 text-emerald-100/90 text-sm sm:text-base leading-relaxed">
             প্রতিদিনের দোয়া, সকাল-সন্ধ্যার জিকির, নামাজ, বিপদ ও রমজানের যাচাই করা দোয়া — আরবি, উচ্চারণ, অর্থ ও সহিহ উৎসসহ।

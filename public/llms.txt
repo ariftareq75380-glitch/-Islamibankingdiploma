@@ -83,7 +83,7 @@ A free educational library for DIB candidates (Institute of Bankers, Bangladesh)
 - [Today's prayer times in Jamalpur (জামালপুর)](https://islamibankingdiploma-4f7m.vercel.app/namaz-somoy/jamalpur)
 - [Today's prayer times in Sherpur (শেরপুর)](https://islamibankingdiploma-4f7m.vercel.app/namaz-somoy/sherpur)
 - [Today's prayer times in Netrokona (নেত্রকোণা)](https://islamibankingdiploma-4f7m.vercel.app/namaz-somoy/netrokona)
-- [Dua library — 60 verified duas with Arabic, transliteration, meaning and source (দোয়ার ভান্ডার)](https://islamibankingdiploma-4f7m.vercel.app/dua)
+- [Dua library — 70 verified duas with Arabic, transliteration, meaning and source (দোয়ার ভান্ডার)](https://islamibankingdiploma-4f7m.vercel.app/dua)
 - [ঘুমানোর দোয়া](https://islamibankingdiploma-4f7m.vercel.app/dua/ghumer-dua)
 - [ঘুম থেকে ওঠার দোয়া](https://islamibankingdiploma-4f7m.vercel.app/dua/ghum-theke-othar-dua)
 - [খাওয়ার আগের দোয়া](https://islamibankingdiploma-4f7m.vercel.app/dua/khawar-ager-dua)
@@ -144,6 +144,16 @@ A free educational library for DIB candidates (Institute of Bankers, Bangladesh)
 - [বিবাহের দোয়া (নবদম্পতির জন্য)](https://islamibankingdiploma-4f7m.vercel.app/dua/bibaher-dua)
 - [জাযাকাল্লাহু খাইরান (কৃতজ্ঞতা জানানোর দোয়া)](https://islamibankingdiploma-4f7m.vercel.app/dua/jazakallahu-khairan)
 - [মজলিসের কাফফারা (মজলিস থেকে ওঠার দোয়া)](https://islamibankingdiploma-4f7m.vercel.app/dua/majliser-kaffara)
+- [হাঁচি দিলে ও হাঁচির জবাবে কী বলবেন](https://islamibankingdiploma-4f7m.vercel.app/dua/hanchi-dile-dua)
+- [অসুস্থ ব্যক্তিকে দেখতে গিয়ে দোয়া](https://islamibankingdiploma-4f7m.vercel.app/dua/oshustho-dekhte-jawar-dua)
+- [বিপদগ্রস্ত কাউকে দেখলে দোয়া](https://islamibankingdiploma-4f7m.vercel.app/dua/bipodgrosto-dekhle-dua)
+- [সফর থেকে ফেরার দোয়া](https://islamibankingdiploma-4f7m.vercel.app/dua/sofor-theke-ferar-dua)
+- [দুই সিজদার মাঝখানের দোয়া](https://islamibankingdiploma-4f7m.vercel.app/dua/dui-sijdar-majher-dua)
+- [রুকু থেকে ওঠার দোয়া](https://islamibankingdiploma-4f7m.vercel.app/dua/ruku-theke-othar-dua)
+- [নামাজ শুরুর দোয়া (সানা)](https://islamibankingdiploma-4f7m.vercel.app/dua/namaz-shurur-dua-sana)
+- [রাব্বানা জালামনা — তওবার দোয়া](https://islamibankingdiploma-4f7m.vercel.app/dua/rabbana-zalamna-dua)
+- [খাওয়ার শুরুতে বিসমিল্লাহ ভুলে গেলে দোয়া](https://islamibankingdiploma-4f7m.vercel.app/dua/bismillah-bhule-gele-dua)
+- [শত্রু বা কোনো গোষ্ঠীর ভয়ে দোয়া](https://islamibankingdiploma-4f7m.vercel.app/dua/shotrur-bhoye-dua)
 - [Islamic names — 130 verified names with Bengali name, Arabic, meaning and source (ইসলামিক নাম)](https://islamibankingdiploma-4f7m.vercel.app/islamic-names)
 - [ছেলেদের ইসলামিক নাম](https://islamibankingdiploma-4f7m.vercel.app/islamic-names/chele)
 - [মেয়েদের ইসলামিক নাম](https://islamibankingdiploma-4f7m.vercel.app/islamic-names/meye)
@@ -282,7 +292,7 @@ A free educational library for DIB candidates (Institute of Bankers, Bangladesh)
 - [Code 205 — ই-ব্যাংকিং (DIB Part 2)](https://islamibankingdiploma-4f7m.vercel.app/subject/205)
 - [Code 206 — ক্ষুদ্রঋণ ও পল্লী ব্যাংকিং: প্রচলিত ও ইসলামী (DIB Part 2)](https://islamibankingdiploma-4f7m.vercel.app/subject/206)
 
-## Other articles (78)
+## Other articles (80)
 
 ### নিয়োগ বিজ্ঞপ্তি
 
@@ -328,8 +338,13 @@ A free educational library for DIB candidates (Institute of Bankers, Bangladesh)
 - [শাহ ওহিদিয়া কেজি এন্ড হাই স্কুল শিক্ষক নিয়োগ বিজ্ঞপ্তি ২০২৬ — ৬ পদ — আবেদনের শেষ তারিখ ২৫ ডিসেম্বর ২০২৬](https://islamibankingdiploma-4f7m.vercel.app/diploma/shah-ohidia-kg-high-school-shikkhok-niyog-biggopti-2026)
 - [ওহী ইন্টারন্যাশনাল স্কুল শিক্ষক নিয়োগ বিজ্ঞপ্তি ২০২৬ — ১৬ পদ — আবেদনের শেষ তারিখ ২৪ ডিসেম্বর ২০২৬](https://islamibankingdiploma-4f7m.vercel.app/diploma/wahil-international-school-shikkhok-niyog-biggopti-2026)
 
+### সমাধানকৃত প্রশ্নপত্র
+
+- [মেধা সিরিজ: বিসিএস, এনটিআরসিএ, প্রাইমারি প্রস্তুতির ৭টি ফ্রি বই](https://islamibankingdiploma-4f7m.vercel.app/diploma/medha-series-free-books)
+
 ### ডিআইবি পার্ট-১ ও মূলনীতি
 
+- [করদে হাসানা — সুদমুক্ত উত্তম ঋণ কীভাবে করে (কুরআন-হাদীস-ফিকহ)](https://islamibankingdiploma-4f7m.vercel.app/diploma/qard-hasan-kivabe-kore)
 - [ওয়াকালা — ইসলামী ব্যাংকে কীভাবে ব্যবহৃত হয়](https://islamibankingdiploma-4f7m.vercel.app/diploma/wakala-kivabe-kore)
 - [ইস্তিসনা — ইসলামী ব্যাংকে কীভাবে ব্যবহৃত হয়](https://islamibankingdiploma-4f7m.vercel.app/diploma/istisna-kivabe-kore)
 - [ইজারা — কীভাবে করে (কুরআন-হাদীস-ফিকহ)](https://islamibankingdiploma-4f7m.vercel.app/diploma/ijara-kivabe-kore)
