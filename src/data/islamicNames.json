@@ -1198,5 +1198,105 @@
     "nameBn": "সিদরা",
     "slug": "sidra",
     "source": "কুরআনে আছে (সিদরাতুল মুনতাহা)"
+  },
+  {
+    "arabic": "عبد الباري",
+    "gender": "chele",
+    "letter": "আ",
+    "letterSlug": "aa",
+    "meaning": "স্রষ্টার বান্দা",
+    "nameBn": "আব্দুল বারী",
+    "slug": "abdul-bari",
+    "source": "আল্লাহর গুণবাচক নাম থেকে"
+  },
+  {
+    "arabic": "عبد الحميد",
+    "gender": "chele",
+    "letter": "আ",
+    "letterSlug": "aa",
+    "meaning": "প্রশংসিত সত্তার বান্দা",
+    "nameBn": "আব্দুল হামিদ",
+    "slug": "abdul-hamid",
+    "source": "আল্লাহর গুণবাচক নাম থেকে"
+  },
+  {
+    "arabic": "عثمان",
+    "gender": "chele",
+    "letter": "ও",
+    "letterSlug": "o",
+    "meaning": "বাস্টার্ড পাখির ছানা",
+    "nameBn": "ওসমান",
+    "slug": "osman",
+    "source": "সাহাবীর নাম"
+  },
+  {
+    "arabic": "قاسم",
+    "gender": "chele",
+    "letter": "ক",
+    "letterSlug": "k",
+    "meaning": "বণ্টনকারী",
+    "nameBn": "কাসিম",
+    "slug": "qasim",
+    "source": "নবীজির ছেলে"
+  },
+  {
+    "arabic": "مهدي",
+    "gender": "chele",
+    "letter": "ম",
+    "letterSlug": "m",
+    "meaning": "হিদায়াতপ্রাপ্ত",
+    "nameBn": "মাহদী",
+    "slug": "mahdi",
+    "source": null
+  },
+  {
+    "arabic": "أمة الله",
+    "gender": "meye",
+    "letter": "আ",
+    "letterSlug": "aa",
+    "meaning": "আল্লাহর বান্দী",
+    "nameBn": "আমাতুল্লাহ",
+    "slug": "amatullah",
+    "source": "সাহাবিয়ার নাম"
+  },
+  {
+    "arabic": "خير النساء",
+    "gender": "meye",
+    "letter": "খ",
+    "letterSlug": "kh",
+    "meaning": "নারীদের মধ্যে সর্বোত্তম",
+    "nameBn": "খায়রুন্নিসা",
+    "slug": "khayrunnisa",
+    "source": "খাদিজা (রা.)-এর উপাধি"
+  },
+  {
+    "arabic": "حافظة",
+    "gender": "meye",
+    "letter": "হ",
+    "letterSlug": "h",
+    "meaning": "রক্ষাকারিণী",
+    "nameBn": "হাফিজা",
+    "slug": "hafiza",
+    "source": null
+  },
+  {
+    "arabic": "نجمة",
+    "gender": "meye",
+    "letter": "ন",
+    "letterSlug": "n",
+    "meaning": "তারা",
+    "nameBn": "নাজমা",
+    "slug": "najma",
+    "source": null
+  },
+  {
+    "arabic": "آيات",
+    "gender": "meye",
+    "letter": "আ",
+    "letterSlug": "aa",
+    "meaning": "আল্লাহর নিদর্শনসমূহ",
+    "nameBn": "আয়াত",
+    "slug": "ayat",
+    "source": "কুরআনে আছে"
   }
 ]
