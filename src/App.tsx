@@ -90,7 +90,6 @@ const HadithHomeSection = lazy(() => import('./components/HadithHomeSection').th
 const HighlightedArticlesSection = lazy(() => import('./components/HomeArticleSections').then((m) => ({ default: m.HighlightedArticlesSection })));
 const JobCircularsHomeSection = lazy(() => import('./components/JobCircularsSection').then((m) => ({ default: m.JobCircularsHomeSection })));
 const JobCircularsPage = lazy(() => import('./components/JobCircularsSection').then((m) => ({ default: m.JobCircularsPage })));
-const EducationNewsHomeSection = lazy(() => import('./components/EducationNewsSection').then((m) => ({ default: m.EducationNewsHomeSection })));
 const EducationNewsPage = lazy(() => import('./components/EducationNewsSection').then((m) => ({ default: m.EducationNewsPage })));
 const WriteForUsBanner = lazy(() => import('./components/WriteForUsBanner').then((m) => ({ default: m.WriteForUsBanner })));
 const DiplomaExamSection = lazy(() => import('./components/DiplomaExamSection').then((m) => ({ default: m.DiplomaExamSection })));
@@ -1864,19 +1863,8 @@ export default function App() {
                 />
                 </Suspense>
 
-                {/* 6. Recent Education News: up to 3 newest "শিক্ষা সংবাদ" articles; honest empty-state line when none yet.
-                    KEPT 10 Dec 2026 (declutter audit): 6 real articles live
-                    (newest 26 Nov 2026) — NTRCA / teacher-recruitment news
-                    the audience follows; compact 3-card rows only. */}
-                <Suspense fallback={<HomeSectionFallback minHeight={300} />}>
-                <EducationNewsHomeSection
-                  articles={publishedArticles}
-                  onOpenArticle={handleOpenArticle}
-                  onNavigateUrl={handleNavigateUrl}
-                  lang={lang}
-                  dataReady={isLiveDataReady}
-                />
-                </Suspense>
+                {/* REMOVED 12 Dec 2026, owner order: শিক্ষা সংবাদ section off
+                    the homepage. /education-news route + articles stay live. */}
 
                 {/* REMOVED 11 Dec 2026, owner order: PDF library strip off
                     the homepage (it duplicated the PDF library page).
