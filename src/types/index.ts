@@ -158,6 +158,7 @@ export type ActiveTab =
   | 'ajker-hadis'
   | 'bisoy-ayat-hadis'
   | 'exam'
+  | 'medha'
   | 'admin'
   | 'login'
   | 'not-found'

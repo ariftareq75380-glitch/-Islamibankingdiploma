@@ -17,7 +17,7 @@
       "permanent": true
     },
     {
-      "source": "/(banking|diploma|previous-questions|islamic-studies|quran-hadith|fiqh-fatwa|pdf-library|articles|mock-test|quiz|faq|job-circulars|education-news|bookmarks-view|about|contact|submit-article|privacy|disclaimer|zakat-calculator|namaz-somoy|ramadan-calendar-2027|dua|islamic-names|hajj-umrah|ajker-hadis|bisoy-ayat-hadis|exam|admin|login|subject)/",
+      "source": "/(banking|diploma|previous-questions|islamic-studies|quran-hadith|fiqh-fatwa|pdf-library|articles|mock-test|quiz|faq|job-circulars|education-news|bookmarks-view|about|contact|submit-article|privacy|disclaimer|zakat-calculator|namaz-somoy|ramadan-calendar-2027|dua|islamic-names|hajj-umrah|ajker-hadis|bisoy-ayat-hadis|exam|medha|admin|login|subject)/",
       "destination": "/$1",
       "permanent": true
     },
@@ -64,6 +64,11 @@
     {
       "source": "/islamic-names/:gender/:letter/",
       "destination": "/islamic-names/:gender/:letter",
+      "permanent": true
+    },
+    {
+      "source": "/medha/:slug/",
+      "destination": "/medha/:slug",
       "permanent": true
     }
   ],
@@ -522,6 +527,28 @@
       "destination": "/api/og?page=exam"
     },
     {
+      "source": "/medha/:slug",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(WhatsApp|whatsapp|facebookexternalhit|FacebookExternalHit|Twitterbot|twitterbot|TelegramBot|telegrambot|LinkedInBot|linkedinbot|Slackbot|slackbot|Googlebot|googlebot|Bingbot|bingbot|GPTBot|gptbot|ClaudeBot|claudebot|PerplexityBot|perplexitybot|YandexBot|yandexbot|Applebot|applebot|Baiduspider|baiduspider|DuckDuckBot|duckduckbot|CCBot|ccbot).*"
+        }
+      ],
+      "destination": "/api/og?page=medha&slug=:slug"
+    },
+    {
+      "source": "/medha",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(WhatsApp|whatsapp|facebookexternalhit|FacebookExternalHit|Twitterbot|twitterbot|TelegramBot|telegrambot|LinkedInBot|linkedinbot|Slackbot|slackbot|Googlebot|googlebot|Bingbot|bingbot|GPTBot|gptbot|ClaudeBot|claudebot|PerplexityBot|perplexitybot|YandexBot|yandexbot|Applebot|applebot|Baiduspider|baiduspider|DuckDuckBot|duckduckbot|CCBot|ccbot).*"
+        }
+      ],
+      "destination": "/api/og?page=medha"
+    },
+    {
       "source": "/islamic-names/:gender/:letter",
       "has": [
         {
@@ -611,7 +638,7 @@
       "destination": "/api/rss"
     },
     {
-      "source": "/(banking|diploma|previous-questions|islamic-studies|quran-hadith|fiqh-fatwa|pdf-library|articles|mock-test|quiz|faq|job-circulars|education-news|bookmarks-view|about|contact|submit-article|privacy|disclaimer|zakat-calculator|namaz-somoy|ramadan-calendar-2027|dua|islamic-names|hajj-umrah|ajker-hadis|bisoy-ayat-hadis|exam|admin|login|subject)",
+      "source": "/(banking|diploma|previous-questions|islamic-studies|quran-hadith|fiqh-fatwa|pdf-library|articles|mock-test|quiz|faq|job-circulars|education-news|bookmarks-view|about|contact|submit-article|privacy|disclaimer|zakat-calculator|namaz-somoy|ramadan-calendar-2027|dua|islamic-names|hajj-umrah|ajker-hadis|bisoy-ayat-hadis|exam|medha|admin|login|subject)",
       "destination": "/index.html"
     },
     {
@@ -647,7 +674,7 @@
       "destination": "/index.html"
     },
     {
-      "source": "/(banking|diploma|previous-questions|islamic-studies|quran-hadith|fiqh-fatwa|pdf-library|articles|mock-test|quiz|faq|job-circulars|education-news|bookmarks-view|about|contact|submit-article|privacy|disclaimer|zakat-calculator|namaz-somoy|ramadan-calendar-2027|dua|islamic-names|hajj-umrah|ajker-hadis|bisoy-ayat-hadis|exam|admin|login|subject)/",
+      "source": "/(banking|diploma|previous-questions|islamic-studies|quran-hadith|fiqh-fatwa|pdf-library|articles|mock-test|quiz|faq|job-circulars|education-news|bookmarks-view|about|contact|submit-article|privacy|disclaimer|zakat-calculator|namaz-somoy|ramadan-calendar-2027|dua|islamic-names|hajj-umrah|ajker-hadis|bisoy-ayat-hadis|exam|medha|admin|login|subject)/",
       "destination": "/index.html"
     },
     {
@@ -676,6 +703,10 @@
     },
     {
       "source": "/exam/:slug",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/medha/:slug",
       "destination": "/index.html"
     },
     {

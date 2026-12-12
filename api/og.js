@@ -124,6 +124,7 @@ import { bisoyTopics, bisoyIndex, getBisoyTopicBySlug, isBisoyTopicSlug } from '
 import { islamicNames, getLetterPages, getNamesByGender, getNamesByGenderLetter, genderLabel, letterPageTitle, isLetterPage } from '../server-data/namesData.js';
 import { hajjHub, hajjSteps, getHajjStepBySlug, isHajjStepSlug, getPrevHajjStep, getNextHajjStep } from '../server-data/hajjData.js';
 import { examMeta, getExamMetaBySlug, isExamSlug } from '../server-data/examData.js';
+import { medhaBooks, getMedhaBookBySlug, isMedhaSlug } from '../server-data/medhaData.js';
 
 const SITE_URL = 'https://islamibankingdiploma-4f7m.vercel.app';
 const SUPABASE_URL = 'https://cdgkjgjltlrihipnvpxb.supabase.co';
@@ -945,6 +946,35 @@ function buildExamPageBody({ exam, pageUrl }) {
     <p>${toBnDigits(exam.questionCount)}টি প্রশ্ন · ${toBnDigits(exam.durationMinutes)} মিনিট · পাস ${toBnDigits(exam.passPercent)}% · নেগেটিভ মার্কিং ${toBnDigits(exam.negativeMarking)}। উৎস: ${escapeHtml(exam.sourceBn)}।</p>
     <p><a href="${SITE_URL}/exam">সব পরীক্ষা দেখুন</a></p>
     <p><a href="${escapeAttr(pageUrl)}">${escapeHtml(exam.titleBn)}</a></p>`;
+}
+
+function medhaCoverImage(book) {
+  return `https://drive.google.com/thumbnail?id=${book.coverDriveId}&sz=w800`;
+}
+
+function buildMedhaHubBody({ pageUrl }) {
+  const booksHtml = medhaBooks
+    .map(
+      (b) =>
+        `      <li><a href="${SITE_URL}/medha/${b.slug}">${escapeHtml(b.titleBn)}</a> — ${toBnDigits(b.pages)} পৃষ্ঠা · ${toBnDigits(b.questions.toLocaleString('en-US'))}টি প্রশ্ন। ${escapeHtml(b.descriptionBn)}</li>`,
+    )
+    .join('\n');
+  return `    <h1>মেধা সিরিজ — বিসিএস, এনটিআরসিএ, প্রাইমারি প্রস্তুতির ফ্রি বই</h1>
+    <p>বিষয়ভিত্তিক প্রশ্ন, উত্তর ও বিস্তারিত ব্যাখ্যার মেধা সিরিজের বই — প্রতিটি প্রশ্নে কোন পরীক্ষায়, কোন সালে এসেছে তা উল্লেখ আছে। সব বই সম্পূর্ণ বিনামূল্যে ডাউনলোড করুন।</p>
+    <h2>বইসমূহ</h2>
+    <ul>
+${booksHtml}
+    </ul>
+    <p><a href="${escapeAttr(pageUrl)}">মেধা সিরিজ</a></p>`;
+}
+
+function buildMedhaBookBody({ book, pageUrl }) {
+  return `    <h1>${escapeHtml(book.titleBn)} — ফ্রি PDF ডাউনলোড | মেধা সিরিজ</h1>
+    <p>${escapeHtml(book.descriptionBn)}</p>
+    <p>${toBnDigits(book.pages)} পৃষ্ঠা · ${toBnDigits(book.questions.toLocaleString('en-US'))}টি প্রশ্ন · PDF। বিষয়ভিত্তিক সাজানো প্রশ্ন, উত্তর ও বিস্তারিত ব্যাখ্যা; প্রতিটি প্রশ্নে পরীক্ষা ও সাল উল্লেখ আছে। বিসিএস, এনটিআরসিএ, প্রাইমারিসহ সরকারি নিয়োগ পরীক্ষার জন্য। সম্পূর্ণ বিনামূল্যে।</p>
+    <p><a href="https://drive.google.com/uc?export=download&id=${book.driveId}">ফ্রি ডাউনলোড করুন</a></p>
+    <p><a href="${SITE_URL}/medha">মেধা সিরিজের সব বই দেখুন</a></p>
+    <p><a href="${escapeAttr(pageUrl)}">${escapeHtml(book.titleBn)}</a></p>`;
 }
 
 function buildRamadanBody({ district, rows, pageUrl }) {
@@ -2176,6 +2206,69 @@ export default async function handler(req, res) {
         isHome: false,
       }),
       bodyHtml: buildExamPageBody({ exam, pageUrl }),
+    });
+    res.status(200);
+    res.setHeader('Content-Type', 'text/html; charset=utf-8');
+    res.setHeader('Cache-Control', 'public, max-age=3600');
+    res.send(html);
+    return;
+  }
+  // /medha (hub) + /medha/:slug — free book series. Unknown slug = 404.
+  if (page === 'medha') {
+    const slugParam = url.searchParams.get('slug') || '';
+    if (slugParam && !isMedhaSlug(slugParam)) {
+      sendNotFound(res, `${SITE_URL}/medha/${slugParam}`);
+      return;
+    }
+    if (!slugParam) {
+      const pageUrl = `${SITE_URL}/medha`;
+      const title = 'মেধা সিরিজ — বিসিএস, এনটিআরসিএ, প্রাইমারি প্রস্তুতির ফ্রি বই';
+      const description = trimDescription(
+        'বিষয়ভিত্তিক প্রশ্ন, উত্তর ও বিস্তারিত ব্যাখ্যার মেধা সিরিজের বই — বাংলা, ইংরেজি, গণিত, সাধারণ জ্ঞান, বিজ্ঞান। সব বই সম্পূর্ণ বিনামূল্যে ডাউনলোড করুন।',
+      );
+      const html = renderPage({
+        title,
+        description,
+        pageUrl,
+        ogType: 'website',
+        imageUrl: medhaCoverImage(medhaBooks[0]),
+        imageWidth: 800,
+        imageHeight: 1132,
+        jsonLd: buildStaticPageJsonLd({
+          title,
+          description: description.trim().replace(/\s+/g, ' '),
+          pageUrl,
+          isHome: false,
+        }),
+        bodyHtml: buildMedhaHubBody({ pageUrl }),
+      });
+      res.status(200);
+      res.setHeader('Content-Type', 'text/html; charset=utf-8');
+      res.setHeader('Cache-Control', 'public, max-age=3600');
+      res.send(html);
+      return;
+    }
+    const book = getMedhaBookBySlug(slugParam);
+    const pageUrl = `${SITE_URL}/medha/${book.slug}`;
+    const title = `${book.titleBn} — ফ্রি PDF ডাউনলোড | মেধা সিরিজ`;
+    const description = trimDescription(
+      `${book.descriptionBn} ${toBnDigits(book.pages)} পৃষ্ঠা, ${toBnDigits(book.questions.toLocaleString('en-US'))}টি প্রশ্ন। সম্পূর্ণ বিনামূল্যে ডাউনলোড করুন।`,
+    );
+    const html = renderPage({
+      title,
+      description,
+      pageUrl,
+      ogType: 'website',
+      imageUrl: medhaCoverImage(book),
+      imageWidth: 800,
+      imageHeight: 1132,
+      jsonLd: buildStaticPageJsonLd({
+        title,
+        description: description.trim().replace(/\s+/g, ' '),
+        pageUrl,
+        isHome: false,
+      }),
+      bodyHtml: buildMedhaBookBody({ book, pageUrl }),
     });
     res.status(200);
     res.setHeader('Content-Type', 'text/html; charset=utf-8');

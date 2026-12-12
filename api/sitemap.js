@@ -29,6 +29,7 @@ const SLUG_RE = /^[a-z0-9][a-z0-9-]{0,119}$/;
 import { getLetterPages } from '../server-data/namesData.js';
 import { hajjSteps } from '../server-data/hajjData.js';
 import { examMeta } from '../server-data/examData.js';
+import { medhaBooks } from '../server-data/medhaData.js';
 import { PRAYER_DISTRICTS } from '../server-data/ramadanTimes.js';
 // The seed "Article test" article: the app hides it from public lists
 // (src/services/storage.ts filters out slug 'article-publish'), so the
@@ -192,6 +193,13 @@ const EXAM_URLS = [
   ...examMeta.map((e) => ({ loc: `${SITE_URL}/exam/${e.slug}`, lastmod: '2026-12-10' })),
 ];
 
+// Medha series free books (/medha hub + one page per book) — built
+// dynamically from server-data/medhaData.js. lastmod = launch date.
+const MEDHA_URLS = [
+  { loc: `${SITE_URL}/medha`, lastmod: '2026-12-12' },
+  ...medhaBooks.map((b) => ({ loc: `${SITE_URL}/medha/${b.slug}`, lastmod: '2026-12-12' })),
+];
+
 // Subject hub pages (/subject/101 ... /subject/206) — the same static-page
 // treatment as the other routes: weekly, 0.85. They live in the SPA, so
 // they are listed here directly (they are not articles and Supabase has
@@ -350,6 +358,11 @@ export default async function handler(req, res) {
     urls.push(u);
   }
   for (const u of EXAM_URLS) {
+    if (seen.has(u.loc)) continue;
+    seen.add(u.loc);
+    urls.push(u);
+  }
+  for (const u of MEDHA_URLS) {
     if (seen.has(u.loc)) continue;
     seen.add(u.loc);
     urls.push(u);

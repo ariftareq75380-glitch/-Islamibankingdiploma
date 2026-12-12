@@ -44,6 +44,8 @@ import {
   hajjStepCanonicalPath,
 } from './data/hajjUmrah';
 import { getExamBySlug, isExamSlug } from './data/exams';
+import { getMedhaBookBySlug, isMedhaSlug } from './data/medhaBooks';
+import { MedhaHomeSection } from './components/MedhaHomeSection';
 import { getSubjectByCode, isSubjectCode } from './data/subjects';
 import { WriteForUsBanner } from './components/WriteForUsBanner';
 import { hasRealPdfFile } from './utils/pdfUtils';
@@ -70,6 +72,7 @@ const HajjUmrahPage = lazy(() => import('./components/HajjUmrahPage'));
 const DailyHadithPage = lazy(() => import('./components/DailyHadithPage'));
 const BisoyHadithPage = lazy(() => import('./components/BisoyHadithPage'));
 const ExamHubPage = lazy(() => import('./components/ExamHubPage').then((m) => ({ default: m.ExamHubPage })));
+const MedhaPage = lazy(() => import('./components/MedhaPage').then((m) => ({ default: m.MedhaPage })));
 const ExamPage = lazy(() => import('./components/ExamPage').then((m) => ({ default: m.ExamPage })));
 const RamadanCalendarPage = lazy(() => import('./components/RamadanCalendarPage'));
 const PracticeMockTest = lazy(() => import('./components/PracticeMockTest').then((m) => ({ default: m.PracticeMockTest })));
@@ -191,6 +194,8 @@ export default function App() {
   // Exam portal state: the slug of the open exam (/exam/:slug), null
   // for the hub.
   const [examSlug, setExamSlug] = useState<string | null>(null);
+  // Medha series state: the slug of the open book (/medha/:slug), null for the hub.
+  const [medhaSlug, setMedhaSlug] = useState<string | null>(null);
   // Where the article reader returns to on back: a subject hub path when the
   // article was opened from a hub, null otherwise (home / list fallback).
   const [articleReturnPath, setArticleReturnPath] = useState<string | null>(null);
@@ -797,6 +802,38 @@ export default function App() {
       }
       return;
     }
+    // Medha series: /medha (hub) and /medha/:slug. Unknown slug = 404.
+    if (segments[0] === 'medha') {
+      const slug = segments[1] || null;
+      setSelectedArticleForRead(null);
+      if (slug && !isMedhaSlug(slug)) {
+        setMedhaSlug(null);
+        setActiveTab('not-found');
+        updateSEOMetadata({
+          title: 'পৃষ্ঠাটি পাওয়া যায়নি (৪০৪) | ইসলামী ব্যাংকিং ডিপ্লোমা',
+          canonicalPath: '/',
+          robots: 'noindex, follow'
+        });
+        return;
+      }
+      setMedhaSlug(slug);
+      setActiveTab('medha');
+      if (slug) {
+        const book = getMedhaBookBySlug(slug);
+        updateSEOMetadata({
+          title: `${book?.titleBn} — ফ্রি PDF ডাউনলোড | মেধা সিরিজ`,
+          description: `${book?.descriptionBn} ${toBengaliNumerals(book?.pages ?? 0)} পৃষ্ঠা, ${toBengaliNumerals((book?.questions ?? 0).toLocaleString('en-US'))}টি প্রশ্ন। সম্পূর্ণ বিনামূল্যে ডাউনলোড করুন।`,
+          canonicalPath: `/medha/${slug}`
+        });
+      } else {
+        updateSEOMetadata({
+          title: 'মেধা সিরিজ — বিসিএস, এনটিআরসিএ, প্রাইমারি প্রস্তুতির ফ্রি বই',
+          description: 'বিষয়ভিত্তিক প্রশ্ন, উত্তর ও বিস্তারিত ব্যাখ্যার মেধা সিরিজের বই — বাংলা, ইংরেজি, গণিত, সাধারণ জ্ঞান, বিজ্ঞান। সব বই সম্পূর্ণ বিনামূল্যে ডাউনলোড করুন।',
+          canonicalPath: '/medha'
+        });
+      }
+      return;
+    }
     if (segments.length >= 2) {
       const [section, slug] = segments;
       if (section === 'diploma' || section === 'articles') {
@@ -919,7 +956,7 @@ export default function App() {
       'home', 'banking', 'diploma', 'previous-questions', 'islamic-studies',
       'quran-hadith', 'fiqh-fatwa', 'pdf-library', 'articles', 'mock-test', 'quiz',
       'faq', 'job-circulars', 'education-news', 'bookmarks-view', 'about', 'contact', 'submit-article', 'privacy', 'disclaimer',
-      'zakat-calculator', 'namaz-somoy', 'ramadan-calendar-2027', 'dua', 'islamic-names', 'hajj-umrah', 'ajker-hadis', 'bisoy-ayat-hadis', 'exam', 'admin', 'login'
+      'zakat-calculator', 'namaz-somoy', 'ramadan-calendar-2027', 'dua', 'islamic-names', 'hajj-umrah', 'ajker-hadis', 'bisoy-ayat-hadis', 'exam', 'medha', 'admin', 'login'
     ];
     if (validTabs.includes(pathname as ActiveTab)) {
       setActiveTab(pathname as ActiveTab);
@@ -1058,6 +1095,13 @@ export default function App() {
         description: 'বিষয়ভিত্তিক আয়াত ও হাদীস — ৫৩২টি বিষয়ের সংকলন। ঈমান, তাওহিদ, সালাত, যাকাত, সাওম, হজসহ ১৩টি বিষয় প্রকাশিত — আরবি, অনুবাদ ও যাচাই করা উৎসসহ।',
         canonicalPath: '/bisoy-ayat-hadis'
       });
+    } else if (tab === 'medha') {
+      setMedhaSlug(null);
+      updateSEOMetadata({
+        title: 'মেধা সিরিজ — বিসিএস, এনটিআরসিএ, প্রাইমারি প্রস্তুতির ফ্রি বই',
+        description: 'বিষয়ভিত্তিক প্রশ্ন, উত্তর ও বিস্তারিত ব্যাখ্যার মেধা সিরিজের বই — সব বই সম্পূর্ণ বিনামূল্যে ডাউনলোড করুন।',
+        canonicalPath: '/medha'
+      });
     } else if (tab === 'exam') {
       setExamSlug(null);
       updateSEOMetadata({
@@ -1177,6 +1221,34 @@ export default function App() {
         }
         setIsAdminOpen(true);
       });
+    } else if (cleanPath === 'medha' || cleanPath.startsWith('medha/')) {
+      const slug = cleanPath.split('/')[1] || null;
+      if (slug && !isMedhaSlug(slug)) {
+        setMedhaSlug(null);
+        setActiveTab('not-found');
+        updateSEOMetadata({
+          title: 'পৃষ্ঠাটি পাওয়া যায়নি (৪০৪) | ইসলামী ব্যাংকিং ডিপ্লোমা',
+          canonicalPath: '/',
+          robots: 'noindex, follow'
+        });
+      } else {
+        setMedhaSlug(slug);
+        setActiveTab('medha');
+        if (slug) {
+          const book = getMedhaBookBySlug(slug);
+          updateSEOMetadata({
+            title: `${book?.titleBn} — ফ্রি PDF ডাউনলোড | মেধা সিরিজ`,
+            description: `${book?.descriptionBn} সম্পূর্ণ বিনামূল্যে ডাউনলোড করুন।`,
+            canonicalPath: `/medha/${slug}`
+          });
+        } else {
+          updateSEOMetadata({
+            title: 'মেধা সিরিজ — বিসিএস, এনটিআরসিএ, প্রাইমারি প্রস্তুতির ফ্রি বই',
+            description: 'বিষয়ভিত্তিক প্রশ্ন, উত্তর ও বিস্তারিত ব্যাখ্যার মেধা সিরিজের বই — সব বই সম্পূর্ণ বিনামূল্যে ডাউনলোড করুন।',
+            canonicalPath: '/medha'
+          });
+        }
+      }
     } else if (cleanPath === 'namaz-somoy' || cleanPath.startsWith('namaz-somoy/')) {
       const city = cleanPath.split('/')[1] || null;
       setNamazCity(city && isPrayerDistrictId(city) ? city : null);
@@ -1662,6 +1734,10 @@ export default function App() {
                     + subjects first. Gold-green gradient card kept. */}
                 <DuaHomeSection lang={lang} onNavigateUrl={handleNavigateUrl} />
 
+                {/* Medha series free-books band (12 Dec 2026) — promo reel
+                    sends people here to download. */}
+                <MedhaHomeSection lang={lang} onNavigateUrl={handleNavigateUrl} />
+
                 {/* 4. Today's hadith band — directly below the dua band.
                     MOVED DOWN 10 Dec 2026 with the dua band (was 0b).
                     Emerald tint (was the same gold gradient as Dua). */}
@@ -2107,6 +2183,13 @@ export default function App() {
             ) : (
               <ExamHubPage lang={lang} onNavigateUrl={handleNavigateUrl} />
             )}
+          </Suspense>
+        )}
+
+        {/* 8e. MEDHA SERIES VIEWS — /medha hub + /medha/:slug */}
+        {activeTab === 'medha' && (
+          <Suspense fallback={<LazyViewFallback />}>
+            <MedhaPage slug={medhaSlug} lang={lang} onNavigateUrl={handleNavigateUrl} />
           </Suspense>
         )}
 

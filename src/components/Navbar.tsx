@@ -290,6 +290,7 @@ export const Navbar: React.FC<NavbarProps> = ({
     // NTRCA question bank (school + college, 6th–18th) — direct article link.
     { tab: 'diploma' as ActiveTab, labelBn: 'এনটিআরসিএ', labelEn: 'NTRCA', href: '/diploma/ntrca-preli-question-bank' },
     { tab: 'exam' as ActiveTab, labelBn: 'পরীক্ষা', labelEn: 'Exam', isNew: true },
+    { tab: 'medha' as ActiveTab, labelBn: 'মেধা সিরিজ', labelEn: 'Medha Series', isNew: true },
     { tab: 'zakat-calculator' as ActiveTab, labelBn: 'যাকাত ক্যালকুলেটর', labelEn: 'Zakat Calculator' },
     { tab: 'dua' as ActiveTab, labelBn: 'দোয়ার ভান্ডার', labelEn: 'Dua Library' },
     { tab: 'bisoy-ayat-hadis' as ActiveTab, labelBn: 'আয়াত-হাদীস', labelEn: 'Ayat & Hadith' },
