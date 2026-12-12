@@ -1686,6 +1686,12 @@ export default function App() {
                     owner order: right after prayer times, DIB sections
                     below it. Promo reel sends people here to download. */}
                 <MedhaHomeSection lang={lang} onNavigateUrl={handleNavigateUrl} />
+                {/* DIB subject cards (Part 1 / Part 2) — right after Medha, owner order 12 Dec 2026 */}
+                <SubjectCardsSection
+                  articles={publishedArticles}
+                  onOpenSubject={(code) => handleNavigateUrl(`/subject/${code}`)}
+                  lang={lang}
+                />
 
                 {/* 1. Light hero: short title, search bar, quick chips.
                     MOVED UP 10 Dec 2026 (homepage declutter, owner order) —
@@ -1709,12 +1715,7 @@ export default function App() {
                   articles={publishedArticles}
                 />
 
-                {/* 2. Subject cards with Part 1 / Part 2 toggle + full subjects table */}
-                <SubjectCardsSection
-                  articles={publishedArticles}
-                  onOpenSubject={(code) => handleNavigateUrl(`/subject/${code}`)}
-                  lang={lang}
-                />
+
 
                 {/* 2a. Daily Quiz card — HIDDEN 4 Dec 2026 (quiz paused for now).
                     To restore: re-import QuizHomeCard from './components/DailyQuiz'
