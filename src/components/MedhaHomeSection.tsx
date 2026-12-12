@@ -53,8 +53,8 @@ export const MedhaHomeSection: React.FC<MedhaHomeSectionProps> = ({ lang, onNavi
               </h2>
               <p className="text-xs sm:text-sm text-stone-600 mt-1.5 leading-relaxed font-bengali">
                 {lang === 'bn'
-                  ? `বিসিএস, এনটিআরসিএ, প্রাইমারি প্রস্তুতির ${toBengaliNumerals(MEDHA_BOOKS.length)}টি বই · ${toBengaliNumerals(totalQuestions.toLocaleString('en-US'))} প্রশ্ন · সম্পূর্ণ বিনামূল্যে ডাউনলোড করুন।`
-                  : `${MEDHA_BOOKS.length} free exam-prep books · ${totalQuestions.toLocaleString('en-US')} questions · download free.`}
+                  ? `বিসিএস, এনটিআরসিএ, প্রাইমারি ও সরকারি নিয়োগ পরীক্ষার প্রস্তুতির বই — বিষয়ভিত্তিক প্রশ্ন, উত্তর ও ব্যাখ্যা। ${toBengaliNumerals(MEDHA_BOOKS.length)}টি বই · ${toBengaliNumerals(totalQuestions.toLocaleString('en-US'))} প্রশ্ন · সম্পূর্ণ বিনামূল্যে ডাউনলোড করুন।`
+                  : `Exam-prep books for BCS, NTRCA, primary & govt recruitment — topic-wise questions, answers & explanations. ${MEDHA_BOOKS.length} books · ${totalQuestions.toLocaleString('en-US')} questions · download free.`}
               </p>
             </div>
             <button
@@ -89,8 +89,10 @@ export const MedhaHomeSection: React.FC<MedhaHomeSectionProps> = ({ lang, onNavi
                     <span className="block text-base font-bold text-stone-900 group-hover:text-[#047857] transition-colors leading-snug font-bengali">
                       {book.titleBn}
                     </span>
-                    <span className="block text-xs text-stone-600 mt-0.5 leading-snug line-clamp-1 font-bengali">
-                      {book.subjectBn}
+                    <span className="block text-xs text-stone-600 mt-0.5 leading-snug font-bengali">
+                      {lang === 'bn'
+                        ? 'বিসিএস • এনটিআরসিএ • প্রাইমারি প্রস্তুতি — প্রশ্ন, উত্তর ও ব্যাখ্যা'
+                        : 'BCS • NTRCA • Primary prep — questions, answers & explanations'}
                     </span>
                     <span className="flex flex-wrap gap-1.5 mt-2 min-h-[3.25rem] content-start">
                       <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-[#D4AF37] text-[#14532D] border border-[#B8860B] font-bengali">

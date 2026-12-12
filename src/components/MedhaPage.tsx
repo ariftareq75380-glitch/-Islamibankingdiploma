@@ -91,6 +91,9 @@ const BookCard: React.FC<{ book: MedhaBook; onNavigateUrl: (path: string) => voi
     </button>
     <div className="p-4 flex flex-col gap-2 grow">
       <h3 className="text-base font-bold text-[#14532D] leading-tight">{book.titleBn}</h3>
+      <p className="text-[11px] font-semibold text-[#047857] leading-snug">
+        বিসিএস • এনটিআরসিএ • প্রাইমারি প্রস্তুতি — প্রশ্ন, উত্তর ও ব্যাখ্যা
+      </p>
       <p className="text-xs text-stone-500 flex flex-wrap gap-x-3 gap-y-1">
         <span className="inline-flex items-center gap-1">
           <FileText className="w-3.5 h-3.5" /> {bn(book.pages)} পৃষ্ঠা
