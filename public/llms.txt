@@ -274,23 +274,28 @@ A free educational library for DIB candidates (Institute of Bankers, Bangladesh)
 - [Code 205 — ই-ব্যাংকিং (DIB Part 2)](https://islamibankingdiploma-4f7m.vercel.app/subject/205)
 - [Code 206 — ক্ষুদ্রঋণ ও পল্লী ব্যাংকিং: প্রচলিত ও ইসলামী (DIB Part 2)](https://islamibankingdiploma-4f7m.vercel.app/subject/206)
 
-## Other articles (60)
-
-### ডিআইবি পার্ট-১ ও মূলনীতি
-
-- [ওয়াকালা — ইসলামী ব্যাংকে কীভাবে ব্যবহৃত হয়](https://islamibankingdiploma-4f7m.vercel.app/diploma/wakala-kivabe-kore)
-- [ইস্তিসনা — ইসলামী ব্যাংকে কীভাবে ব্যবহৃত হয়](https://islamibankingdiploma-4f7m.vercel.app/diploma/istisna-kivabe-kore)
-- [ইজারা — কীভাবে করে (কুরআন-হাদীস-ফিকহ)](https://islamibankingdiploma-4f7m.vercel.app/diploma/ijara-kivabe-kore)
-- [বাই মুআজ্জাল — কীভাবে করে (কুরআন-হাদীস-ফিকহ)](https://islamibankingdiploma-4f7m.vercel.app/diploma/bai-muajjal-kivabe-kore)
-- [বাই সালাম — কীভাবে করে (কুরআন-হাদীস-ফিকহ)](https://islamibankingdiploma-4f7m.vercel.app/diploma/bai-salam-kivabe-kore)
-- [মুরাবাহা — কীভাবে করে (কুরআন-হাদীস-ফিকহ)](https://islamibankingdiploma-4f7m.vercel.app/diploma/murabaha-kivabe-kore)
-- [মুশারাকা — কীভাবে করে (কুরআন-হাদীস-ফিকহ)](https://islamibankingdiploma-4f7m.vercel.app/diploma/musharaka-kivabe-kore)
-- [মুদারাবা — ইসলামি ব্যাংকিংয়ে লাভ-ক্ষতির অংশীদারি](https://islamibankingdiploma-4f7m.vercel.app/diploma/mudaraba-kivabe-kore)
-- [DIB ১০৩-এ সর্বোচ্চ কমন! ১০৫ ও ১০৬-এও কমন পেতে হ্যান্ড নোট দেখুন](https://islamibankingdiploma-4f7m.vercel.app/diploma/november-2026-exam-common-analysis-103-104)
-- [মুদারাবা (Mudaraba) সংজ্ঞা, মূলনীতি ও ইসলামিক ব্যাংকিংয়ে পরিচালন পদ্ধতি](https://islamibankingdiploma-4f7m.vercel.app/diploma/mudaraba-definition)
+## Other articles (78)
 
 ### নিয়োগ বিজ্ঞপ্তি
 
+- [আল-খিদমাহ ইন্টারন্যাশনাল মহিলা মাদরাসা শিক্ষক নিয়োগ বিজ্ঞপ্তি ২০২৬ — ১৪ পদ — আবেদনের শেষ তারিখ ২৮ ডিসেম্বর ২০২৬](https://islamibankingdiploma-4f7m.vercel.app/diploma/al-khidmah-international-mohila-madrasa-shikkhok-niyog-biggopti-2026)
+- [আমিন স্কুল অ্যান্ড কলেজ, রংপুর শিক্ষক নিয়োগ বিজ্ঞপ্তি ২০২৬ — ৪ পদ — আবেদনের শেষ তারিখ ১৫ ডিসেম্বর ২০২৬](https://islamibankingdiploma-4f7m.vercel.app/diploma/amin-school-college-rangpur-shikkhok-niyog-biggopti-2026)
+- [আনন্দনগর আদর্শ স্কুল এন্ড কলেজ শিক্ষক নিয়োগ বিজ্ঞপ্তি ২০২৬ — আবেদনের শেষ তারিখ ১৮ ডিসেম্বর ২০২৬](https://islamibankingdiploma-4f7m.vercel.app/diploma/anandonagar-adarsha-school-college-shikkhok-niyog-biggopti-2026)
+- [বীরশ্রেষ্ঠ নূর মোহাম্মদ পাবলিক কলেজ শিক্ষক নিয়োগ বিজ্ঞপ্তি ২০২৬ — ৮ পদ — আবেদনের শেষ তারিখ ২৩ ডিসেম্বর ২০২৬](https://islamibankingdiploma-4f7m.vercel.app/diploma/birshreshtha-noor-mohammad-public-college-shikkhok-niyog-biggopti-2026)
+- [বিকেএসপি পাবলিক স্কুল এন্ড কলেজ শিক্ষক নিয়োগ বিজ্ঞপ্তি ২০২৬ — ১২ পদ — আবেদনের শেষ তারিখ ২৭ ডিসেম্বর ২০২৬](https://islamibankingdiploma-4f7m.vercel.app/diploma/bksp-public-school-college-shikkhok-niyog-biggopti-2026)
+- [চারুপাঠ মডেল স্কুল শিক্ষক নিয়োগ বিজ্ঞপ্তি ২০২৬ — ৭ পদ — আবেদনের শেষ তারিখ ২৪ ডিসেম্বর ২০২৬](https://islamibankingdiploma-4f7m.vercel.app/diploma/charupath-model-school-shikkhok-niyog-biggopti-2026)
+- [চাটখিল দারুল আরকাম দাখিল মাদ্রাসা শিক্ষক নিয়োগ বিজ্ঞপ্তি ২০২৬ — ১৬ পদ — আবেদনের শেষ তারিখ ১৮ ডিসেম্বর ২০২৬](https://islamibankingdiploma-4f7m.vercel.app/diploma/chatkhil-darul-arkam-dakhil-madrasa-shikkhok-niyog-biggopti-2026)
+- [দক্ষিণ মুহসেন্দী বালিকা উচ্চ বিদ্যালয় শিক্ষক নিয়োগ বিজ্ঞপ্তি ২০২৬ — ৬ পদ — আবেদনের শেষ তারিখ ২০ ডিসেম্বর ২০২৬](https://islamibankingdiploma-4f7m.vercel.app/diploma/dakshin-muhsandi-balika-high-school-shikkhok-niyog-biggopti-2026)
+- [ইকবাল সিদ্দিকী স্কুল অ্যান্ড কলেজ শিক্ষক নিয়োগ বিজ্ঞপ্তি ২০২৬ — ১০ পদ — আবেদনের শেষ তারিখ ১৫ ডিসেম্বর ২০২৬](https://islamibankingdiploma-4f7m.vercel.app/diploma/iqbal-siddiquee-school-college-shikkhok-niyog-biggopti-2026)
+- [স্থানীয় সরকার প্রকৌশল অধিদপ্তর (এলজিইডি) নিয়োগ বিজ্ঞপ্তি ২০২৬ — ২৬৩ পদ — আবেদনের শেষ তারিখ ১৪ জানুয়ারি ২০২৭](https://islamibankingdiploma-4f7m.vercel.app/diploma/lged-niyog-biggopti-2026)
+- [মনোয়ারা শিশু একাডেমী, নাসিরনগর শিক্ষক নিয়োগ বিজ্ঞপ্তি ২০২৬ — আবেদনের শেষ তারিখ ৩১ ডিসেম্বর ২০২৬](https://islamibankingdiploma-4f7m.vercel.app/diploma/monowara-shishu-academy-shikkhok-niyog-biggopti-2026)
+- [নারায়ণগঞ্জ হাই স্কুল এন্ড কলেজ শিক্ষক নিয়োগ বিজ্ঞপ্তি ২০২৬ — ১০ পদ — আবেদনের শেষ তারিখ ২১ ডিসেম্বর ২০২৬](https://islamibankingdiploma-4f7m.vercel.app/diploma/narayanganj-high-school-college-shikkhok-niyog-biggopti-2026)
+- [রফিকরাজু ক্যাডেট স্কুল, টাঙ্গাইল শিক্ষক নিয়োগ বিজ্ঞপ্তি ২০২৬ — ৯ পদ — আবেদনের শেষ তারিখ ২৪ ডিসেম্বর ২০২৬](https://islamibankingdiploma-4f7m.vercel.app/diploma/rafikraju-cadet-school-tangail-shikkhok-niyog-biggopti-2026)
+- [রয়্যাল স্কুল ঢাকা শিক্ষক নিয়োগ বিজ্ঞপ্তি ২০২৬ — ৩ পদ — আবেদনের শেষ তারিখ ১৫ ডিসেম্বর ২০২৬](https://islamibankingdiploma-4f7m.vercel.app/diploma/royal-school-dhaka-shikkhok-niyog-biggopti-2026)
+- [রুহামা ইউনাইটেড স্কুল, সিলেট শিক্ষক নিয়োগ বিজ্ঞপ্তি ২০২৬ — ৮ পদ — আবেদনের শেষ তারিখ ১৭ ডিসেম্বর ২০২৬](https://islamibankingdiploma-4f7m.vercel.app/diploma/ruhama-united-school-shikkhok-niyog-biggopti-2026)
+- [সৈয়দ আবদুন নূর (এস.এ. নূর) উচ্চ বিদ্যালয় শিক্ষক নিয়োগ বিজ্ঞপ্তি ২০২৬ — ২ পদ — আবেদনের শেষ তারিখ ২০ ডিসেম্বর ২০২৬](https://islamibankingdiploma-4f7m.vercel.app/diploma/sa-noor-high-school-shikkhok-niyog-biggopti-2026)
+- [সাভার মডেল একাডেমী শিক্ষক নিয়োগ বিজ্ঞপ্তি ২০২৬ — ২ পদ — আবেদনের শেষ তারিখ ১৭ ডিসেম্বর ২০২৬](https://islamibankingdiploma-4f7m.vercel.app/diploma/savar-model-academy-shikkhok-niyog-biggopti-2026)
+- [তিতাস গ্যাস আদর্শ উচ্চ বিদ্যালয় শিক্ষক নিয়োগ বিজ্ঞপ্তি ২০২৬ — ৫ পদ — আবেদনের শেষ তারিখ ১৫ জানুয়ারি ২০২৭](https://islamibankingdiploma-4f7m.vercel.app/diploma/titas-gas-adarsha-high-school-shikkhok-niyog-biggopti-2026)
 - [আন-নাহদা মডেল মাদরাসা শিক্ষক নিয়োগ বিজ্ঞপ্তি ২০২৬ — ১৯ পদ — নিয়োগ পরীক্ষা ১২ ডিসেম্বর ২০২৬](https://islamibankingdiploma-4f7m.vercel.app/diploma/an-nahda-model-madrasa-shikkhok-niyog-biggopti-2026)
 - [বাকলিয়া দারুস সুন্নাহ মডেল মাদরাসা শিক্ষক নিয়োগ বিজ্ঞপ্তি ২০২৬ — ৬ পদ — আবেদনের শেষ তারিখ ২২ ডিসেম্বর ২০২৬](https://islamibankingdiploma-4f7m.vercel.app/diploma/bakalia-darus-sunnah-model-madrasa-shikkhok-niyog-biggopti-2026)
 - [ভূমি মন্ত্রণালয় সার্ভেয়ার নিয়োগ বিজ্ঞপ্তি ২০২৬ — ৩০২ পদ](https://islamibankingdiploma-4f7m.vercel.app/diploma/bhumi-montronaloy-surveyor-niyog-biggopti-2026)
@@ -314,6 +319,19 @@ A free educational library for DIB candidates (Institute of Bankers, Bangladesh)
 - [বাংলাদেশ সেনাবাহিনী ধর্মীয় পরামর্শদানকারী নিয়োগ বিজ্ঞপ্তি ২০২৬ — ১৩৬ পদ](https://islamibankingdiploma-4f7m.vercel.app/diploma/senabahini-dhormio-poramorshodata-niyog-biggopti-2026)
 - [শাহ ওহিদিয়া কেজি এন্ড হাই স্কুল শিক্ষক নিয়োগ বিজ্ঞপ্তি ২০২৬ — ৬ পদ — আবেদনের শেষ তারিখ ২৫ ডিসেম্বর ২০২৬](https://islamibankingdiploma-4f7m.vercel.app/diploma/shah-ohidia-kg-high-school-shikkhok-niyog-biggopti-2026)
 - [ওহী ইন্টারন্যাশনাল স্কুল শিক্ষক নিয়োগ বিজ্ঞপ্তি ২০২৬ — ১৬ পদ — আবেদনের শেষ তারিখ ২৪ ডিসেম্বর ২০২৬](https://islamibankingdiploma-4f7m.vercel.app/diploma/wahil-international-school-shikkhok-niyog-biggopti-2026)
+
+### ডিআইবি পার্ট-১ ও মূলনীতি
+
+- [ওয়াকালা — ইসলামী ব্যাংকে কীভাবে ব্যবহৃত হয়](https://islamibankingdiploma-4f7m.vercel.app/diploma/wakala-kivabe-kore)
+- [ইস্তিসনা — ইসলামী ব্যাংকে কীভাবে ব্যবহৃত হয়](https://islamibankingdiploma-4f7m.vercel.app/diploma/istisna-kivabe-kore)
+- [ইজারা — কীভাবে করে (কুরআন-হাদীস-ফিকহ)](https://islamibankingdiploma-4f7m.vercel.app/diploma/ijara-kivabe-kore)
+- [বাই মুআজ্জাল — কীভাবে করে (কুরআন-হাদীস-ফিকহ)](https://islamibankingdiploma-4f7m.vercel.app/diploma/bai-muajjal-kivabe-kore)
+- [বাই সালাম — কীভাবে করে (কুরআন-হাদীস-ফিকহ)](https://islamibankingdiploma-4f7m.vercel.app/diploma/bai-salam-kivabe-kore)
+- [মুরাবাহা — কীভাবে করে (কুরআন-হাদীস-ফিকহ)](https://islamibankingdiploma-4f7m.vercel.app/diploma/murabaha-kivabe-kore)
+- [মুশারাকা — কীভাবে করে (কুরআন-হাদীস-ফিকহ)](https://islamibankingdiploma-4f7m.vercel.app/diploma/musharaka-kivabe-kore)
+- [মুদারাবা — ইসলামি ব্যাংকিংয়ে লাভ-ক্ষতির অংশীদারি](https://islamibankingdiploma-4f7m.vercel.app/diploma/mudaraba-kivabe-kore)
+- [DIB ১০৩-এ সর্বোচ্চ কমন! ১০৫ ও ১০৬-এও কমন পেতে হ্যান্ড নোট দেখুন](https://islamibankingdiploma-4f7m.vercel.app/diploma/november-2026-exam-common-analysis-103-104)
+- [মুদারাবা (Mudaraba) সংজ্ঞা, মূলনীতি ও ইসলামিক ব্যাংকিংয়ে পরিচালন পদ্ধতি](https://islamibankingdiploma-4f7m.vercel.app/diploma/mudaraba-definition)
 
 ### ইসলামী অর্থনীতি ও ব্যাংকিং
 
