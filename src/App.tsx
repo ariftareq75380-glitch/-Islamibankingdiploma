@@ -1682,21 +1682,9 @@ export default function App() {
                     homepage opens, before the hero. */}
                 <PrayerTimesHomeCard lang={lang} onNavigateUrl={handleNavigateUrl} />
 
-                {/* Medha series free-books band — MOVED UP 12 Dec 2026,
-                    owner order: right after prayer times, DIB sections
-                    below it. Promo reel sends people here to download. */}
-                <MedhaHomeSection lang={lang} onNavigateUrl={handleNavigateUrl} />
-                {/* DIB subject cards (Part 1 / Part 2) — right after Medha, owner order 12 Dec 2026 */}
-                <SubjectCardsSection
-                  articles={publishedArticles}
-                  onOpenSubject={(code) => handleNavigateUrl(`/subject/${code}`)}
-                  lang={lang}
-                />
-
                 {/* 1. Light hero: short title, search bar, quick chips.
-                    MOVED UP 10 Dec 2026 (homepage declutter, owner order) —
-                    it was buried 5th under the dua/hadith/names/hajj bands;
-                    the title + search belong right under the prayer card. */}
+                    MOVED 12 Dec 2026 (owner order): search/hero right after
+                    the prayer-times card, before Medha and DIB subjects. */}
                 <HeroSection
                   searchQuery={searchQuery}
                   setSearchQuery={setSearchQuery}
@@ -1733,6 +1721,16 @@ export default function App() {
                 </p>
 
                 {/* 2c. (moved 8 Dec 2026 — PrayerTimesHomeCard is now section 0, first on the page) */}
+
+                {/* Medha series free-books band — 12 Dec 2026 owner order: after prayer times + search/hero,
+                    DIB subjects below it. Promo reel sends people here. */}
+                <MedhaHomeSection lang={lang} onNavigateUrl={handleNavigateUrl} />
+                {/* DIB subject cards (Part 1 / Part 2) — right after Medha, owner order 12 Dec 2026 */}
+                <SubjectCardsSection
+                  articles={publishedArticles}
+                  onOpenSubject={(code) => handleNavigateUrl(`/subject/${code}`)}
+                  lang={lang}
+                />
 
                 {/* 3. Dua library band — MOVED DOWN 10 Dec 2026 (declutter):
                     was 0a directly under the prayer card; now sits after the

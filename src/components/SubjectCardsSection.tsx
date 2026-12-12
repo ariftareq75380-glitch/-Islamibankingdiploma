@@ -28,12 +28,12 @@ export const SubjectCardsSection: React.FC<SubjectCardsSectionProps> = ({
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="mb-5">
           <h2 className="text-xl sm:text-2xl lg:text-3xl font-bold tracking-tight text-stone-900 font-bengali">
-            {lang === 'bn' ? 'সাবজেক্ট অনুযায়ী পড়ুন' : 'Browse by Subject'}
+            {lang === 'bn' ? 'DIB সাবজেক্ট অনুযায়ী পড়ুন' : 'DIB Subjects — Browse by Subject'}
           </h2>
           <p className="text-xs sm:text-sm text-stone-600 mt-1.5 leading-relaxed font-bengali">
             {lang === 'bn'
-              ? 'নিজের সাবজেক্টে ক্লিক করুন — বিগত সালের প্রশ্ন, রিপিট প্রশ্নের উত্তর ও সম্পূর্ণ গাইড এক জায়গায়।'
-              : 'Pick your subject — past question papers, repeated-question answers and the complete guide in one place.'}
+              ? 'ইসলামী ব্যাংকিং ডিপ্লোমা (DIB — Diploma in Islamic Banking) পার্ট ১ ও পার্ট ২-এর প্রতিটি সাবজেক্টের বই — বিগত সালের প্রশ্ন, রিপিট প্রশ্নের উত্তর ও সম্পূর্ণ গাইড এক জায়গায়। নিজের সাবজেক্টে ক্লিক করুন।'
+              : 'Books for every subject of the Diploma in Islamic Banking (DIB) Part 1 & Part 2 — past question papers, repeated-question answers and the complete guide in one place. Pick your subject.'}
           </p>
         </div>
 
