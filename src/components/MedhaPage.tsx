@@ -76,7 +76,7 @@ const BookCard: React.FC<{ book: MedhaBook; onNavigateUrl: (path: string) => voi
   book,
   onNavigateUrl,
 }) => (
-  <article className="bg-white border border-[#E7D9A8] rounded-2xl shadow-sm overflow-hidden flex flex-col">
+  <article className="bg-gradient-to-b from-white to-amber-50 border-2 border-[#D4AF37] rounded-2xl shadow-sm overflow-hidden flex flex-col">
     <button
       onClick={() => onNavigateUrl(`/medha/${book.slug}`)}
       className="block cursor-pointer text-left"
