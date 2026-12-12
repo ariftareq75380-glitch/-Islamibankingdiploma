@@ -12,7 +12,7 @@ import {
   Trophy,
   XCircle,
 } from 'lucide-react';
-import { calculateExamScore, type Exam } from '../data/exams';
+import { calculateExamScore, getExamBySlug } from '../data/exams';
 import { ExamLeaderboard } from './ExamLeaderboard';
 import {
   fetchMyRank,
@@ -26,7 +26,9 @@ import { toBengaliNumerals } from '../utils/dateUtils';
 const OPTION_LETTERS = ['ক', 'খ', 'গ', 'ঘ'];
 
 interface ExamPageProps {
-  exam: Exam;
+  /** Exam slug — the full exam data is looked up here so exams.json
+   *  stays in this lazy chunk, out of the initial bundle. */
+  slug: string;
   lang: 'bn' | 'en';
   onNavigateUrl: (path: string) => void;
 }
@@ -52,7 +54,9 @@ function formatTimer(seconds: number): string {
   return `${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
 }
 
-export const ExamPage: React.FC<ExamPageProps> = ({ exam, lang, onNavigateUrl }) => {
+export const ExamPage: React.FC<ExamPageProps> = ({ slug, lang, onNavigateUrl }) => {
+  const exam = getExamBySlug(slug);
+  if (!exam) return null;
   const totalSeconds = exam.durationMinutes * 60;
   const [phase, setPhase] = useState<Phase>('intro');
   const [name, setName] = useState('');

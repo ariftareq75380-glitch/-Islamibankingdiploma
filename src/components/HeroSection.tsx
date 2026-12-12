@@ -2,7 +2,6 @@ import React, { useState, useRef, useEffect, useMemo } from 'react';
 import { Search, X, GraduationCap, ArrowRight, FileText, PenLine } from 'lucide-react';
 import { PdfResource, Article, ActiveTab } from '../types';
 import { normalizeSearchText, searchTextMatches } from '../utils/searchNormalize';
-import { searchArticleSlugs } from '../utils/articleSearch';
 import { SUBJECTS, TOPIC_TO_SUBJECT } from '../data/subjects';
 
 type SuggestionType = 'subject' | 'topic' | 'section' | 'year' | 'paper' | 'article';
@@ -75,12 +74,19 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
     }
     let cancelled = false;
     setIsMiniSearching(true);
-    searchArticleSlugs(q).then((slugs) => {
-      if (!cancelled) {
-        setMiniSlugs(slugs);
-        setIsMiniSearching(false);
-      }
-    });
+    // Dynamic import: MiniSearch + the search module stay out of the
+    // initial bundle until the visitor actually searches.
+    import('../utils/articleSearch')
+      .then((m) => m.searchArticleSlugs(q))
+      .then((slugs) => {
+        if (!cancelled) {
+          setMiniSlugs(slugs);
+          setIsMiniSearching(false);
+        }
+      })
+      .catch(() => {
+        if (!cancelled) setIsMiniSearching(false);
+      });
     return () => {
       cancelled = true;
     };

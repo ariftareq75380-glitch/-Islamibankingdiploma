@@ -1,5 +1,9 @@
 import { PdfResource, Article, SiteSettings, AppSettings } from '../types';
-import { samplePdfResources, sampleArticles, initialSiteSettings, defaultAppSettings } from '../data/mockData';
+// NOTE: sampleArticles/samplePdfResources from mockData are deliberately
+// NOT imported here — content.json (bundled, always present) is the real
+// fallback, and the sample data was ~60 KB of dead weight in the initial
+// bundle every visitor downloads.
+import { initialSiteSettings, defaultAppSettings } from '../data/mockData';
 import contentData from '../data/content.json';
 import { supabase } from '../utils/supabase';
 import { todayDateKey, type QuizQuestion } from '../data/quizQuestions';
@@ -462,7 +466,7 @@ export const StorageService = {
   // --- Synchronous Fallbacks using static content.json ---
 
   getFallbackArticles(): Article[] {
-    const raw = ((contentData as any)?.articles as Article[]) || sampleArticles;
+    const raw = ((contentData as any)?.articles as Article[]) || [];
     const items = raw
       .filter((art: any) => art.slug !== 'article-publish' && art.id !== 'article-publish')
       .map(art => {
@@ -483,7 +487,7 @@ export const StorageService = {
   },
 
   getFallbackResources(): PdfResource[] {
-    return ((contentData as any)?.resources as PdfResource[]) || samplePdfResources;
+    return ((contentData as any)?.resources as PdfResource[]) || [];
   },
 
   getFallbackSettings(): SiteSettings {

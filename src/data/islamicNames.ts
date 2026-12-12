@@ -42,14 +42,6 @@ export const LETTER_SLUG_MAP: Record<string, string> = {
 
 export const LETTER_ORDER: string[] = Object.keys(LETTER_SLUG_MAP);
 
-export function genderLabel(gender: NameGender): string {
-  return gender === 'chele' ? 'ছেলেদের' : 'মেয়েদের';
-}
-
-export function letterPageTitle(gender: NameGender, letter: string): string {
-  return `${letter} দিয়ে ${genderLabel(gender)} ইসলামিক নাম`;
-}
-
 export function getNamesByGender(gender: NameGender): IslamicName[] {
   return ISLAMIC_NAMES.filter((n) => n.gender === gender);
 }
@@ -89,56 +81,15 @@ export function isLetterPage(gender: string | null | undefined, letterSlug: stri
   );
 }
 
-export type NamesRoute =
-  | { kind: 'hub' }
-  | { kind: 'gender'; gender: NameGender }
-  | { kind: 'letter'; gender: NameGender; letterSlug: string; letter: string }
-  | null;
-
-/**
- * Resolve the sub-path after /islamic-names ('', 'chele', 'meye',
- * 'chele/aa', 'meye/i', ...). Returns null for anything invalid —
- * the router turns that into a real 404, never the hub.
- */
-export function resolveNamesRoute(subpath: string | null | undefined): NamesRoute {
-  const clean = (subpath || '').replace(/^\/+|\/+$/g, '');
-  if (!clean) return { kind: 'hub' };
-  const parts = clean.split('/');
-  if (parts.length === 1 && (parts[0] === 'chele' || parts[0] === 'meye')) {
-    return { kind: 'gender', gender: parts[0] };
-  }
-  if (parts.length === 2 && (parts[0] === 'chele' || parts[0] === 'meye')) {
-    const gender = parts[0] as NameGender;
-    const letterSlug = parts[1];
-    if (isLetterPage(gender, letterSlug)) {
-      const letter = getNamesByGenderLetter(gender, letterSlug)[0].letter;
-      return { kind: 'letter', gender, letterSlug, letter };
-    }
-  }
-  return null;
-}
-
-export function namesRouteTitle(route: Exclude<NamesRoute, null>): string {
-  if (route.kind === 'hub') return 'ইসলামিক নাম | ছেলে ও মেয়েদের অর্থসহ ইসলামিক নামের তালিকা';
-  if (route.kind === 'gender') return `${genderLabel(route.gender)} ইসলামিক নাম | অর্থসহ`;
-  return `${letterPageTitle(route.gender, route.letter)} | অর্থসহ`;
-}
-
-export function namesRouteDescription(route: Exclude<NamesRoute, null>): string {
-  if (route.kind === 'hub') {
-    return `ছেলে ও মেয়েদের ${ISLAMIC_NAMES.length}টি যাচাই করা ইসলামিক নাম — বাংলা নাম, আরবি, অর্থ ও উৎসসহ। অক্ষর ধরে বা খুঁজে পছন্দের নাম বের করুন।`;
-  }
-  if (route.kind === 'gender') {
-    const n = getNamesByGender(route.gender).length;
-    return `${genderLabel(route.gender)} ${n}টি যাচাই করা ইসলামিক নাম — বাংলা নাম, আরবি, অর্থ ও উৎসসহ।`;
-  }
-  const names = getNamesByGenderLetter(route.gender, route.letterSlug);
-  const sample = names.slice(0, 3).map((n) => n.nameBn).join(', ');
-  return `${letterPageTitle(route.gender, route.letter)} — ${names.length}টি যাচাই করা নাম: ${sample}সহ আরও অনেক — বাংলা নাম, আরবি ও অর্থসহ।`;
-}
-
-export function namesRouteCanonicalPath(route: Exclude<NamesRoute, null>): string {
-  if (route.kind === 'hub') return '/islamic-names';
-  if (route.kind === 'gender') return `/islamic-names/${route.gender}`;
-  return `/islamic-names/${route.gender}/${route.letterSlug}`;
-}
+// Route resolution + SEO helpers live in the generated slim
+// src/data/routeMeta.ts (so App.tsx need not import this full data
+// module); re-exported here for the names page.
+export {
+  genderLabel,
+  letterPageTitle,
+  resolveNamesRoute,
+  namesRouteTitle,
+  namesRouteDescription,
+  namesRouteCanonicalPath,
+  type NamesRoute,
+} from './routeMeta';

@@ -103,18 +103,13 @@ export function getNextHajjStep(step: HajjStep): HajjStep | null {
   return step.stepNo < HAJJ_STEPS.length ? HAJJ_STEPS[step.stepNo] ?? null : null;
 }
 
-export const HAJJ_HUB_TITLE = 'হজ্জ ও ওমরাহ গাইড | ধাপে ধাপে হজ্জের নিয়ম, দোয়া ও প্রয়োজনীয় তথ্য';
-export const HAJJ_HUB_DESCRIPTION =
-  'হজ্জ ও ওমরাহর ধাপে ধাপে গাইড — ইহরাম, তাওয়াফ, সাঈ, মিনা, আরাফাত, মুজদালিফা, জামারাত, কুরবানি ও বিদায়ী তাওয়াফ; প্রয়োজনীয় কাগজপত্র, প্যাকিং তালিকা, সাধারণ ভুল ও প্রশ্নোত্তরসহ। হজ্জ ২০২৭ সম্ভাব্য ১৪–১৯ মে।';
-
-export function hajjStepTitle(step: HajjStep): string {
-  return `${step.titleBn} | হজ্জ ও ওমরাহ গাইড`;
-}
-
-export function hajjStepDescription(step: HajjStep): string {
-  return `${step.titleBn} — ${step.intro}`;
-}
-
-export function hajjStepCanonicalPath(step: HajjStep): string {
-  return `/hajj-umrah/${step.slug}`;
-}
+// Hub/step SEO helpers live in the generated slim src/data/routeMeta.ts
+// (so App.tsx need not import this full data module); re-exported here
+// for the hajj page. HajjStep satisfies the HajjStepMeta shape.
+export {
+  HAJJ_HUB_TITLE,
+  HAJJ_HUB_DESCRIPTION,
+  hajjStepTitle,
+  hajjStepDescription,
+  hajjStepCanonicalPath,
+} from './routeMeta';

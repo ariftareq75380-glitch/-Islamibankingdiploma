@@ -23,23 +23,25 @@ import PrayerTimesHomeCard from './components/PrayerTimesHomeCard';
 import { getDistrict, isPrayerDistrictId } from './utils/ramadanTimes';
 import { getDuaIndexBySlug, isDuaSlug } from './data/duaIndex';
 import { getBisoyTopicIndexBySlug, isBisoyTopicSlug } from './data/bisoyTopicIndex';
+// Slim route/SEO metadata only — the full names/hajj/exam/medha JSON
+// stays in the lazily loaded page chunks (see scripts/sync-route-meta.mjs).
 import {
   resolveNamesRoute,
   namesRouteTitle,
   namesRouteDescription,
   namesRouteCanonicalPath,
-} from './data/islamicNames';
-import {
   HAJJ_HUB_TITLE,
   HAJJ_HUB_DESCRIPTION,
-  getHajjStepBySlug,
+  getHajjStepMetaBySlug,
   isHajjStepSlug,
   hajjStepTitle,
   hajjStepDescription,
   hajjStepCanonicalPath,
-} from './data/hajjUmrah';
-import { getExamBySlug, isExamSlug } from './data/exams';
-import { getMedhaBookBySlug, isMedhaSlug } from './data/medhaBooks';
+  getExamMetaBySlug,
+  isExamSlug,
+  getMedhaBookMetaBySlug,
+  isMedhaSlug,
+} from './data/routeMeta';
 import { getSubjectByCode, isSubjectCode } from './data/subjects';
 import { hasRealPdfFile } from './utils/pdfUtils';
 import { toBengaliNumerals } from './utils/dateUtils';
@@ -720,7 +722,7 @@ export default function App() {
       setHajjSlug(slug);
       setActiveTab('hajj-umrah');
       if (slug) {
-        const step = getHajjStepBySlug(slug);
+        const step = getHajjStepMetaBySlug(slug);
         updateSEOMetadata({
           title: step ? hajjStepTitle(step) : HAJJ_HUB_TITLE,
           description: step ? hajjStepDescription(step) : HAJJ_HUB_DESCRIPTION,
@@ -798,10 +800,10 @@ export default function App() {
       setExamSlug(slug);
       setActiveTab('exam');
       if (slug) {
-        const exam = getExamBySlug(slug);
+        const exam = getExamMetaBySlug(slug);
         updateSEOMetadata({
           title: `${exam?.titleBn} | পরীক্ষা কেন্দ্র`,
-          description: `${exam?.descriptionBn} ${toBengaliNumerals(exam?.questions.length ?? 0)}টি প্রশ্ন · ${toBengaliNumerals(exam?.durationMinutes ?? 0)} মিনিট · পাস ${toBengaliNumerals(exam?.passPercent ?? 0)}%।`,
+          description: `${exam?.descriptionBn} ${toBengaliNumerals(exam?.questionsCount ?? 0)}টি প্রশ্ন · ${toBengaliNumerals(exam?.durationMinutes ?? 0)} মিনিট · পাস ${toBengaliNumerals(exam?.passPercent ?? 0)}%।`,
           canonicalPath: `/exam/${slug}`
         });
       } else {
@@ -830,7 +832,7 @@ export default function App() {
       setMedhaSlug(slug);
       setActiveTab('medha');
       if (slug) {
-        const book = getMedhaBookBySlug(slug);
+        const book = getMedhaBookMetaBySlug(slug);
         updateSEOMetadata({
           title: `${book?.titleBn} — ফ্রি PDF ডাউনলোড | মেধা সিরিজ`,
           description: `${book?.descriptionBn} ${toBengaliNumerals(book?.pages ?? 0)} পৃষ্ঠা, ${toBengaliNumerals((book?.questions ?? 0).toLocaleString('en-US'))}টি প্রশ্ন। সম্পূর্ণ বিনামূল্যে ডাউনলোড করুন।`,
@@ -1246,7 +1248,7 @@ export default function App() {
         setMedhaSlug(slug);
         setActiveTab('medha');
         if (slug) {
-          const book = getMedhaBookBySlug(slug);
+          const book = getMedhaBookMetaBySlug(slug);
           updateSEOMetadata({
             title: `${book?.titleBn} — ফ্রি PDF ডাউনলোড | মেধা সিরিজ`,
             description: `${book?.descriptionBn} সম্পূর্ণ বিনামূল্যে ডাউনলোড করুন।`,
@@ -1348,7 +1350,7 @@ export default function App() {
         setHajjSlug(slug);
         setActiveTab('hajj-umrah');
         if (slug) {
-          const step = getHajjStepBySlug(slug);
+          const step = getHajjStepMetaBySlug(slug);
           updateSEOMetadata({
             title: step ? hajjStepTitle(step) : HAJJ_HUB_TITLE,
             description: step ? hajjStepDescription(step) : HAJJ_HUB_DESCRIPTION,
@@ -1415,10 +1417,10 @@ export default function App() {
         setExamSlug(slug);
         setActiveTab('exam');
         if (slug) {
-          const exam = getExamBySlug(slug);
+          const exam = getExamMetaBySlug(slug);
           updateSEOMetadata({
             title: `${exam?.titleBn} | পরীক্ষা কেন্দ্র`,
-            description: `${exam?.descriptionBn} ${toBengaliNumerals(exam?.questions.length ?? 0)}টি প্রশ্ন · ${toBengaliNumerals(exam?.durationMinutes ?? 0)} মিনিট · পাস ${toBengaliNumerals(exam?.passPercent ?? 0)}%।`,
+            description: `${exam?.descriptionBn} ${toBengaliNumerals(exam?.questionsCount ?? 0)}টি প্রশ্ন · ${toBengaliNumerals(exam?.durationMinutes ?? 0)} মিনিট · পাস ${toBengaliNumerals(exam?.passPercent ?? 0)}%।`,
             canonicalPath: `/exam/${slug}`
           });
         } else {
@@ -2198,8 +2200,8 @@ export default function App() {
             resolves; the fallback to the hub is a belt-and-braces guard. */}
         {activeTab === 'exam' && (
           <Suspense fallback={<LazyViewFallback />}>
-            {examSlug && getExamBySlug(examSlug) ? (
-              <ExamPage exam={getExamBySlug(examSlug)!} lang={lang} onNavigateUrl={handleNavigateUrl} />
+            {examSlug && isExamSlug(examSlug) ? (
+              <ExamPage key={examSlug} slug={examSlug} lang={lang} onNavigateUrl={handleNavigateUrl} />
             ) : (
               <ExamHubPage lang={lang} onNavigateUrl={handleNavigateUrl} />
             )}
