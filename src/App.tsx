@@ -1682,6 +1682,11 @@ export default function App() {
                     homepage opens, before the hero. */}
                 <PrayerTimesHomeCard lang={lang} onNavigateUrl={handleNavigateUrl} />
 
+                {/* Medha series free-books band — MOVED UP 12 Dec 2026,
+                    owner order: right after prayer times, DIB sections
+                    below it. Promo reel sends people here to download. */}
+                <MedhaHomeSection lang={lang} onNavigateUrl={handleNavigateUrl} />
+
                 {/* 1. Light hero: short title, search bar, quick chips.
                     MOVED UP 10 Dec 2026 (homepage declutter, owner order) —
                     it was buried 5th under the dua/hadith/names/hajj bands;
@@ -1733,10 +1738,6 @@ export default function App() {
                     core DIB content so the homepage opens with prayer + hero
                     + subjects first. Gold-green gradient card kept. */}
                 <DuaHomeSection lang={lang} onNavigateUrl={handleNavigateUrl} />
-
-                {/* Medha series free-books band (12 Dec 2026) — promo reel
-                    sends people here to download. */}
-                <MedhaHomeSection lang={lang} onNavigateUrl={handleNavigateUrl} />
 
                 {/* 4. Today's hadith band — directly below the dua band.
                     MOVED DOWN 10 Dec 2026 with the dua band (was 0b).
