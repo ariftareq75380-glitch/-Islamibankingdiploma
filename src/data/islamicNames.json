@@ -1298,5 +1298,105 @@
     "nameBn": "আয়াত",
     "slug": "ayat",
     "source": "কুরআনে আছে"
+  },
+  {
+    "arabic": "أبو بكر",
+    "gender": "chele",
+    "letter": "আ",
+    "letterSlug": "aa",
+    "meaning": "কচি উটের পিতা",
+    "nameBn": "আবু বকর",
+    "slug": "abu-bakr",
+    "source": "সাহাবীর নাম"
+  },
+  {
+    "arabic": "رفيق",
+    "gender": "chele",
+    "letter": "র",
+    "letterSlug": "r",
+    "meaning": "ঘনিষ্ঠ বন্ধু/সঙ্গী",
+    "nameBn": "রফিক",
+    "slug": "rafiq",
+    "source": null
+  },
+  {
+    "arabic": "شفيق",
+    "gender": "chele",
+    "letter": "শ",
+    "letterSlug": "sh",
+    "meaning": "স্নেহশীল/দয়ালু",
+    "nameBn": "শফিক",
+    "slug": "shafiq",
+    "source": null
+  },
+  {
+    "arabic": "جنيد",
+    "gender": "chele",
+    "letter": "জ",
+    "letterSlug": "j",
+    "meaning": "ছোট সৈন্যদল/তরুণ যোদ্ধা",
+    "nameBn": "জুনায়েদ",
+    "slug": "junayd",
+    "source": null
+  },
+  {
+    "arabic": "حماد",
+    "gender": "chele",
+    "letter": "হ",
+    "letterSlug": "h",
+    "meaning": "অধিক প্রশংসাকারী",
+    "nameBn": "হাম্মাদ",
+    "slug": "hammad",
+    "source": null
+  },
+  {
+    "arabic": "عبيد الله",
+    "gender": "chele",
+    "letter": "উ",
+    "letterSlug": "u",
+    "meaning": "আল্লাহর ছোট্ট বান্দা",
+    "nameBn": "উবায়দুল্লাহ",
+    "slug": "ubaidullah",
+    "source": null
+  },
+  {
+    "arabic": "زبيدة",
+    "gender": "meye",
+    "letter": "জ",
+    "letterSlug": "j",
+    "meaning": "সর্বোত্তম অংশ/সারাংশ",
+    "nameBn": "জুবাইদা",
+    "slug": "zubayda",
+    "source": null
+  },
+  {
+    "arabic": "محمودة",
+    "gender": "meye",
+    "letter": "ম",
+    "letterSlug": "m",
+    "meaning": "প্রশংসিতা",
+    "nameBn": "মাহমুদা",
+    "slug": "mahmuda",
+    "source": null
+  },
+  {
+    "arabic": "نصرة",
+    "gender": "meye",
+    "letter": "ন",
+    "letterSlug": "n",
+    "meaning": "সাহায্য/বিজয়",
+    "nameBn": "নুসরাত",
+    "slug": "nusrat",
+    "source": null
+  },
+  {
+    "arabic": "نفيسة",
+    "gender": "meye",
+    "letter": "ন",
+    "letterSlug": "n",
+    "meaning": "মূল্যবান/দামি",
+    "nameBn": "নাফিসা",
+    "slug": "nafisa",
+    "source": null
   }
 ]
