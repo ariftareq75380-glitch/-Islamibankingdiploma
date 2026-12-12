@@ -956,7 +956,7 @@ function buildMedhaHubBody({ pageUrl }) {
   const booksHtml = medhaBooks
     .map(
       (b) =>
-        `      <li><a href="${SITE_URL}/medha/${b.slug}">${escapeHtml(b.titleBn)}</a> — ${toBnDigits(b.pages)} পৃষ্ঠা · ${toBnDigits(b.questions.toLocaleString('en-US'))}টি প্রশ্ন। ${escapeHtml(b.descriptionBn)}</li>`,
+        `      <li><img src="${SITE_URL}/images/medha/medha-${b.slug}-cover.svg" alt="${escapeAttr(b.titleBn)} বইয়ের কাভার" width="600" height="849"> <a href="${SITE_URL}/medha/${b.slug}">${escapeHtml(b.titleBn)}</a> — ${toBnDigits(b.pages)} পৃষ্ঠা · ${toBnDigits(b.questions.toLocaleString('en-US'))}টি প্রশ্ন। ${escapeHtml(b.descriptionBn)}</li>`,
     )
     .join('\n');
   return `    <h1>মেধা সিরিজ — বিসিএস, এনটিআরসিএ, প্রাইমারি প্রস্তুতির ফ্রি বই</h1>
@@ -970,6 +970,7 @@ ${booksHtml}
 
 function buildMedhaBookBody({ book, pageUrl }) {
   return `    <h1>${escapeHtml(book.titleBn)} — ফ্রি PDF ডাউনলোড | মেধা সিরিজ</h1>
+    <p><img src="${SITE_URL}/images/medha/medha-${book.slug}-cover.svg" alt="${escapeAttr(book.titleBn)} বইয়ের কাভার" width="600" height="849"></p>
     <p>${escapeHtml(book.descriptionBn)}</p>
     <p>${toBnDigits(book.pages)} পৃষ্ঠা · ${toBnDigits(book.questions.toLocaleString('en-US'))}টি প্রশ্ন · PDF। বিষয়ভিত্তিক সাজানো প্রশ্ন, উত্তর ও বিস্তারিত ব্যাখ্যা; প্রতিটি প্রশ্নে পরীক্ষা ও সাল উল্লেখ আছে। বিসিএস, এনটিআরসিএ, প্রাইমারিসহ সরকারি নিয়োগ পরীক্ষার জন্য। সম্পূর্ণ বিনামূল্যে।</p>
     <p><a href="https://drive.google.com/uc?export=download&id=${book.driveId}">ফ্রি ডাউনলোড করুন</a></p>

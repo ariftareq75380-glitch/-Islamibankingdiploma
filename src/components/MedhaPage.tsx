@@ -83,7 +83,7 @@ const BookCard: React.FC<{ book: MedhaBook; onNavigateUrl: (path: string) => voi
       aria-label={book.titleBn}
     >
       <img
-        src={medhaCoverUrl(book, 600)}
+        src={medhaCoverUrl(book)}
         alt={`${book.titleBn} বইয়ের কাভার`}
         loading="lazy"
         className="w-full aspect-[1240/1754] object-cover bg-emerald-50"
@@ -128,7 +128,7 @@ export const MedhaPage: React.FC<MedhaPageProps> = ({ slug, onNavigateUrl }) => 
           <div className="bg-gradient-to-br from-amber-50 via-[#FCF8E9] to-emerald-50 border border-[#E7D9A8] rounded-3xl shadow-sm p-5 sm:p-8">
             <div className="flex flex-col sm:flex-row gap-6">
               <img
-                src={medhaCoverUrl(book, 800)}
+                src={medhaCoverUrl(book)}
                 alt={`${book.titleBn} বইয়ের কাভার`}
                 className="w-48 sm:w-60 mx-auto sm:mx-0 rounded-xl shadow-md aspect-[1240/1754] object-cover bg-white"
               />

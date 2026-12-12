@@ -39,6 +39,8 @@ export function medhaDownloadUrl(book: MedhaBook): string {
   return `https://drive.google.com/uc?export=download&id=${book.driveId}`;
 }
 
-export function medhaCoverUrl(book: MedhaBook, width = 800): string {
-  return `https://drive.google.com/thumbnail?id=${book.coverDriveId}&sz=w${width}`;
+export function medhaCoverUrl(book: MedhaBook): string {
+  // Site-hosted cover (SVG with embedded JPG — push-files is text-only,
+  // and Drive thumbnail URLs failed to load in Google's Inspection Tool).
+  return `/images/medha/medha-${book.slug}-cover.svg`;
 }
