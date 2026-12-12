@@ -11,16 +11,11 @@ import { StorageService } from './services/storage';
 import { Navbar } from './components/Navbar';
 import { PrayerAndDateStrip } from './components/PrayerAndDateStrip';
 import { HeroSection } from './components/HeroSection';
-import { DiplomaExamSection } from './components/DiplomaExamSection';
-import { HighlightedArticlesSection } from './components/HomeArticleSections';
-import { SubjectCardsSection } from './components/SubjectCardsSection';
 // HIDDEN 10 Dec 2026 — homepage declutter; restore with the section:
 // import { CategoryArticleSection } from './components/CategoryArticleSection';
 // HIDDEN 10 Dec 2026 — homepage declutter; restore with the section:
 // import { HomeLinkBlock } from './components/HomeLinkBlock';
 import PrayerTimesHomeCard from './components/PrayerTimesHomeCard';
-import { DuaHomeSection } from './components/DuaHomeSection';
-import { HadithHomeSection } from './components/HadithHomeSection';
 // HIDDEN 10 Dec 2026 — homepage declutter; restore with the section:
 // import { IslamicNamesHomeSection } from './components/IslamicNamesHomeSection';
 // HIDDEN 10 Dec 2026 — homepage declutter; restore with the section:
@@ -45,15 +40,9 @@ import {
 } from './data/hajjUmrah';
 import { getExamBySlug, isExamSlug } from './data/exams';
 import { getMedhaBookBySlug, isMedhaSlug } from './data/medhaBooks';
-import { MedhaHomeSection } from './components/MedhaHomeSection';
 import { getSubjectByCode, isSubjectCode } from './data/subjects';
-import { WriteForUsBanner } from './components/WriteForUsBanner';
 import { hasRealPdfFile } from './utils/pdfUtils';
 import { toBengaliNumerals } from './utils/dateUtils';
-import { ResourceFilters } from './components/ResourceFilters';
-import { PdfCard } from './components/PdfCard';
-import { JobCircularsPage, JobCircularsHomeSection } from './components/JobCircularsSection';
-import { EducationNewsPage, EducationNewsHomeSection } from './components/EducationNewsSection';
 import { ArticleDetailSkeleton } from './components/ArticleDetailSkeleton';
 import { Footer } from './components/Footer';
 
@@ -90,6 +79,29 @@ const PrayerTimesModal = lazy(() => import('./components/PrayerTimesModal').then
 // first paint, so their code stays out of the initial bundle (PageSpeed
 // mobile LCP/INP, Dec 2026). ArticleDetailView also pulls the related
 // article/cover helpers; FaqSection pulls faq.json + subjectFaqs.
+// Below-the-fold homepage sections + PDF-library-only views, lazy so the
+// first paint (prayer card + hero/search) does not wait on their code
+// (owner reported slow homepage load, 12 Dec 2026). Each renders behind
+// its own Suspense boundary with a fixed-height placeholder below.
+const MedhaHomeSection = lazy(() => import('./components/MedhaHomeSection').then((m) => ({ default: m.MedhaHomeSection })));
+const SubjectCardsSection = lazy(() => import('./components/SubjectCardsSection').then((m) => ({ default: m.SubjectCardsSection })));
+const DuaHomeSection = lazy(() => import('./components/DuaHomeSection').then((m) => ({ default: m.DuaHomeSection })));
+const HadithHomeSection = lazy(() => import('./components/HadithHomeSection').then((m) => ({ default: m.HadithHomeSection })));
+const HighlightedArticlesSection = lazy(() => import('./components/HomeArticleSections').then((m) => ({ default: m.HighlightedArticlesSection })));
+const JobCircularsHomeSection = lazy(() => import('./components/JobCircularsSection').then((m) => ({ default: m.JobCircularsHomeSection })));
+const JobCircularsPage = lazy(() => import('./components/JobCircularsSection').then((m) => ({ default: m.JobCircularsPage })));
+const EducationNewsHomeSection = lazy(() => import('./components/EducationNewsSection').then((m) => ({ default: m.EducationNewsHomeSection })));
+const EducationNewsPage = lazy(() => import('./components/EducationNewsSection').then((m) => ({ default: m.EducationNewsPage })));
+const WriteForUsBanner = lazy(() => import('./components/WriteForUsBanner').then((m) => ({ default: m.WriteForUsBanner })));
+const DiplomaExamSection = lazy(() => import('./components/DiplomaExamSection').then((m) => ({ default: m.DiplomaExamSection })));
+const ResourceFilters = lazy(() => import('./components/ResourceFilters').then((m) => ({ default: m.ResourceFilters })));
+const PdfCard = lazy(() => import('./components/PdfCard').then((m) => ({ default: m.PdfCard })));
+
+// Fixed-height placeholder while a below-fold section chunk loads, so
+// the sections under it do not jump when it lands.
+const HomeSectionFallback = ({ minHeight = 320 }: { minHeight?: number }) => (
+  <div aria-hidden="true" style={{ minHeight }} />
+);
 const ArticleDetailView = lazy(() => import('./components/ArticleDetailView').then((m) => ({ default: m.ArticleDetailView })));
 const ArticlesSection = lazy(() => import('./components/ArticlesSection').then((m) => ({ default: m.ArticlesSection })));
 const SubjectHubPage = lazy(() => import('./components/SubjectHubPage').then((m) => ({ default: m.SubjectHubPage })));
@@ -1724,24 +1736,26 @@ export default function App() {
 
                 {/* Medha series free-books band — 12 Dec 2026 owner order: after prayer times + search/hero,
                     DIB subjects below it. Promo reel sends people here. */}
-                <MedhaHomeSection lang={lang} onNavigateUrl={handleNavigateUrl} />
+                <Suspense fallback={<HomeSectionFallback minHeight={360} />}><MedhaHomeSection lang={lang} onNavigateUrl={handleNavigateUrl} /></Suspense>
                 {/* DIB subject cards (Part 1 / Part 2) — right after Medha, owner order 12 Dec 2026 */}
+                <Suspense fallback={<HomeSectionFallback minHeight={420} />}>
                 <SubjectCardsSection
                   articles={publishedArticles}
                   onOpenSubject={(code) => handleNavigateUrl(`/subject/${code}`)}
                   lang={lang}
                 />
+                </Suspense>
 
                 {/* 3. Dua library band — MOVED DOWN 10 Dec 2026 (declutter):
                     was 0a directly under the prayer card; now sits after the
                     core DIB content so the homepage opens with prayer + hero
                     + subjects first. Gold-green gradient card kept. */}
-                <DuaHomeSection lang={lang} onNavigateUrl={handleNavigateUrl} />
+                <Suspense fallback={<HomeSectionFallback minHeight={300} />}><DuaHomeSection lang={lang} onNavigateUrl={handleNavigateUrl} /></Suspense>
 
                 {/* 4. Today's hadith band — directly below the dua band.
                     MOVED DOWN 10 Dec 2026 with the dua band (was 0b).
                     Emerald tint (was the same gold gradient as Dua). */}
-                <HadithHomeSection lang={lang} onNavigateUrl={handleNavigateUrl} />
+                <Suspense fallback={<HomeSectionFallback minHeight={260} />}><HadithHomeSection lang={lang} onNavigateUrl={handleNavigateUrl} /></Suspense>
 
                 {/* HIDDEN 10 Dec 2026 — homepage declutter, owner order:
                     IslamicNamesHomeSection removed from the homepage for now.
@@ -1760,6 +1774,7 @@ export default function App() {
                     back on the homepage right after Hadith. The NTRCA
                     question-bank article is now featured, so it leads the
                     section (newest featured, 9 Dec 2026). */}
+                <Suspense fallback={<HomeSectionFallback minHeight={480} />}>
                 <HighlightedArticlesSection
                   articles={publishedArticles}
                   onOpenArticle={handleOpenArticle}
@@ -1767,6 +1782,7 @@ export default function App() {
                   lang={lang}
                   dataReady={isLiveDataReady}
                 />
+                </Suspense>
 
                 {/* HIDDEN 10 Dec 2026 — homepage declutter, owner order:
                     RecentArticlesSection removed — exact duplicate of the
@@ -1838,6 +1854,7 @@ export default function App() {
                 /> */}
 
                 {/* 5. Recent Job Circulars: up to 3 newest "নিয়োগ বিজ্ঞপ্তি" articles; hidden entirely when none yet */}
+                <Suspense fallback={<HomeSectionFallback minHeight={300} />}>
                 <JobCircularsHomeSection
                   articles={publishedArticles}
                   onOpenArticle={handleOpenArticle}
@@ -1845,11 +1862,13 @@ export default function App() {
                   lang={lang}
                   dataReady={isLiveDataReady}
                 />
+                </Suspense>
 
                 {/* 6. Recent Education News: up to 3 newest "শিক্ষা সংবাদ" articles; honest empty-state line when none yet.
                     KEPT 10 Dec 2026 (declutter audit): 6 real articles live
                     (newest 26 Nov 2026) — NTRCA / teacher-recruitment news
                     the audience follows; compact 3-card rows only. */}
+                <Suspense fallback={<HomeSectionFallback minHeight={300} />}>
                 <EducationNewsHomeSection
                   articles={publishedArticles}
                   onOpenArticle={handleOpenArticle}
@@ -1857,6 +1876,7 @@ export default function App() {
                   lang={lang}
                   dataReady={isLiveDataReady}
                 />
+                </Suspense>
 
                 {/* REMOVED 11 Dec 2026, owner order: PDF library strip off
                     the homepage (it duplicated the PDF library page).
@@ -1871,10 +1891,12 @@ export default function App() {
                 {/* <HomeLinkBlock lang={lang} /> */}
 
                 {/* 8. Write for Us banner — guest-writing invite (last, slim) */}
+                <Suspense fallback={<HomeSectionFallback minHeight={140} />}>
                 <WriteForUsBanner
                   onNavigateUrl={handleNavigateUrl}
                   lang={lang}
                 />
+                </Suspense>
               </>
             )}
 
@@ -1941,22 +1963,26 @@ export default function App() {
 
         {/* 4b. JOB CIRCULARS LIST PAGE */}
         {activeTab === 'job-circulars' && (
+          <Suspense fallback={<LazyViewFallback />}>
           <JobCircularsPage
             articles={publishedArticles}
             onOpenArticle={handleOpenArticle}
             onNavigateUrl={handleNavigateUrl}
             lang={lang}
           />
+          </Suspense>
         )}
 
         {/* 4c. EDUCATION NEWS LIST PAGE */}
         {activeTab === 'education-news' && (
+          <Suspense fallback={<LazyViewFallback />}>
           <EducationNewsPage
             articles={publishedArticles}
             onOpenArticle={handleOpenArticle}
             onNavigateUrl={handleNavigateUrl}
             lang={lang}
           />
+          </Suspense>
         )}
 
         {/* 5. PDF LIBRARY / SPECIFIC CATEGORY TAB VIEWS */}
@@ -1998,6 +2024,7 @@ export default function App() {
             {/* Dedicated DIB Exam Papers organized by year with Mark as Read for previous questions */}
             {activeTab === 'previous-questions' && (
               <div className="mb-10">
+                <Suspense fallback={<HomeSectionFallback minHeight={320} />}>
                 <DiplomaExamSection
                   resources={publishedResources}
                   onPreview={handlePreviewResource}
@@ -2008,11 +2035,13 @@ export default function App() {
                   completedIds={completedIds}
                   onToggleComplete={handleToggleComplete}
                 />
+                </Suspense>
               </div>
             )}
 
             {/* Filter toolbar */}
             <div className="mb-6">
+              <Suspense fallback={<HomeSectionFallback minHeight={120} />}>
               <ResourceFilters
                 selectedCourse={selectedCourse}
                 setSelectedCourse={setSelectedCourse}
@@ -2031,6 +2060,7 @@ export default function App() {
                 subjects={librarySubjects}
                 lang={lang}
               />
+              </Suspense>
             </div>
 
             {/* Active search-query chip — the library silently inherits
@@ -2051,6 +2081,7 @@ export default function App() {
             {/* Resources Grid */}
             {filteredResources.length > 0 ? (
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <Suspense fallback={<HomeSectionFallback minHeight={320} />}>
                 {filteredResources.map((res) => (
                   <PdfCard
                     key={res.id}
@@ -2064,6 +2095,7 @@ export default function App() {
                     onToggleComplete={handleToggleComplete}
                   />
                 ))}
+                </Suspense>
               </div>
             ) : (
               <div className="bg-white rounded-2xl border border-stone-200 p-12 text-center max-w-lg mx-auto shadow-xs">
