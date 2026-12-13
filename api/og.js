@@ -1027,6 +1027,22 @@ ${todayHadithsHtml}
     <p><a href="${SITE_URL}/pdf-library">পিডিএফ পাঠাগার</a> — <a href="${SITE_URL}/previous-questions">বিগত বছরের প্রশ্ন</a></p>
     <h2>আর্টিকেল ও লেখা পাঠান</h2>
     <p><a href="${SITE_URL}/articles">আর্টিকেল ও কলাম</a> — <a href="${SITE_URL}/submit-article">লেখা পাঠান</a></p>
+    <h2>দোয়ার ভান্ডার</h2>
+    <p><a href="${SITE_URL}/dua">দোয়ার ভান্ডার — আরবি, উচ্চারণ ও অর্থসহ ${toBnDigits(duas.length)}টি দোয়া</a></p>
+${duas.slice(0, 5).map((d) => `    <p><a href="${SITE_URL}/dua/${d.slug}">${escapeHtml(d.titleBn)}</a></p>`).join('\n')}
+    <h2>আজকের নামাজের সময় ও রমজান ক্যালেন্ডার</h2>
+    <p><a href="${SITE_URL}/namaz-somoy">আজকের নামাজের সময়</a> — <a href="${SITE_URL}/namaz-somoy/dhaka">ঢাকার নামাজের সময়</a> — <a href="${SITE_URL}/namaz-somoy/chattogram">চট্টগ্রামের নামাজের সময়</a> — <a href="${SITE_URL}/namaz-somoy/sylhet">সিলেটের নামাজের সময়</a> — <a href="${SITE_URL}/ramadan-calendar-2027">রমজান ক্যালেন্ডার ২০২৭ ও সেহরি-ইফতারের সময়</a></p>
+    <h2>যাকাত ও ফিতরা ক্যালকুলেটর</h2>
+    <p><a href="${SITE_URL}/zakat-calculator">যাকাত ক্যালকুলেটর — আজকের নিসাব ও ফিতরার হিসাব</a></p>
+    <h2>ইসলামিক নাম</h2>
+    <p><a href="${SITE_URL}/islamic-names">ছেলে ও মেয়েদের ইসলামিক নাম অর্থসহ</a> — <a href="${SITE_URL}/islamic-names/chele">ছেলেদের ইসলামিক নাম</a> — <a href="${SITE_URL}/islamic-names/meye">মেয়েদের ইসলামিক নাম</a></p>
+    <h2>মেধা সিরিজ — ফ্রি বই</h2>
+    <p><a href="${SITE_URL}/medha">মেধা সিরিজের সব ফ্রি বই</a></p>
+${medhaBooks.map((b) => `    <p><a href="${SITE_URL}/medha/${b.slug}">${escapeHtml(b.titleBn)}</a></p>`).join('\n')}
+    <h2>পরীক্ষা কেন্দ্র ও নিয়োগ বিজ্ঞপ্তি</h2>
+    <p><a href="${SITE_URL}/exam">অনলাইন পরীক্ষা কেন্দ্র — MCQ মক টেস্ট</a> — <a href="${SITE_URL}/job-circulars">চলমান সরকারি ও শিক্ষা খাতের নিয়োগ বিজ্ঞপ্তি</a></p>
+    <h2>হজ্জ ও ওমরাহ গাইড</h2>
+    <p><a href="${SITE_URL}/hajj-umrah">হজ্জ ও ওমরাহর ধাপে ধাপে গাইড</a></p>
     <h2>আরও দেখুন</h2>
 ${relatedLinks.homeLinks
   .map(
@@ -1034,6 +1050,87 @@ ${relatedLinks.homeLinks
       `    <p><a href="${SITE_URL}${link.url}">${escapeHtml(link.labelBn)}</a></p>`,
   )
   .join('\n')}`;
+}
+
+
+// P0 SEO fix (13 Dec 2026 audit): hub/static pages previously prerendered
+// only title+self-link (10-18 words, 1 link) — Google treated them thin.
+// Each hub now carries intro text + real article/hub links, mirroring SPA.
+const HUB_INTROS = {
+  diploma: ['ডিপ্লোমা ইন ইসলামিক ব্যাংকিং (DIB) পার্ট-১ ও পার্ট-২-এর সব আর্টিকেল, মডেল উত্তর, টপিকভিত্তিক গাইড ও স্টাডি নোট এখানে এক জায়গায় সাজানো আছে। ইনস্টিটিউট অব ব্যাংকার্স, বাংলাদেশ (IBB) পরিচালিত এই পরীক্ষায় ইসলামী অর্থনীতি, ইসলামী ব্যাংকিংয়ের মূলনীতি, বিনিয়োগ পদ্ধতি, শরীয়াহ আইন ও ব্যাংকিং পরিচালনা নিয়ে প্রশ্ন আসে।', 'প্রতিটি কোডের (১০১–১০৬ ও ২০১–২০৬) জন্য বিগত সালের প্রশ্ন, রিপিট প্রশ্নের মডেল উত্তর এবং সম্পূর্ণ টপিকভিত্তিক গাইড আলাদা হাব পেজে পাবেন। নিচের তালিকা থেকে সরাসরি যেকোনো লেখা পড়ুন, পিডিএফ পাঠাগার থেকে বই ডাউনলোড করুন এবং বিগত বছরের প্রশ্ন দেখে পরীক্ষার ধরন বুঝুন।'],
+  articles: ['ইসলামী ব্যাংকিং, ইসলামী অর্থনীতি, ফিকহ ও দৈনন্দিন ইসলামী জীবন নিয়ে যাচাই করা তথ্যসহ প্রবন্ধ ও কলামের সংকলন। প্রতিটি লেখায় কুরআন-হাদীসের দলিল, বাংলাদেশ ব্যাংকের সার্কুলার বা নির্ভরযোগ্য বইয়ের রেফারেন্স দেওয়ার চেষ্টা করা হয়েছে, যাতে পাঠক নিজে যাচাই করতে পারেন।', 'নতুন লেখা নিয়মিত যোগ হয়। আপনি নিজেও লেখা পাঠান পেজ থেকে প্রবন্ধ জমা দিতে পারেন — সম্পাদকীয় যাচাইয়ের পর তা এখানে প্রকাশিত হয়।'],
+  'pdf-library': ['ডিআইবি পরীক্ষার সব পিডিএফ বই, মডেল উত্তর ও স্টাডি নোটের উন্মুক্ত পাঠাগার — সব বিনামূল্যে ডাউনলোডযোগ্য। কোড ১০১ থেকে ১০৬ পর্যন্ত টপিকভিত্তিক গাইড, বিগত বছরের প্রশ্নের সমাধান এবং রিপিট প্রশ্নের উত্তর এখানে পাবেন।', 'প্রতিটি বই পরীক্ষার সিলেবাস অনুযায়ী সাজানো, প্রশ্নের পাশে উত্তর ও ব্যাখ্যাসহ। নিচের তালিকার প্রতিটি আইটেমে ক্লিক করলে বিস্তারিত পেজ থেকে পিডিএফ ডাউনলোড করা যাবে।'],
+  'previous-questions': ['ডিপ্লোমা ইন ইসলামিক ব্যাংকিং (DIB) পরীক্ষার বিগত বছরের প্রশ্নপত্র সেশন অনুযায়ী সাজানো আছে, মডেল উত্তরসহ। বিগত প্রশ্ন বিশ্লেষণ করলে কোন টপিক বারবার আসে, প্রশ্নের ধরন কেমন হয় এবং কত নম্বরের উত্তরে কতটা লিখতে হয় — তা স্পষ্ট বোঝা যায়।', 'কোডভিত্তিক হাব পেজে (১০১–১০৬) প্রতিটি সাবজেক্টের প্রশ্নব্যাংক, রিপিট প্রশ্নের উত্তর ও গাইড আলাদা করে দেওয়া আছে। নিচে প্রশ্ন ও মডেল উত্তর সংক্রান্ত সব লেখার তালিকা।'],
+  banking: ['ইসলামী ব্যাংকিংয়ের মূলনীতি, পণ্য ও সেবা, মুনাফা-ভিত্তিক অর্থায়ন পদ্ধতি (মুদারাবা, মুশারাকা, মুরাবাহা, ইজারা) এবং বিএফআইইউ ও বাংলাদেশ ব্যাংকের সার্কুলার নিয়ে লেখার সংকলন। সুদভিত্তিক প্রচলিত ব্যাংকিংয়ের সঙ্গে ইসলামী ব্যাংকিংয়ের মৌলিক পার্থক্য এখানে দলিলসহ ব্যাখ্যা করা হয়েছে।', 'ব্যাংকার ও ডিআইবি পরীক্ষার্থী — দুজনের জন্যই এই লেখাগুলো কাজে লাগবে।'],
+  'islamic-studies': ['কুরআন, হাদীস ও ইসলামী জ্ঞানের বিভিন্ন বিষয়ে আর্টিকেল, নোট ও অধ্যয়ন উপকরণ। বিষয়ভিত্তিক আয়াত-হাদীস সংকলন, প্রতিদিনের দোয়া এবং ইসলামী জীবনযাপনের নির্দেশনা এখান থেকে পাবেন।', 'প্রতিটি লেখায় আরবি মূল পাঠ, বাংলা অনুবাদ ও উৎস উল্লেখ করা হয়েছে।'],
+  'quran-hadith': ['কুরআন ও হাদীসের আয়াত ও বাণীর বিষয়ভিত্তিক সংকলন — অনুবাদ ও ব্যাখ্যাসহ। ঈমান, তাওহিদ, সালাত, যাকাত, সাওমসহ শত শত বিষয়ে আয়াত-হাদীস সাজানো আছে বিষয়ভিত্তিক পেজে।', 'প্রতিদিনের হাদীস পেজে আজকের চারটি হাদীস আরবি, বাংলা অর্থ ও সহিহ উৎসসহ পড়তে পারবেন।'],
+  'fiqh-fatwa': ['ইসলামী ব্যাংকিং ও দৈনন্দিন জীবনের ফিকহি মাসয়ালা ও ফতোয়া — কুরআন-হাদীসের দলিলসহ। যাকাতের নিসাব, সুদ ও মুনাফার পার্থক্য, হালাল বিনিয়োগসহ আধুনিক আর্থিক প্রশ্নের শরীয়াহ বিশ্লেষণ এখানে পাবেন।', 'মতভেদ থাকলে তা সৎভাবে উল্লেখ করা হয়েছে; কোনো দলিল বানানো হয় না।'],
+  'mock-test': ['ডিআইবি ও শিক্ষক নিবন্ধন পরীক্ষার প্রস্তুতি যাচাই করুন অনলাইন মক টেস্ট দিয়ে — প্রশ্ন, উত্তর ও ব্যাখ্যাসহ। পরীক্ষা কেন্দ্রে সময় ধরে MCQ পরীক্ষা দিয়ে নিজের অবস্থান মেধাতালিকায় দেখতে পারবেন, অ্যাকাউন্ট ছাড়াই।', 'নিয়মিত মক টেস্ট দিলে দুর্বল টপিক চিহ্নিত করা ও পরীক্ষার হলে সময় ব্যবস্থাপনা — দুটোই সহজ হয়।'],
+};
+const isJobArt = (a) => a.categoryBn === 'নিয়োগ বিজ্ঞপ্তি' || a.category === 'Job Circulars';
+function articleListHtml(arts, limit = 80) {
+  return arts.slice(0, limit).map((a) => `    <p><a href="${SITE_URL}/diploma/${a.slug}">${escapeHtml(a.titleBn || a.title || a.slug)}</a>${a.summaryBn || a.summary ? ` — ${escapeHtml(String(a.summaryBn || a.summary).slice(0, 160))}` : ''}</p>`).join('\n');
+}
+function buildHubBody(page, articles) {
+  const meta = STATIC_PAGES[page];
+  const sorted = [...articles].sort((a, b) => String(b.publishedAt || b.publishedDate || '').localeCompare(String(a.publishedAt || a.publishedDate || '')));
+  const nonJob = sorted.filter((a) => !isJobArt(a));
+  const kw = (a, words) => words.some((w) => `${a.slug} ${a.titleBn || ''} ${a.categoryBn || ''} ${a.category || ''} ${a.menuCategory || ''} ${(a.tags || []).join(' ')}`.toLowerCase().includes(w));
+  let list = nonJob;
+  if (page === 'pdf-library') list = nonJob.filter((a) => a.pdfUrl || a.pdf);
+  if (page === 'previous-questions') list = nonJob.filter((a) => kw(a, ['question','proshno','repeated','model-answer','প্রশ্ন']));
+  if (page === 'banking') list = nonJob.filter((a) => kw(a, ['banking','bfiu','ব্যাংকিং','mudaraba','musharaka','murabaha','ijarah','sukuk']));
+  if (page === 'islamic-studies') list = nonJob.filter((a) => kw(a, ['islamic','ইসলাম','quran','hadith','কুরআন','হাদীস']));
+  if (page === 'quran-hadith') list = nonJob.filter((a) => kw(a, ['quran','hadith','কুরআন','হাদীস','ayat']));
+  if (page === 'fiqh-fatwa') list = nonJob.filter((a) => kw(a, ['fiqh','fatwa','ফিকহ','ফতোয়া','zakat','যাকাত','riba','সুদ']));
+  if (page === 'mock-test') list = [];
+  else if (list.length < 3) list = nonJob.slice(0, 20);
+  const subjectLinks = ['101','102','103','104','105','106'].map((c) => `<a href="${SITE_URL}/subject/${c}">কোড ${toBnDigits(c)}</a>`).join(' — ');
+  return `    <h1>${escapeHtml(meta.title.split(' | ')[0])}</h1>
+${(HUB_INTROS[page] || [meta.description]).map((t) => `    <p>${escapeHtml(t)}</p>`).join('\n')}
+    <h2>ডিআইবি কোডভিত্তিক হাব</h2>
+    <p>${subjectLinks}</p>
+    <h2>${page === 'mock-test' ? 'পরীক্ষা দিন' : 'সব লেখা'}</h2>
+${page === 'mock-test' ? examMeta.map((e) => `    <p><a href="${SITE_URL}/exam/${e.slug}">${escapeHtml(e.titleBn)}</a> — ${toBnDigits(e.questionCount)}টি প্রশ্ন</p>`).join('\n') + `\n    <p><a href="${SITE_URL}/exam">সব অনলাইন পরীক্ষা দেখুন</a></p>` : articleListHtml(list)}
+    <h2>আরও বিভাগ</h2>
+    <p><a href="${SITE_URL}/diploma">ডিআইবি সব আর্টিকেল</a> — <a href="${SITE_URL}/pdf-library">পিডিএফ পাঠাগার</a> — <a href="${SITE_URL}/previous-questions">বিগত বছরের প্রশ্ন</a> — <a href="${SITE_URL}/dua">দোয়ার ভান্ডার</a> — <a href="${SITE_URL}/namaz-somoy">আজকের নামাজের সময়</a> — <a href="${SITE_URL}/zakat-calculator">যাকাত ক্যালকুলেটর</a> — <a href="${SITE_URL}/medha">মেধা সিরিজ</a> — <a href="${SITE_URL}/exam">পরীক্ষা কেন্দ্র</a> — <a href="${SITE_URL}/job-circulars">নিয়োগ বিজ্ঞপ্তি</a></p>`;
+}
+function buildJobCircularsBody(articles) {
+  const jobs = articles.filter(isJobArt).sort((a, b) => String(b.publishedAt || b.publishedDate || '').localeCompare(String(a.publishedAt || a.publishedDate || '')));
+  return `    <h1>চলমান নিয়োগ বিজ্ঞপ্তি ২০২৬</h1>
+    <p>সরকারি চাকরি ও শিক্ষা খাতের চলমান নিয়োগ বিজ্ঞপ্তি — পদ, পদসংখ্যা, আবেদনের শেষ তারিখ ও অফিসিয়াল আবেদনের লিংকসহ এক নজরে। এনটিআরসিএ শিক্ষক নিবন্ধন, প্রাথমিক শিক্ষক নিয়োগ, মন্ত্রণালয় ও অধিদপ্তরের বিজ্ঞপ্তি এখানে নিয়মিত হালনাগাদ করা হয়। প্রতিটি বিজ্ঞপ্তির বিস্তারিত পেজে যোগ্যতা, বয়সসীমা, আবেদন পদ্ধতি ও শেষ তারিখ স্পষ্ট করে দেওয়া আছে, যাতে আবেদনের আগে সব শর্ত যাচাই করতে পারেন।</p>
+    <p>বর্তমানে এই পেজে ${toBnDigits(jobs.length)}টি নিয়োগ বিজ্ঞপ্তি তালিকাভুক্ত আছে। আবেদনের শেষ তারিখ পেরিয়ে গেলে বিজ্ঞপ্তিটি আর চলমান থাকে না — তাই পছন্দের বিজ্ঞপ্তিতে দ্রুত আবেদন করুন এবং অফিসিয়াল ওয়েবসাইটে তথ্য মিলিয়ে নিন।</p>
+    <h2>সব নিয়োগ বিজ্ঞপ্তি</h2>
+${jobs.length ? articleListHtml(jobs, 100) : '    <p>এই মুহূর্তে কোনো চলমান নিয়োগ বিজ্ঞপ্তি নেই। নতুন বিজ্ঞপ্তি প্রকাশিত হলেই এখানে দেখতে পাবেন।</p>'}
+    <h2>চাকরি প্রস্তুতির বই ও পরীক্ষা</h2>
+    <p><a href="${SITE_URL}/medha">মেধা সিরিজ — বিষয়ভিত্তিক প্রশ্নোত্তর বই</a> — <a href="${SITE_URL}/exam">অনলাইন MCQ পরীক্ষা কেন্দ্র</a> — <a href="${SITE_URL}/articles">আর্টিকেল ও কলাম</a></p>`;
+}
+async function fetchGoldPrice() {
+  try {
+    const r = await fetch(`${SITE_URL}/api/gold-price`, { signal: AbortSignal.timeout(4000) });
+    if (!r.ok) return null;
+    const d = await r.json();
+    return d && d.ok ? d : null;
+  } catch { return null; }
+}
+function buildZakatBody(price) {
+  const bn = (n) => toBnDigits(Math.round(n).toLocaleString('en-IN'));
+  let live = '';
+  if (price && price.silver && price.gold) {
+    const silverNisab = 52.5 * price.silver.k22.perBhori;
+    const goldNisab = 7.5 * price.gold.k22.perBhori;
+    live = `    <h2>আজকের নিসাব</h2>
+    <p>আজকের বাজুস দর অনুযায়ী রৌপ্যের নিসাব (৫২.৫ ভরি ২২ ক্যারেট রৌপ্য, প্রতি ভরি ৳${bn(price.silver.k22.perBhori)}) = <strong>৳${bn(silverNisab)}</strong>। অর্থাৎ নগদ, সোনা-রূপা ও ব্যবসায়িক সম্পদ মিলিয়ে এই পরিমাণ বা তার বেশি সম্পদ এক বছর ধরে থাকলে যাকাত ফরজ হবে। রেফারেন্স হিসেবে স্বর্ণের নিসাব (৭.৫ ভরি ২২ ক্যারেট, প্রতি ভরি ৳${bn(price.gold.k22.perBhori)}) = ৳${bn(goldNisab)} — শুধু স্বর্ণ থাকলে এই মানদণ্ড প্রযোজ্য। দরের তারিখ: ${escapeHtml(price.priceDate || '')}।</p>`;
+  }
+  return `    <h1>যাকাত ক্যালকুলেটর — নিসাব ও ফিতরার হিসাব</h1>
+    <p>বাংলাদেশে যাকাতের নিসাব রৌপ্যের নিসাব অনুযায়ী নির্ধারণ করা হয় — ৫২.৫ ভরি (৬১২.৩৬ গ্রাম) রৌপ্যের বাজারমূল্যের সমপরিমাণ সম্পদ। নিসাব পরিমাণ সম্পদ পূর্ণ এক চন্দ্র বছর (হাওল) নিজের মালিকানায় থাকলে মোট যাকাতযোগ্য সম্পদের ২.৫ শতাংশ (চল্লিশ ভাগের এক ভাগ) যাকাত দিতে হয়। নগদ টাকা, ব্যাংক জমা, সোনা-রূপা, ব্যবসায়িক পণ্য ও পাওনা টাকা যাকাতযোগ্য; নিজের বসবাসের বাড়ি, ব্যবহৃত গাড়ি ও ব্যক্তিগত জিনিসে যাকাত নেই। ঋণ থাকলে তা বাদ দিয়ে হিসাব করতে হয়।</p>
+${live}
+    <h2>যাকাতের হার ২.৫%</h2>
+    <p>হিসাব সহজ: মোট যাকাতযোগ্য সম্পদ থেকে ঋণ বাদ দিয়ে বাকি অঙ্ককে ৪০ দিয়ে ভাগ করলেই যাকাতের পরিমাণ পাওয়া যায়। উপরের ক্যালকুলেটরে নগদ, স্বর্ণ, রৌপ্য ও ব্যবসায়িক সম্পদের পরিমাণ লিখলেই আজকের নিসাবের সঙ্গে মিলিয়ে আনুমানিক যাকাত বের হয়ে আসবে। শুধু স্বর্ণ থাকলে ৭.৫ ভরি (৮৭.৪৮ গ্রাম) এবং শুধু রূপা থাকলে ৫২.৫ ভরি হলেই যাকাত ফরজ হয়।</p>
+    <h2>ফিতরা ২০২৬</h2>
+    <p>ইসলামিক ফাউন্ডেশন বাংলাদেশের ঘোষিত হার (২৫ ফেব্রুয়ারি ২০২৬) অনুযায়ী জনপ্রতি ফিতরা: আটা ৳১১০, যব ৳৫৯৫, খেজুর ৳২,৪৭৫, কিসমিস ৳২,৬৪০, পনির ৳২,৮০৫। ফিতরা রমজান শেষে ঈদুল ফিতরের নামাজের আগে পরিবারের প্রত্যেক সদস্যের পক্ষ থেকে দিতে হয়, শিশুসহ। ২০২৭ সালের ফিতরার হার এখনো ঘোষিত হয়নি — ঘোষণা এলেই এই পেজ হালনাগাদ করা হবে।</p>
+    <h2>আরও পড়ুন</h2>
+    <p><a href="${SITE_URL}/diploma/zakat-nisab">যাকাতের নিসাব কত টাকা — বিস্তারিত</a> — <a href="${SITE_URL}/bisoy-ayat-hadis/zakat">যাকাত বিষয়ে আয়াত ও হাদীস</a> — <a href="${SITE_URL}/dua">দোয়ার ভান্ডার</a> — <a href="${SITE_URL}/ramadan-calendar-2027">রমজান ক্যালেন্ডার ২০২৭</a></p>`;
 }
 
 /**
@@ -1832,7 +1929,7 @@ export default async function handler(req, res) {
       const pageUrl = `${SITE_URL}/dua`;
       const title = 'দোয়ার ভান্ডার | প্রতিদিনের দোয়া, আরবি, উচ্চারণ ও অর্থসহ';
       const description = trimDescription(
-        'প্রতিদিনের দোয়া, সকাল-সন্ধ্যার জিকির, নামাজ, বিপদ ও রমজানের ৩০টি যাচাই করা দোয়া — আরবি, উচ্চারণ, অর্থ ও সহিহ উৎসসহ।',
+        `প্রতিদিনের দোয়া, সকাল-সন্ধ্যার জিকির, নামাজ, বিপদ ও রমজানের ${toBnDigits(duas.length)}টি যাচাই করা দোয়া — আরবি, উচ্চারণ, অর্থ ও সহিহ উৎসসহ।`,
       );
       const html = renderPage({
         title,
@@ -2300,7 +2397,15 @@ export default async function handler(req, res) {
         // Organization entity node on the homepage and /about only.
         includeOrganization: isHome || page === 'about',
       }),
-      bodyHtml: isHome ? buildHomeBody() : undefined,
+      bodyHtml: isHome
+        ? buildHomeBody()
+        : page === 'job-circulars'
+          ? buildJobCircularsBody(await fetchPublishedArticles())
+          : page === 'zakat-calculator'
+            ? buildZakatBody(await fetchGoldPrice())
+            : HUB_INTROS[page]
+              ? buildHubBody(page, await fetchPublishedArticles())
+              : undefined,
     });
     res.status(200);
     res.setHeader('Content-Type', 'text/html; charset=utf-8');
