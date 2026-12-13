@@ -104,6 +104,12 @@ export const BISOY_TOPIC_INDEX: BisoyTopicIndexEntry[] = [
     "searchTitle": "ইসলামী শিক্ষা আন্দোলন ও ছাত্রসমস্যা সম্পর্কে আয়াত ও হাদীস",
     "ayatCount": 5,
     "hadithCount": 3
+  },
+  {
+    "slug": "islami-somaj-binirman",
+    "searchTitle": "ইসলামী সমাজ বিনির্মাণ সম্পর্কে আয়াত ও হাদীস",
+    "ayatCount": 12,
+    "hadithCount": 6
   }
 ];
 
