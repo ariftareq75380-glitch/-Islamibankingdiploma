@@ -125,6 +125,7 @@ import { islamicNames, getLetterPages, getNamesByGender, getNamesByGenderLetter,
 import { hajjHub, hajjSteps, getHajjStepBySlug, isHajjStepSlug, getPrevHajjStep, getNextHajjStep } from '../server-data/hajjData.js';
 import { examMeta, getExamMetaBySlug, isExamSlug } from '../server-data/examData.js';
 import { medhaBooks, getMedhaBookBySlug, isMedhaSlug } from '../server-data/medhaData.js';
+import { BRAND_IMAGE_JPG_BASE64, BRAND_ICON_PNG_BASE64 } from '../server-data/brandImage.js';
 
 const SITE_URL = 'https://islamibankingdiploma-4f7m.vercel.app';
 const SUPABASE_URL = 'https://cdgkjgjltlrihipnvpxb.supabase.co';
@@ -134,9 +135,9 @@ const SUPABASE_KEY = 'sb_publishable_LOWfR5rUGwFsaj68oam1Mw_B2zwlyCF';
 const SITE_TITLE = 'ইসলামী ব্যাংকিং ডিপ্লোমা | Islami Banking Diploma';
 const SITE_DESCRIPTION =
   'ডিপ্লোমা ইন ইসলামিক ব্যাংকিং (DIB) পরীক্ষার বিগত বছরের প্রশ্ন, সমাধান, স্টাডি নোটস এবং ইসলামী অর্থনীতির পূর্ণাঙ্গ উন্মুক্ত পিডিএফ পাঠাগার।';
-const SITE_IMAGE = `${SITE_URL}/images/hero_islamic_library_1793322325013.jpg`;
-const SITE_IMAGE_WIDTH = 1376;
-const SITE_IMAGE_HEIGHT = 768;
+const SITE_IMAGE = `${SITE_URL}/api/og?image=brand`;
+const SITE_IMAGE_WIDTH = 1200;
+const SITE_IMAGE_HEIGHT = 630;
 // Exam cover: a student taking an exam in a room (vector, 1200x630).
 // /exam and /exam/<slug> use this instead of the homepage hero, so the
 // exam share card no longer shows the homepage cover.
@@ -1761,6 +1762,22 @@ export default async function handler(req, res) {
       ? req.headers.host
       : 'islamibankingdiploma-4f7m.vercel.app';
   const url = new URL(rawUrl, `https://${host}`);
+
+  // Branded social share image (og:image default): DIB + NTRCA card.
+  if (url.searchParams.get('image') === 'brand') {
+    res.status(200);
+    res.setHeader('Content-Type', 'image/jpeg');
+    res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+    res.send(Buffer.from(BRAND_IMAGE_JPG_BASE64, 'base64'));
+    return;
+  }
+  if (url.searchParams.get('image') === 'icon') {
+    res.status(200);
+    res.setHeader('Content-Type', 'image/png');
+    res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+    res.send(Buffer.from(BRAND_ICON_PNG_BASE64, 'base64'));
+    return;
+  }
 
   // /faq for search crawlers: FAQPage JSON-LD from the shared FAQ data.
   // Title matches what the SPA sets for the faq tab; the description is the

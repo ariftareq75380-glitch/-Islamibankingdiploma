@@ -1,5 +1,5 @@
 import React, { useRef } from 'react';
-import { BookOpen, Users } from 'lucide-react';
+import { Users } from 'lucide-react';
 import { ActiveTab, SiteSettings } from '../types';
 
 interface FooterProps {
@@ -53,26 +53,32 @@ export const Footer: React.FC<FooterProps> = ({
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-8 mb-10">
           {/* Brand Column */}
           <div className="lg:col-span-2 space-y-3.5">
-            <div className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-lg bg-[#047857] text-[#C8A96B] border border-[#C8A96B]/30 flex items-center justify-center font-bold">
-                <BookOpen className="w-4 h-4" />
+            <div className="flex items-center gap-3">
+              <div className="w-11 h-11 rounded-xl bg-[#F7F8F5] border border-[#C8A96B]/50 flex items-center justify-center shrink-0">
+                <img src="/logo.svg" alt="Islamic Banking Diploma" className="w-8 h-8" />
               </div>
-              <span className="text-base font-bold text-white tracking-tight">
-                {lang === 'bn' ? settings.siteNameBn : settings.siteName}
-              </span>
+              <div>
+                <span className="block text-base font-bold text-white tracking-tight leading-tight">
+                  {lang === 'bn' ? settings.siteNameBn : settings.siteName}
+                </span>
+                <span className="block text-[10px] font-semibold uppercase tracking-[0.22em] text-[#C8A96B] mt-0.5">
+                  Learn • Research • Excel
+                </span>
+              </div>
             </div>
+            <div className="w-12 h-0.5 bg-[#C8A96B] rounded-full" />
 
             <p className="text-stone-300/80 text-xs leading-relaxed max-w-sm font-bengali">
               {lang === 'bn'
-                ? 'ডিআইবি পরীক্ষার্থীদের জন্য উন্মুক্ত জ্ঞান পাঠাগার — প্রশ্ন ব্যাংক, সমাধান ও গবেষণা।'
-                : 'An open-access knowledge library for DIB candidates — question bank, solutions & research.'}
+                ? 'ডিআইবি ও NTRCA শিক্ষক নিয়োগ পরীক্ষার্থীদের জন্য উন্মুক্ত জ্ঞান পাঠাগার — প্রশ্ন ব্যাংক, মেধা সিরিজ, সমাধান ও গবেষণা।'
+                : 'An open-access knowledge library for DIB & NTRCA candidates — question bank, Medha series, solutions & research.'}
             </p>
 
           </div>
 
           {/* Group 1: Exam Preparation */}
           <div>
-            <h4 className="text-xs font-bold uppercase tracking-wider text-[#E3C565] mb-3">
+            <h4 className="text-xs font-bold uppercase tracking-wider text-[#C8A96B] mb-3">
               {lang === 'bn' ? 'পরীক্ষা প্রস্তুতি' : 'Exam Preparation'}
             </h4>
             <ul className="space-y-2 font-bengali text-xs">
@@ -121,7 +127,7 @@ export const Footer: React.FC<FooterProps> = ({
 
           {/* Group 2: Study Resources */}
           <div>
-            <h4 className="text-xs font-bold uppercase tracking-wider text-[#E3C565] mb-3">
+            <h4 className="text-xs font-bold uppercase tracking-wider text-[#C8A96B] mb-3">
               {lang === 'bn' ? 'অধ্যয়ন রিসোর্স' : 'Study Resources'}
             </h4>
             <ul className="space-y-2 font-bengali text-xs">
@@ -162,7 +168,7 @@ export const Footer: React.FC<FooterProps> = ({
 
           {/* Group 3: Islamic Services (new tools — kept findable) */}
           <div>
-            <h4 className="text-xs font-bold uppercase tracking-wider text-[#E3C565] mb-3">
+            <h4 className="text-xs font-bold uppercase tracking-wider text-[#C8A96B] mb-3">
               {lang === 'bn' ? 'ইসলামিক সেবা' : 'Islamic Services'}
             </h4>
             <ul className="space-y-2 font-bengali text-xs">
@@ -241,7 +247,7 @@ export const Footer: React.FC<FooterProps> = ({
 
           {/* Group 4: Help & Information */}
           <div>
-            <h4 className="text-xs font-bold uppercase tracking-wider text-[#E3C565] mb-3">
+            <h4 className="text-xs font-bold uppercase tracking-wider text-[#C8A96B] mb-3">
               {lang === 'bn' ? 'সাহায্য ও তথ্য' : 'Help & Information'}
             </h4>
             <ul className="space-y-2 font-bengali text-xs">
@@ -282,7 +288,7 @@ export const Footer: React.FC<FooterProps> = ({
         </div>
 
         {/* Bottom Strip */}
-        <div className="pt-6 border-t border-emerald-900/60 flex flex-col sm:flex-row items-center justify-between gap-3 text-stone-400 text-[11px]">
+        <div className="pt-6 border-t border-[#C8A96B]/25 flex flex-col sm:flex-row items-center justify-between gap-3 text-stone-400 text-[11px]">
           <div className="flex items-center gap-2">
             <span
               onClick={handleSecretTap}
@@ -303,7 +309,7 @@ export const Footer: React.FC<FooterProps> = ({
             {totalVisitors !== null && totalVisitors !== undefined && <span>·</span>}
             <span>Non-profit Islamic Educational Initiative</span>
             <span>·</span>
-            <span>Made for DIB Students in Bangladesh</span>
+            <span>Made for DIB & NTRCA Students in Bangladesh</span>
             <span>·</span>
             <button
               onClick={() => goToUrl('/disclaimer')}

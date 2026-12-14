@@ -136,20 +136,28 @@ export const InformationalPages: React.FC<InformationalPagesProps> = ({
       {/* About Us Page */}
       {page === 'about' && (
         <div className="bg-white rounded-2xl border border-stone-200 p-8 shadow-xs space-y-6">
-          <div className="border-b border-stone-200 pb-4">
-            <span className="text-xs font-semibold text-emerald-800 uppercase tracking-wider">
-              {lang === 'bn' ? 'আমাদের পরিচয় ও লক্ষ্য' : 'Institutional Mission'}
-            </span>
-            <h1 className="text-2xl sm:text-3xl font-bold text-stone-900 mt-1">
-              {lang === 'bn' ? 'আমাদের সম্পর্কে' : 'About Islamic Knowledge & Banking Library'}
-            </h1>
+          <div className="bg-[#123B32] rounded-2xl px-6 py-7 flex flex-col sm:flex-row items-center gap-5 text-center sm:text-left border-b-4 border-[#C8A96B]">
+            <div className="w-20 h-20 rounded-2xl bg-[#F7F8F5] flex items-center justify-center shrink-0">
+              <img src="/logo.svg" alt="Islamic Banking Diploma" className="w-14 h-14" />
+            </div>
+            <div>
+              <span className="text-xs font-semibold text-[#C8A96B] uppercase tracking-wider">
+                {lang === 'bn' ? 'আমাদের পরিচয় ও লক্ষ্য' : 'Institutional Mission'}
+              </span>
+              <h1 className="text-2xl sm:text-3xl font-bold text-white mt-1">
+                {lang === 'bn' ? 'আমাদের সম্পর্কে' : 'About Islamic Knowledge & Banking Library'}
+              </h1>
+              <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#C8A96B] mt-2">
+                Islamic Banking Diploma • Learn • Research • Excel
+              </p>
+            </div>
           </div>
 
           <div className="prose text-stone-700 text-sm sm:text-base leading-relaxed space-y-4 font-bengali">
             <p>
               {lang === 'bn'
-                ? 'ইসলামিক জ্ঞান ও ব্যাংকিং পাঠাগার (Islamic Knowledge & Banking Library) বাংলাদেশের ব্যাংকিং সেক্টরের কর্মকর্তা, ডিপ্লোমা ইন ইসলামিক ব্যাংকিং (DIB) পরীক্ষার্থী এবং ইসলামী অর্থনীতির গবেষকদের জন্য একটি অলাভজনক ও উন্মুক্ত জ্ঞানভাণ্ডার।'
-                : 'Islamic Knowledge & Banking Library is an independent, non-profit academic repository established to empower banking professionals, candidates of the Diploma in Islamic Banking (DIB) conducted by the Institute of Bankers, Bangladesh (IBB), and researchers in Islamic economics.'}
+                ? 'ইসলামিক জ্ঞান ও ব্যাংকিং পাঠাগার (Islamic Knowledge & Banking Library) বাংলাদেশের ব্যাংকিং সেক্টরের কর্মকর্তা, ডিপ্লোমা ইন ইসলামিক ব্যাংকিং (DIB) পরীক্ষার্থী এবং ইসলামী অর্থনীতির গবেষকদের জন্য একটি অলাভজনক ও উন্মুক্ত জ্ঞানভাণ্ডার। পাশাপাশি এখানে NTRCA শিক্ষক নিয়োগ পরীক্ষার প্রশ্নের সমাধান গাইড ও বিষয়ভিত্তিক মেধা সিরিজের বইও রয়েছে।'
+                : 'Islamic Knowledge & Banking Library is an independent, non-profit academic repository established to empower banking professionals, candidates of the Diploma in Islamic Banking (DIB) conducted by the Institute of Bankers, Bangladesh (IBB), and researchers in Islamic economics. It also hosts NTRCA teacher-registration solution guides and the topic-wise Medha series books.'}
             </p>
 
             <h3 className="text-lg font-bold text-stone-900">
