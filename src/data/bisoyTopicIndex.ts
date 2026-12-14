@@ -110,6 +110,12 @@ export const BISOY_TOPIC_INDEX: BisoyTopicIndexEntry[] = [
     "searchTitle": "ইসলামী সমাজ বিনির্মাণ সম্পর্কে আয়াত ও হাদীস",
     "ayatCount": 12,
     "hadithCount": 6
+  },
+  {
+    "slug": "anugotto",
+    "searchTitle": "আনুগত্য সম্পর্কে আয়াত ও হাদীস",
+    "ayatCount": 20,
+    "hadithCount": 10
   }
 ];
 
