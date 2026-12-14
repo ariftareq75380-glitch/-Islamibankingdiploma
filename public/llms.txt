@@ -305,10 +305,22 @@ A free educational library for DIB candidates (Institute of Bankers, Bangladesh)
 - [Code 205 — ই-ব্যাংকিং (DIB Part 2)](https://islamibankingdiploma-4f7m.vercel.app/subject/205)
 - [Code 206 — ক্ষুদ্রঋণ ও পল্লী ব্যাংকিং: প্রচলিত ও ইসলামী (DIB Part 2)](https://islamibankingdiploma-4f7m.vercel.app/subject/206)
 
-## Other articles (80)
+## Other articles (90)
 
 ### নিয়োগ বিজ্ঞপ্তি
 
+- [আল-হিদায়াহ ইন্টারন্যাশনাল স্কুল, চট্টগ্রাম শিক্ষক নিয়োগ বিজ্ঞপ্তি ২০২৬ — আবেদনের শেষ তারিখ ১৮ ডিসেম্বর ২০২৬](https://islamibankingdiploma-4f7m.vercel.app/diploma/al-hidaayah-international-school-shikkhok-niyog-biggopti-2026)
+- [বাংলাদেশ শিল্প কারিগরি সহায়তা কেন্দ্র (বিটাক) নিয়োগ বিজ্ঞপ্তি ২০২৬ — ৬৯ পদ — আবেদনের শেষ তারিখ ১৪ জানুয়ারি ২০২৭](https://islamibankingdiploma-4f7m.vercel.app/diploma/bitac-niyog-biggopti-2026)
+- [বাংলাদেশ ধান গবেষণা ইনস্টিটিউট (ব্রি), গাজীপুর নিয়োগ বিজ্ঞপ্তি ২০২৬ — ৫৪ পদ — আবেদনের শেষ তারিখ ১১ জানুয়ারি ২০২৭](https://islamibankingdiploma-4f7m.vercel.app/diploma/brri-niyog-biggopti-2026)
+- [ক্যান্টনমেন্ট পাবলিক স্কুল ও কলেজ, মোমেনশাহী শিক্ষক নিয়োগ বিজ্ঞপ্তি ২০২৬ — ৩ পদ — আবেদনের শেষ তারিখ ২৯ ডিসেম্বর ২০২৬](https://islamibankingdiploma-4f7m.vercel.app/diploma/cantonment-public-school-college-momenshahi-shikkhok-niyog-biggopti-2026)
+- [দুর্নীতি দমন কমিশন (কনস্টেবল ও অফিস সহায়ক) নিয়োগ বিজ্ঞপ্তি ২০২৬ — ৪০ পদ — আবেদনের শেষ তারিখ ১৪ জানুয়ারি ২০২৭](https://islamibankingdiploma-4f7m.vercel.app/diploma/dudok-constable-office-sohayok-niyog-biggopti-2026)
+- [গ্রীণল্যান্ড কিন্ডার গার্টেন, সিলেট শিক্ষক নিয়োগ বিজ্ঞপ্তি ২০২৬ — ২ পদ — উপস্থিতির তারিখ ২৬ ডিসেম্বর ২০২৬](https://islamibankingdiploma-4f7m.vercel.app/diploma/greenland-kindergarten-sylhet-shikkhok-niyog-biggopti-2026)
+- [হাজীগঞ্জ আল-কাউছার উচ্চ বিদ্যালয় শিক্ষক নিয়োগ বিজ্ঞপ্তি ২০২৬ — ১ পদ — আবেদনের শেষ তারিখ ২৪ ডিসেম্বর ২০২৬](https://islamibankingdiploma-4f7m.vercel.app/diploma/hajiganj-al-kausar-high-school-prodhan-shikkhok-niyog-biggopti-2026)
+- [হলি ক্রিসেন্ট স্কুল, আশুলিয়া শিক্ষক নিয়োগ বিজ্ঞপ্তি ২০২৬ — পরীক্ষা ও সাক্ষাৎকার ১৯ ডিসেম্বর ২০২৬](https://islamibankingdiploma-4f7m.vercel.app/diploma/holy-crescent-school-ashulia-shikkhok-niyog-biggopti-2026)
+- [লালমোহন হা-মীম রেসিডেন্সিয়াল স্কুল এন্ড কলেজ শিক্ষক নিয়োগ বিজ্ঞপ্তি ২০২৬ — ৪ পদ — আবেদনের শেষ তারিখ ২৫ ডিসেম্বর ২০২৬](https://islamibankingdiploma-4f7m.vercel.app/diploma/lalmohan-ha-meem-school-college-shikkhok-niyog-biggopti-2026)
+- [রুমডো ইনস্টিটিউট অব মডার্ন টেকনোলজি, ময়মনসিংহ শিক্ষক নিয়োগ বিজ্ঞপ্তি ২০২৬ — ৩ পদ — আবেদনের শেষ তারিখ ২০ ডিসেম্বর ২০২৬](https://islamibankingdiploma-4f7m.vercel.app/diploma/rumdo-institute-mymensingh-niyog-biggopti-2026)
+- [শফিপুর আইডিয়াল পাবলিক স্কুল এন্ড কলেজ শিক্ষক নিয়োগ বিজ্ঞপ্তি ২০২৬ — ২১ পদ — আবেদন জমা ও পরীক্ষা ২৫ ডিসেম্বর ২০২৬](https://islamibankingdiploma-4f7m.vercel.app/diploma/shafipur-ideal-public-school-college-shikkhok-niyog-biggopti-2026)
+- [শাইনি স্টেপস, সিলেট শিক্ষক নিয়োগ বিজ্ঞপ্তি ২০২৬ — ৪৩ পদ — আবেদনের শেষ তারিখ ১৫ ডিসেম্বর ২০২৬](https://islamibankingdiploma-4f7m.vercel.app/diploma/shiny-steps-sylhet-shikkhok-niyog-biggopti-2026)
 - [আল-খিদমাহ ইন্টারন্যাশনাল মহিলা মাদরাসা শিক্ষক নিয়োগ বিজ্ঞপ্তি ২০২৬ — ১৪ পদ — আবেদনের শেষ তারিখ ২৮ ডিসেম্বর ২০২৬](https://islamibankingdiploma-4f7m.vercel.app/diploma/al-khidmah-international-mohila-madrasa-shikkhok-niyog-biggopti-2026)
 - [আমিন স্কুল অ্যান্ড কলেজ, রংপুর শিক্ষক নিয়োগ বিজ্ঞপ্তি ২০২৬ — ৪ পদ — আবেদনের শেষ তারিখ ১৫ ডিসেম্বর ২০২৬](https://islamibankingdiploma-4f7m.vercel.app/diploma/amin-school-college-rangpur-shikkhok-niyog-biggopti-2026)
 - [আনন্দনগর আদর্শ স্কুল এন্ড কলেজ শিক্ষক নিয়োগ বিজ্ঞপ্তি ২০২৬ — আবেদনের শেষ তারিখ ১৮ ডিসেম্বর ২০২৬](https://islamibankingdiploma-4f7m.vercel.app/diploma/anandonagar-adarsha-school-college-shikkhok-niyog-biggopti-2026)
@@ -327,7 +339,6 @@ A free educational library for DIB candidates (Institute of Bankers, Bangladesh)
 - [সৈয়দ আবদুন নূর (এস.এ. নূর) উচ্চ বিদ্যালয় শিক্ষক নিয়োগ বিজ্ঞপ্তি ২০২৬ — ২ পদ — আবেদনের শেষ তারিখ ২০ ডিসেম্বর ২০২৬](https://islamibankingdiploma-4f7m.vercel.app/diploma/sa-noor-high-school-shikkhok-niyog-biggopti-2026)
 - [সাভার মডেল একাডেমী শিক্ষক নিয়োগ বিজ্ঞপ্তি ২০২৬ — ২ পদ — আবেদনের শেষ তারিখ ১৭ ডিসেম্বর ২০২৬](https://islamibankingdiploma-4f7m.vercel.app/diploma/savar-model-academy-shikkhok-niyog-biggopti-2026)
 - [তিতাস গ্যাস আদর্শ উচ্চ বিদ্যালয় শিক্ষক নিয়োগ বিজ্ঞপ্তি ২০২৬ — ৫ পদ — আবেদনের শেষ তারিখ ১৫ জানুয়ারি ২০২৭](https://islamibankingdiploma-4f7m.vercel.app/diploma/titas-gas-adarsha-high-school-shikkhok-niyog-biggopti-2026)
-- [আন-নাহদা মডেল মাদরাসা শিক্ষক নিয়োগ বিজ্ঞপ্তি ২০২৬ — ১৯ পদ — নিয়োগ পরীক্ষা ১২ ডিসেম্বর ২০২৬](https://islamibankingdiploma-4f7m.vercel.app/diploma/an-nahda-model-madrasa-shikkhok-niyog-biggopti-2026)
 - [বাকলিয়া দারুস সুন্নাহ মডেল মাদরাসা শিক্ষক নিয়োগ বিজ্ঞপ্তি ২০২৬ — ৬ পদ — আবেদনের শেষ তারিখ ২২ ডিসেম্বর ২০২৬](https://islamibankingdiploma-4f7m.vercel.app/diploma/bakalia-darus-sunnah-model-madrasa-shikkhok-niyog-biggopti-2026)
 - [ভূমি মন্ত্রণালয় সার্ভেয়ার নিয়োগ বিজ্ঞপ্তি ২০২৬ — ৩০২ পদ](https://islamibankingdiploma-4f7m.vercel.app/diploma/bhumi-montronaloy-surveyor-niyog-biggopti-2026)
 - [চরফ্যাসন রেসিডেন্সিয়াল দাখিল মাদরাসা শিক্ষক নিয়োগ বিজ্ঞপ্তি ২০২৬ — ২ পদ — আবেদনের শেষ তারিখ ২৪ ডিসেম্বর ২০২৬](https://islamibankingdiploma-4f7m.vercel.app/diploma/charfassion-residential-dakhil-madrasa-shikkhok-niyog-biggopti-2026)
@@ -339,7 +350,6 @@ A free educational library for DIB candidates (Institute of Bankers, Bangladesh)
 - [কর অঞ্চল-২৩ নিয়োগ বিজ্ঞপ্তি ২০২৬ — ৬৩ পদ](https://islamibankingdiploma-4f7m.vercel.app/diploma/kor-onchol-23-niyog-biggopti-2026)
 - [কর অঞ্চল-সিলেট নিয়োগ বিজ্ঞপ্তি ২০২৬ — ৩৬ পদ](https://islamibankingdiploma-4f7m.vercel.app/diploma/kor-onchol-sylhet-niyog-biggopti-2026)
 - [মাদ্রাসা শিক্ষা অধিদপ্তর নিয়োগ বিজ্ঞপ্তি ২০২৬ — ৬ পদ](https://islamibankingdiploma-4f7m.vercel.app/diploma/madrasa-shikkha-odhidoptor-niyog-biggopti-2026)
-- [মারকাযুল ফুরকান শিক্ষা পরিবার শিক্ষক নিয়োগ বিজ্ঞপ্তি ২০২৬ — ২১ পদ — সরাসরি উপস্থিতি ১২ ডিসেম্বর ২০২৬](https://islamibankingdiploma-4f7m.vercel.app/diploma/markazul-furqan-shikkha-poribar-shikkhok-niyog-biggopti-2026)
 - [মিরপুর পাইলট স্কুল এন্ড কলেজ শিক্ষক নিয়োগ বিজ্ঞপ্তি ২০২৬ — ২ পদ — আবেদনের শেষ তারিখ ২০ ডিসেম্বর ২০২৬](https://islamibankingdiploma-4f7m.vercel.app/diploma/mirpur-pilot-school-college-shikkhok-niyog-biggopti-2026)
 - [মর্নিংসান ইন্টারন্যাশনাল স্কুল এন্ড কলেজ শিক্ষক নিয়োগ বিজ্ঞপ্তি ২০২৬ — ৭ পদ — আবেদনের শেষ তারিখ ৩০ ডিসেম্বর ২০২৬](https://islamibankingdiploma-4f7m.vercel.app/diploma/morning-sun-international-school-college-shikkhok-niyog-biggopti-2026)
 - [বাংলাদেশ পুলিশ ক্যাডেট সাব-ইন্সপেক্টর নিয়োগ বিজ্ঞপ্তি ২০২৬](https://islamibankingdiploma-4f7m.vercel.app/diploma/police-cadet-si-niyog-biggopti-2026)
@@ -435,7 +445,7 @@ A free educational library for DIB candidates (Institute of Bankers, Bangladesh)
 
 ### ডিআইবি পরীক্ষায় পাস মার্ক কত এবং কোনো বিষয়ে অকৃতকার্য হলে কী হয়?
 
-প্রতিটি বিষয়ে ১০০ নম্বরের লিখিত পরীক্ষা অনুষ্ঠিত হয় এবং ন্যূনতম পাস মার্ক ৫০। কোনো বিষয়ে ৫০ বা তার বেশি পেলে সেই বিষয়ে পাস হিসেবে ক্রেডিট সংরক্ষিত থাকে। অনুত্তীর্ণ বিষয়গুলোর জন্য পরবর্তীতে শুধু…
+প্রতিটি বিষয়ে ১০০ নম্বরের লিখিত পরীক্ষা অনুষ্ঠিত হয় এবং ন্যূনতম পাস মার্ক ৪৫। কোনো বিষয়ে ৪৫ বা তার বেশি পেলে সেই বিষয়ে পাস হিসেবে ক্রেডিট সংরক্ষিত থাকে। অনুত্তীর্ণ বিষয়গুলোর জন্য পরবর্তীতে শুধু…
 
 ### চাকরির ব্যস্ততার মাঝে প্রথমবারেই উভয় পার্ট পাসের কার্যকর উপায় কী?
 

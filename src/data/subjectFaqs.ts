@@ -1,6 +1,7 @@
 /**
  * Per-subject FAQs for the subject hub pages (/subject/101 ... /subject/206).
- * Exactly 5 questions + answers per subject, Bengali.
+ * 5-7 questions + answers per subject, Bengali (weekly GEO FAQ adds one
+ * to a priority subject in rotation).
  *
  * Sources (verified facts only — never invented pass marks, dates or
  * figures):
@@ -36,6 +37,7 @@ function comingSoon(): string {
 
 export const SUBJECT_FAQS: Record<string, SubjectFaq[]> = {
   '101': [
+    { question: '১০১ সাবজেক্টটি কী নিয়ে?', answer: 'বিকল্প আর্থিক ব্যবস্থা (Alternative Financial System) — প্রচলিত সুদভিত্তিক ব্যবস্থার বিকল্প শরিয়াহভিত্তিক আর্থিক ব্যবস্থা; সুকুক, তাকাফুল, ইসলামী অর্থ বাজার ও ঝুঁকি ব্যবস্থাপনা এর প্রধান বিষয়।' },
     { question: '১০১-এ পাস নম্বর কত?', answer: '৪৫। সব সেশনে একই নিয়ম: পূর্ণমান ১০০, পাস নম্বর ৪৫।' },
     { question: '১০১ কি সবসময় Alternative Financial System ছিল?', answer: 'না। ২০১৬ ও ২০১৭ সালে ১০১ ছিল Islamic Ideology। এপ্রিল ২০১৮ থেকে বিষয়টি Alternative Financial System হয়েছে।' },
     { question: 'সবচেয়ে বেশি আসা প্রশ্ন কোনটি?', answer: 'Alternative Financial System-এর ধারণা ও Sukuk — দুটিই ১৩ বার করে এসেছে।' },
