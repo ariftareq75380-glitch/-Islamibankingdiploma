@@ -61,7 +61,7 @@ export const FeaturedCategories: React.FC<FeaturedCategoriesProps> = ({
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           
           {/* Card 1: ডিআইবি পরীক্ষা */}
-          <div className="group rounded-2xl border border-stone-200 overflow-hidden bg-white hover:border-[#047857]/60 hover:shadow-lg transition-all duration-200 flex flex-col justify-between">
+          <div className="brand-card group rounded-2xl border border-stone-200 overflow-hidden bg-white hover:border-[#047857]/60 hover:shadow-lg transition-all duration-200 flex flex-col justify-between">
             <div>
               {/* Header Visual */}
               <div className="relative h-36 overflow-hidden bg-gradient-to-br from-emerald-900 via-emerald-950 to-teal-950 p-5 flex flex-col justify-between text-white">
@@ -155,7 +155,7 @@ export const FeaturedCategories: React.FC<FeaturedCategoriesProps> = ({
           </div>
 
           {/* Card 2: আর্টিকেলসমূহ */}
-          <div className="group rounded-2xl border border-stone-200 overflow-hidden bg-white hover:border-[#047857]/60 hover:shadow-lg transition-all duration-200 flex flex-col justify-between">
+          <div className="brand-card group rounded-2xl border border-stone-200 overflow-hidden bg-white hover:border-[#047857]/60 hover:shadow-lg transition-all duration-200 flex flex-col justify-between">
             <div>
               {/* Header Visual */}
               <div className="relative h-36 overflow-hidden bg-gradient-to-br from-blue-950 via-slate-900 to-indigo-950 p-5 flex flex-col justify-between text-white">
@@ -250,7 +250,7 @@ export const FeaturedCategories: React.FC<FeaturedCategoriesProps> = ({
           </div>
 
           {/* Card 3: পিডিএফ কর্নার */}
-          <div className="group rounded-2xl border border-stone-200 overflow-hidden bg-white hover:border-[#047857]/60 hover:shadow-lg transition-all duration-200 flex flex-col justify-between">
+          <div className="brand-card group rounded-2xl border border-stone-200 overflow-hidden bg-white hover:border-[#047857]/60 hover:shadow-lg transition-all duration-200 flex flex-col justify-between">
             <div>
               {/* Header Visual */}
               <div className="relative h-36 overflow-hidden bg-gradient-to-br from-amber-950 via-stone-900 to-yellow-950 p-5 flex flex-col justify-between text-white">

@@ -333,7 +333,7 @@ export const ArticlesSection: React.FC<ArticlesSectionProps> = ({
                     e.preventDefault();
                     onOpenArticle(art);
                   }}
-                  className="group rounded-xl border border-stone-200 bg-white hover:border-[#047857]/60 hover:shadow-md transition-all duration-200 flex flex-col justify-between overflow-hidden cursor-pointer no-underline text-inherit"
+                  className="brand-card group rounded-xl border border-stone-200 bg-white hover:border-[#047857]/60 hover:shadow-md transition-all duration-200 flex flex-col justify-between overflow-hidden cursor-pointer no-underline text-inherit"
                 >
                   <div>
                     {/* No cover image on cards (removed 4 Dec 2026): the covers

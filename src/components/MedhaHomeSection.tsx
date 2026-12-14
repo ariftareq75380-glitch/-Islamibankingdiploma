@@ -77,7 +77,7 @@ export const MedhaHomeSection: React.FC<MedhaHomeSectionProps> = ({ lang, onNavi
                     e.preventDefault();
                     onNavigateUrl(`/medha/${book.slug}`);
                   }}
-                  className={`group flex items-start gap-3 rounded-2xl border-2 p-4 shadow-sm transition-all cursor-pointer min-h-[110px] hover:shadow-md ${palette.card}`}
+                  className={`brand-card group flex items-start gap-3 rounded-2xl border-2 p-4 shadow-sm transition-all cursor-pointer min-h-[110px] hover:shadow-md ${palette.card}`}
                 >
                   {/* Serial badge — gradient tile, gold/green bottom border */}
                   <span

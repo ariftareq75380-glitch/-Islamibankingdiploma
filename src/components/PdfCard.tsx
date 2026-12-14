@@ -152,7 +152,7 @@ export const PdfCard: React.FC<PdfCardProps> = ({
   };
 
   return (
-    <div className={`rounded-xl border transition-all duration-200 p-3.5 sm:p-5 flex flex-col justify-between ${
+    <div className={`brand-card rounded-xl border transition-all duration-200 p-3.5 sm:p-5 flex flex-col justify-between ${
       isCompleted 
         ? 'bg-emerald-50/40 border-emerald-300 shadow-2xs' 
         : 'bg-white border-stone-200 hover:border-[#047857]/50 hover:shadow-sm'

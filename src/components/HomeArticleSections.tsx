@@ -143,7 +143,7 @@ export const HighlightedArticlesSection: React.FC<ArticleSectionProps> = ({
                   e.preventDefault();
                   onOpenArticle(art);
                 }}
-                className="group flex flex-col justify-between bg-white rounded-2xl border-2 border-[#C8A96B]/50 hover:border-[#047857] shadow-sm hover:shadow-md transition-all overflow-hidden w-full sm:basis-[calc(50%-0.75rem)] lg:basis-[calc(33.333%-1rem)]"
+                className="brand-card group flex flex-col justify-between bg-white rounded-2xl border-2 border-[#C8A96B]/50 hover:border-[#047857] shadow-sm hover:shadow-md transition-all overflow-hidden w-full sm:basis-[calc(50%-0.75rem)] lg:basis-[calc(33.333%-1rem)]"
               >
                 {/* No cover image on cards (removed 4 Dec 2026): the covers
                     lost their baked-in titles, so the green block sat empty

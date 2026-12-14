@@ -463,3 +463,33 @@
   }
 }
 
+
+/* Branding step 2 — premium hero + uniform cards + mobile UI.
+   Presentation only: no routes, links, content or SEO surface. */
+.brand-hero{
+  background:
+    radial-gradient(720px 320px at 88% -10%, rgba(200,169,107,.20), transparent 62%),
+    radial-gradient(640px 300px at -8% 110%, rgba(18,59,50,.10), transparent 60%),
+    linear-gradient(180deg,#FDFBF6 0%,#F7F8F5 100%);
+  border-bottom:1px solid rgba(200,169,107,.45);
+}
+.brand-hero h1{color:#123B32;letter-spacing:-.01em}
+.brand-hero h1::after{content:"";display:block;width:64px;height:3px;margin-top:12px;border-radius:999px;background:linear-gradient(90deg,#123B32,#C8A96B)}
+.brand-card{
+  position:relative;border-radius:18px!important;
+  border-color:rgba(200,169,107,.45)!important;
+  box-shadow:0 1px 2px rgba(18,59,50,.05),0 10px 28px -18px rgba(18,59,50,.35);
+  transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease;
+}
+.brand-card::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:linear-gradient(90deg,#123B32,#C8A96B);opacity:.9;pointer-events:none;z-index:1}
+.brand-card:hover{transform:translateY(-3px);border-color:rgba(18,59,50,.45)!important;box-shadow:0 2px 4px rgba(18,59,50,.06),0 18px 36px -18px rgba(18,59,50,.42)}
+[data-theme="dark"] .brand-hero{background:linear-gradient(180deg,#0d1723,#0b131e);border-bottom-color:#1e2e42}
+[data-theme="dark"] .brand-hero h1{color:#f1f5f9}
+[data-theme="dark"] .brand-card{border-color:#24344a!important}
+@media (max-width:640px){
+  .brand-hero h1{font-size:1.55rem;line-height:1.35}
+  .brand-card{border-radius:16px!important}
+  .brand-card:hover{transform:none}
+  .brand-card button,.brand-card a{min-height:42px}
+  .brand-hero button{min-height:42px}
+}

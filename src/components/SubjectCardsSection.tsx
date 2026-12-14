@@ -71,7 +71,7 @@ export const SubjectCardsSection: React.FC<SubjectCardsSectionProps> = ({
                   e.preventDefault();
                   onOpenSubject(subject.code);
                 }}
-                className={`group flex items-start gap-3 rounded-2xl border-2 p-4 transition-all cursor-pointer min-h-[110px] ${
+                className={`brand-card group flex items-start gap-3 rounded-2xl border-2 p-4 transition-all cursor-pointer min-h-[110px] ${
                   hasContent
                     ? 'bg-white border-stone-200 hover:border-[#C8A96B] hover:shadow-md'
                     : 'bg-stone-50 border-stone-200 opacity-80'
