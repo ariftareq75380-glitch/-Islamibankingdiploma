@@ -47,7 +47,7 @@ export const SubjectCardsSection: React.FC<SubjectCardsSectionProps> = ({
               onClick={() => setPart(p)}
               className={`px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-bold transition-colors cursor-pointer ${
                 part === p
-                  ? 'bg-[#14532D] text-white shadow-sm'
+                  ? 'bg-[#123B32] text-white shadow-sm'
                   : 'text-stone-600 hover:text-stone-900'
               }`}
             >
@@ -73,12 +73,12 @@ export const SubjectCardsSection: React.FC<SubjectCardsSectionProps> = ({
                 }}
                 className={`group flex items-start gap-3 rounded-2xl border-2 p-4 transition-all cursor-pointer min-h-[110px] ${
                   hasContent
-                    ? 'bg-white border-stone-200 hover:border-[#D4AF37] hover:shadow-md'
+                    ? 'bg-white border-stone-200 hover:border-[#C8A96B] hover:shadow-md'
                     : 'bg-stone-50 border-stone-200 opacity-80'
                 }`}
               >
                 {/* Code badge — green with a gold bottom border (demo style) */}
-                <span className="shrink-0 w-14 h-14 rounded-xl bg-[#14532D] text-white flex items-center justify-center text-lg font-bold border-b-4 border-[#D4AF37]">
+                <span className="shrink-0 w-14 h-14 rounded-xl bg-[#123B32] text-white flex items-center justify-center text-lg font-bold border-b-4 border-[#C8A96B]">
                   {toBengaliNumerals(subject.code)}
                 </span>
                 <span className="flex-1 min-w-0">
@@ -102,7 +102,7 @@ export const SubjectCardsSection: React.FC<SubjectCardsSectionProps> = ({
                     )}
                   </span>
                 </span>
-                <ChevronRight className="w-5 h-5 text-[#D4AF37] shrink-0 mt-1 group-hover:translate-x-0.5 transition-transform" />
+                <ChevronRight className="w-5 h-5 text-[#C8A96B] shrink-0 mt-1 group-hover:translate-x-0.5 transition-transform" />
               </a>
             );
           })}

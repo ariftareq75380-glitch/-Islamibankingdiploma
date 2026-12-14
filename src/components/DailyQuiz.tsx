@@ -199,7 +199,7 @@ export const DailyQuiz: React.FC<DailyQuizProps> = ({ lang, onBackToHome }) => {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[#047857] uppercase tracking-wider mb-1">
-              <Sparkles className="w-3.5 h-3.5 text-[#D4AF37]" />
+              <Sparkles className="w-3.5 h-3.5 text-[#C8A96B]" />
               <span>{lang === 'bn' ? 'প্রতিদিনের ইসলামি কুইজ' : 'Daily Islamic Quiz'}</span>
             </div>
             <h1 className="text-xl sm:text-2xl lg:text-3xl font-bold text-stone-900">
@@ -488,7 +488,7 @@ export const QuizHomeCard: React.FC<QuizHomeCardProps> = ({ lang, onOpenQuiz }) 
         <div className="relative flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#D4AF37] text-emerald-950 text-[11px] font-bold">
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#C8A96B] text-emerald-950 text-[11px] font-bold">
                 <Sparkles className="w-3 h-3" />
                 <span>{lang === 'bn' ? 'প্রতিদিন নতুন' : 'New every day'}</span>
               </span>

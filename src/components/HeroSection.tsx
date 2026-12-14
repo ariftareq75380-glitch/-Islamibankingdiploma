@@ -387,7 +387,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                     onClick={() => {
                       handleSearchSubmit();
                     }}
-                    className="shrink-0 px-3.5 sm:px-5 py-2 sm:py-2.5 bg-[#166534] hover:bg-[#14532D] text-white text-xs sm:text-sm font-semibold rounded-full transition-colors flex items-center gap-1 shadow-sm active:scale-95 cursor-pointer"
+                    className="shrink-0 px-3.5 sm:px-5 py-2 sm:py-2.5 bg-[#166534] hover:bg-[#123B32] text-white text-xs sm:text-sm font-semibold rounded-full transition-colors flex items-center gap-1 shadow-sm active:scale-95 cursor-pointer"
                   >
                     <span>{lang === 'bn' ? 'খুঁজুন' : 'Search'}</span>
                     <ArrowRight className="w-3.5 h-3.5" />

@@ -43,7 +43,7 @@ export const FeaturedCategories: React.FC<FeaturedCategoriesProps> = ({
         <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-3">
           <div>
             <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[#047857] tracking-wider uppercase mb-1">
-              <Sparkles className="w-3.5 h-3.5 text-[#D4AF37]" />
+              <Sparkles className="w-3.5 h-3.5 text-[#C8A96B]" />
               <span>{lang === 'bn' ? 'প্রধান বিভাগসমূহ' : 'Main Hubs'}</span>
             </div>
             <h2 className="text-xl sm:text-2xl lg:text-3xl font-bold tracking-tight text-stone-900">
@@ -75,7 +75,7 @@ export const FeaturedCategories: React.FC<FeaturedCategoriesProps> = ({
                     {lang === 'bn' ? 'আইবিবি ডিপ্লোমা' : 'IBB Diploma'}
                   </span>
                   {typeof dibCount === 'number' && (
-                    <span className="font-semibold text-xs px-2.5 py-0.5 rounded-full bg-black/40 backdrop-blur-xs text-[#D4AF37]">
+                    <span className="font-semibold text-xs px-2.5 py-0.5 rounded-full bg-black/40 backdrop-blur-xs text-[#C8A96B]">
                       {dibCount} {lang === 'bn' ? 'টি আইটেম' : 'Items'}
                     </span>
                   )}
@@ -86,7 +86,7 @@ export const FeaturedCategories: React.FC<FeaturedCategoriesProps> = ({
                     <GraduationCap className="w-6 h-6 text-emerald-300" />
                   </div>
                   <div>
-                    <h3 className="font-bold text-white text-lg leading-snug group-hover:text-[#D4AF37] transition-colors">
+                    <h3 className="font-bold text-white text-lg leading-snug group-hover:text-[#C8A96B] transition-colors">
                       <a href="/articles?menu=dib-part-1" onClick={(e) => handleNav(e, '/articles?menu=dib-part-1')}>
                         {lang === 'bn' ? 'ডিআইবি পরীক্ষা' : 'DIB Exam'}
                       </a>
@@ -146,7 +146,7 @@ export const FeaturedCategories: React.FC<FeaturedCategoriesProps> = ({
               <a
                 href="/articles?menu=dib-part-1"
                 onClick={(e) => handleNav(e, '/articles?menu=dib-part-1')}
-                className="inline-flex items-center justify-between w-full text-xs font-semibold text-[#047857] hover:text-[#14532D]"
+                className="inline-flex items-center justify-between w-full text-xs font-semibold text-[#047857] hover:text-[#123B32]"
               >
                 <span>{lang === 'bn' ? 'ডিআইবি কর্নারে যান' : 'Explore DIB Exam'}</span>
                 <ArrowRight className="w-4 h-4 transform group-hover:translate-x-1 transition-transform" />
@@ -170,7 +170,7 @@ export const FeaturedCategories: React.FC<FeaturedCategoriesProps> = ({
                     {lang === 'bn' ? 'গবেষণা ও কলাম' : 'Scholarly Articles'}
                   </span>
                   {typeof articlesCount === 'number' && (
-                    <span className="font-semibold text-xs px-2.5 py-0.5 rounded-full bg-black/40 backdrop-blur-xs text-[#D4AF37]">
+                    <span className="font-semibold text-xs px-2.5 py-0.5 rounded-full bg-black/40 backdrop-blur-xs text-[#C8A96B]">
                       {articlesCount} {lang === 'bn' ? 'টি আর্টিকেল' : 'Articles'}
                     </span>
                   )}
@@ -181,7 +181,7 @@ export const FeaturedCategories: React.FC<FeaturedCategoriesProps> = ({
                     <BookOpen className="w-6 h-6 text-blue-300" />
                   </div>
                   <div>
-                    <h3 className="font-bold text-white text-lg leading-snug group-hover:text-[#D4AF37] transition-colors">
+                    <h3 className="font-bold text-white text-lg leading-snug group-hover:text-[#C8A96B] transition-colors">
                       <a href="/articles" onClick={(e) => handleNav(e, '/articles')}>
                         {lang === 'bn' ? 'আর্টিকেলসমূহ' : 'Articles'}
                       </a>
@@ -241,7 +241,7 @@ export const FeaturedCategories: React.FC<FeaturedCategoriesProps> = ({
               <a
                 href="/articles"
                 onClick={(e) => handleNav(e, '/articles')}
-                className="inline-flex items-center justify-between w-full text-xs font-semibold text-[#047857] hover:text-[#14532D]"
+                className="inline-flex items-center justify-between w-full text-xs font-semibold text-[#047857] hover:text-[#123B32]"
               >
                 <span>{lang === 'bn' ? 'সকল আর্টিকেল পড়ুন' : 'View All Articles'}</span>
                 <ArrowRight className="w-4 h-4 transform group-hover:translate-x-1 transition-transform" />
@@ -265,7 +265,7 @@ export const FeaturedCategories: React.FC<FeaturedCategoriesProps> = ({
                     {lang === 'bn' ? 'ডিজিটাল পাঠাগার' : 'Digital Archive'}
                   </span>
                   {typeof pdfCount === 'number' && (
-                    <span className="font-semibold text-xs px-2.5 py-0.5 rounded-full bg-black/40 backdrop-blur-xs text-[#D4AF37]">
+                    <span className="font-semibold text-xs px-2.5 py-0.5 rounded-full bg-black/40 backdrop-blur-xs text-[#C8A96B]">
                       {pdfCount} {lang === 'bn' ? 'টি পিডিএফ' : 'PDFs'}
                     </span>
                   )}
@@ -276,7 +276,7 @@ export const FeaturedCategories: React.FC<FeaturedCategoriesProps> = ({
                     <FileText className="w-6 h-6 text-amber-300" />
                   </div>
                   <div>
-                    <h3 className="font-bold text-white text-lg leading-snug group-hover:text-[#D4AF37] transition-colors">
+                    <h3 className="font-bold text-white text-lg leading-snug group-hover:text-[#C8A96B] transition-colors">
                       <a href="/pdf-library" onClick={(e) => handleNav(e, '/pdf-library')}>
                         {lang === 'bn' ? 'পিডিএফ কর্নার' : 'PDF Corner'}
                       </a>
@@ -336,7 +336,7 @@ export const FeaturedCategories: React.FC<FeaturedCategoriesProps> = ({
               <a
                 href="/pdf-library"
                 onClick={(e) => handleNav(e, '/pdf-library')}
-                className="inline-flex items-center justify-between w-full text-xs font-semibold text-[#047857] hover:text-[#14532D]"
+                className="inline-flex items-center justify-between w-full text-xs font-semibold text-[#047857] hover:text-[#123B32]"
               >
                 <span>{lang === 'bn' ? 'পিডিএফ লাইব্রেরিতে যান' : 'Go to PDF Corner'}</span>
                 <ArrowRight className="w-4 h-4 transform group-hover:translate-x-1 transition-transform" />

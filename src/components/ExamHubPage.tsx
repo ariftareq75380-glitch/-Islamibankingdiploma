@@ -15,8 +15,8 @@ export const ExamHubPage: React.FC<ExamHubPageProps> = ({ lang, onNavigateUrl })
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 font-bengali">
       {/* Hero — green-gold, like the dua/hadith bands */}
-      <div className="rounded-2xl border-2 border-[#D4AF37]/60 bg-gradient-to-br from-emerald-800 via-[#14532D] to-emerald-900 text-white p-6 sm:p-8 shadow-sm mb-6 overflow-hidden relative">
-        <div className="absolute -right-6 -top-6 w-32 h-32 rounded-full bg-[#D4AF37]/15" />
+      <div className="rounded-2xl border-2 border-[#C8A96B]/60 bg-gradient-to-br from-emerald-800 via-[#123B32] to-emerald-900 text-white p-6 sm:p-8 shadow-sm mb-6 overflow-hidden relative">
+        <div className="absolute -right-6 -top-6 w-32 h-32 rounded-full bg-[#C8A96B]/15" />
         <div className="absolute right-16 bottom-0 w-20 h-20 rounded-full bg-white/5" />
         <div className="relative">
           <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#E3C565] mb-2">

@@ -84,7 +84,7 @@ export const PdfLibraryStrip: React.FC<PdfLibraryStripProps> = ({
                     {parts ? `${parts.day} ${parts.monthBn} ${parts.year}` : ''}
                   </span>
                 </span>
-                <span className="shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-[11px] font-bold bg-[#14532D] text-white group-hover:bg-[#0b3d20] transition-colors">
+                <span className="shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-[11px] font-bold bg-[#123B32] text-white group-hover:bg-[#0b3d20] transition-colors">
                   {lang === 'bn' ? 'প্রিভিউ দেখুন' : 'Preview'}
                 </span>
               </button>

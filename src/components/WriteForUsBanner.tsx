@@ -31,11 +31,11 @@ export const WriteForUsBanner: React.FC<WriteForUsBannerProps> = ({
 
   return (
     <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-      <div className="relative overflow-hidden rounded-2xl border-2 border-[#D4AF37]/50 bg-gradient-to-br from-[#14532D] via-[#0b3d20] to-[#047857] text-white shadow-xl">
-        <div className="absolute top-0 right-0 -mr-16 -mt-16 w-64 h-64 rounded-full bg-[#D4AF37]/10 blur-3xl pointer-events-none" />
+      <div className="relative overflow-hidden rounded-2xl border-2 border-[#C8A96B]/50 bg-gradient-to-br from-[#123B32] via-[#0b3d20] to-[#047857] text-white shadow-xl">
+        <div className="absolute top-0 right-0 -mr-16 -mt-16 w-64 h-64 rounded-full bg-[#C8A96B]/10 blur-3xl pointer-events-none" />
         <div className="relative z-10 px-5 py-5 sm:px-8 sm:py-6 flex flex-col md:flex-row md:items-center gap-5">
           <div className="flex-1">
-            <span className="text-[11px] font-semibold tracking-wider text-[#D4AF37] uppercase">
+            <span className="text-[11px] font-semibold tracking-wider text-[#C8A96B] uppercase">
               {lang === 'bn' ? 'অতিথি লেখক' : 'Guest Writers'}
             </span>
             <h2 className="text-xl sm:text-2xl font-bold mt-1 font-bengali">
@@ -49,7 +49,7 @@ export const WriteForUsBanner: React.FC<WriteForUsBannerProps> = ({
             <ul className="mt-3 space-y-1.5">
               {promises.map((p, idx) => (
                 <li key={idx} className="flex items-start gap-2 text-xs sm:text-sm text-stone-100 font-bengali">
-                  <CheckCircle2 className="w-4 h-4 text-[#D4AF37] shrink-0 mt-0.5" />
+                  <CheckCircle2 className="w-4 h-4 text-[#C8A96B] shrink-0 mt-0.5" />
                   <span>{p}</span>
                 </li>
               ))}
@@ -58,7 +58,7 @@ export const WriteForUsBanner: React.FC<WriteForUsBannerProps> = ({
           <div className="shrink-0">
             <button
               onClick={() => onNavigateUrl('/submit-article')}
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#D4AF37] hover:bg-[#c9a227] text-[#14532D] text-sm font-bold shadow-lg transition-colors cursor-pointer"
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#C8A96B] hover:bg-[#c9a227] text-[#123B32] text-sm font-bold shadow-lg transition-colors cursor-pointer"
             >
               <PenLine className="w-4 h-4" />
               <span>{lang === 'bn' ? 'লেখা পাঠান' : 'Submit Your Writing'}</span>

@@ -56,7 +56,7 @@ const DownloadButton: React.FC<{ book: MedhaBook; big?: boolean }> = ({ book, bi
         target="_blank"
         rel="noopener noreferrer"
         onClick={() => StorageService.recordPdfDownload(book.fileName)}
-        className={`inline-flex items-center justify-center gap-2 rounded-full bg-[#14532D] hover:bg-[#047857] text-white font-bold shadow-sm transition-colors ${
+        className={`inline-flex items-center justify-center gap-2 rounded-full bg-[#123B32] hover:bg-[#047857] text-white font-bold shadow-sm transition-colors ${
           big ? 'min-h-[52px] px-8 text-base w-full sm:w-auto' : 'min-h-[44px] px-5 text-sm w-full'
         }`}
       >
@@ -76,7 +76,7 @@ const BookCard: React.FC<{ book: MedhaBook; onNavigateUrl: (path: string) => voi
   book,
   onNavigateUrl,
 }) => (
-  <article className="bg-gradient-to-b from-white to-amber-50 border-2 border-[#D4AF37] rounded-2xl shadow-sm overflow-hidden flex flex-col">
+  <article className="bg-gradient-to-b from-white to-amber-50 border-2 border-[#C8A96B] rounded-2xl shadow-sm overflow-hidden flex flex-col">
     <button
       onClick={() => onNavigateUrl(`/medha/${book.slug}`)}
       className="block cursor-pointer text-left"
@@ -90,7 +90,7 @@ const BookCard: React.FC<{ book: MedhaBook; onNavigateUrl: (path: string) => voi
       />
     </button>
     <div className="p-4 flex flex-col gap-2 grow">
-      <h3 className="text-base font-bold text-[#14532D] leading-tight">{book.titleBn}</h3>
+      <h3 className="text-base font-bold text-[#123B32] leading-tight">{book.titleBn}</h3>
       <p className="text-[11px] font-semibold text-[#047857] leading-snug">
         বিসিএস • এনটিআরসিএ • প্রাইমারি প্রস্তুতি — প্রশ্ন, উত্তর ও ব্যাখ্যা
       </p>
@@ -123,7 +123,7 @@ export const MedhaPage: React.FC<MedhaPageProps> = ({ slug, onNavigateUrl }) => 
             <ChevronRight className="w-3.5 h-3.5" />
             <button onClick={() => onNavigateUrl('/medha')} className="hover:text-[#047857] cursor-pointer">মেধা সিরিজ</button>
             <ChevronRight className="w-3.5 h-3.5" />
-            <span className="text-[#14532D] font-semibold">{book.subjectBn}</span>
+            <span className="text-[#123B32] font-semibold">{book.subjectBn}</span>
           </nav>
           <div className="bg-gradient-to-br from-amber-50 via-[#FCF8E9] to-emerald-50 border border-[#E7D9A8] rounded-3xl shadow-sm p-5 sm:p-8">
             <div className="flex flex-col sm:flex-row gap-6">
@@ -133,10 +133,10 @@ export const MedhaPage: React.FC<MedhaPageProps> = ({ slug, onNavigateUrl }) => 
                 className="w-48 sm:w-60 mx-auto sm:mx-0 rounded-xl shadow-md aspect-[1240/1754] object-cover bg-white"
               />
               <div className="grow">
-                <span className="inline-flex items-center gap-1 text-[11px] font-bold bg-[#F5E6B8] border border-[#E3C878] text-[#14532D] rounded-full px-2.5 py-1">
+                <span className="inline-flex items-center gap-1 text-[11px] font-bold bg-[#F5E6B8] border border-[#E3C878] text-[#123B32] rounded-full px-2.5 py-1">
                   <Sparkles className="w-3.5 h-3.5" /> সম্পূর্ণ বিনামূল্যে
                 </span>
-                <h1 className="text-2xl sm:text-3xl font-bold text-[#14532D] mt-3 leading-tight">
+                <h1 className="text-2xl sm:text-3xl font-bold text-[#123B32] mt-3 leading-tight">
                   {book.titleBn}
                 </h1>
                 <p className="text-sm text-stone-600 mt-2 leading-relaxed">{book.descriptionBn}</p>
@@ -152,7 +152,7 @@ export const MedhaPage: React.FC<MedhaPageProps> = ({ slug, onNavigateUrl }) => 
               </div>
             </div>
           </div>
-          <h2 className="text-lg font-bold text-[#14532D] mt-10 mb-4 flex items-center gap-2">
+          <h2 className="text-lg font-bold text-[#123B32] mt-10 mb-4 flex items-center gap-2">
             <BookOpen className="w-5 h-5 text-[#047857]" /> মেধা সিরিজের অন্য বই
           </h2>
           <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
@@ -168,8 +168,8 @@ export const MedhaPage: React.FC<MedhaPageProps> = ({ slug, onNavigateUrl }) => 
   return (
     <section className="px-4 py-6 font-bengali">
       <div className="max-w-7xl mx-auto">
-        <div className="bg-gradient-to-br from-[#14532D] to-[#047857] rounded-3xl shadow-sm px-5 py-8 sm:px-10 text-center">
-          <span className="inline-flex items-center gap-1 text-[11px] font-bold bg-[#F5E6B8] text-[#14532D] rounded-full px-3 py-1">
+        <div className="bg-gradient-to-br from-[#123B32] to-[#047857] rounded-3xl shadow-sm px-5 py-8 sm:px-10 text-center">
+          <span className="inline-flex items-center gap-1 text-[11px] font-bold bg-[#F5E6B8] text-[#123B32] rounded-full px-3 py-1">
             <Sparkles className="w-3.5 h-3.5" /> সম্পূর্ণ বিনামূল্যে
           </span>
           <h1 className="text-3xl sm:text-4xl font-bold text-white mt-3">মেধা সিরিজ</h1>

@@ -518,7 +518,7 @@ export const ArticleDetailView: React.FC<ArticleDetailViewProps> = ({
           the SVG's header + category pill were clipped by object-cover on
           narrow screens. Same green as the old covers, never clips, no image
           to load. Shown for every article, with or without a cover file.) */}
-      <div className="relative rounded-2xl overflow-hidden mb-6 shadow-md max-h-[380px] h-64 sm:h-80 bg-[linear-gradient(135deg,#0B3D22_0%,#14532D_55%,#0A2E1B_100%)] ring-1 ring-[#D4AF37]/40">
+      <div className="relative rounded-2xl overflow-hidden mb-6 shadow-md max-h-[380px] h-64 sm:h-80 bg-[linear-gradient(135deg,#0B3D22_0%,#123B32_55%,#0A2E1B_100%)] ring-1 ring-[#C8A96B]/40">
         <div className="absolute inset-0 bg-gradient-to-t from-stone-950/85 via-stone-950/30 to-transparent" />
         
         <div className="absolute bottom-5 left-5 right-5 text-white">
@@ -527,7 +527,7 @@ export const ArticleDetailView: React.FC<ArticleDetailViewProps> = ({
               {contentLang === 'bn' ? article.categoryBn : article.category}
             </span>
             {article.featured === true && (
-              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-[#D4AF37] text-[#0f3d20] shadow-sm">
+              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-[#C8A96B] text-[#0f3d20] shadow-sm">
                 ★ {contentLang === 'bn' ? 'হাইলাইটেড' : 'Featured'}
               </span>
             )}
@@ -887,9 +887,9 @@ export const ArticleDetailView: React.FC<ArticleDetailViewProps> = ({
         )[article.slug];
         if (!links || links.length === 0) return null;
         return (
-          <div className="mt-8 p-5 rounded-2xl border border-[#D4AF37]/50 bg-gradient-to-br from-emerald-50 via-white to-amber-50 shadow-xs">
-            <h3 className="text-base font-bold text-[#14532D] flex items-center gap-2 font-bengali">
-              <BookOpen className="w-5 h-5 text-[#D4AF37]" />
+          <div className="mt-8 p-5 rounded-2xl border border-[#C8A96B]/50 bg-gradient-to-br from-emerald-50 via-white to-amber-50 shadow-xs">
+            <h3 className="text-base font-bold text-[#123B32] flex items-center gap-2 font-bengali">
+              <BookOpen className="w-5 h-5 text-[#C8A96B]" />
               <span>{lang === 'bn' ? 'আরও পড়ুন' : 'Read more'}</span>
             </h3>
             <ul className="mt-3 space-y-2">
@@ -899,7 +899,7 @@ export const ArticleDetailView: React.FC<ArticleDetailViewProps> = ({
                     href={link.url}
                     className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-800 hover:text-emerald-600 hover:underline"
                   >
-                    <ChevronRight className="w-3.5 h-3.5 text-[#D4AF37] shrink-0" />
+                    <ChevronRight className="w-3.5 h-3.5 text-[#C8A96B] shrink-0" />
                     <span>{lang === 'bn' ? link.labelBn : link.labelEn}</span>
                   </a>
                 </li>
@@ -911,9 +911,9 @@ export const ArticleDetailView: React.FC<ArticleDetailViewProps> = ({
 
       {/* 9b. Write for Us — invite readers to contribute on this topic.
           Sits at the end of every article, above the back/share buttons. */}
-      <div className="mt-8 p-5 rounded-2xl border border-[#D4AF37]/50 bg-gradient-to-br from-emerald-50 via-white to-amber-50 shadow-xs">
-        <h3 className="text-base font-bold text-[#14532D] flex items-center gap-2 font-bengali">
-          <PenLine className="w-5 h-5 text-[#D4AF37]" />
+      <div className="mt-8 p-5 rounded-2xl border border-[#C8A96B]/50 bg-gradient-to-br from-emerald-50 via-white to-amber-50 shadow-xs">
+        <h3 className="text-base font-bold text-[#123B32] flex items-center gap-2 font-bengali">
+          <PenLine className="w-5 h-5 text-[#C8A96B]" />
           <span>{lang === 'bn' ? 'এই বিষয়ে আপনিও লিখুন' : 'Write on this topic too'}</span>
         </h3>
         <p className="text-xs text-stone-600 mt-1.5 leading-relaxed font-bengali">
@@ -923,7 +923,7 @@ export const ArticleDetailView: React.FC<ArticleDetailViewProps> = ({
         </p>
         <button
           onClick={() => onNavigateUrl?.('/submit-article')}
-          className="mt-3 inline-flex items-center gap-2 px-4 py-2 bg-[#D4AF37] hover:bg-[#c9a227] text-[#14532D] text-xs font-bold rounded-xl shadow-xs transition-colors cursor-pointer"
+          className="mt-3 inline-flex items-center gap-2 px-4 py-2 bg-[#C8A96B] hover:bg-[#c9a227] text-[#123B32] text-xs font-bold rounded-xl shadow-xs transition-colors cursor-pointer"
         >
           <PenLine className="w-4 h-4" />
           <span>{lang === 'bn' ? 'লেখা পাঠান' : 'Submit your writing'}</span>
@@ -932,7 +932,7 @@ export const ArticleDetailView: React.FC<ArticleDetailViewProps> = ({
 
       {/* 9c. Next article — the newest other article in the same category. */}
       {nextArticle && onOpenArticle && (
-        <div className="mt-8 p-5 rounded-2xl border-2 border-[#D4AF37]/60 bg-amber-50/60 shadow-xs">
+        <div className="mt-8 p-5 rounded-2xl border-2 border-[#C8A96B]/60 bg-amber-50/60 shadow-xs">
           <div className="text-xs font-bold text-[#047857] uppercase tracking-wider mb-1">
             {lang === 'bn' ? 'পরের লেখা' : 'Next Article'}
           </div>
@@ -944,7 +944,7 @@ export const ArticleDetailView: React.FC<ArticleDetailViewProps> = ({
           </p>
           <button
             onClick={() => onOpenArticle(nextArticle)}
-            className="mt-3 inline-flex items-center gap-1.5 px-4 py-2 bg-[#14532D] hover:bg-[#0b3d20] text-white text-xs font-bold rounded-xl shadow-xs transition-colors cursor-pointer"
+            className="mt-3 inline-flex items-center gap-1.5 px-4 py-2 bg-[#123B32] hover:bg-[#0b3d20] text-white text-xs font-bold rounded-xl shadow-xs transition-colors cursor-pointer"
           >
             <span>{lang === 'bn' ? 'পড়ুন' : 'Read'}</span>
             <ArrowRight className="w-3.5 h-3.5" />

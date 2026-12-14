@@ -356,9 +356,9 @@ export const ContentEditorModal: React.FC<ContentEditorModalProps> = ({
         onClick={(e) => e.stopPropagation()}
       >
         {/* Modal Top Header */}
-        <div className="px-5 py-4 bg-gradient-to-r from-[#14532D] to-[#047857] text-white flex items-center justify-between border-b border-emerald-900 shrink-0">
+        <div className="px-5 py-4 bg-gradient-to-r from-[#123B32] to-[#047857] text-white flex items-center justify-between border-b border-emerald-900 shrink-0">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-emerald-800 border border-[#D4AF37]/40 flex items-center justify-center text-amber-300">
+            <div className="w-8 h-8 rounded-lg bg-emerald-800 border border-[#C8A96B]/40 flex items-center justify-center text-amber-300">
               <Sparkles className="w-4 h-4" />
             </div>
             <div>

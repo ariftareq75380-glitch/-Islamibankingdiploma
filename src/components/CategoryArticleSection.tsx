@@ -162,7 +162,7 @@ export const CategoryArticleSection: React.FC<CategoryArticleSectionProps> = ({
                 >
                   {parts ? (
                     <span className="shrink-0 w-14 text-center rounded-xl bg-emerald-50 border border-emerald-100 px-2 py-1.5">
-                      <span className="block text-lg font-bold text-[#14532D] leading-none">{parts.day}</span>
+                      <span className="block text-lg font-bold text-[#123B32] leading-none">{parts.day}</span>
                       <span className="block text-[10px] text-stone-500 mt-1 leading-none">{parts.monthBn} {parts.year}</span>
                     </span>
                   ) : (
@@ -222,7 +222,7 @@ export const CategoryArticleSection: React.FC<CategoryArticleSectionProps> = ({
             {lang === 'bn' ? 'আপনার লেখাও এখানে জায়গা পেতে পারে — ' : 'Your writing could appear here too — '}
             <button
               onClick={() => onNavigateUrl('/submit-article')}
-              className="inline-flex items-center gap-1 font-bold text-[#047857] hover:text-[#14532D] cursor-pointer"
+              className="inline-flex items-center gap-1 font-bold text-[#047857] hover:text-[#123B32] cursor-pointer"
             >
               <PenLine className="w-3.5 h-3.5" />
               <span>{lang === 'bn' ? 'লেখা পাঠান' : 'Submit your writing'}</span>

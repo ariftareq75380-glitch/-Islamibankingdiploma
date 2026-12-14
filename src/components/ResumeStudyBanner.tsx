@@ -23,7 +23,7 @@ export const ResumeStudyBanner: React.FC<ResumeStudyBannerProps> = ({
   const progressPercent = totalCount > 0 ? Math.round((completedCount / totalCount) * 100) : 0;
 
   return (
-    <div className="bg-gradient-to-r from-[#14532D] via-[#047857] to-[#0f3d23] text-white rounded-xl p-3.5 sm:p-5 shadow-md border border-[#D4AF37]/30 my-4 sm:my-6 font-bengali">
+    <div className="bg-gradient-to-r from-[#123B32] via-[#047857] to-[#0f3d23] text-white rounded-xl p-3.5 sm:p-5 shadow-md border border-[#C8A96B]/30 my-4 sm:my-6 font-bengali">
       <div className="flex flex-col md:flex-row items-center justify-between gap-3 sm:gap-4">
         {/* Left: Last read info & Resume button */}
         <div className="flex items-center gap-3.5 w-full md:w-auto">

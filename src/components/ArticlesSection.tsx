@@ -242,7 +242,7 @@ export const ArticlesSection: React.FC<ArticlesSectionProps> = ({
             onClick={() => onSelectMenuFilter?.(null)}
             className={`px-3 py-1.5 rounded-lg whitespace-nowrap transition-colors font-medium cursor-pointer ${
               !activeMenuKey
-                ? 'bg-[#14532D] text-white font-bold shadow-2xs'
+                ? 'bg-[#123B32] text-white font-bold shadow-2xs'
                 : 'bg-stone-100 text-stone-700 hover:bg-stone-200'
             }`}
           >
@@ -263,8 +263,8 @@ export const ArticlesSection: React.FC<ArticlesSectionProps> = ({
                 onClick={() => onSelectMenuFilter?.(catKey)}
                 className={`px-3 py-1.5 rounded-lg whitespace-nowrap transition-colors font-medium flex items-center gap-1.5 cursor-pointer ${
                   isSelected
-                    ? 'bg-[#14532D] text-white font-bold shadow-2xs'
-                    : 'bg-stone-100 text-stone-700 hover:bg-emerald-50 hover:text-[#14532D]'
+                    ? 'bg-[#123B32] text-white font-bold shadow-2xs'
+                    : 'bg-stone-100 text-stone-700 hover:bg-emerald-50 hover:text-[#123B32]'
                 }`}
               >
                 <span>{lang === 'bn' ? meta.bn : meta.en}</span>
@@ -412,7 +412,7 @@ export const ArticlesSection: React.FC<ArticlesSectionProps> = ({
         <div className="mt-12 pt-8 border-t border-stone-200">
           <div className="mb-4">
             <h2 className="text-lg sm:text-xl font-bold text-stone-900 tracking-tight flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-[#D4AF37]" />
+              <span className="w-2 h-2 rounded-full bg-[#C8A96B]" />
               <span>অন্যান্য রিসোর্স</span>
               <span className="text-xs font-normal text-stone-500 font-sans">(Other Resources)</span>
             </h2>
@@ -436,7 +436,7 @@ export const ArticlesSection: React.FC<ArticlesSectionProps> = ({
                 }}
                 className="text-stone-700 hover:text-[#047857] hover:underline text-xs flex items-center gap-1.5 py-1 transition-colors"
               >
-                <span className="text-[#D4AF37] text-xs">›</span>
+                <span className="text-[#C8A96B] text-xs">›</span>
                 <span>বিগত বছরের প্রশ্ন ও সমাধান</span>
               </a>
             </li>
@@ -452,7 +452,7 @@ export const ArticlesSection: React.FC<ArticlesSectionProps> = ({
                 }}
                 className="text-stone-700 hover:text-[#047857] hover:underline text-xs flex items-center gap-1.5 py-1 transition-colors"
               >
-                <span className="text-[#D4AF37] text-xs">›</span>
+                <span className="text-[#C8A96B] text-xs">›</span>
                 <span>মডেল টেস্ট ও অনুশীলন কুঠুরি</span>
               </a>
             </li>
@@ -468,7 +468,7 @@ export const ArticlesSection: React.FC<ArticlesSectionProps> = ({
                 }}
                 className="text-stone-700 hover:text-[#047857] hover:underline text-xs flex items-center gap-1.5 py-1 transition-colors"
               >
-                <span className="text-[#D4AF37] text-xs">›</span>
+                <span className="text-[#C8A96B] text-xs">›</span>
                 <span>ইসলামিক ব্যাংকিং ও অর্থায়ন</span>
               </a>
             </li>
@@ -484,7 +484,7 @@ export const ArticlesSection: React.FC<ArticlesSectionProps> = ({
                 }}
                 className="text-stone-700 hover:text-[#047857] hover:underline text-xs flex items-center gap-1.5 py-1 transition-colors"
               >
-                <span className="text-[#D4AF37] text-xs">›</span>
+                <span className="text-[#C8A96B] text-xs">›</span>
                 <span>সম্পূর্ণ উন্মুক্ত পিডিএফ পাঠাগার</span>
               </a>
             </li>
@@ -500,7 +500,7 @@ export const ArticlesSection: React.FC<ArticlesSectionProps> = ({
                 }}
                 className="text-stone-700 hover:text-[#047857] hover:underline text-xs flex items-center gap-1.5 py-1 transition-colors"
               >
-                <span className="text-[#D4AF37] text-xs">›</span>
+                <span className="text-[#C8A96B] text-xs">›</span>
                 <span>কুরআন ও হাদিসে অর্থনৈতিক বিধান</span>
               </a>
             </li>
@@ -516,7 +516,7 @@ export const ArticlesSection: React.FC<ArticlesSectionProps> = ({
                 }}
                 className="text-stone-700 hover:text-[#047857] hover:underline text-xs flex items-center gap-1.5 py-1 transition-colors"
               >
-                <span className="text-[#D4AF37] text-xs">›</span>
+                <span className="text-[#C8A96B] text-xs">›</span>
                 <span>ফিকহুল মুআমালাত ও ফতোয়া</span>
               </a>
             </li>
@@ -532,7 +532,7 @@ export const ArticlesSection: React.FC<ArticlesSectionProps> = ({
                 }}
                 className="text-stone-700 hover:text-[#047857] hover:underline text-xs flex items-center gap-1.5 py-1 transition-colors"
               >
-                <span className="text-[#D4AF37] text-xs">›</span>
+                <span className="text-[#C8A96B] text-xs">›</span>
                 <span>ডিআইবি পার্ট ১ ও ২ (সব আর্টিকেল)</span>
               </a>
             </li>

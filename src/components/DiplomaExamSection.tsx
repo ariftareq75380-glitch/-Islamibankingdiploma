@@ -46,7 +46,7 @@ export const DiplomaExamSection: React.FC<DiplomaExamSectionProps> = ({
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-7">
           <div>
             <div className="flex items-center gap-2 text-xs font-bold text-[#047857] tracking-wider uppercase mb-1">
-              <GraduationCap className="w-4 h-4 text-[#D4AF37]" />
+              <GraduationCap className="w-4 h-4 text-[#C8A96B]" />
               <span>{lang === 'bn' ? 'আইবিবি ডিপ্লোমা ইন ইসলামিক ব্যাংকিং' : 'IBB Diploma Examination Hub'}</span>
             </div>
             {/* Sub-line, not a second heading: the page H1 above already
@@ -67,7 +67,7 @@ export const DiplomaExamSection: React.FC<DiplomaExamSectionProps> = ({
               onClick={() => setSelectedPart('ALL')}
               className={`px-3 py-1.5 text-xs font-semibold rounded-md transition-colors ${
                 selectedPart === 'ALL' 
-                  ? 'bg-[#14532D] text-white shadow-2xs' 
+                  ? 'bg-[#123B32] text-white shadow-2xs' 
                   : 'text-stone-600 hover:text-stone-900'
               }`}
             >
@@ -77,7 +77,7 @@ export const DiplomaExamSection: React.FC<DiplomaExamSectionProps> = ({
               onClick={() => setSelectedPart('DIB-1')}
               className={`px-3 py-1.5 text-xs font-semibold rounded-md transition-colors ${
                 selectedPart === 'DIB-1' 
-                  ? 'bg-[#14532D] text-white shadow-2xs' 
+                  ? 'bg-[#123B32] text-white shadow-2xs' 
                   : 'text-stone-600 hover:text-stone-900'
               }`}
             >
@@ -87,7 +87,7 @@ export const DiplomaExamSection: React.FC<DiplomaExamSectionProps> = ({
               onClick={() => setSelectedPart('DIB-2')}
               className={`px-3 py-1.5 text-xs font-semibold rounded-md transition-colors ${
                 selectedPart === 'DIB-2' 
-                  ? 'bg-[#14532D] text-white shadow-2xs' 
+                  ? 'bg-[#123B32] text-white shadow-2xs' 
                   : 'text-stone-600 hover:text-stone-900'
               }`}
             >

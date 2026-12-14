@@ -125,7 +125,7 @@ export const markdownToHtml = (content: string): string => {
 };
 
 const MIXED_TABLE_STYLE = 'width:100%;border-collapse:collapse;font-size:14px;margin:12px 0;';
-const MIXED_TABLE_HEADER_ROW_STYLE = 'background:#14532D;color:#fff;';
+const MIXED_TABLE_HEADER_ROW_STYLE = 'background:#123B32;color:#fff;';
 const MIXED_TABLE_TH_STYLE = 'border:1px solid #d6d3d1;padding:8px;text-align:left;';
 const MIXED_TABLE_TD_STYLE = 'border:1px solid #d6d3d1;padding:8px;';
 

@@ -116,9 +116,9 @@ export const JobCircularsPage: React.FC<JobCircularsProps> = ({
                 className="group flex flex-col justify-between bg-white rounded-2xl border border-stone-200 hover:border-[#047857]/60 hover:shadow-md transition-all duration-200 overflow-hidden"
               >
                 <div>
-                  <div className="p-4 bg-gradient-to-br from-emerald-950 via-[#14532D] to-teal-900 text-white flex items-center justify-between">
+                  <div className="p-4 bg-gradient-to-br from-emerald-950 via-[#123B32] to-teal-900 text-white flex items-center justify-between">
                     <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-200">
-                      <Briefcase className="w-3.5 h-3.5 text-[#D4AF37]" />
+                      <Briefcase className="w-3.5 h-3.5 text-[#C8A96B]" />
                       <span>{lang === 'bn' ? JOB_CIRCULAR_CATEGORY_BN : JOB_CIRCULAR_CATEGORY_EN}</span>
                     </span>
                   </div>
@@ -228,7 +228,7 @@ export const JobCircularsHomeSection: React.FC<JobCircularsProps> = ({
         <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-3">
           <div>
             <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[#047857] tracking-wider uppercase mb-1">
-              <Briefcase className="w-3.5 h-3.5 text-[#D4AF37]" />
+              <Briefcase className="w-3.5 h-3.5 text-[#C8A96B]" />
               <span>{lang === 'bn' ? 'সরকারি চাকরি' : 'Government Jobs'}</span>
             </div>
             <h2 className="text-xl sm:text-2xl lg:text-3xl font-bold tracking-tight text-stone-900">

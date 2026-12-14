@@ -114,7 +114,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             <button
               key={a.id}
               onClick={() => { handleNavigate(`/diploma/${a.slug}`); setMobileMenuOpen(false); }}
-              className="w-full text-left px-3 py-1.5 text-[11px] leading-snug text-stone-600 hover:text-[#14532D] hover:bg-emerald-50 transition-colors flex items-start gap-1.5 cursor-pointer"
+              className="w-full text-left px-3 py-1.5 text-[11px] leading-snug text-stone-600 hover:text-[#123B32] hover:bg-emerald-50 transition-colors flex items-start gap-1.5 cursor-pointer"
             >
               <span className="mt-1.5 w-1 h-1 rounded-full bg-emerald-500 shrink-0" />
               <span className="line-clamp-2">{lang === 'bn' ? (a.titleBn || a.title) : a.title}</span>
@@ -123,7 +123,7 @@ export const Navbar: React.FC<NavbarProps> = ({
         </div>
         <button
           onClick={() => { handleNavigate(`/articles?menu=${key}`, 'articles'); setMobileMenuOpen(false); }}
-          className="w-full text-left px-3 py-2 text-[11px] font-bold text-[#14532D] hover:bg-emerald-100/70 transition-colors flex items-center justify-between border-t border-emerald-100 cursor-pointer"
+          className="w-full text-left px-3 py-2 text-[11px] font-bold text-[#123B32] hover:bg-emerald-100/70 transition-colors flex items-center justify-between border-t border-emerald-100 cursor-pointer"
         >
           <span>{lang === 'bn' ? 'সব পার্ট ১ পোস্ট দেখুন' : 'View all Part 1 posts'}</span>
           <ChevronRight className="w-3.5 h-3.5" />
@@ -315,13 +315,13 @@ export const Navbar: React.FC<NavbarProps> = ({
             <button
               ref={menuButtonRef}
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-1.5 sm:p-2 text-stone-700 hover:text-[#14532D] rounded-lg border border-stone-200 hover:bg-emerald-50 transition-colors shrink-0 cursor-pointer"
+              className="p-1.5 sm:p-2 text-stone-700 hover:text-[#123B32] rounded-lg border border-stone-200 hover:bg-emerald-50 transition-colors shrink-0 cursor-pointer"
               aria-label={lang === 'bn' ? (mobileMenuOpen ? 'মেনু বন্ধ করুন' : 'মেনু বার খুলুন') : (mobileMenuOpen ? 'Close Navigation Menu' : 'Open Navigation Menu')}
               aria-expanded={mobileMenuOpen}
               aria-controls="mobile-navigation-drawer"
               title={lang === 'bn' ? 'মেনু বার খুলুন' : 'Open Navigation Menu'}
             >
-              {mobileMenuOpen ? <X className="w-5 h-5 text-[#14532D]" /> : <Menu className="w-5 h-5 text-[#14532D]" />}
+              {mobileMenuOpen ? <X className="w-5 h-5 text-[#123B32]" /> : <Menu className="w-5 h-5 text-[#123B32]" />}
             </button>
 
             {/* Logo & Brand Wordmark Area */}
@@ -339,12 +339,12 @@ export const Navbar: React.FC<NavbarProps> = ({
 
               <div className="flex flex-col">
                 <div className="flex items-center gap-1.5">
-                  <span className="text-lg sm:text-xl md:text-2xl font-bold tracking-tight text-[#14532D] group-hover:text-[#047857] transition-colors whitespace-nowrap font-bengali">
+                  <span className="text-lg sm:text-xl md:text-2xl font-bold tracking-tight text-[#123B32] group-hover:text-[#047857] transition-colors whitespace-nowrap font-bengali">
                     {lang === 'bn' ? siteNameBn : siteName}
                   </span>
                 </div>
                 <span className="text-[10px] sm:text-[11px] text-stone-500 font-medium tracking-wide hidden sm:block font-bengali">
-                  {lang === 'bn' ? 'ডিআইবি পরীক্ষা ও উন্মুক্ত জ্ঞান পাঠাগার' : 'Islamic Banking Diploma Academic Hub'}
+                  Learn • Research • Excel
                 </span>
               </div>
             </button>
@@ -366,7 +366,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 type="button"
                 onClick={() => handleDropdownToggle('dib-exam')}
                 aria-expanded={activeDropdown === 'dib-exam'}
-                className="py-1 px-1.5 rounded-lg hover:text-[#14532D] hover:bg-emerald-50/70 transition-colors flex items-center gap-1 font-bengali font-semibold text-stone-700 cursor-pointer whitespace-nowrap shrink-0"
+                className="py-1 px-1.5 rounded-lg hover:text-[#123B32] hover:bg-emerald-50/70 transition-colors flex items-center gap-1 font-bengali font-semibold text-stone-700 cursor-pointer whitespace-nowrap shrink-0"
               >
                 <span>{lang === 'bn' ? 'ডিআইবি পরীক্ষা' : 'DIB Exam'}</span>
                 <ChevronDown className={`w-3.5 h-3.5 text-stone-400 transition-transform ${activeDropdown === 'dib-exam' ? 'rotate-180' : ''}`} />
@@ -379,7 +379,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                     <button
                       onClick={() => toggleDibPart('dib-part-1')}
                       aria-expanded={expandedDibPart === 'dib-part-1'}
-                      className="w-full text-left px-3.5 py-2 text-xs hover:bg-emerald-50 hover:text-[#14532D] flex items-center justify-between text-stone-700 transition-colors cursor-pointer rounded-lg"
+                      className="w-full text-left px-3.5 py-2 text-xs hover:bg-emerald-50 hover:text-[#123B32] flex items-center justify-between text-stone-700 transition-colors cursor-pointer rounded-lg"
                     >
                       <div className="font-semibold">{lang === 'bn' ? 'ডিআইবি পার্ট ১ (DIB Part 1)' : 'DIB Part 1'}</div>
                       <span className="flex items-center gap-1">
@@ -397,7 +397,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                     <button
                       onClick={() => toggleDibPart('dib-part-2')}
                       aria-expanded={expandedDibPart === 'dib-part-2'}
-                      className="w-full text-left px-3.5 py-2 text-xs hover:bg-emerald-50 hover:text-[#14532D] flex items-center justify-between text-stone-700 transition-colors cursor-pointer rounded-lg"
+                      className="w-full text-left px-3.5 py-2 text-xs hover:bg-emerald-50 hover:text-[#123B32] flex items-center justify-between text-stone-700 transition-colors cursor-pointer rounded-lg"
                     >
                       <div className="font-semibold">{lang === 'bn' ? 'ডিআইবি পার্ট ২ (DIB Part 2)' : 'DIB Part 2'}</div>
                       <span className="flex items-center gap-1">
@@ -420,7 +420,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               className={`transition-colors whitespace-nowrap shrink-0 py-1 px-1.5 rounded-lg flex items-center gap-1.5 font-bengali cursor-pointer ${
                 activeTab === 'pdf-library'
                   ? 'text-[#047857] font-bold bg-emerald-50/80 border-b-2 border-[#047857]'
-                  : 'text-stone-700 hover:text-[#14532D] hover:bg-emerald-50/70 font-semibold'
+                  : 'text-stone-700 hover:text-[#123B32] hover:bg-emerald-50/70 font-semibold'
               }`}
             >
               <BookMarked className="w-3.5 h-3.5 text-teal-700" />
@@ -437,7 +437,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 type="button"
                 onClick={() => handleDropdownToggle('articles')}
                 aria-expanded={activeDropdown === 'articles'}
-                className="py-1 px-1.5 rounded-lg hover:text-[#14532D] hover:bg-emerald-50/70 transition-colors flex items-center gap-1 font-bengali font-semibold text-stone-700 cursor-pointer whitespace-nowrap shrink-0"
+                className="py-1 px-1.5 rounded-lg hover:text-[#123B32] hover:bg-emerald-50/70 transition-colors flex items-center gap-1 font-bengali font-semibold text-stone-700 cursor-pointer whitespace-nowrap shrink-0"
               >
                 <span>{lang === 'bn' ? 'আর্টিকেলসমূহ' : 'Articles'}</span>
                 <ChevronDown className={`w-3.5 h-3.5 text-stone-400 transition-transform ${activeDropdown === 'articles' ? 'rotate-180' : ''}`} />
@@ -448,7 +448,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   <div className="w-60 rounded-xl bg-white shadow-xl border border-stone-200 py-1.5 animate-in fade-in zoom-in-95 font-bengali motion-reduce:animate-none">
                   <button
                     onClick={() => handleNavigate('/articles?menu=islamic-economics', 'articles')}
-                    className="w-full text-left px-3.5 py-2 text-xs hover:bg-emerald-50 hover:text-[#14532D] flex items-center justify-between text-stone-700 transition-colors cursor-pointer"
+                    className="w-full text-left px-3.5 py-2 text-xs hover:bg-emerald-50 hover:text-[#123B32] flex items-center justify-between text-stone-700 transition-colors cursor-pointer"
                   >
                     <div>
                       <div className="font-semibold">{lang === 'bn' ? 'ইসলামিক অর্থনীতি' : 'Islamic Economics'}</div>
@@ -458,7 +458,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   </button>
                   <button
                     onClick={() => handleNavigate('/articles?menu=islamic-essays', 'articles')}
-                    className="w-full text-left px-3.5 py-2 text-xs hover:bg-emerald-50 hover:text-[#14532D] flex items-center justify-between text-stone-700 transition-colors cursor-pointer"
+                    className="w-full text-left px-3.5 py-2 text-xs hover:bg-emerald-50 hover:text-[#123B32] flex items-center justify-between text-stone-700 transition-colors cursor-pointer"
                   >
                     <div>
                       <div className="font-semibold">{lang === 'bn' ? 'ইসলামিক প্রবন্ধ' : 'Islamic Essays'}</div>
@@ -468,7 +468,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   </button>
                   <button
                     onClick={() => handleNavigate('/articles?menu=bfiu', 'articles')}
-                    className="w-full text-left px-3.5 py-2 text-xs hover:bg-emerald-50 hover:text-[#14532D] flex items-center justify-between text-stone-700 transition-colors cursor-pointer"
+                    className="w-full text-left px-3.5 py-2 text-xs hover:bg-emerald-50 hover:text-[#123B32] flex items-center justify-between text-stone-700 transition-colors cursor-pointer"
                   >
                     <div>
                       <div className="font-semibold">{lang === 'bn' ? 'বিএফআইইউ সার্কুলার' : 'BFIU Circulars'}</div>
@@ -478,7 +478,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   </button>
                   <button
                     onClick={() => handleNavigate('/articles?menu=miscellaneous', 'articles')}
-                    className="w-full text-left px-3.5 py-2 text-xs hover:bg-emerald-50 hover:text-[#14532D] flex items-center justify-between text-stone-700 transition-colors cursor-pointer"
+                    className="w-full text-left px-3.5 py-2 text-xs hover:bg-emerald-50 hover:text-[#123B32] flex items-center justify-between text-stone-700 transition-colors cursor-pointer"
                   >
                     <div>
                       <div className="font-semibold">{lang === 'bn' ? 'বিবিধ' : 'Miscellaneous'}</div>
@@ -500,7 +500,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 <button
                   key={item.tab}
                   onClick={() => handleNavigate(item.href ?? `/${item.tab === 'home' ? '' : item.tab}`, item.tab)}
-                  className="transition-colors whitespace-nowrap shrink-0 px-3 py-1.5 rounded-full bg-[#D4AF37] hover:bg-[#c9a227] text-[#14532D] text-xs font-bold shadow-xs flex items-center gap-1.5 font-bengali cursor-pointer"
+                  className="transition-colors whitespace-nowrap shrink-0 px-3 py-1.5 rounded-full bg-[#C8A96B] hover:bg-[#c9a227] text-[#123B32] text-xs font-bold shadow-xs flex items-center gap-1.5 font-bengali cursor-pointer"
                 >
                   <PenLine className="w-3.5 h-3.5" />
                   <span>{lang === 'bn' ? item.labelBn : item.labelEn}</span>
@@ -512,12 +512,12 @@ export const Navbar: React.FC<NavbarProps> = ({
                 className={`transition-colors whitespace-nowrap shrink-0 py-1 flex items-center gap-1 font-bengali cursor-pointer ${
                   activeTab === item.tab
                     ? 'text-[#047857] font-bold border-b-2 border-[#047857]'
-                    : 'hover:text-[#14532D]'
+                    : 'hover:text-[#123B32]'
                 }`}
               >
                 <span>{lang === 'bn' ? item.labelBn : item.labelEn}</span>
                 {item.isNew && (
-                  <span className="px-1.5 py-0.2 rounded-full text-[10px] font-bold bg-[#D4AF37]/15 text-[#14532D] border border-[#D4AF37]/40">
+                  <span className="px-1.5 py-0.2 rounded-full text-[10px] font-bold bg-[#C8A96B]/15 text-[#123B32] border border-[#C8A96B]/40">
                     {lang === 'bn' ? 'নতুন' : 'NEW'}
                   </span>
                 )}
@@ -544,9 +544,9 @@ export const Navbar: React.FC<NavbarProps> = ({
                     }
                   }}
                   title={lang === 'bn' ? 'অ্যাডমিন পোর্টাল (/admin)' : 'Admin Portal (/admin)'}
-                  className="flex items-center gap-1 px-2 py-1 text-xs font-semibold text-white bg-[#14532D] rounded-md hover:bg-[#047857] transition-colors whitespace-nowrap shadow-xs cursor-pointer border border-[#D4AF37]/40"
+                  className="flex items-center gap-1 px-2 py-1 text-xs font-semibold text-white bg-[#123B32] rounded-md hover:bg-[#047857] transition-colors whitespace-nowrap shadow-xs cursor-pointer border border-[#C8A96B]/40"
                 >
-                  <Lock className="w-3 h-3 text-[#D4AF37]" />
+                  <Lock className="w-3 h-3 text-[#C8A96B]" />
                   <span className="hidden sm:inline">{lang === 'bn' ? 'অ্যাডমিন' : 'Admin'}</span>
                 </button>
                 {onHideAdmin && (
@@ -585,9 +585,9 @@ export const Navbar: React.FC<NavbarProps> = ({
             className="relative w-80 max-w-[85vw] bg-white h-screen shadow-2xl flex flex-col z-[10000] animate-in slide-in-from-left duration-250 border-r border-stone-200 motion-reduce:animate-none"
           >
             {/* Drawer Header */}
-            <div className="px-5 py-4 bg-gradient-to-r from-[#14532D] to-[#047857] text-white flex items-center justify-between border-b border-emerald-900 shadow-xs shrink-0">
+            <div className="px-5 py-4 bg-gradient-to-r from-[#123B32] to-[#047857] text-white flex items-center justify-between border-b border-emerald-900 shadow-xs shrink-0">
               <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-lg bg-emerald-800 text-[#D4AF37] border border-[#D4AF37]/30 flex items-center justify-center font-bold">
+                <div className="w-8 h-8 rounded-lg bg-emerald-800 text-[#C8A96B] border border-[#C8A96B]/30 flex items-center justify-center font-bold">
                   <BookOpen className="w-4 h-4" />
                 </div>
                 <div>
@@ -610,7 +610,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               {/* 1. New Menu Structure Required */}
               <div className="space-y-1.5 pb-3 border-b border-stone-200">
                 <div className="text-[11px] font-bold uppercase tracking-wider text-emerald-900 px-2 flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#D4AF37]" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#C8A96B]" />
                   <span>{lang === 'bn' ? 'প্রধান মেনু' : 'Primary Menu'}</span>
                 </div>
 
@@ -621,27 +621,27 @@ export const Navbar: React.FC<NavbarProps> = ({
                     handleNavigate('/submit-article', 'submit-article');
                     setMobileMenuOpen(false);
                   }}
-                  className="w-full text-left px-3 py-2.5 rounded-xl bg-[#D4AF37] hover:bg-[#c9a227] text-[#14532D] transition-all flex items-center justify-between min-h-[42px] cursor-pointer shadow-xs"
+                  className="w-full text-left px-3 py-2.5 rounded-xl bg-[#C8A96B] hover:bg-[#c9a227] text-[#123B32] transition-all flex items-center justify-between min-h-[42px] cursor-pointer shadow-xs"
                 >
                   <div className="flex items-center gap-2.5">
-                    <div className="p-1.5 rounded-lg bg-[#14532D]/15 text-[#14532D]">
+                    <div className="p-1.5 rounded-lg bg-[#123B32]/15 text-[#123B32]">
                       <PenLine className="w-4 h-4" />
                     </div>
                     <div>
                       <div className="font-bold text-stone-900 leading-snug">
                         {lang === 'bn' ? 'লেখা পাঠান' : 'Write for Us'}
                       </div>
-                      <div className="text-[10px] text-[#14532D]/80">
+                      <div className="text-[10px] text-[#123B32]/80">
                         {lang === 'bn' ? 'আপনার লেখা সাইটে প্রকাশ করুন' : 'Get your writing published here'}
                       </div>
                     </div>
                   </div>
-                  <ChevronRight className="w-3.5 h-3.5 text-[#14532D]" />
+                  <ChevronRight className="w-3.5 h-3.5 text-[#123B32]" />
                 </button>
 
                 {/* DIB Exam Item with Nested Sub-items */}
                 <div className="rounded-xl border border-emerald-100 bg-emerald-50/50 p-2 space-y-1">
-                  <div className="flex items-center justify-between px-2 py-1 text-xs font-bold text-[#14532D]">
+                  <div className="flex items-center justify-between px-2 py-1 text-xs font-bold text-[#123B32]">
                     <div className="flex items-center gap-2">
                       <GraduationCap className="w-4 h-4 text-emerald-700" />
                       <span>{lang === 'bn' ? 'ডিআইবি পরীক্ষা (DIB Exam)' : 'DIB Exam'}</span>
@@ -655,7 +655,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                       <button
                         onClick={() => toggleDibPart('dib-part-1')}
                         aria-expanded={expandedDibPart === 'dib-part-1'}
-                        className="w-full text-left px-2.5 py-1.5 rounded-lg text-xs font-medium text-stone-700 hover:text-[#14532D] hover:bg-emerald-100/70 transition-colors flex items-center justify-between cursor-pointer"
+                        className="w-full text-left px-2.5 py-1.5 rounded-lg text-xs font-medium text-stone-700 hover:text-[#123B32] hover:bg-emerald-100/70 transition-colors flex items-center justify-between cursor-pointer"
                       >
                         <span>{lang === 'bn' ? 'ডিআইবি পার্ট ১ (DIB Part 1)' : 'DIB Part 1'}</span>
                         <span className="flex items-center gap-1">
@@ -673,7 +673,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                       <button
                         onClick={() => toggleDibPart('dib-part-2')}
                         aria-expanded={expandedDibPart === 'dib-part-2'}
-                        className="w-full text-left px-2.5 py-1.5 rounded-lg text-xs font-medium text-stone-700 hover:text-[#14532D] hover:bg-emerald-100/70 transition-colors flex items-center justify-between cursor-pointer"
+                        className="w-full text-left px-2.5 py-1.5 rounded-lg text-xs font-medium text-stone-700 hover:text-[#123B32] hover:bg-emerald-100/70 transition-colors flex items-center justify-between cursor-pointer"
                       >
                         <span>{lang === 'bn' ? 'ডিআইবি পার্ট ২ (DIB Part 2)' : 'DIB Part 2'}</span>
                         <span className="flex items-center gap-1">
@@ -821,7 +821,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                     handleNavigate('/exam', 'exam');
                     setMobileMenuOpen(false);
                   }}
-                  className="w-full text-left px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center justify-between min-h-[42px] cursor-pointer text-stone-800 hover:bg-stone-50 border-2 border-[#D4AF37]/50"
+                  className="w-full text-left px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center justify-between min-h-[42px] cursor-pointer text-stone-800 hover:bg-stone-50 border-2 border-[#C8A96B]/50"
                 >
                   <div className="flex items-center gap-2.5">
                     <div className="p-1.5 rounded-lg bg-emerald-50 text-emerald-700">
@@ -974,7 +974,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 <div key={groupIdx} className="space-y-1.5">
                   {/* Group Title with Gold Accent Indicator */}
                   <div className="text-[11px] font-bold uppercase tracking-wider text-stone-500 px-2 flex items-center gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#D4AF37]" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#C8A96B]" />
                     <span className="text-stone-700">{lang === 'bn' ? group.titleBn : group.titleEn}</span>
                   </div>
 
@@ -997,7 +997,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                           }}
                           className={`text-left px-3 py-2.5 rounded-xl text-xs sm:text-sm transition-all flex items-center justify-between min-h-[44px] cursor-pointer ${
                             activeTab === item.tab
-                              ? 'bg-emerald-50 text-[#14532D] font-bold border border-emerald-300 shadow-2xs'
+                              ? 'bg-emerald-50 text-[#123B32] font-bold border border-emerald-300 shadow-2xs'
                               : 'text-stone-700 hover:bg-stone-50 border border-transparent'
                           }`}
                         >
@@ -1019,7 +1019,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
                           <div className="flex items-center gap-1 shrink-0 ml-2">
                             {item.isHighlight && (
-                              <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#D4AF37]/20 text-[#14532D] border border-[#D4AF37]/40">
+                              <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#C8A96B]/20 text-[#123B32] border border-[#C8A96B]/40">
                                 {lang === 'bn' ? 'কুইজ' : 'Quiz'}
                               </span>
                             )}
@@ -1044,9 +1044,9 @@ export const Navbar: React.FC<NavbarProps> = ({
                       }
                       setMobileMenuOpen(false);
                     }}
-                    className="px-3 py-2.5 rounded-xl text-xs font-semibold text-white bg-[#14532D] hover:bg-[#047857] flex items-center justify-center gap-2 flex-1 shadow-xs cursor-pointer"
+                    className="px-3 py-2.5 rounded-xl text-xs font-semibold text-white bg-[#123B32] hover:bg-[#047857] flex items-center justify-center gap-2 flex-1 shadow-xs cursor-pointer"
                   >
-                    <Lock className="w-4 h-4 text-[#D4AF37]" />
+                    <Lock className="w-4 h-4 text-[#C8A96B]" />
                     <span>{lang === 'bn' ? 'অ্যাডমিন পোর্টাল খুলুন (/admin)' : 'Open Admin Portal (/admin)'}</span>
                   </button>
                   {onHideAdmin && (

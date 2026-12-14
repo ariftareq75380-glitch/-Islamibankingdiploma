@@ -161,7 +161,7 @@ export const PdfCard: React.FC<PdfCardProps> = ({
         {/* Unboxed Metadata Header */}
         <div className="flex items-center justify-between gap-1.5 text-xs text-stone-500 mb-2">
           <div className="flex items-center gap-1.5 flex-wrap text-[11px] sm:text-xs">
-            <span className="font-bold text-[#14532D]">
+            <span className="font-bold text-[#123B32]">
               {lang === 'bn' ? resource.subjectBn : resource.subject}
             </span>
             <span aria-hidden="true" className="text-stone-300">·</span>
@@ -208,10 +208,10 @@ export const PdfCard: React.FC<PdfCardProps> = ({
               aria-pressed={isBookmarked}
               title={isBookmarked ? (lang === 'bn' ? 'বুকমার্ক মুছুন' : 'Remove bookmark') : (lang === 'bn' ? 'বুকমার্ক করুন' : 'Bookmark this PDF')}
               className={`p-1.5 rounded-md transition-colors ${
-                isBookmarked ? 'text-[#D4AF37] bg-amber-50/80 border border-[#D4AF37]/30' : 'text-stone-400 hover:text-stone-700 hover:bg-stone-100'
+                isBookmarked ? 'text-[#C8A96B] bg-amber-50/80 border border-[#C8A96B]/30' : 'text-stone-400 hover:text-stone-700 hover:bg-stone-100'
               }`}
             >
-              <Bookmark className={`w-3.5 h-3.5 ${isBookmarked ? 'fill-[#D4AF37] text-[#D4AF37]' : ''}`} />
+              <Bookmark className={`w-3.5 h-3.5 ${isBookmarked ? 'fill-[#C8A96B] text-[#C8A96B]' : ''}`} />
             </button>
           </div>
         </div>
@@ -251,7 +251,7 @@ export const PdfCard: React.FC<PdfCardProps> = ({
         {/* High-yield exam topics preview */}
         {resource.keyTopics && resource.keyTopics.length > 0 && (
           <div className="mb-3 bg-[#F8FAF5] rounded-lg p-2.5 border border-stone-200/70 text-[11px] font-bengali">
-            <span className="font-bold text-[#14532D] block mb-0.5">
+            <span className="font-bold text-[#123B32] block mb-0.5">
               {lang === 'bn' ? 'পরীক্ষার প্রধান টপিক:' : 'Key Exam Topics:'}
             </span>
             <div className="flex flex-wrap gap-x-2 gap-y-0.5 text-stone-600">
@@ -310,7 +310,7 @@ export const PdfCard: React.FC<PdfCardProps> = ({
             className={`flex-1 py-1.5 sm:py-2 px-2.5 text-xs font-semibold rounded-lg transition-colors flex items-center justify-center gap-1 ${
               isPlaceholder
                 ? 'text-stone-400 bg-stone-100 border border-stone-200 cursor-not-allowed'
-                : 'text-[#14532D] bg-[#F4F6F0] hover:bg-emerald-50 border border-emerald-200/90'
+                : 'text-[#123B32] bg-[#F4F6F0] hover:bg-emerald-50 border border-emerald-200/90'
             }`}
           >
             <Eye className="w-3.5 h-3.5" />

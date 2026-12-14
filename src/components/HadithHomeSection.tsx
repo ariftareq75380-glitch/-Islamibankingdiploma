@@ -53,7 +53,7 @@ export const HadithHomeSection: React.FC<HadithHomeSectionProps> = ({ lang, onNa
                 <BookOpen className="w-5 h-5 text-[#047857]" />
               </span>
               <div className="min-w-0">
-                <h2 className="text-base sm:text-lg font-bold text-[#14532D] leading-tight">
+                <h2 className="text-base sm:text-lg font-bold text-[#123B32] leading-tight">
                   {lang === 'bn' ? 'আজকের হাদীস' : "Today's Hadith"}
                 </h2>
                 <p className="text-xs text-stone-500 leading-snug">
@@ -65,7 +65,7 @@ export const HadithHomeSection: React.FC<HadithHomeSectionProps> = ({ lang, onNa
             </div>
             <button
               onClick={() => onNavigateUrl('/ajker-hadis')}
-              className="shrink-0 min-h-[44px] px-3 sm:px-4 rounded-full bg-[#14532D] hover:bg-[#047857] text-white text-xs sm:text-sm font-bold shadow-xs flex items-center gap-1 transition-colors cursor-pointer"
+              className="shrink-0 min-h-[44px] px-3 sm:px-4 rounded-full bg-[#123B32] hover:bg-[#047857] text-white text-xs sm:text-sm font-bold shadow-xs flex items-center gap-1 transition-colors cursor-pointer"
             >
               <span>{lang === 'bn' ? 'সব হাদীস দেখুন' : 'View all hadiths'}</span>
               <ChevronRight className="w-4 h-4" />

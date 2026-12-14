@@ -251,7 +251,7 @@ export const ExamPage: React.FC<ExamPageProps> = ({ slug, lang, onNavigateUrl })
         </button>
 
         <div className="bg-white rounded-2xl border border-stone-200 shadow-sm overflow-hidden">
-          <div className="bg-gradient-to-br from-emerald-800 via-[#14532D] to-emerald-900 text-white p-6 sm:p-8">
+          <div className="bg-gradient-to-br from-emerald-800 via-[#123B32] to-emerald-900 text-white p-6 sm:p-8">
             <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#E3C565] mb-2">
               <Award className="w-3.5 h-3.5" />
               <span>NTRCA · {lang === 'bn' ? 'প্রিলিমিনারি' : 'Preliminary'}</span>
@@ -515,7 +515,7 @@ export const ExamPage: React.FC<ExamPageProps> = ({ slug, lang, onNavigateUrl })
         </div>
         <div className="h-1.5 bg-stone-100 rounded-full mt-3 overflow-hidden">
           <div
-            className="h-full bg-gradient-to-r from-emerald-600 to-[#D4AF37] rounded-full transition-all"
+            className="h-full bg-gradient-to-r from-emerald-600 to-[#C8A96B] rounded-full transition-all"
             style={{ width: `${progress}%` }}
           />
         </div>
@@ -600,7 +600,7 @@ export const ExamPage: React.FC<ExamPageProps> = ({ slug, lang, onNavigateUrl })
                 onClick={() => setCurrentIndex(i)}
                 className={`h-10 rounded-lg text-sm font-bold border transition-colors ${
                   isCurrent
-                    ? 'bg-[#D4AF37] text-white border-[#B45309] ring-2 ring-amber-300'
+                    ? 'bg-[#C8A96B] text-white border-[#B45309] ring-2 ring-amber-300'
                     : answered
                       ? 'bg-emerald-600 text-white border-emerald-700'
                       : 'bg-stone-50 text-stone-600 border-stone-200 hover:border-emerald-400'
@@ -616,7 +616,7 @@ export const ExamPage: React.FC<ExamPageProps> = ({ slug, lang, onNavigateUrl })
             <span className="w-3 h-3 rounded bg-emerald-600 inline-block" /> দেওয়া হয়েছে
           </span>
           <span className="flex items-center gap-1.5">
-            <span className="w-3 h-3 rounded bg-[#D4AF37] inline-block" /> বর্তমান প্রশ্ন
+            <span className="w-3 h-3 rounded bg-[#C8A96B] inline-block" /> বর্তমান প্রশ্ন
           </span>
           <span className="flex items-center gap-1.5">
             <span className="w-3 h-3 rounded bg-stone-100 border border-stone-200 inline-block" /> বাকি আছে

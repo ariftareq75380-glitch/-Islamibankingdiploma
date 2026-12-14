@@ -70,7 +70,7 @@ export const HighlightedArticlesSection: React.FC<ArticleSectionProps> = ({
   // then growing to 6 was the homepage's biggest field-CLS source.
   if (!dataReady) {
     return (
-      <section className="py-8 sm:py-12 bg-linear-to-b from-[#14532D]/5 via-white to-white border-b border-stone-200 font-sans" aria-hidden="true">
+      <section className="py-8 sm:py-12 bg-linear-to-b from-[#123B32]/5 via-white to-white border-b border-stone-200 font-sans" aria-hidden="true">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center gap-2 mb-6 animate-pulse">
             <div className="h-8 w-8 rounded-lg bg-stone-200" />
@@ -113,11 +113,11 @@ export const HighlightedArticlesSection: React.FC<ArticleSectionProps> = ({
   }
 
   return (
-    <section className="py-8 sm:py-12 bg-linear-to-b from-[#14532D]/5 via-white to-white border-b border-stone-200 font-sans">
+    <section className="py-8 sm:py-12 bg-linear-to-b from-[#123B32]/5 via-white to-white border-b border-stone-200 font-sans">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center gap-2 mb-6">
-          <div className="p-1.5 rounded-lg bg-[#D4AF37]/20 text-[#D4AF37] border border-[#D4AF37]/40">
-            <Star className="w-4 h-4 fill-current text-[#D4AF37]" />
+          <div className="p-1.5 rounded-lg bg-[#C8A96B]/20 text-[#C8A96B] border border-[#C8A96B]/40">
+            <Star className="w-4 h-4 fill-current text-[#C8A96B]" />
           </div>
           <div>
             <div className="text-xs font-bold text-[#047857] uppercase tracking-wider">
@@ -143,7 +143,7 @@ export const HighlightedArticlesSection: React.FC<ArticleSectionProps> = ({
                   e.preventDefault();
                   onOpenArticle(art);
                 }}
-                className="group flex flex-col justify-between bg-white rounded-2xl border-2 border-[#D4AF37]/50 hover:border-[#047857] shadow-sm hover:shadow-md transition-all overflow-hidden w-full sm:basis-[calc(50%-0.75rem)] lg:basis-[calc(33.333%-1rem)]"
+                className="group flex flex-col justify-between bg-white rounded-2xl border-2 border-[#C8A96B]/50 hover:border-[#047857] shadow-sm hover:shadow-md transition-all overflow-hidden w-full sm:basis-[calc(50%-0.75rem)] lg:basis-[calc(33.333%-1rem)]"
               >
                 {/* No cover image on cards (removed 4 Dec 2026): the covers
                     lost their baked-in titles, so the green block sat empty
@@ -189,7 +189,7 @@ export const HighlightedArticlesSection: React.FC<ArticleSectionProps> = ({
                         </span>
                       )}
                     </span>
-                    <span className="inline-flex items-center gap-1 font-semibold text-[#047857] group-hover:text-[#14532D]">
+                    <span className="inline-flex items-center gap-1 font-semibold text-[#047857] group-hover:text-[#123B32]">
                       <span>{lang === 'bn' ? 'সম্পূর্ণ পড়ুন' : 'Read Article'}</span>
                       <ArrowRight className="w-3.5 h-3.5 transform group-hover:translate-x-1 transition-transform" />
                     </span>
@@ -274,7 +274,7 @@ export const RecentArticlesSection: React.FC<ArticleSectionProps> = ({
               >
                 {parts ? (
                   <span className="shrink-0 w-14 text-center rounded-xl bg-emerald-50 border border-emerald-100 px-2 py-1.5">
-                    <span className="block text-lg font-bold text-[#14532D] leading-none">{parts.day}</span>
+                    <span className="block text-lg font-bold text-[#123B32] leading-none">{parts.day}</span>
                     <span className="block text-[10px] text-stone-500 mt-1 leading-none">{parts.monthBn} {parts.year}</span>
                   </span>
                 ) : (

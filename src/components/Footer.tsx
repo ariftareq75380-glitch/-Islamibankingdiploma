@@ -48,13 +48,13 @@ export const Footer: React.FC<FooterProps> = ({
   };
 
   return (
-    <footer className="bg-[#14532D] text-stone-300 border-t-2 border-[#D4AF37]/40 text-xs">
+    <footer className="bg-[#123B32] text-stone-300 border-t-2 border-[#C8A96B]/40 text-xs">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-14">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-8 mb-10">
           {/* Brand Column */}
           <div className="lg:col-span-2 space-y-3.5">
             <div className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-lg bg-[#047857] text-[#D4AF37] border border-[#D4AF37]/30 flex items-center justify-center font-bold">
+              <div className="w-8 h-8 rounded-lg bg-[#047857] text-[#C8A96B] border border-[#C8A96B]/30 flex items-center justify-center font-bold">
                 <BookOpen className="w-4 h-4" />
               </div>
               <span className="text-base font-bold text-white tracking-tight">
@@ -296,7 +296,7 @@ export const Footer: React.FC<FooterProps> = ({
             {/* Total site visitors from Supabase (hidden until analytics is set up) */}
             {totalVisitors !== null && totalVisitors !== undefined && (
               <span className="flex items-center gap-1.5 text-stone-300 whitespace-nowrap">
-                <Users className="w-3.5 h-3.5 text-[#D4AF37]" />
+                <Users className="w-3.5 h-3.5 text-[#C8A96B]" />
                 <span>{lang === 'bn' ? 'মোট ভিজিটর' : 'Total visitors'}: <span className="font-bold text-white">{totalVisitors}</span></span>
               </span>
             )}

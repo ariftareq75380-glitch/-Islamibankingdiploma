@@ -287,7 +287,7 @@ export const ZakatCalculator: React.FC<ZakatCalculatorProps> = ({
 
       {/* Title Header */}
       <div className="mb-6 text-center sm:text-left">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-xs font-semibold text-[#14532D] mb-3">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-xs font-semibold text-[#123B32] mb-3">
           <Calculator className="w-3.5 h-3.5 text-[#047857]" />
           <span>ইসলামিক আর্থিক অনুশাসন ও যাকাত হিসাব</span>
         </div>
@@ -358,7 +358,7 @@ export const ZakatCalculator: React.FC<ZakatCalculatorProps> = ({
       {/* 3. Calculator Input Section */}
       <div className="bg-white rounded-2xl border border-stone-200/90 shadow-sm p-5 sm:p-7 mb-12">
         <div className="flex items-center justify-between pb-4 mb-6 border-b border-stone-100">
-          <div className="flex items-center gap-2 text-[#14532D] font-bold text-base sm:text-lg">
+          <div className="flex items-center gap-2 text-[#123B32] font-bold text-base sm:text-lg">
             <Scale className="w-5 h-5 text-[#047857]" />
             <span>সম্পদ ও ঋণের তথ্য প্রদান করুন</span>
           </div>
@@ -676,7 +676,7 @@ export const ZakatCalculator: React.FC<ZakatCalculatorProps> = ({
             {/* 4. যাকাতের পরিমাণ */}
             <div className={`p-4 rounded-xl border ${
               isNisabReached 
-                ? 'bg-emerald-50 border-emerald-300 text-[#14532D]' 
+                ? 'bg-emerald-50 border-emerald-300 text-[#123B32]' 
                 : 'bg-stone-50 border-stone-200 text-stone-900'
             }`}>
               <span className="text-xs text-stone-500 block mb-1 font-medium">
@@ -710,7 +710,7 @@ export const ZakatCalculator: React.FC<ZakatCalculatorProps> = ({
 
       {/* Fitra Calculator — ফিতরা ২০২৬ (Islamic Foundation Bangladesh) */}
       <div className="bg-white rounded-2xl border border-stone-200/90 shadow-sm p-5 sm:p-7 mb-12">
-        <div className="flex items-center gap-2 text-[#14532D] font-bold text-base sm:text-lg pb-4 mb-5 border-b border-stone-100">
+        <div className="flex items-center gap-2 text-[#123B32] font-bold text-base sm:text-lg pb-4 mb-5 border-b border-stone-100">
           <Calculator className="w-5 h-5 text-[#047857]" />
           <span>ফিতরা ক্যালকুলেটর — ফিতরা ২০২৬</span>
         </div>

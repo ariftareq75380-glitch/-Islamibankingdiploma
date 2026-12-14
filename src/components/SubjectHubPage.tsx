@@ -60,7 +60,7 @@ const HubBookItem: React.FC<{
   const descriptor = getBookDescriptor(art, lang);
   const title = lang === 'bn' ? art.titleBn || art.title : art.title || art.titleBn;
   const langBadgeClass =
-    badges.language === 'en' ? 'bg-[#D4AF37] text-[#14532D]' : 'bg-[#14532D] text-white';
+    badges.language === 'en' ? 'bg-[#C8A96B] text-[#123B32]' : 'bg-[#123B32] text-white';
   return (
     <li>
       <button
@@ -170,7 +170,7 @@ export const SubjectHubPage: React.FC<SubjectHubPageProps> = ({
             document.getElementById('subjects')?.scrollIntoView({ behavior: 'smooth' });
           }, 150);
         }}
-        className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#047857] hover:text-[#14532D] mb-6 cursor-pointer"
+        className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#047857] hover:text-[#123B32] mb-6 cursor-pointer"
       >
         <ArrowLeft className="w-4 h-4" />
         <span>{lang === 'bn' ? '← সব সাবজেক্টে ফিরুন' : 'Back to all subjects'}</span>
@@ -178,7 +178,7 @@ export const SubjectHubPage: React.FC<SubjectHubPageProps> = ({
 
       {/* Header */}
       <div className="flex items-start gap-4 mb-2">
-        <span className="shrink-0 w-16 h-16 rounded-2xl bg-[#14532D] text-white flex items-center justify-center text-2xl font-bold border-b-4 border-[#D4AF37]">
+        <span className="shrink-0 w-16 h-16 rounded-2xl bg-[#123B32] text-white flex items-center justify-center text-2xl font-bold border-b-4 border-[#C8A96B]">
           {toBengaliNumerals(subject.code)}
         </span>
         <div className="min-w-0">
@@ -203,7 +203,7 @@ export const SubjectHubPage: React.FC<SubjectHubPageProps> = ({
         {/* 1. Past years' question papers — one item, shown here only */}
         <section className="bg-white rounded-2xl border border-stone-200 p-5 shadow-xs">
           <h2 className="text-base font-bold text-stone-900 flex items-center gap-2 mb-3">
-            <span className="w-2 h-2 rounded-full bg-[#D4AF37] shrink-0" />
+            <span className="w-2 h-2 rounded-full bg-[#C8A96B] shrink-0" />
             <span>{lang === 'bn' ? 'বিগত সালের প্রশ্ন' : 'Past Question Papers'}</span>
           </h2>
           {questionBanks.length > 0 ? (
@@ -228,7 +228,7 @@ export const SubjectHubPage: React.FC<SubjectHubPageProps> = ({
         {/* 2. Repeated questions' answers — Bengali and English together, shown here only */}
         <section className="bg-white rounded-2xl border border-stone-200 p-5 shadow-xs">
           <h2 className="text-base font-bold text-stone-900 flex items-center gap-2 mb-3">
-            <span className="w-2 h-2 rounded-full bg-[#D4AF37] shrink-0" />
+            <span className="w-2 h-2 rounded-full bg-[#C8A96B] shrink-0" />
             <span>{lang === 'bn' ? 'রিপিট প্রশ্নের উত্তর' : 'Repeated Questions & Answers'}</span>
           </h2>
           {modelAnswers.length > 0 ? (
@@ -252,7 +252,7 @@ export const SubjectHubPage: React.FC<SubjectHubPageProps> = ({
         {/* 3. Guide — the subject's topic-wise complete guide (Bengali only), shown here only */}
         <section className="bg-white rounded-2xl border border-stone-200 p-5 shadow-xs">
           <h2 className="text-base font-bold text-stone-900 flex items-center gap-2 mb-3">
-            <span className="w-2 h-2 rounded-full bg-[#D4AF37] shrink-0" />
+            <span className="w-2 h-2 rounded-full bg-[#C8A96B] shrink-0" />
             <span>{lang === 'bn' ? 'গাইড' : 'Guide'}</span>
           </h2>
           {guides.length > 0 ? (
@@ -276,7 +276,7 @@ export const SubjectHubPage: React.FC<SubjectHubPageProps> = ({
         {/* 4. Syllabus — the site-wide Diploma Guide only (it lists every subject's syllabus and exam pattern) */}
         <section className="bg-white rounded-2xl border border-stone-200 p-5 shadow-xs">
           <h2 className="text-base font-bold text-stone-900 flex items-center gap-2 mb-3">
-            <span className="w-2 h-2 rounded-full bg-[#D4AF37] shrink-0" />
+            <span className="w-2 h-2 rounded-full bg-[#C8A96B] shrink-0" />
             <span>{lang === 'bn' ? 'সিলেবাস' : 'Syllabus'}</span>
           </h2>
           {diplomaGuide ? (
@@ -299,7 +299,7 @@ export const SubjectHubPage: React.FC<SubjectHubPageProps> = ({
         {/* 5. PDF library */}
         <section className="bg-white rounded-2xl border border-stone-200 p-5 shadow-xs">
           <h2 className="text-base font-bold text-stone-900 flex items-center gap-2 mb-3">
-            <span className="w-2 h-2 rounded-full bg-[#D4AF37] shrink-0" />
+            <span className="w-2 h-2 rounded-full bg-[#C8A96B] shrink-0" />
             <span>{lang === 'bn' ? 'PDF লাইব্রেরি' : 'PDF Library'}</span>
           </h2>
           <p className="text-xs sm:text-sm text-stone-600 leading-relaxed">
@@ -313,7 +313,7 @@ export const SubjectHubPage: React.FC<SubjectHubPageProps> = ({
           </p>
           <button
             onClick={() => onNavigateUrl('/pdf-library')}
-            className="mt-3 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#14532D] hover:bg-[#0b3d20] text-white text-xs sm:text-sm font-bold transition-colors cursor-pointer"
+            className="mt-3 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#123B32] hover:bg-[#0b3d20] text-white text-xs sm:text-sm font-bold transition-colors cursor-pointer"
           >
             <Library className="w-4 h-4" />
             <span>{lang === 'bn' ? 'PDF লাইব্রেরি দেখুন' : 'Open PDF Library'}</span>
@@ -330,7 +330,7 @@ export const SubjectHubPage: React.FC<SubjectHubPageProps> = ({
         <div className="overflow-x-auto rounded-xl border border-stone-200">
           <table className="w-full border-collapse text-sm bg-white">
             <thead>
-              <tr className="bg-[#14532D] text-white">
+              <tr className="bg-[#123B32] text-white">
                 <th className="border border-stone-300 px-3 py-2 text-left font-bold">{lang === 'bn' ? 'বিষয়' : 'Item'}</th>
                 <th className="border border-stone-300 px-3 py-2 text-left font-bold">{lang === 'bn' ? 'বিবরণ' : 'Details'}</th>
               </tr>

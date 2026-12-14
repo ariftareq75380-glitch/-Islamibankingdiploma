@@ -101,7 +101,7 @@ export const ResourceFilters: React.FC<ResourceFiltersProps> = ({
             onClick={() => setSelectedCourse(tr.id)}
             className={`shrink-0 px-2.5 py-1 rounded-md text-xs font-medium transition-all ${
               selectedCourse === tr.id
-                ? 'bg-[#14532D] text-white shadow-2xs font-semibold'
+                ? 'bg-[#123B32] text-white shadow-2xs font-semibold'
                 : 'bg-stone-100 hover:bg-stone-200/80 text-stone-700'
             }`}
           >

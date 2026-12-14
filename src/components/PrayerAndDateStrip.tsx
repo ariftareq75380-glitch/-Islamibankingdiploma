@@ -57,10 +57,10 @@ export const PrayerAndDateStrip: React.FC<PrayerAndDateStripProps> = ({
           {/* Hijri */}
           <button
             onClick={onOpenCalendarModal}
-            className="flex items-center gap-1.5 text-[#14532D] font-bold hover:text-[#047857] transition-colors"
+            className="flex items-center gap-1.5 text-[#123B32] font-bold hover:text-[#047857] transition-colors"
             title={lang === 'bn' ? 'হিজরি ও বঙ্গাব্দ ক্যালেন্ডার বিস্তারিত' : 'View Islamic Calendar'}
           >
-            <Moon className="w-3.5 h-3.5 text-[#D4AF37] fill-[#D4AF37]/20 shrink-0" />
+            <Moon className="w-3.5 h-3.5 text-[#C8A96B] fill-[#C8A96B]/20 shrink-0" />
             <span>{lang === 'bn' ? triDate.hijri.formattedBn : triDate.hijri.formattedEn}</span>
           </button>
 
@@ -88,7 +88,7 @@ export const PrayerAndDateStrip: React.FC<PrayerAndDateStripProps> = ({
           {/* Next Prayer Badge */}
           <button
             onClick={onOpenPrayerTimesModal}
-            className="inline-flex items-center gap-1.5 bg-white text-[#14532D] border border-emerald-200/90 shadow-2xs px-2.5 py-1 rounded-md font-semibold hover:border-[#047857] transition-colors"
+            className="inline-flex items-center gap-1.5 bg-white text-[#123B32] border border-emerald-200/90 shadow-2xs px-2.5 py-1 rounded-md font-semibold hover:border-[#047857] transition-colors"
             title={lang === 'bn' ? 'সব ওয়াক্তের নামাজের সময়সূচি দেখুন' : 'View all prayer times'}
           >
             <Clock className="w-3 h-3 text-[#047857] shrink-0" />

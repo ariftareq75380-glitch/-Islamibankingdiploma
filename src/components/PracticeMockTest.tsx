@@ -305,7 +305,7 @@ export const PracticeMockTest: React.FC<PracticeMockTestProps> = ({ lang, onBack
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-stone-100">
           <div>
             <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[#047857] uppercase tracking-wider mb-1">
-              <Sparkles className="w-3.5 h-3.5 text-[#D4AF37]" />
+              <Sparkles className="w-3.5 h-3.5 text-[#C8A96B]" />
               <span>{lang === 'bn' ? 'ডিআইবি পরীক্ষা অনুশীলন মডিউল' : 'DIB Examination Practice Hub'}</span>
             </div>
             <h1 className="text-xl sm:text-2xl lg:text-3xl font-bold text-stone-900">
@@ -318,7 +318,7 @@ export const PracticeMockTest: React.FC<PracticeMockTestProps> = ({ lang, onBack
             <div className={`flex items-center gap-2 px-3.5 py-1.5 rounded-lg border text-xs font-bold ${
               timerSeconds < 120 
                 ? 'bg-red-50 text-red-700 border-red-300 animate-pulse' 
-                : 'bg-[#F8FAF5] text-[#14532D] border-stone-200'
+                : 'bg-[#F8FAF5] text-[#123B32] border-stone-200'
             }`}>
               <Clock className="w-4 h-4 text-[#047857]" />
               <span>{formatTimer(timerSeconds)}</span>
