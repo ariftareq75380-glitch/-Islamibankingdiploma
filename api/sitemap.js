@@ -187,6 +187,7 @@ const HADITH_URLS = [
   { loc: `${SITE_URL}/bisoy-ayat-hadis/islami-shikkha-andolon`, lastmod: '2026-12-12' },
   { loc: `${SITE_URL}/bisoy-ayat-hadis/islami-somaj-binirman`, lastmod: '2026-12-13' },
   { loc: `${SITE_URL}/bisoy-ayat-hadis/anugotto`, lastmod: '2026-12-14' },
+  { loc: `${SITE_URL}/bisoy-ayat-hadis/poramorsho`, lastmod: '2026-12-15' },
 ];
 
 // Islamic names (/islamic-names hub + 2 gender pages + letter pages) —

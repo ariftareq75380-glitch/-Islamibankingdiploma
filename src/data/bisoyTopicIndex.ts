@@ -116,6 +116,12 @@ export const BISOY_TOPIC_INDEX: BisoyTopicIndexEntry[] = [
     "searchTitle": "আনুগত্য সম্পর্কে আয়াত ও হাদীস",
     "ayatCount": 20,
     "hadithCount": 10
+  },
+  {
+    "slug": "poramorsho",
+    "searchTitle": "পরামর্শ সম্পর্কে আয়াত ও হাদীস",
+    "ayatCount": 7,
+    "hadithCount": 6
   }
 ];
 

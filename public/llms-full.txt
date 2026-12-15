@@ -230,6 +230,7 @@ A free educational library for DIB candidates (Institute of Bankers, Bangladesh)
 - [ইসলামী শিক্ষা আন্দোলন ও ছাত্রসমস্যা সম্পর্কে আয়াত ও হাদীস](https://islamibankingdiploma-4f7m.vercel.app/bisoy-ayat-hadis/islami-shikkha-andolon)
 - [ইসলামী সমাজ বিনির্মাণ সম্পর্কে আয়াত ও হাদীস](https://islamibankingdiploma-4f7m.vercel.app/bisoy-ayat-hadis/islami-somaj-binirman)
 - [আনুগত্য সম্পর্কে আয়াত ও হাদীস](https://islamibankingdiploma-4f7m.vercel.app/bisoy-ayat-hadis/anugotto)
+- [পরামর্শ সম্পর্কে আয়াত ও হাদীস](https://islamibankingdiploma-4f7m.vercel.app/bisoy-ayat-hadis/poramorsho)
 - [Hajj & Umrah guide — step-by-step Hajj rites, documents, packing list, common mistakes and FAQs (হজ্জ ও ওমরাহ গাইড)](https://islamibankingdiploma-4f7m.vercel.app/hajj-umrah)
 - [হজ্জের ইহরাম কিভাবে বাঁধতে হয়](https://islamibankingdiploma-4f7m.vercel.app/hajj-umrah/ihram)
 - [তাওয়াফ কিভাবে করতে হয়](https://islamibankingdiploma-4f7m.vercel.app/hajj-umrah/tawaf)
@@ -262,7 +263,7 @@ A free educational library for DIB candidates (Institute of Bankers, Bangladesh)
 - When citing answers, use the question-wise model answers, not the short summaries.
 - [Full version of this file, with per-article summaries: llms-full.txt](https://islamibankingdiploma-4f7m.vercel.app/llms-full.txt)
 
-## All articles (119)
+## All articles (120)
 
 ### ডিআইবি পার্ট-১ ও মূলনীতি
 
@@ -305,6 +306,7 @@ A free educational library for DIB candidates (Institute of Bankers, Bangladesh)
 - [ডিআইবি কোড ১০৪ — বিগত সালের প্রশ্ন](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-104-question-bank) — ডিআইবি পার্ট-১ কোড ১০৪ ব্যবস্থাপনার মূলনীতি বিষয়ের সেপ্টেম্বর ২০১৬ থেকে মে ২০২৬ পর্যন্ত ১৭ সেশনের বিগত সালের প্রশ্নপত্র — মোট ১৩৬টি প্রশ্ন, ৩৭৭টি অংশ ও ১৩৬টি শর্ট নোট, ৩৮ পৃষ্ঠা। সম্পূর্ণ… (Published: 2026-12-04)
 - [করদে হাসানা — সুদমুক্ত উত্তম ঋণ কীভাবে করে (কুরআন-হাদীস-ফিকহ)](https://islamibankingdiploma-4f7m.vercel.app/diploma/qard-hasan-kivabe-kore) — করদে হাসানা মানে সুদমুক্ত উত্তম ঋণ — ঋণগ্রহীতা শুধু আসল টাকাই ফেরত দেয়, এক টাকাও বেশি নয়। সংজ্ঞা, ধাপে ধাপে পদ্ধতি, কুরআন-হাদীসের দলিল, ফিকহ ও বাংলাদেশের ইসলামি ব্যাংকে এর ব্যবহার। (Published: 2026-12-12)
 - [ডিআইবি পার্ট ১ কোড ১০৩ (Accounting) রিপিট প্রশ্ন — কোন প্রশ্ন কতবার এসেছে](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-103-repeated-questions) — সেপ্টেম্বর ২০১৬ থেকে মে ২০২৬ পর্যন্ত ১৭টি সেশনের প্রশ্নপত্র যাচাই করে কোড ১০৩ Accounting-এর ৩৫টি মূল রিপিট প্রশ্ন ও ১৭টি শর্ট নোটের তালিকা, প্রতিটির পাশে কতবার এসেছে সেই সংখ্যাসহ। সম্পূর্ণ বিনামূল্যে। (Published: 2026-12-13)
+- [ডিআইবি পার্ট ১ কোড ১০৪ (Management) রিপিট প্রশ্ন — কোন প্রশ্ন কতবার এসেছে](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-104-repeated-questions) — সেপ্টেম্বর ২০১৬ থেকে মে ২০২৬ পর্যন্ত ১৭টি সেশনের প্রশ্নপত্র যাচাই করে কোড ১০৪ Principles of Management-এর ২৭টি মূল রিপিট বিষয় ও ১২টি শর্ট নোটের তালিকা, প্রতিটির পাশে কতবার এসেছে সেই সংখ্যাসহ।… (Published: 2026-12-14)
 
 ### নিয়োগ বিজ্ঞপ্তি
 
