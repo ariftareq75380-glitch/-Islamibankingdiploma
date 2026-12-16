@@ -122,6 +122,12 @@ export const BISOY_TOPIC_INDEX: BisoyTopicIndexEntry[] = [
     "searchTitle": "পরামর্শ সম্পর্কে আয়াত ও হাদীস",
     "ayatCount": 7,
     "hadithCount": 6
+  },
+  {
+    "slug": "ihtesab",
+    "searchTitle": "ইহতেসাব সম্পর্কে আয়াত ও হাদীস",
+    "ayatCount": 10,
+    "hadithCount": 1
   }
 ];
 

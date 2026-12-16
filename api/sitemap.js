@@ -174,7 +174,7 @@ const DUA_URLS = [
   { loc: `${SITE_URL}/dua/allahumma-musarrifal-qulub`, lastmod: '2026-12-15' },
 ];
 
-// Hadith pages (/ajker-hadis + /bisoy-ayat-hadis hub + 17 topic pages) —
+// Hadith pages (/ajker-hadis + /bisoy-ayat-hadis hub + 19 topic pages) —
 // static, lastmod = delivery date (hub + iman updated 2026-12-09: the
 // Ibn Majah 65 fabricated narration was removed from iman).
 const HADITH_URLS = [
@@ -198,6 +198,7 @@ const HADITH_URLS = [
   { loc: `${SITE_URL}/bisoy-ayat-hadis/islami-somaj-binirman`, lastmod: '2026-12-13' },
   { loc: `${SITE_URL}/bisoy-ayat-hadis/anugotto`, lastmod: '2026-12-14' },
   { loc: `${SITE_URL}/bisoy-ayat-hadis/poramorsho`, lastmod: '2026-12-15' },
+  { loc: `${SITE_URL}/bisoy-ayat-hadis/ihtesab`, lastmod: '2026-12-16' },
 ];
 
 // Islamic names (/islamic-names hub + 2 gender pages + letter pages) —
