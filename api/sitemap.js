@@ -206,14 +206,14 @@ const HADITH_URLS = [
 // new names appears here automatically (new letter pages included).
 // lastmod 2026-12-10 = launch date; the daily cron updates it per batch.
 const NAMES_URLS = (() => {
-  const urls = [{ loc: `${SITE_URL}/islamic-names`, lastmod: '2026-12-12' }];
+  const urls = [{ loc: `${SITE_URL}/islamic-names`, lastmod: '2026-12-16' }];
   for (const gender of ['chele', 'meye']) {
-    urls.push({ loc: `${SITE_URL}/islamic-names/${gender}`, lastmod: '2026-12-12' });
+    urls.push({ loc: `${SITE_URL}/islamic-names/${gender}`, lastmod: '2026-12-16' });
   }
   for (const pg of getLetterPages()) {
     urls.push({
       loc: `${SITE_URL}/islamic-names/${pg.gender}/${pg.letterSlug}`,
-      lastmod: '2026-12-12',
+      lastmod: '2026-12-16',
     });
   }
   return urls;

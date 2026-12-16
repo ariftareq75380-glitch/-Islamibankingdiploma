@@ -1409,6 +1409,206 @@ export const islamicNames = [
     "nameBn": "নাফিসা",
     "slug": "nafisa",
     "source": null
+  },
+  {
+    "arabic": "عبد الواحد",
+    "gender": "chele",
+    "letter": "আ",
+    "letterSlug": "aa",
+    "meaning": "একক সত্তার বান্দা",
+    "nameBn": "আব্দুল ওয়াহিদ",
+    "slug": "abdul-wahid",
+    "source": "আল্লাহর গুণবাচক নাম থেকে"
+  },
+  {
+    "arabic": "مصطفى",
+    "gender": "chele",
+    "letter": "ম",
+    "letterSlug": "m",
+    "meaning": "নির্বাচিত",
+    "nameBn": "মুস্তফা",
+    "slug": "mustafa",
+    "source": "নবীজির উপাধি"
+  },
+  {
+    "arabic": "ثابت",
+    "gender": "chele",
+    "letter": "স",
+    "letterSlug": "s",
+    "meaning": "দৃঢ়, অটল",
+    "nameBn": "সাবিত",
+    "slug": "thabit",
+    "source": "সাহাবীর নাম"
+  },
+  {
+    "arabic": "سيف الله",
+    "gender": "chele",
+    "letter": "স",
+    "letterSlug": "s",
+    "meaning": "আল্লাহর তরবারি",
+    "nameBn": "সাইফুল্লাহ",
+    "slug": "saifullah",
+    "source": "খালিদ বিন ওয়ালিদ (রা.)-এর উপাধি"
+  },
+  {
+    "arabic": "حبيبة",
+    "gender": "meye",
+    "letter": "হ",
+    "letterSlug": "h",
+    "meaning": "প্রিয়তমা",
+    "nameBn": "হাবিবা",
+    "slug": "habiba",
+    "source": null
+  },
+  {
+    "arabic": "سامية",
+    "gender": "meye",
+    "letter": "স",
+    "letterSlug": "s",
+    "meaning": "উচ্চ, মহৎ",
+    "nameBn": "সামিয়া",
+    "slug": "samia",
+    "source": null
+  },
+  {
+    "arabic": "عالية",
+    "gender": "meye",
+    "letter": "আ",
+    "letterSlug": "aa",
+    "meaning": "উচ্চ, মহৎ",
+    "nameBn": "আলিয়া",
+    "slug": "aliya",
+    "source": null
+  },
+  {
+    "arabic": "سكينة",
+    "gender": "meye",
+    "letter": "স",
+    "letterSlug": "s",
+    "meaning": "প্রশান্তি",
+    "nameBn": "সাকিনা",
+    "slug": "sakina",
+    "source": "কুরআনে আছে (সূরা আল-ফাতহ ৪৮:৪)"
+  },
+  {
+    "arabic": "ريحانة",
+    "gender": "meye",
+    "letter": "র",
+    "letterSlug": "r",
+    "meaning": "সুগন্ধি ফুল",
+    "nameBn": "রায়হানা",
+    "slug": "rayhana",
+    "source": null
+  },
+  {
+    "arabic": "ملكة",
+    "gender": "meye",
+    "letter": "ম",
+    "letterSlug": "m",
+    "meaning": "রানি",
+    "nameBn": "মালিকা",
+    "slug": "malika",
+    "source": null
+  },
+  {
+    "arabic": "عبد الغفور",
+    "gender": "chele",
+    "letter": "আ",
+    "letterSlug": "aa",
+    "meaning": "পরম ক্ষমাশীলের বান্দা",
+    "nameBn": "আব্দুল গফুর",
+    "slug": "abdul-gafur",
+    "source": "আল্লাহর গুণবাচক নাম থেকে"
+  },
+  {
+    "arabic": "عمرو",
+    "gender": "chele",
+    "letter": "আ",
+    "letterSlug": "aa",
+    "meaning": "জীবন, দীর্ঘজীবী",
+    "nameBn": "আমর",
+    "slug": "amr",
+    "source": "সাহাবীর নাম"
+  },
+  {
+    "arabic": "هشام",
+    "gender": "chele",
+    "letter": "হ",
+    "letterSlug": "h",
+    "meaning": "উদার, দানশীল",
+    "nameBn": "হিশাম",
+    "slug": "hisham",
+    "source": null
+  },
+  {
+    "arabic": "سهيل",
+    "gender": "chele",
+    "letter": "স",
+    "letterSlug": "s",
+    "meaning": "উজ্জ্বল নক্ষত্রের নাম",
+    "nameBn": "সুহাইল",
+    "slug": "suhail",
+    "source": "সাহাবীর নাম"
+  },
+  {
+    "arabic": "براء",
+    "gender": "chele",
+    "letter": "ব",
+    "letterSlug": "b",
+    "meaning": "নির্দোষ, দোষমুক্ত",
+    "nameBn": "বারা",
+    "slug": "bara",
+    "source": "সাহাবীর নাম"
+  },
+  {
+    "arabic": "آمال",
+    "gender": "meye",
+    "letter": "আ",
+    "letterSlug": "aa",
+    "meaning": "আশা, প্রত্যাশা",
+    "nameBn": "আমাল",
+    "slug": "amal",
+    "source": null
+  },
+  {
+    "arabic": "بشرى",
+    "gender": "meye",
+    "letter": "ব",
+    "letterSlug": "b",
+    "meaning": "সুসংবাদ",
+    "nameBn": "বুশরা",
+    "slug": "bushra",
+    "source": "কুরআনে আছে (সূরা ইউনুস ১০:৬৪)"
+  },
+  {
+    "arabic": "كوثر",
+    "gender": "meye",
+    "letter": "ক",
+    "letterSlug": "k",
+    "meaning": "প্রাচুর্য; জান্নাতের নদী",
+    "nameBn": "কাউসার",
+    "slug": "kawsar",
+    "source": "কুরআনে আছে (সূরা আল-কাউসার ১০৮:১)"
+  },
+  {
+    "arabic": "شفاء",
+    "gender": "meye",
+    "letter": "শ",
+    "letterSlug": "sh",
+    "meaning": "আরোগ্য, সুস্থতা",
+    "nameBn": "শিফা",
+    "slug": "shifa",
+    "source": "কুরআনে আছে (সূরা ইউনুস ১০:৫৭)"
+  },
+  {
+    "arabic": "عاتكة",
+    "gender": "meye",
+    "letter": "আ",
+    "letterSlug": "aa",
+    "meaning": "পবিত্র, সুগন্ধি",
+    "nameBn": "আতিকা",
+    "slug": "atika",
+    "source": "নবীজির ফুফুর নাম"
   }
 ];
 
