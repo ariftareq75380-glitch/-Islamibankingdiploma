@@ -128,6 +128,12 @@ export const BISOY_TOPIC_INDEX: BisoyTopicIndexEntry[] = [
     "searchTitle": "ইহতেসাব সম্পর্কে আয়াত ও হাদীস",
     "ayatCount": 10,
     "hadithCount": 1
+  },
+  {
+    "slug": "takwa",
+    "searchTitle": "তাকওয়া সম্পর্কে আয়াত ও হাদীস",
+    "ayatCount": 14,
+    "hadithCount": 11
   }
 ];
 
