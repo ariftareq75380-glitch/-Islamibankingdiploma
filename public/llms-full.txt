@@ -83,7 +83,7 @@ A free educational library for DIB candidates (Institute of Bankers, Bangladesh)
 - [Today's prayer times in Jamalpur (জামালপুর)](https://islamibankingdiploma-4f7m.vercel.app/namaz-somoy/jamalpur)
 - [Today's prayer times in Sherpur (শেরপুর)](https://islamibankingdiploma-4f7m.vercel.app/namaz-somoy/sherpur)
 - [Today's prayer times in Netrokona (নেত্রকোণা)](https://islamibankingdiploma-4f7m.vercel.app/namaz-somoy/netrokona)
-- [Dua library — 110 verified duas with Arabic, transliteration, meaning and source (দোয়ার ভান্ডার)](https://islamibankingdiploma-4f7m.vercel.app/dua)
+- [Dua library — 120 verified duas with Arabic, transliteration, meaning and source (দোয়ার ভান্ডার)](https://islamibankingdiploma-4f7m.vercel.app/dua)
 - [ঘুমানোর দোয়া](https://islamibankingdiploma-4f7m.vercel.app/dua/ghumer-dua)
 - [ঘুম থেকে ওঠার দোয়া](https://islamibankingdiploma-4f7m.vercel.app/dua/ghum-theke-othar-dua)
 - [খাওয়ার আগের দোয়া](https://islamibankingdiploma-4f7m.vercel.app/dua/khawar-ager-dua)
@@ -194,6 +194,16 @@ A free educational library for DIB candidates (Institute of Bankers, Bangladesh)
 - [রাব্বানাগফির লানা ওয়া লিইখওয়ানিনা — পূর্ববর্তী মুমিনদের জন্য দোয়া](https://islamibankingdiploma-4f7m.vercel.app/dua/rabbanaghfir-lana-waliikhwanina-dua)
 - [রাব্বানা আফরিগ আলাইনা সাবরান — ধৈর্য ও দৃঢ়তার দোয়া](https://islamibankingdiploma-4f7m.vercel.app/dua/rabbana-afrigh-alayna-sabran-dua)
 - [আল্লাহুম্মা আসলামতু নাফসি — ঘুমের আগে আত্মসমর্পণের দোয়া](https://islamibankingdiploma-4f7m.vercel.app/dua/allahumma-aslamtu-nafsi-dua)
+- [আল্লাহুম্মা ইন্নি আসআলুকাল আফিয়া — সকাল-সন্ধ্যায় নিরাপত্তা ও সুস্থতার দোয়া](https://islamibankingdiploma-4f7m.vercel.app/dua/allahumma-inni-asalukal-afiyah)
+- [আল্লাহুম্মা লা মানিআ লিমা আ'তাইতা — ফরজ নামাজের পরের দোয়া](https://islamibankingdiploma-4f7m.vercel.app/dua/allahumma-la-mania-dua)
+- [আল্লাহুম্মাগফির লি যামবি কুল্লাহু — সিজদায় সব গুনাহের ক্ষমার দোয়া](https://islamibankingdiploma-4f7m.vercel.app/dua/allahummaghfir-li-dhanbi-dua)
+- [আল্লাহুম্মা আউযু বিরিদাকা — আল্লাহর সন্তুষ্টির আশ্রয় চাওয়ার দোয়া](https://islamibankingdiploma-4f7m.vercel.app/dua/allahumma-audhu-biridaka-dua)
+- [খারাপ রোগ থেকে আশ্রয়ের দোয়া — আল্লাহুম্মা ইন্নি আউযু বিকা মিনাল বারাসি](https://islamibankingdiploma-4f7m.vercel.app/dua/kharap-rog-theke-ashroy-dua)
+- [আল্লাহুম্মা ইন্নি আউযু বিকা মিন যাওয়ালি নি'মাতিক — নেয়ামত হারানো থেকে আশ্রয়ের দোয়া](https://islamibankingdiploma-4f7m.vercel.app/dua/allahumma-audhu-min-zawali-nimatik)
+- [রাব্বানা আতমিম লানা নূরানা — নূর পূর্ণ করা ও ক্ষমার দোয়া](https://islamibankingdiploma-4f7m.vercel.app/dua/rabbana-atmim-lana-nurana-dua)
+- [রাব্বি ইন্নি লিমা আনযালতা — মূসা (আ.)-এর অভাব ও প্রয়োজন পূরণের দোয়া](https://islamibankingdiploma-4f7m.vercel.app/dua/rabbi-inni-lima-anzalta-dua)
+- [রাব্বি লা তাযারনি ফারদান — জাকারিয়া (আ.)-এর সন্তান চাওয়ার দোয়া](https://islamibankingdiploma-4f7m.vercel.app/dua/rabbi-la-tadharni-fardan-dua)
+- [রাব্বানা ওয়া আতিনা মা ওয়া'আদতানা — ওয়াদা পূরণ ও লাঞ্ছনা থেকে মুক্তির দোয়া](https://islamibankingdiploma-4f7m.vercel.app/dua/rabbana-wa-atina-ma-waadtana-dua)
 - [Islamic names — 160 verified names with Bengali name, Arabic, meaning and source (ইসলামিক নাম)](https://islamibankingdiploma-4f7m.vercel.app/islamic-names)
 - [ছেলেদের ইসলামিক নাম](https://islamibankingdiploma-4f7m.vercel.app/islamic-names/chele)
 - [মেয়েদের ইসলামিক নাম](https://islamibankingdiploma-4f7m.vercel.app/islamic-names/meye)
@@ -286,7 +296,7 @@ A free educational library for DIB candidates (Institute of Bankers, Bangladesh)
 - When citing answers, use the question-wise model answers, not the short summaries.
 - [Full version of this file, with per-article summaries: llms-full.txt](https://islamibankingdiploma-4f7m.vercel.app/llms-full.txt)
 
-## All articles (134)
+## All articles (135)
 
 ### ডিআইবি পার্ট-১ ও মূলনীতি
 
@@ -331,6 +341,7 @@ A free educational library for DIB candidates (Institute of Bankers, Bangladesh)
 - [ডিআইবি পার্ট ১ কোড ১০৩ (Accounting) রিপিট প্রশ্ন — কোন প্রশ্ন কতবার এসেছে](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-103-repeated-questions) — সেপ্টেম্বর ২০১৬ থেকে মে ২০২৬ পর্যন্ত ১৭টি সেশনের প্রশ্নপত্র যাচাই করে কোড ১০৩ Accounting-এর ৩৫টি মূল রিপিট প্রশ্ন ও ১৭টি শর্ট নোটের তালিকা, প্রতিটির পাশে কতবার এসেছে সেই সংখ্যাসহ। সম্পূর্ণ বিনামূল্যে। (Published: 2026-12-13)
 - [ডিআইবি পার্ট ১ কোড ১০৪ (Management) রিপিট প্রশ্ন — কোন প্রশ্ন কতবার এসেছে](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-104-repeated-questions) — সেপ্টেম্বর ২০১৬ থেকে মে ২০২৬ পর্যন্ত ১৭টি সেশনের প্রশ্নপত্র যাচাই করে কোড ১০৪ Principles of Management-এর ২৭টি মূল রিপিট বিষয় ও ১২টি শর্ট নোটের তালিকা, প্রতিটির পাশে কতবার এসেছে সেই সংখ্যাসহ।… (Published: 2026-12-14)
 - [ডিআইবি পার্ট ১ কোড ১০৫ (Business Communication) রিপিট প্রশ্ন — কোন প্রশ্ন কতবার এসেছে](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-105-repeated-questions) — মে ২০২৩ থেকে মে ২০২৬ পর্যন্ত ৭টি সেশনের প্রশ্নপত্র যাচাই করে কোড ১০৫ Business Communication-এর ১৩টি মূল রিপিট বিষয় ও ২টি শর্ট নোটের তালিকা, প্রতিটির পাশে কতবার এসেছে সেই সংখ্যাসহ। সম্পূর্ণ… (Published: 2026-12-15)
+- [ডিআইবি পার্ট ১ কোড ১০২ (Principles of Economics) রিপিট প্রশ্ন — কোন প্রশ্ন কতবার এসেছে](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-102-repeated-questions) — সেপ্টেম্বর ২০১৬ থেকে মে ২০২৬ পর্যন্ত ১৭টি সেশনের প্রশ্নপত্র যাচাই করে কোড ১০২ Principles of Economics-এর ৩৯টি মূল রিপিট বিষয় ও ১৫টি শর্ট নোটের তালিকা, প্রতিটির পাশে কতবার এসেছে সেই সংখ্যাসহ।… (Published: 2026-12-17)
 
 ### নিয়োগ বিজ্ঞপ্তি
 
