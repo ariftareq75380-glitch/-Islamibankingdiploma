@@ -1609,6 +1609,106 @@ export const islamicNames = [
     "nameBn": "আতিকা",
     "slug": "atika",
     "source": "নবীজির ফুফুর নাম"
+  },
+  {
+    "arabic": "عبد الجبار",
+    "gender": "chele",
+    "letter": "আ",
+    "letterSlug": "aa",
+    "meaning": "সর্বশক্তিমান সত্তার বান্দা",
+    "nameBn": "আব্দুল জব্বার",
+    "slug": "abdul-jabbar",
+    "source": "আল্লাহর গুণবাচক নাম থেকে"
+  },
+  {
+    "arabic": "فاروق",
+    "gender": "chele",
+    "letter": "ফ",
+    "letterSlug": "ph",
+    "meaning": "সত্য-মিথ্যার পার্থক্যকারী",
+    "nameBn": "ফারুক",
+    "slug": "faruq",
+    "source": "উমর (রা.)-এর উপাধি"
+  },
+  {
+    "arabic": "حارث",
+    "gender": "chele",
+    "letter": "হ",
+    "letterSlug": "h",
+    "meaning": "চাষি, কর্ষণকারী",
+    "nameBn": "হারিস",
+    "slug": "harith",
+    "source": "সাহাবীর নাম"
+  },
+  {
+    "arabic": "جابر",
+    "gender": "chele",
+    "letter": "জ",
+    "letterSlug": "j",
+    "meaning": "সান্ত্বনাদাতা, সংশোধনকারী",
+    "nameBn": "জাবির",
+    "slug": "jabir",
+    "source": "সাহাবীর নাম"
+  },
+  {
+    "arabic": "أسيد",
+    "gender": "chele",
+    "letter": "উ",
+    "letterSlug": "u",
+    "meaning": "ছোট সিংহ",
+    "nameBn": "উসাইদ",
+    "slug": "usayd",
+    "source": "সাহাবীর নাম"
+  },
+  {
+    "arabic": "أروى",
+    "gender": "meye",
+    "letter": "আ",
+    "letterSlug": "aa",
+    "meaning": "পাহাড়ি ছাগল (স্ত্রী)",
+    "nameBn": "আরওয়া",
+    "slug": "arwa",
+    "source": "সাহাবিয়ার নাম"
+  },
+  {
+    "arabic": "درة",
+    "gender": "meye",
+    "letter": "দ",
+    "letterSlug": "da",
+    "meaning": "বড় মুক্তা",
+    "nameBn": "দুররা",
+    "slug": "durra",
+    "source": "সাহাবিয়ার নাম"
+  },
+  {
+    "arabic": "خولة",
+    "gender": "meye",
+    "letter": "খ",
+    "letterSlug": "kh",
+    "meaning": "হরিণী",
+    "nameBn": "খাওলা",
+    "slug": "khawla",
+    "source": "সাহাবিয়ার নাম"
+  },
+  {
+    "arabic": "لبابة",
+    "gender": "meye",
+    "letter": "ল",
+    "letterSlug": "l",
+    "meaning": "কোনো কিছুর খাঁটি সারাংশ",
+    "nameBn": "লুবাবা",
+    "slug": "lubaba",
+    "source": "সাহাবিয়ার নাম"
+  },
+  {
+    "arabic": "وردة",
+    "gender": "meye",
+    "letter": "ও",
+    "letterSlug": "o",
+    "meaning": "গোলাপ",
+    "nameBn": "ওয়ারদা",
+    "slug": "warda",
+    "source": null
   }
 ];
 
