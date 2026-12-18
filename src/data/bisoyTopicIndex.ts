@@ -134,6 +134,12 @@ export const BISOY_TOPIC_INDEX: BisoyTopicIndexEntry[] = [
     "searchTitle": "তাকওয়া সম্পর্কে আয়াত ও হাদীস",
     "ayatCount": 14,
     "hadithCount": 11
+  },
+  {
+    "slug": "porda",
+    "searchTitle": "পর্দা সম্পর্কে আয়াত ও হাদীস",
+    "ayatCount": 14,
+    "hadithCount": 15
   }
 ];
 
