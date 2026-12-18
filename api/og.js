@@ -126,6 +126,7 @@ import { hajjHub, hajjSteps, getHajjStepBySlug, isHajjStepSlug, getPrevHajjStep,
 import { examMeta, getExamMetaBySlug, isExamSlug } from '../server-data/examData.js';
 import { medhaBooks, getMedhaBookBySlug, isMedhaSlug } from '../server-data/medhaData.js';
 import { BRAND_IMAGE_JPG_BASE64, BRAND_ICON_PNG_BASE64 } from '../server-data/brandImage.js';
+import { HPSM_COVER_JPG_BASE64 } from '../server-data/hpsmCoverImage.js';
 
 const SITE_URL = 'https://islamibankingdiploma-4f7m.vercel.app';
 const SUPABASE_URL = 'https://cdgkjgjltlrihipnvpxb.supabase.co';
@@ -309,6 +310,15 @@ function pickImage(cover) {
     candidate = SITE_URL + candidate;
   }
   const clean = candidate.split(/[?#]/)[0];
+  // HPSM cover JPG is stored as base64 (binary push unsupported) and
+  // served from this function; its SVG thumb has no .jpg twin in repo.
+  if (/\/images\/thumbs\/hpsm-hire-purchase-shirkatul-melk-kivabe-kore\.svg$/i.test(clean)) {
+    return {
+      url: `${SITE_URL}/api/og?image=hpsm-cover`,
+      width: THUMB_IMAGE_WIDTH,
+      height: THUMB_IMAGE_HEIGHT,
+    };
+  }
   if (/^https?:\/\/.+\/images\/thumbs\/[^/]+\.svg$/i.test(clean)) {
     return {
       url: candidate.replace(/\.svg(?=[?#]|$)/i, '.jpg'),
@@ -1769,6 +1779,13 @@ export default async function handler(req, res) {
     res.setHeader('Content-Type', 'image/jpeg');
     res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
     res.send(Buffer.from(BRAND_IMAGE_JPG_BASE64, 'base64'));
+    return;
+  }
+  if (url.searchParams.get('image') === 'hpsm-cover') {
+    res.status(200);
+    res.setHeader('Content-Type', 'image/jpeg');
+    res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+    res.send(Buffer.from(HPSM_COVER_JPG_BASE64, 'base64'));
     return;
   }
   if (url.searchParams.get('image') === 'icon') {

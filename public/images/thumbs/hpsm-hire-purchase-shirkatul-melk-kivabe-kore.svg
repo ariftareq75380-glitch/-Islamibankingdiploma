@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="HPSM কীভাবে করে — হায়ার পারচেজ আন্ডার শিরকাতুল মেলক (কুরআন-হাদীস-ফিকহ)">
+  <title>HPSM কীভাবে করে — হায়ার পারচেজ আন্ডার শিরকাতুল মেলক (কুরআন-হাদীস-ফিকহ)</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0B3D22"/>
+      <stop offset="0.55" stop-color="#123B32"/>
+      <stop offset="1" stop-color="#0A2E1B"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <g fill="none" stroke="#C8A96B" stroke-width="2" opacity="0.13">
+    <path d="M980 630 C980 430 1060 340 1200 340 L1200 630 Z"/>
+    <path d="M1030 630 C1030 470 1090 400 1200 400 L1200 630 Z"/>
+    <path d="M1080 630 C1080 510 1120 460 1200 460 L1200 630 Z"/>
+  </g>
+  <rect x="26" y="26" width="1148" height="578" rx="18" fill="none" stroke="#C8A96B" stroke-width="2" opacity="0.45"/>
+  <g transform="translate(64 52) scale(0.42)"><path d="M60 40 L60 31" stroke="#C8A96B" stroke-width="4" stroke-linecap="round"/><circle cx="60" cy="27" r="4.5" fill="#C8A96B"/><path d="M31 78 C31 52 44 39 60 39 C76 39 89 52 89 78 L89 80 L31 80 Z" fill="#C8A96B"/><path d="M58 82 L58 106 Q34 98 10 106 L10 84 Q34 76 58 82 Z" fill="none" stroke="#C8A96B" stroke-width="3" stroke-linejoin="round"/><path d="M62 82 L62 106 Q86 98 110 106 L110 84 Q86 76 62 82 Z" fill="none" stroke="#C8A96B" stroke-width="3" stroke-linejoin="round"/><path d="M60 80 L60 106" stroke="#C8A96B" stroke-width="3" stroke-linecap="round"/></g>
+  <text x="126" y="98" font-family="Hind Siliguri, 'Noto Sans Bengali', sans-serif" font-size="30" font-weight="700" fill="#C8A96B">ইসলামী ব্যাংকিং ডিপ্লোমা</text>
+  <rect x="830" y="64" width="306" height="46" rx="23" fill="#C8A96B"/>
+  <text x="983" y="95" font-family="Hind Siliguri, 'Noto Sans Bengali', sans-serif" font-size="26" font-weight="700" fill="#123B32" text-anchor="middle">ডিআইবি পার্ট ১</text>
+  <text x="84" y="252" font-family="Hind Siliguri, 'Noto Sans Bengali', sans-serif" font-size="82" font-weight="700" fill="#F7F8F5">HPSM কীভাবে করে</text>
+  <text x="84" y="348" font-family="Hind Siliguri, 'Noto Sans Bengali', sans-serif" font-size="56" font-weight="700" fill="#C8A96B">হায়ার পারচেজ আন্ডার শিরকাতুল মেলক</text>
+  <rect x="86" y="386" width="120" height="5" rx="2.5" fill="#C8A96B"/>
+  <text x="84" y="452" font-family="Hind Siliguri, 'Noto Sans Bengali', sans-serif" font-size="34" fill="#E8EDE9">কুরআন · হাদীস · ফিকহ — যৌথ মালিকানা থেকে পূর্ণ মালিকানা</text>
+  <text x="84" y="552" font-family="Hind Siliguri, 'Noto Sans Bengali', sans-serif" font-size="27" fill="#C8A96B">সম্পূর্ণ বিনামূল্যে</text>
+</svg>
