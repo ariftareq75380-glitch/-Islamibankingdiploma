@@ -1709,6 +1709,106 @@ export const islamicNames = [
     "nameBn": "ওয়ারদা",
     "slug": "warda",
     "source": null
+  },
+  {
+    "arabic": "عبد المجيد",
+    "gender": "chele",
+    "letter": "আ",
+    "letterSlug": "aa",
+    "meaning": "মহিমান্বিত সত্তার বান্দা",
+    "nameBn": "আব্দুল মাজিদ",
+    "slug": "abdul-majid",
+    "source": "আল্লাহর গুণবাচক নাম থেকে"
+  },
+  {
+    "arabic": "عبد الباسط",
+    "gender": "chele",
+    "letter": "আ",
+    "letterSlug": "aa",
+    "meaning": "রিজিক প্রসারকারী সত্তার বান্দা",
+    "nameBn": "আব্দুল বাসিত",
+    "slug": "abdul-basit",
+    "source": "আল্লাহর গুণবাচক নাম থেকে"
+  },
+  {
+    "arabic": "مقداد",
+    "gender": "chele",
+    "letter": "ম",
+    "letterSlug": "m",
+    "meaning": "শক্তিশালী",
+    "nameBn": "মিকদাদ",
+    "slug": "miqdad",
+    "source": "সাহাবীর নাম"
+  },
+  {
+    "arabic": "صفوان",
+    "gender": "chele",
+    "letter": "স",
+    "letterSlug": "s",
+    "meaning": "বিশুদ্ধ, মসৃণ পাথর",
+    "nameBn": "সাফওয়ান",
+    "slug": "safwan",
+    "source": "সাহাবীর নাম"
+  },
+  {
+    "arabic": "سعيد",
+    "gender": "chele",
+    "letter": "স",
+    "letterSlug": "s",
+    "meaning": "সুখী, সৌভাগ্যবান",
+    "nameBn": "সাঈদ",
+    "slug": "said",
+    "source": "সাহাবীর নাম"
+  },
+  {
+    "arabic": "نورة",
+    "gender": "meye",
+    "letter": "ন",
+    "letterSlug": "n",
+    "meaning": "আলো",
+    "nameBn": "নুরা",
+    "slug": "nura",
+    "source": null
+  },
+  {
+    "arabic": "ريما",
+    "gender": "meye",
+    "letter": "র",
+    "letterSlug": "r",
+    "meaning": "সাদা হরিণ",
+    "nameBn": "রিমা",
+    "slug": "rima",
+    "source": null
+  },
+  {
+    "arabic": "دانة",
+    "gender": "meye",
+    "letter": "দ",
+    "letterSlug": "da",
+    "meaning": "বড় মূল্যবান মুক্তা",
+    "nameBn": "দানা",
+    "slug": "dana",
+    "source": null
+  },
+  {
+    "arabic": "سعاد",
+    "gender": "meye",
+    "letter": "স",
+    "letterSlug": "s",
+    "meaning": "সুখ, সৌভাগ্য",
+    "nameBn": "সুআদ",
+    "slug": "suad",
+    "source": "সাহাবিয়ার নাম"
+  },
+  {
+    "arabic": "ليان",
+    "gender": "meye",
+    "letter": "ল",
+    "letterSlug": "l",
+    "meaning": "কোমলতা, স্বাচ্ছন্দ্য",
+    "nameBn": "লায়ান",
+    "slug": "layan",
+    "source": null
   }
 ];
 
