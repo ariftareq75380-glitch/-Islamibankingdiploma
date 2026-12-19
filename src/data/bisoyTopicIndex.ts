@@ -140,6 +140,12 @@ export const BISOY_TOPIC_INDEX: BisoyTopicIndexEntry[] = [
     "searchTitle": "পর্দা সম্পর্কে আয়াত ও হাদীস",
     "ayatCount": 14,
     "hadithCount": 15
+  },
+  {
+    "slug": "baiyat",
+    "searchTitle": "বাইয়াত সম্পর্কে আয়াত ও হাদীস",
+    "ayatCount": 10,
+    "hadithCount": 7
   }
 ];
 
