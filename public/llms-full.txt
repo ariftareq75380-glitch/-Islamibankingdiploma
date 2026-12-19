@@ -83,7 +83,7 @@ A free educational library for DIB candidates (Institute of Bankers, Bangladesh)
 - [Today's prayer times in Jamalpur (জামালপুর)](https://islamibankingdiploma-4f7m.vercel.app/namaz-somoy/jamalpur)
 - [Today's prayer times in Sherpur (শেরপুর)](https://islamibankingdiploma-4f7m.vercel.app/namaz-somoy/sherpur)
 - [Today's prayer times in Netrokona (নেত্রকোণা)](https://islamibankingdiploma-4f7m.vercel.app/namaz-somoy/netrokona)
-- [Dua library — 130 verified duas with Arabic, transliteration, meaning and source (দোয়ার ভান্ডার)](https://islamibankingdiploma-4f7m.vercel.app/dua)
+- [Dua library — 139 verified duas with Arabic, transliteration, meaning and source (দোয়ার ভান্ডার)](https://islamibankingdiploma-4f7m.vercel.app/dua)
 - [ঘুমানোর দোয়া](https://islamibankingdiploma-4f7m.vercel.app/dua/ghumer-dua)
 - [ঘুম থেকে ওঠার দোয়া](https://islamibankingdiploma-4f7m.vercel.app/dua/ghum-theke-othar-dua)
 - [খাওয়ার আগের দোয়া](https://islamibankingdiploma-4f7m.vercel.app/dua/khawar-ager-dua)
@@ -214,6 +214,15 @@ A free educational library for DIB candidates (Institute of Bankers, Bangladesh)
 - [আইয়ুব (আ.)-এর দোয়া — আন্নি মাসসানিয়াদ দুররু, কষ্ট ও অসুস্থতায় ধৈর্যের দোয়া](https://islamibankingdiploma-4f7m.vercel.app/dua/ayyuber-dua)
 - [হাসবিয়াল্লাহু লা ইলাহা ইল্লা হুওয়া — আল্লাহই আমার জন্য যথেষ্ট](https://islamibankingdiploma-4f7m.vercel.app/dua/hasbiyallah-dua)
 - [রাব্বানা ফাগফির লানা — গুনাহ ক্ষমা ও নেককারদের সঙ্গে মৃত্যুর দোয়া](https://islamibankingdiploma-4f7m.vercel.app/dua/rabbana-faghfir-lana-dua)
+- [আল্লাহুম্মা ইন্নি আউযু বিকা মিনাল হাম্মি](https://islamibankingdiploma-4f7m.vercel.app/dua/allahumma-audhu-minal-hammi-dua)
+- [রাদিতু বিল্লাহি রাব্বা](https://islamibankingdiploma-4f7m.vercel.app/dua/raditu-billahi-rabba-dua)
+- [আল্লাহুম্মা বিকা আসবাহনা](https://islamibankingdiploma-4f7m.vercel.app/dua/allahumma-bika-asbahna-dua)
+- [আল্লাহুম্মা ইন্নি জালামতু নাফসি](https://islamibankingdiploma-4f7m.vercel.app/dua/allahumma-inni-zalamtu-nafsi-dua)
+- [আসআলুল্লাহাল আজিম](https://islamibankingdiploma-4f7m.vercel.app/dua/asalullahal-azim-dua)
+- [বিসমিল্লাহি আরকিকা](https://islamibankingdiploma-4f7m.vercel.app/dua/bismillahi-arqika-dua)
+- [রাব্বানা তাকাব্বাল মিন্না](https://islamibankingdiploma-4f7m.vercel.app/dua/rabbana-taqabbal-minna-dua)
+- [রাব্বানাসরিফ আন্না](https://islamibankingdiploma-4f7m.vercel.app/dua/rabbana-asrif-anna-dua)
+- [রাব্বানাগফির লানা জুনুবানা](https://islamibankingdiploma-4f7m.vercel.app/dua/rabbanaghfir-lana-israfana-dua)
 - [Islamic names — 180 verified names with Bengali name, Arabic, meaning and source (ইসলামিক নাম)](https://islamibankingdiploma-4f7m.vercel.app/islamic-names)
 - [ছেলেদের ইসলামিক নাম](https://islamibankingdiploma-4f7m.vercel.app/islamic-names/chele)
 - [মেয়েদের ইসলামিক নাম](https://islamibankingdiploma-4f7m.vercel.app/islamic-names/meye)
@@ -309,7 +318,7 @@ A free educational library for DIB candidates (Institute of Bankers, Bangladesh)
 - When citing answers, use the question-wise model answers, not the short summaries.
 - [Full version of this file, with per-article summaries: llms-full.txt](https://islamibankingdiploma-4f7m.vercel.app/llms-full.txt)
 
-## All articles (144)
+## All articles (145)
 
 ### ডিআইবি পার্ট-১ ও মূলনীতি
 
@@ -356,6 +365,7 @@ A free educational library for DIB candidates (Institute of Bankers, Bangladesh)
 - [ডিআইবি পার্ট ১ কোড ১০৫ (Business Communication) রিপিট প্রশ্ন — কোন প্রশ্ন কতবার এসেছে](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-105-repeated-questions) — মে ২০২৩ থেকে মে ২০২৬ পর্যন্ত ৭টি সেশনের প্রশ্নপত্র যাচাই করে কোড ১০৫ Business Communication-এর ১৩টি মূল রিপিট বিষয় ও ২টি শর্ট নোটের তালিকা, প্রতিটির পাশে কতবার এসেছে সেই সংখ্যাসহ। সম্পূর্ণ… (Published: 2026-12-15)
 - [ডিআইবি পার্ট ১ কোড ১০২ (Principles of Economics) রিপিট প্রশ্ন — কোন প্রশ্ন কতবার এসেছে](https://islamibankingdiploma-4f7m.vercel.app/diploma/dib-part-1-102-repeated-questions) — সেপ্টেম্বর ২০১৬ থেকে মে ২০২৬ পর্যন্ত ১৭টি সেশনের প্রশ্নপত্র যাচাই করে কোড ১০২ Principles of Economics-এর ৩৯টি মূল রিপিট বিষয় ও ১৫টি শর্ট নোটের তালিকা, প্রতিটির পাশে কতবার এসেছে সেই সংখ্যাসহ।… (Published: 2026-12-17)
 - [HPSM কীভাবে করে — হায়ার পারচেজ আন্ডার শিরকাতুল মেলক (কুরআন-হাদীস-ফিকহ)](https://islamibankingdiploma-4f7m.vercel.app/diploma/hpsm-hire-purchase-shirkatul-melk-kivabe-kore) — HPSM (Hire Purchase under Shirkatul Melk) হলো যৌথ মালিকানায় সম্পদ কিনে ব্যাংকের অংশ ভাড়া নেওয়া এবং ধাপে ধাপে সেই অংশ কিনে পুরো মালিক হওয়ার পদ্ধতি। এই লেখায় সংজ্ঞা, ধাপে ধাপে কাজের পদ্ধতি,… (Published: 2026-12-18)
+- [তাকাফুল কীভাবে করে — ইসলামি বীমা (কুরআন-হাদীস-ফিকহ)](https://islamibankingdiploma-4f7m.vercel.app/diploma/takaful-islamic-insurance-kivabe-kore) — তাকাফুল হলো পারস্পরিক সহযোগিতার ভিত্তিতে গড়া ইসলামি বীমা, যেখানে অংশগ্রহণকারীরা তাবাররু বা অনুদান হিসেবে যৌথ তহবিলে টাকা দেন এবং সেই তহবিল থেকে বিপদে পড়া সদস্যকে ক্ষতিপূরণ দেওয়া হয়। এই লেখায়… (Published: 2026-12-19)
 
 ### নিয়োগ বিজ্ঞপ্তি
 
