@@ -16,6 +16,17 @@ export const examMeta = [
     "passPercent": 40,
     "sourceBn": "NTRCA প্রিলিমিনারি প্রশ্নব্যাংক (৬ষ্ঠ–১৮তম) — যাচাই করা প্রশ্ন",
     "questionCount": 20
+  },
+  {
+    "slug": "army-rco-english-pdf1-20-mcq",
+    "titleBn": "বাংলাদেশ সেনাবাহিনী — ধর্মীয় পরামর্শদানকারী কর্মকর্তা পদে নিয়োগ পরীক্ষা: English PDF-১ (২০টি MCQ)",
+    "titleEn": "Bangladesh Army — Religious Counselling Officer Recruitment Exam: English PDF-1 (20 MCQs)",
+    "descriptionBn": "বাংলাদেশ সেনাবাহিনীর ধর্মীয় পরামর্শদানকারী কর্মকর্তা পদের প্রস্তুতির জন্য PDF-১ (Tense, Right Form of Verbs ও Subject–Verb Agreement)-এর উপর ২০টি MCQ। মূল পরীক্ষা লিখিত হবে; এই MCQ শুধু অনুশীলন ও নিজের অবস্থান যাচাইয়ের জন্য।",
+    "durationMinutes": 20,
+    "negativeMarking": 0,
+    "passPercent": 40,
+    "sourceBn": "PDF-১-এর নিয়মের ভিত্তিতে তৈরি মডেল প্রশ্ন",
+    "questionCount": 20
   }
 ];
 

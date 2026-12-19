@@ -310,5 +310,277 @@
         "explanation": "ফিফা বিশ্বকাপের ২৩তম আসর ২০২৬ সালে যৌথভাবে যুক্তরাষ্ট্র, কানাডা ও মেক্সিকোতে অনুষ্ঠিত হয়; প্রথমবার দলের সংখ্যা ৩২ থেকে বেড়ে ৪৮ হয়।"
       }
     ]
+  },
+  {
+    "slug": "army-rco-english-pdf1-20-mcq",
+    "titleBn": "বাংলাদেশ সেনাবাহিনী — ধর্মীয় পরামর্শদানকারী কর্মকর্তা পদে নিয়োগ পরীক্ষা: English PDF-১ (২০টি MCQ)",
+    "titleEn": "Bangladesh Army — Religious Counselling Officer Recruitment Exam: English PDF-1 (20 MCQs)",
+    "descriptionBn": "বাংলাদেশ সেনাবাহিনীর ধর্মীয় পরামর্শদানকারী কর্মকর্তা পদের প্রস্তুতির জন্য PDF-১ (Tense, Right Form of Verbs ও Subject–Verb Agreement)-এর উপর ২০টি MCQ। মূল পরীক্ষা লিখিত হবে; এই MCQ শুধু অনুশীলন ও নিজের অবস্থান যাচাইয়ের জন্য।",
+    "durationMinutes": 20,
+    "negativeMarking": 0,
+    "passPercent": 40,
+    "sourceBn": "PDF-১-এর নিয়মের ভিত্তিতে তৈরি মডেল প্রশ্ন",
+    "questions": [
+      {
+        "id": "army-eng1-1",
+        "subject": "English",
+        "question": "The imam ___ the Fajr prayer every day.",
+        "options": [
+          "lead",
+          "leads",
+          "leading",
+          "led"
+        ],
+        "correctIndex": 1,
+        "explanation": "Subject একবচন (The imam), অভ্যাস বোঝাতে Present Indefinite, তাই verb-এর সঙ্গে s/es যোগ হয়ে leads।"
+      },
+      {
+        "id": "army-eng1-2",
+        "subject": "English",
+        "question": "The soldiers ___ their duty sincerely since morning.",
+        "options": [
+          "has been doing",
+          "have been doing",
+          "does",
+          "did yesterday"
+        ],
+        "correctIndex": 1,
+        "explanation": "Soldiers বহুবচন এবং since morning থাকায় Present Perfect Continuous: have been + verb-ing।"
+      },
+      {
+        "id": "army-eng1-3",
+        "subject": "English",
+        "question": "If the muezzin calls the adhan, the worshippers ___ to the mosque.",
+        "options": [
+          "will come",
+          "would come",
+          "came",
+          "comes"
+        ],
+        "correctIndex": 0,
+        "explanation": "ভবিষ্যতের সম্ভাব্য শর্তে If + Present Indefinite, মূল বাক্যে will + verb-এর মূল রূপ।"
+      },
+      {
+        "id": "army-eng1-4",
+        "subject": "English",
+        "question": "The Quran ___ guidance for mankind.",
+        "options": [
+          "provide",
+          "provides",
+          "providing",
+          "are providing"
+        ],
+        "correctIndex": 1,
+        "explanation": "The Quran একবচন subject, তাই provides।"
+      },
+      {
+        "id": "army-eng1-5",
+        "subject": "English",
+        "question": "Each of the cadets ___ a copy of the holy Quran.",
+        "options": [
+          "have",
+          "has",
+          "are having",
+          "were"
+        ],
+        "correctIndex": 1,
+        "explanation": "Each of-এর পর noun বহুবচন হলেও আসল subject Each একবচন, তাই has।"
+      },
+      {
+        "id": "army-eng1-6",
+        "subject": "English",
+        "question": "The religious counsellor advised the soldiers ___ patient in hardship.",
+        "options": [
+          "be",
+          "to be",
+          "being",
+          "been"
+        ],
+        "correctIndex": 1,
+        "explanation": "Advise somebody to do something গঠনে to + verb-এর মূল রূপ হয়।"
+      },
+      {
+        "id": "army-eng1-7",
+        "subject": "English",
+        "question": "No sooner had the imam finished the prayer ___ the rain started.",
+        "options": [
+          "when",
+          "than",
+          "then",
+          "that"
+        ],
+        "correctIndex": 1,
+        "explanation": "No sooner had ... than একটি নির্দিষ্ট গঠন।"
+      },
+      {
+        "id": "army-eng1-8",
+        "subject": "English",
+        "question": "The quality of the dates ___ very good.",
+        "options": [
+          "are",
+          "is",
+          "were",
+          "have"
+        ],
+        "correctIndex": 1,
+        "explanation": "আসল subject The quality একবচন; of the dates অংশটি subject নয়, তাই is।"
+      },
+      {
+        "id": "army-eng1-9",
+        "subject": "English",
+        "question": "He ___ reciting the Quran when I entered the mosque.",
+        "options": [
+          "is",
+          "was",
+          "are",
+          "be"
+        ],
+        "correctIndex": 1,
+        "explanation": "অতীতে একটি কাজ চলছিল বোঝাতে Past Continuous: was + verb-ing।"
+      },
+      {
+        "id": "army-eng1-10",
+        "subject": "English",
+        "question": "Neither the officer nor his soldiers ___ present at the parade.",
+        "options": [
+          "was",
+          "were",
+          "is",
+          "has"
+        ],
+        "correctIndex": 1,
+        "explanation": "Neither...nor-এ verb কাছের subject অনুযায়ী হয়; soldiers বহুবচন, অতীত প্রসঙ্গে were।"
+      },
+      {
+        "id": "army-eng1-11",
+        "subject": "English",
+        "question": "The Prophet (SM) said that honesty ___ the best policy.",
+        "options": [
+          "was",
+          "is",
+          "were",
+          "had been"
+        ],
+        "correctIndex": 1,
+        "explanation": "চিরন্তন সত্য মূল বাক্যে Past হলেও Present Indefinite-এ থাকে।"
+      },
+      {
+        "id": "army-eng1-12",
+        "subject": "English",
+        "question": "It is high time we ___ for the written examination.",
+        "options": [
+          "prepare",
+          "prepared",
+          "prepares",
+          "will prepare"
+        ],
+        "correctIndex": 1,
+        "explanation": "It is high time-এর পর Past Indefinite হয়।"
+      },
+      {
+        "id": "army-eng1-13",
+        "subject": "English",
+        "question": "The mosque ___ by the army engineers last year.",
+        "options": [
+          "built",
+          "was built",
+          "builds",
+          "building"
+        ],
+        "correctIndex": 1,
+        "explanation": "Passive voice-এ be-verb + past participle; last year থাকায় was built।"
+      },
+      {
+        "id": "army-eng1-14",
+        "subject": "English",
+        "question": "A number of worshippers ___ in the mosque now.",
+        "options": [
+          "is",
+          "are",
+          "was",
+          "has"
+        ],
+        "correctIndex": 1,
+        "explanation": "A number of মানে অনেক, তাই বহুবচন verb are।"
+      },
+      {
+        "id": "army-eng1-15",
+        "subject": "English",
+        "question": "The number of students in the madrasa ___ increasing.",
+        "options": [
+          "are",
+          "is",
+          "were",
+          "have"
+        ],
+        "correctIndex": 1,
+        "explanation": "The number of একবচন ধারণা দেয়, তাই is।"
+      },
+      {
+        "id": "army-eng1-16",
+        "subject": "English",
+        "question": "Had I known the rule, I ___ the answer correctly.",
+        "options": [
+          "would write",
+          "would have written",
+          "will write",
+          "write"
+        ],
+        "correctIndex": 1,
+        "explanation": "Had দিয়ে শুরু হওয়া Third Conditional-এ would have + past participle হয়।"
+      },
+      {
+        "id": "army-eng1-17",
+        "subject": "English",
+        "question": "The imam as well as the muazzin ___ arrived.",
+        "options": [
+          "have",
+          "has",
+          "are",
+          "were"
+        ],
+        "correctIndex": 1,
+        "explanation": "As well as subject বদলায় না; মূল subject The imam একবচন, তাই has।"
+      },
+      {
+        "id": "army-eng1-18",
+        "subject": "English",
+        "question": "Avoid ___ lies, for Islam forbids falsehood.",
+        "options": [
+          "tell",
+          "telling",
+          "to tell",
+          "told"
+        ],
+        "correctIndex": 1,
+        "explanation": "Avoid-এর পর verb-ing হয়।"
+      },
+      {
+        "id": "army-eng1-19",
+        "subject": "English",
+        "question": "By next Ramadan, he ___ the memorisation of ten surahs.",
+        "options": [
+          "will complete",
+          "will have completed",
+          "completes",
+          "completed yesterday"
+        ],
+        "correctIndex": 1,
+        "explanation": "ভবিষ্যতের নির্দিষ্ট সময়ের আগে কাজ শেষ হবে বোঝাতে Future Perfect: will have + past participle।"
+      },
+      {
+        "id": "army-eng1-20",
+        "subject": "English",
+        "question": "Mathematics ___ difficult, but regular practice makes it easy.",
+        "options": [
+          "are",
+          "is",
+          "were",
+          "have"
+        ],
+        "correctIndex": 1,
+        "explanation": "Mathematics দেখতে বহুবচন মনে হলেও বিষয়ের নাম হিসেবে একবচন, তাই is।"
+      }
+    ]
   }
 ]

@@ -254,7 +254,7 @@ export const ExamPage: React.FC<ExamPageProps> = ({ slug, lang, onNavigateUrl })
           <div className="bg-gradient-to-br from-emerald-800 via-[#123B32] to-emerald-900 text-white p-6 sm:p-8">
             <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#E3C565] mb-2">
               <Award className="w-3.5 h-3.5" />
-              <span>NTRCA · {lang === 'bn' ? 'প্রিলিমিনারি' : 'Preliminary'}</span>
+              <span>{exam.slug.startsWith('army-') ? (lang === 'bn' ? 'বাংলাদেশ সেনাবাহিনী · ধর্মীয় পরামর্শদানকারী কর্মকর্তা' : 'Bangladesh Army · Religious Counselling Officer') : <>NTRCA · {lang === 'bn' ? 'প্রিলিমিনারি' : 'Preliminary'}</>}</span>
             </div>
             <h1 className="text-xl sm:text-2xl font-extrabold leading-snug mb-2">
               {lang === 'bn' ? exam.titleBn : exam.titleEn}
