@@ -128,12 +128,24 @@ import {
 
 export default function App() {
   // Primary state
-  const [activeTab, setActiveTab] = useState<ActiveTab>(() =>
-    // Deep link to /medha renders Medha first — no homepage flash/CLS
-    // while the route-sync effect runs (19 Dec 2026 perf fix).
-    typeof window !== 'undefined' && /^\/medha(\/|$)/.test(window.location.pathname) ? 'medha'
-    : typeof window !== 'undefined' && /^\/namaz-somoy(\/|$)/.test(window.location.pathname) ? 'namaz-somoy' : 'home'
-  );
+  const [activeTab, setActiveTab] = useState<ActiveTab>(() => {
+    // Deep link renders its own page first — no homepage flash and no
+    // heavy homepage chunks competing on slow mobile (19-20 Dec perf).
+    if (typeof window === 'undefined') return 'home';
+    const seg = window.location.pathname.split('/')[1] || '';
+    const direct: Record<string, ActiveTab> = {
+      medha: 'medha', 'namaz-somoy': 'namaz-somoy', dua: 'dua',
+      'islamic-names': 'islamic-names', 'hajj-umrah': 'hajj-umrah',
+      'ajker-hadis': 'ajker-hadis', 'bisoy-ayat-hadis': 'bisoy-ayat-hadis',
+      exam: 'exam', 'zakat-calculator': 'zakat-calculator',
+      'ramadan-calendar-2027': 'ramadan-calendar-2027',
+      'job-circulars': 'job-circulars', 'education-news': 'education-news',
+      'pdf-library': 'pdf-library', articles: 'articles', diploma: 'diploma',
+      'previous-questions': 'previous-questions', 'submit-article': 'submit-article',
+      subject: 'subject', faq: 'faq',
+    };
+    return direct[seg] || 'home';
+  });
   const [lang, setLang] = useState<'bn' | 'en'>('bn'); // Default to Bengali as primary audience is Bangladesh
   const [resources, setResources] = useState<PdfResource[]>(() => StorageService.getSyncResources());
   const [articles, setArticles] = useState<Article[]>(() => StorageService.getSyncArticles());
@@ -203,19 +215,39 @@ export default function App() {
     return m && isPrayerDistrictId(m[1]) ? m[1] : null;
   });
   // Dua library state: the slug of the open dua (/dua/:slug), null for the hub.
-  const [duaSlug, setDuaSlug] = useState<string | null>(null);
+  const [duaSlug, setDuaSlug] = useState<string | null>(() => {
+    if (typeof window === 'undefined') return null;
+    const m = window.location.pathname.match(/^\/dua\/([^/]+)/);
+    return m ? m[1] : null;
+  });
   // Bisoy ayat-hadith state: the slug of the open topic
   // (/bisoy-ayat-hadis/:slug), null for the hub.
-  const [bisoySlug, setBisoySlug] = useState<string | null>(null);
+  const [bisoySlug, setBisoySlug] = useState<string | null>(() => {
+    if (typeof window === 'undefined') return null;
+    const m = window.location.pathname.match(/^\/bisoy-ayat-hadis\/([^/]+)/);
+    return m ? m[1] : null;
+  });
   // Islamic names state: the sub-path after /islamic-names ('', 'chele',
   // 'meye', 'chele/aa', ...), null when not on the names pages.
-  const [namesSubpath, setNamesSubpath] = useState<string | null>(null);
+  const [namesSubpath, setNamesSubpath] = useState<string | null>(() => {
+    if (typeof window === 'undefined') return null;
+    const m = window.location.pathname.match(/^\/islamic-names\/(.+)$/);
+    return m ? m[1] : null;
+  });
   // Hajj & Umrah guide state: the slug of the open step
   // (/hajj-umrah/:slug), null for the hub.
-  const [hajjSlug, setHajjSlug] = useState<string | null>(null);
+  const [hajjSlug, setHajjSlug] = useState<string | null>(() => {
+    if (typeof window === 'undefined') return null;
+    const m = window.location.pathname.match(/^\/hajj-umrah\/([^/]+)/);
+    return m ? m[1] : null;
+  });
   // Exam portal state: the slug of the open exam (/exam/:slug), null
   // for the hub.
-  const [examSlug, setExamSlug] = useState<string | null>(null);
+  const [examSlug, setExamSlug] = useState<string | null>(() => {
+    if (typeof window === 'undefined') return null;
+    const m = window.location.pathname.match(/^\/exam\/([^/]+)/);
+    return m ? m[1] : null;
+  });
   // Medha series state: the slug of the open book (/medha/:slug), null for the hub.
   const [medhaSlug, setMedhaSlug] = useState<string | null>(() => {
     if (typeof window === 'undefined') return null;
@@ -308,7 +340,7 @@ export default function App() {
           loadAllData({ background: true }).catch(() => {});
         });
       });
-    } else if (/^\/(medha|namaz-somoy)(\/|$)/.test(window.location.pathname)) {
+    } else if (/^\/(medha|namaz-somoy|dua|islamic-names|hajj-umrah|ajker-hadis|bisoy-ayat-hadis|exam|zakat-calculator|ramadan-calendar-2027)(\/|$)/.test(window.location.pathname)) {
       // Medha hub needs no articles/resources — defer the full load so
       // it does not compete with covers/chunk on slow mobile (19 Dec).
       const t = setTimeout(() => loadAllData({ background: true }).catch(() => {}), 3000);
