@@ -27,6 +27,7 @@ const bn = (n: number) => toBengaliNumerals(n.toLocaleString('en-US'));
 function useDownloadCount(fileName: string): number | null {
   const [count, setCount] = useState<number | null>(null);
   useEffect(() => {
+    if (!fileName) return;
     let cancelled = false;
     const load = () => {
       StorageService.getPdfDownloadCount(fileName).then((c) => {
@@ -47,8 +48,9 @@ function useDownloadCount(fileName: string): number | null {
   return count;
 }
 
-const DownloadButton: React.FC<{ book: MedhaBook; big?: boolean }> = ({ book, big }) => {
-  const count = useDownloadCount(book.fileName);
+const DownloadButton: React.FC<{ book: MedhaBook; big?: boolean; count?: number | null }> = ({ book, big, count: countProp }) => {
+  const fetched = useDownloadCount(countProp === undefined ? book.fileName : '');
+  const count = countProp === undefined ? fetched : countProp;
   return (
     <div>
       <a
@@ -72,9 +74,11 @@ const DownloadButton: React.FC<{ book: MedhaBook; big?: boolean }> = ({ book, bi
   );
 };
 
-const BookCard: React.FC<{ book: MedhaBook; onNavigateUrl: (path: string) => void }> = ({
+const BookCard: React.FC<{ book: MedhaBook; onNavigateUrl: (path: string) => void; eager?: boolean; count?: number | null }> = ({
   book,
   onNavigateUrl,
+  eager,
+  count,
 }) => (
   <article className="bg-gradient-to-b from-white to-amber-50 border-2 border-[#C8A96B] rounded-2xl shadow-sm overflow-hidden flex flex-col">
     <button
@@ -85,7 +89,9 @@ const BookCard: React.FC<{ book: MedhaBook; onNavigateUrl: (path: string) => voi
       <img
         src={medhaCoverUrl(book)}
         alt={`${book.titleBn} বইয়ের কাভার`}
-        loading="lazy"
+        loading={eager ? "eager" : "lazy"}
+        fetchPriority={eager ? "high" : "auto"}
+        decoding="async"
         className="w-full aspect-[1240/1754] object-cover bg-emerald-50"
       />
     </button>
@@ -104,7 +110,7 @@ const BookCard: React.FC<{ book: MedhaBook; onNavigateUrl: (path: string) => voi
         <span>{bn(book.sizeMb)} MB</span>
       </p>
       <p className="text-xs text-stone-600 leading-relaxed grow">{book.descriptionBn}</p>
-      <DownloadButton book={book} />
+      <DownloadButton book={book} count={count} />
     </div>
   </article>
 );
@@ -112,6 +118,15 @@ const BookCard: React.FC<{ book: MedhaBook; onNavigateUrl: (path: string) => voi
 export const MedhaPage: React.FC<MedhaPageProps> = ({ slug, onNavigateUrl }) => {
   const book = slug ? getMedhaBookBySlug(slug) : undefined;
   const totalQuestions = MEDHA_BOOKS.reduce((s, b) => s + b.questions, 0);
+  const [counts, setCounts] = useState<Record<string, number>>({});
+  useEffect(() => {
+    let cancelled = false;
+    const load = () => StorageService.getPdfDownloadCounts(MEDHA_BOOKS.map((b) => b.fileName))
+      .then((c) => { if (!cancelled) setCounts(c); });
+    load();
+    window.addEventListener('ikl:pdf-download-recorded', load);
+    return () => { cancelled = true; window.removeEventListener('ikl:pdf-download-recorded', load); };
+  }, []);
 
   if (slug && book) {
     const others = MEDHA_BOOKS.filter((b) => b.slug !== book.slug);
@@ -130,6 +145,7 @@ export const MedhaPage: React.FC<MedhaPageProps> = ({ slug, onNavigateUrl }) => 
               <img
                 src={medhaCoverUrl(book)}
                 alt={`${book.titleBn} বইয়ের কাভার`}
+                fetchPriority="high"
                 className="w-48 sm:w-60 mx-auto sm:mx-0 rounded-xl shadow-md aspect-[1240/1754] object-cover bg-white"
               />
               <div className="grow">
@@ -157,7 +173,7 @@ export const MedhaPage: React.FC<MedhaPageProps> = ({ slug, onNavigateUrl }) => 
           </h2>
           <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
             {others.map((b) => (
-              <BookCard key={b.slug} book={b} onNavigateUrl={onNavigateUrl} />
+              <BookCard key={b.slug} book={b} onNavigateUrl={onNavigateUrl} count={counts[b.fileName] ?? null} />
             ))}
           </div>
         </div>
@@ -180,8 +196,8 @@ export const MedhaPage: React.FC<MedhaPageProps> = ({ slug, onNavigateUrl }) => 
           </p>
         </div>
         <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-4 mt-6">
-          {MEDHA_BOOKS.map((b) => (
-            <BookCard key={b.slug} book={b} onNavigateUrl={onNavigateUrl} />
+          {MEDHA_BOOKS.map((b, i) => (
+            <BookCard key={b.slug} book={b} onNavigateUrl={onNavigateUrl} eager={i < 2} count={counts[b.fileName] ?? null} />
           ))}
         </div>
         <p className="text-center text-xs text-stone-500 mt-8">

@@ -1117,6 +1117,18 @@ export const StorageService = {
     }
   },
 
+  async getPdfDownloadCounts(resourceKeys: string[]): Promise<Record<string, number>> {
+    if (!resourceKeys.length) return {};
+    try {
+      const { data, error } = await supabase
+        .from('resource_download_counts')
+        .select('resource_key, download_count')
+        .in('resource_key', resourceKeys);
+      if (error || !data) return {};
+      return Object.fromEntries(data.map((r: any) => [r.resource_key, Number(r.download_count) || 0]));
+    } catch { return {}; }
+  },
+
   // --- Article "helpful" reactions (degrades silently) ---
   // Counts live in public.article_reaction_counts, created by
   // supabase/migrations/20261120_article_reactions.sql (must be run once

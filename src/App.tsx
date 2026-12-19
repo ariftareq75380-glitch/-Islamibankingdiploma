@@ -128,7 +128,11 @@ import {
 
 export default function App() {
   // Primary state
-  const [activeTab, setActiveTab] = useState<ActiveTab>('home');
+  const [activeTab, setActiveTab] = useState<ActiveTab>(() =>
+    // Deep link to /medha renders Medha first — no homepage flash/CLS
+    // while the route-sync effect runs (19 Dec 2026 perf fix).
+    typeof window !== 'undefined' && /^\/medha(\/|$)/.test(window.location.pathname) ? 'medha' : 'home'
+  );
   const [lang, setLang] = useState<'bn' | 'en'>('bn'); // Default to Bengali as primary audience is Bangladesh
   const [resources, setResources] = useState<PdfResource[]>(() => StorageService.getSyncResources());
   const [articles, setArticles] = useState<Article[]>(() => StorageService.getSyncArticles());
@@ -208,7 +212,11 @@ export default function App() {
   // for the hub.
   const [examSlug, setExamSlug] = useState<string | null>(null);
   // Medha series state: the slug of the open book (/medha/:slug), null for the hub.
-  const [medhaSlug, setMedhaSlug] = useState<string | null>(null);
+  const [medhaSlug, setMedhaSlug] = useState<string | null>(() => {
+    if (typeof window === 'undefined') return null;
+    const m = window.location.pathname.match(/^\/medha\/([^/]+)/);
+    return m ? m[1] : null;
+  });
   // Where the article reader returns to on back: a subject hub path when the
   // article was opened from a hub, null otherwise (home / list fallback).
   const [articleReturnPath, setArticleReturnPath] = useState<string | null>(null);
@@ -295,6 +303,11 @@ export default function App() {
           loadAllData({ background: true }).catch(() => {});
         });
       });
+    } else if (/^\/medha(\/|$)/.test(window.location.pathname)) {
+      // Medha hub needs no articles/resources — defer the full load so
+      // it does not compete with covers/chunk on slow mobile (19 Dec).
+      const t = setTimeout(() => loadAllData({ background: true }).catch(() => {}), 3000);
+      return () => { clearTimeout(t); clearLoadingWatchdog(); };
     } else {
       loadAllData({ background: true }).catch(() => {});
     }
