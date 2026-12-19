@@ -5,7 +5,15 @@ import { PdfResource, Article, SiteSettings, AppSettings } from '../types';
 // bundle every visitor downloads.
 import { initialSiteSettings, defaultAppSettings } from '../data/mockData';
 import contentData from '../data/content.json';
-import { supabase } from '../utils/supabase';
+// Lazy Supabase (20 Dec 2026 perf guard): the 217 KB client must NOT be
+// in the initial bundle every visitor downloads. It loads on first
+// actual data/auth use, after first paint. Do not re-add a static
+// import here or in App.tsx — scripts/check-perf-budget.mjs fails.
+let supabasePromise: Promise<any> | null = null;
+const getSupabase = (): Promise<any> => {
+  if (!supabasePromise) supabasePromise = import('../utils/supabase').then((m) => m.supabase);
+  return supabasePromise;
+};
 import { todayDateKey, type QuizQuestion } from '../data/quizQuestions';
 
 // Production console noise: the data-source diagnostics in this file
@@ -145,7 +153,7 @@ export const StorageService = {
   // No DB change is needed: the table is small and the filter works.
   async getArticleBySlug(slug: string): Promise<Article | null> {
     try {
-      const { data, error } = await supabase
+      const { data, error } = await (await getSupabase())
         .from('articles')
         .select('id, data, is_highlighted, is_published, summary, category, author, cover_image, pdf_url, updated_at')
         .eq('data->>slug', slug)
@@ -169,7 +177,7 @@ export const StorageService = {
 
   async getArticles(): Promise<Article[]> {
     try {
-      const { data, error } = await supabase
+      const { data, error } = await (await getSupabase())
         .from('articles')
         .select('id, data, is_highlighted, is_published, summary, category, author, cover_image, pdf_url, updated_at')
         // The seed test article is excluded server-side so its bytes
@@ -223,7 +231,7 @@ export const StorageService = {
   // would double-transfer the 105 book's ~297 KB base64 cover.
   async getArticlesLight(): Promise<Article[]> {
     try {
-      const { data, error } = await supabase
+      const { data, error } = await (await getSupabase())
         .from('articles')
         .select(
           'id, data->>slug, data->>title, data->>titleBn, data->>category, data->>categoryBn, ' +
@@ -278,7 +286,7 @@ export const StorageService = {
   // [] on any error — callers fall back to the old substring search.
   async getArticlesSearchText(): Promise<ArticleSearchText[]> {
     try {
-      const { data, error } = await supabase
+      const { data, error } = await (await getSupabase())
         .from('articles')
         .select(
           'data->>slug, data->>title, data->>titleBn, data->>summary, data->>summaryBn, ' +
@@ -314,7 +322,7 @@ export const StorageService = {
 
   async getPdfResources(): Promise<PdfResource[]> {
     try {
-      const { data, error } = await supabase
+      const { data, error } = await (await getSupabase())
         .from('resources')
         .select('data');
 
@@ -348,7 +356,7 @@ export const StorageService = {
 
   async getSiteSettings(): Promise<SiteSettings> {
     try {
-      const { data, error } = await supabase
+      const { data, error } = await (await getSupabase())
         .from('site_settings')
         .select('data')
         .maybeSingle();
@@ -381,7 +389,7 @@ export const StorageService = {
   async getAppSettings(): Promise<AppSettings> {
     try {
       // 1. Try querying app_settings table first
-      const { data, error } = await supabase
+      const { data, error } = await (await getSupabase())
         .from('app_settings')
         .select('*')
         .limit(1)
@@ -425,7 +433,7 @@ export const StorageService = {
       };
 
       // 1. Upsert to app_settings
-      const { error: appErr } = await supabase
+      const { error: appErr } = await (await getSupabase())
         .from('app_settings')
         .upsert(payload);
 
@@ -436,7 +444,7 @@ export const StorageService = {
       // 2. Also sync to site_settings
       try {
         const currentSite = await this.getSiteSettings();
-        await supabase
+        await (await getSupabase())
           .from('site_settings')
           .upsert({
             id: 'default',
@@ -509,7 +517,7 @@ export const StorageService = {
   // --- Admin Supabase Write & Delete Functions (Task 2 & Task 3) ---
 
   async saveArticleToSupabase(article: Article, opts?: { allowPdfClear?: boolean }): Promise<{ success: boolean; message: string }> {
-    const { data: { session } } = await supabase.auth.getSession();
+    const { data: { session } } = await (await getSupabase()).auth.getSession();
     if (!session) {
       return { success: false, message: 'প্রথমে লগইন করুন' };
     }
@@ -523,7 +531,7 @@ export const StorageService = {
     // has no existing row, so pdfUrl stays null for it.
     if (!pdfUrl && !opts?.allowPdfClear) {
       try {
-        const { data: existing } = await supabase
+        const { data: existing } = await (await getSupabase())
           .from('articles')
           .select('pdf_url')
           .eq('id', article.id)
@@ -537,7 +545,7 @@ export const StorageService = {
       }
     }
 
-    const { error } = await supabase.from('articles').upsert({
+    const { error } = await (await getSupabase()).from('articles').upsert({
       id: article.id,
       data: { ...article, featured: article.featured === true, pdfUrl, pdf_url: pdfUrl },
       is_highlighted: article.featured === true,
@@ -565,7 +573,7 @@ export const StorageService = {
   // --- Supabase Storage Bucket Upload Helpers ---
   async uploadPdfToStorage(file: File, folder: string = 'articles'): Promise<{ success: boolean; url?: string; error?: string }> {
     try {
-      const { data: { session } } = await supabase.auth.getSession();
+      const { data: { session } } = await (await getSupabase()).auth.getSession();
       if (!session) {
         return { success: false, error: 'প্রথমে লগইন করুন' };
       }
@@ -581,7 +589,7 @@ export const StorageService = {
       const cleanFileName = file.name.replace(/\.[^/.]+$/, '').replace(/[^a-zA-Z0-9_-]/g, '_');
       const filePath = `${folder}/${Date.now()}_${cleanFileName}.${fileExt}`;
 
-      const { error: uploadError } = await supabase.storage
+      const { error: uploadError } = await (await getSupabase()).storage
         .from('pdfs')
         .upload(filePath, file, {
           cacheControl: '3600',
@@ -593,7 +601,7 @@ export const StorageService = {
         return { success: false, error: uploadError.message };
       }
 
-      const { data: { publicUrl } } = supabase.storage
+      const { data: { publicUrl } } = (await getSupabase()).storage
         .from('pdfs')
         .getPublicUrl(filePath);
 
@@ -605,7 +613,7 @@ export const StorageService = {
 
   async uploadCoverToStorage(file: File): Promise<{ success: boolean; url?: string; error?: string }> {
     try {
-      const { data: { session } } = await supabase.auth.getSession();
+      const { data: { session } } = await (await getSupabase()).auth.getSession();
       if (!session) {
         return { success: false, error: 'প্রথমে লগইন করুন' };
       }
@@ -621,7 +629,7 @@ export const StorageService = {
       const cleanFileName = file.name.replace(/\.[^/.]+$/, '').replace(/[^a-zA-Z0-9_-]/g, '_');
       const filePath = `covers/${Date.now()}_${cleanFileName}.${fileExt}`;
 
-      const { error: uploadError } = await supabase.storage
+      const { error: uploadError } = await (await getSupabase()).storage
         .from('covers')
         .upload(filePath, file, {
           cacheControl: '3600',
@@ -633,7 +641,7 @@ export const StorageService = {
         return { success: false, error: uploadError.message };
       }
 
-      const { data: { publicUrl } } = supabase.storage
+      const { data: { publicUrl } } = (await getSupabase()).storage
         .from('covers')
         .getPublicUrl(filePath);
 
@@ -644,7 +652,7 @@ export const StorageService = {
   },
 
   async saveResourceToSupabase(resource: PdfResource): Promise<{ success: boolean; message: string }> {
-    const { data: { session } } = await supabase.auth.getSession();
+    const { data: { session } } = await (await getSupabase()).auth.getSession();
     if (!session) {
       return { success: false, message: 'প্রথমে লগইন করুন' };
     }
@@ -655,7 +663,7 @@ export const StorageService = {
     let resourceToSave = resource;
     if (!resource.pdfFileUrl) {
       try {
-        const { data: existing } = await supabase
+        const { data: existing } = await (await getSupabase())
           .from('resources')
           .select('data')
           .eq('id', resource.id)
@@ -669,7 +677,7 @@ export const StorageService = {
       }
     }
 
-    const { error } = await supabase.from('resources').upsert({
+    const { error } = await (await getSupabase()).from('resources').upsert({
       id: resourceToSave.id,
       data: resourceToSave,
       updated_at: new Date().toISOString()
@@ -683,7 +691,7 @@ export const StorageService = {
   },
 
   async deleteArticleFromSupabase(id: string, pdfUrl?: string, coverImage?: string): Promise<{ success: boolean; message: string }> {
-    const { data: { session } } = await supabase.auth.getSession();
+    const { data: { session } } = await (await getSupabase()).auth.getSession();
     if (!session) {
       return { success: false, message: 'প্রথমে লগইন করুন' };
     }
@@ -703,7 +711,7 @@ export const StorageService = {
 
         if (filePath) {
           filePath = filePath.split('?')[0];
-          await supabase.storage.from('pdfs').remove([filePath]);
+          await (await getSupabase()).storage.from('pdfs').remove([filePath]);
         }
       } catch (err: any) {
         devWarn('[StorageService] Notice deleting PDF file:', err?.message);
@@ -717,7 +725,7 @@ export const StorageService = {
         const idx = coverImage.indexOf(bucketMarker);
         if (idx !== -1) {
           const coverPath = coverImage.substring(idx + bucketMarker.length).split('?')[0];
-          await supabase.storage.from('covers').remove([coverPath]);
+          await (await getSupabase()).storage.from('covers').remove([coverPath]);
         }
       } catch (err: any) {
         devWarn('[StorageService] Notice deleting cover image:', err?.message);
@@ -725,7 +733,7 @@ export const StorageService = {
     }
 
     // 3. Delete article row from 'articles' database table
-    const { error } = await supabase.from('articles').delete().eq('id', id);
+    const { error } = await (await getSupabase()).from('articles').delete().eq('id', id);
 
     if (error) {
       return { success: false, message: error.message };
@@ -735,7 +743,7 @@ export const StorageService = {
   },
 
   async deleteSelectedArticlesFromSupabase(articles: { id: string; pdfUrl?: string }[]): Promise<{ success: boolean; count: number; message: string }> {
-    const { data: { session } } = await supabase.auth.getSession();
+    const { data: { session } } = await (await getSupabase()).auth.getSession();
     if (!session) {
       return { success: false, count: 0, message: 'প্রথমে লগইন করুন' };
     }
@@ -765,13 +773,13 @@ export const StorageService = {
 
     if (pdfPaths.length > 0) {
       try {
-        await supabase.storage.from('pdfs').remove(pdfPaths);
+        await (await getSupabase()).storage.from('pdfs').remove(pdfPaths);
       } catch (err: any) {
         devWarn('[StorageService] Notice during batch PDF removal:', err?.message);
       }
     }
 
-    const { error } = await supabase.from('articles').delete().in('id', ids);
+    const { error } = await (await getSupabase()).from('articles').delete().in('id', ids);
 
     if (error) {
       return { success: false, count: 0, message: error.message };
@@ -781,12 +789,12 @@ export const StorageService = {
   },
 
   async deleteResourceFromSupabase(id: string): Promise<{ success: boolean; message: string }> {
-    const { data: { session } } = await supabase.auth.getSession();
+    const { data: { session } } = await (await getSupabase()).auth.getSession();
     if (!session) {
       return { success: false, message: 'প্রথমে লগইন করুন' };
     }
 
-    const { error } = await supabase.from('resources').delete().eq('id', id);
+    const { error } = await (await getSupabase()).from('resources').delete().eq('id', id);
 
     if (error) {
       return { success: false, message: error.message };
@@ -958,7 +966,7 @@ export const StorageService = {
     try {
       const flag = `ikl_viewed_${slug}`;
       if (sessionStorage.getItem(flag)) return;
-      const { error } = await supabase
+      const { error } = await (await getSupabase())
         .from('article_views')
         .insert({ article_slug: slug, session_id: this._getSessionId() });
       if (error) return; // table/policies not applied yet — stay silent
@@ -972,7 +980,7 @@ export const StorageService = {
   async getArticleViewCount(slug: string): Promise<number | null> {
     if (!slug) return null;
     try {
-      const { count, error } = await supabase
+      const { count, error } = await (await getSupabase())
         .from('article_views')
         .select('*', { count: 'exact', head: true })
         .eq('article_slug', slug);
@@ -1001,7 +1009,7 @@ export const StorageService = {
       // one exact-count query per slug (~20 round trips -> 1). Falls back to
       // per-slug queries if the RPC is unavailable for any reason.
       try {
-        const { data, error } = await supabase.rpc('article_view_counts', {
+        const { data, error } = await (await getSupabase()).rpc('article_view_counts', {
           p_slugs: list,
         });
         if (!error && Array.isArray(data)) {
@@ -1037,7 +1045,7 @@ export const StorageService = {
       // Perf: analytics insert — wait for idle, like the view counts.
       await waitForIdle();
       if (sessionStorage.getItem('ikl_site_visited_v1')) return;
-      const { error } = await supabase
+      const { error } = await (await getSupabase())
         .from('site_visits')
         .insert({ session_id: this._getSessionId() });
       if (error) return; // table/policies not applied yet — stay silent
@@ -1050,7 +1058,7 @@ export const StorageService = {
   // Total recorded site visits, or null when unavailable.
   async getSiteVisitCount(): Promise<number | null> {
     try {
-      const { count, error } = await supabase
+      const { count, error } = await (await getSupabase())
         .from('site_visits')
         .select('*', { count: 'exact', head: true });
       if (error) return null;
@@ -1081,7 +1089,7 @@ export const StorageService = {
   async recordPdfDownload(resourceKey: string): Promise<void> {
     if (!resourceKey) return;
     try {
-      const { error } = await supabase
+      const { error } = await (await getSupabase())
         .from('resource_downloads')
         .insert({
           resource_key: resourceKey,
@@ -1105,7 +1113,7 @@ export const StorageService = {
   async getPdfDownloadCount(resourceKey: string): Promise<number | null> {
     if (!resourceKey) return null;
     try {
-      const { data, error } = await supabase
+      const { data, error } = await (await getSupabase())
         .from('resource_download_counts')
         .select('download_count')
         .eq('resource_key', resourceKey)
@@ -1120,7 +1128,7 @@ export const StorageService = {
   async getPdfDownloadCounts(resourceKeys: string[]): Promise<Record<string, number>> {
     if (!resourceKeys.length) return {};
     try {
-      const { data, error } = await supabase
+      const { data, error } = await (await getSupabase())
         .from('resource_download_counts')
         .select('resource_key, download_count')
         .in('resource_key', resourceKeys);
@@ -1140,7 +1148,7 @@ export const StorageService = {
   async getArticleHelpfulCount(slug: string): Promise<number | null> {
     if (!slug) return null;
     try {
-      const { data, error } = await supabase
+      const { data, error } = await (await getSupabase())
         .from('article_reaction_counts')
         .select('helpful_count')
         .eq('article_slug', slug)
@@ -1158,7 +1166,7 @@ export const StorageService = {
   async incrementArticleHelpful(slug: string): Promise<number | null> {
     if (!slug) return null;
     try {
-      const { data, error } = await supabase.rpc('increment_article_helpful', { p_slug: slug });
+      const { data, error } = await (await getSupabase()).rpc('increment_article_helpful', { p_slug: slug });
       if (error) return null;
       return typeof data === 'number' ? data : null;
     } catch {
@@ -1178,7 +1186,7 @@ export const StorageService = {
   // not exist yet (so the admin panel can say the SQL must be run first).
   async getQuizQuestions(): Promise<{ questions: QuizQuestion[]; tablesReady: boolean }> {
     try {
-      const { data, error } = await supabase
+      const { data, error } = await (await getSupabase())
         .from('quiz_questions')
         .select('id, topic, question, options, correct_index, explanation')
         .order('id', { ascending: true });
@@ -1200,12 +1208,12 @@ export const StorageService = {
   },
 
   async saveQuizQuestion(q: Omit<QuizQuestion, 'id'>): Promise<{ success: boolean; message: string }> {
-    const { data: { session } } = await supabase.auth.getSession();
+    const { data: { session } } = await (await getSupabase()).auth.getSession();
     if (!session) {
       return { success: false, message: 'প্রথমে লগইন করুন' };
     }
 
-    const { error } = await supabase.from('quiz_questions').insert({
+    const { error } = await (await getSupabase()).from('quiz_questions').insert({
       topic: q.topic,
       question: q.question,
       options: q.options,
@@ -1228,7 +1236,7 @@ export const StorageService = {
     try {
       const flag = `ikl_quiz_${dateKey}_${questionId}`;
       if (sessionStorage.getItem(flag)) return;
-      const { error } = await supabase
+      const { error } = await (await getSupabase())
         .from('quiz_attempts')
         .insert({
           question_id: questionId,
@@ -1248,7 +1256,7 @@ export const StorageService = {
   async getTodayQuizStats(questionIds: string[], dateKey: string): Promise<QuizDayStats | null> {
     if (!dateKey) return null;
     try {
-      const { data, error } = await supabase
+      const { data, error } = await (await getSupabase())
         .from('quiz_attempts')
         .select('question_id, session_id, is_correct')
         .eq('answered_date', dateKey)

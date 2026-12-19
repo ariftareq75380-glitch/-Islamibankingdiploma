@@ -117,7 +117,10 @@ const LazyViewFallback = () => (
   </div>
 );
 import { updateSEOMetadata } from './utils/seo';
-import { supabase } from './utils/supabase';
+// Lazy Supabase (20 Dec 2026 perf guard): never static-import the
+// 217 KB client here; load it only for admin-session checks, after
+// first paint. scripts/check-perf-budget.mjs enforces this.
+const loadSupabase = () => import('./utils/supabase').then((m) => m.supabase);
 import { normalizeSearchText, searchTextMatches } from './utils/searchNormalize';
 
 import { 
@@ -278,16 +281,20 @@ export default function App() {
 
   // Monitor Supabase session for admin authentication state
   useEffect(() => {
-    supabase.auth.getSession().then(({ data: { session } }) => {
-      setIsAdminAuthenticated(Boolean(session));
+    let subscription: { unsubscribe: () => void } | null = null;
+    let cancelled = false;
+    loadSupabase().then((supabase) => {
+      if (cancelled) return;
+      supabase.auth.getSession().then(({ data: { session } }) => {
+        setIsAdminAuthenticated(Boolean(session));
+      });
+      subscription = supabase.auth.onAuthStateChange((_event, session) => {
+        setIsAdminAuthenticated(Boolean(session));
+      }).data.subscription;
     });
-
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
-      setIsAdminAuthenticated(Boolean(session));
-    });
-
     return () => {
-      subscription.unsubscribe();
+      cancelled = true;
+      subscription?.unsubscribe();
     };
   }, []);
 
@@ -979,7 +986,7 @@ export default function App() {
     if (pathname === 'admin' || pathname === 'login') {
       setSelectedArticleForRead(null);
       // Protected route: check Supabase session
-      supabase.auth.getSession().then(({ data: { session } }) => {
+      loadSupabase().then((supabase) => supabase.auth.getSession()).then(({ data: { session } }) => {
         const isAuth = Boolean(session);
         setIsAdminAuthenticated(isAuth);
         if (pathname === 'admin') {
@@ -1269,7 +1276,7 @@ export default function App() {
         handleSelectTabWithFilter('home');
       }
     } else if (cleanPath === 'admin' || cleanPath === 'login') {
-      supabase.auth.getSession().then(({ data: { session } }) => {
+      loadSupabase().then((supabase) => supabase.auth.getSession()).then(({ data: { session } }) => {
         const isAuth = Boolean(session);
         setIsAdminAuthenticated(isAuth);
         if (cleanPath === 'admin') {
