@@ -294,7 +294,7 @@ export const ExamPage: React.FC<ExamPageProps> = ({ slug, lang, onNavigateUrl })
               value={name}
               maxLength={30}
               onChange={(e) => setName(e.target.value)}
-              placeholder={lang === 'bn' ? 'যেমন: আরিফুর রহমান' : 'Your name'}
+              placeholder={lang === 'bn' ? 'যেমন: মোঃ আব্দুল্লাহ' : 'Your name'}
               className="w-full px-4 py-3 rounded-xl border border-stone-300 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100 outline-none text-sm font-bengali mb-1.5"
             />
             {nameError ? (
