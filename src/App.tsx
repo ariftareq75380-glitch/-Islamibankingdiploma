@@ -2223,7 +2223,7 @@ export default function App() {
 
         {/* 8e. MEDHA SERIES VIEWS — /medha hub + /medha/:slug */}
         {activeTab === 'medha' && (
-          <Suspense fallback={<LazyViewFallback />}>
+          <Suspense fallback={<div className="min-h-[1800px]" aria-hidden="true" />}>
             <MedhaPage slug={medhaSlug} lang={lang} onNavigateUrl={handleNavigateUrl} />
           </Suspense>
         )}

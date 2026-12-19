@@ -57,6 +57,16 @@
     <meta name="twitter:image" content="https://islamibankingdiploma-4f7m.vercel.app/api/og?image=brand" />
     <!-- Perf: warm up the Supabase connection (article/resource lists
          load from there right after first paint). -->
+    <script>
+      // /medha LCP is the first book cover — start it with the JS bundle,
+      // not after the lazy MedhaPage chunk arrives (19 Dec 2026).
+      if (/^\/medha(\/|$)/.test(location.pathname)) {
+        var l = document.createElement('link');
+        l.rel = 'preload'; l.as = 'image'; l.fetchPriority = 'high';
+        l.href = '/images/medha/medha-bangla-cover.svg';
+        document.head.appendChild(l);
+      }
+    </script>
     <link rel="preconnect" href="https://cdgkjgjltlrihipnvpxb.supabase.co" crossorigin>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
