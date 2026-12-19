@@ -131,7 +131,8 @@ export default function App() {
   const [activeTab, setActiveTab] = useState<ActiveTab>(() =>
     // Deep link to /medha renders Medha first — no homepage flash/CLS
     // while the route-sync effect runs (19 Dec 2026 perf fix).
-    typeof window !== 'undefined' && /^\/medha(\/|$)/.test(window.location.pathname) ? 'medha' : 'home'
+    typeof window !== 'undefined' && /^\/medha(\/|$)/.test(window.location.pathname) ? 'medha'
+    : typeof window !== 'undefined' && /^\/namaz-somoy(\/|$)/.test(window.location.pathname) ? 'namaz-somoy' : 'home'
   );
   const [lang, setLang] = useState<'bn' | 'en'>('bn'); // Default to Bengali as primary audience is Bangladesh
   const [resources, setResources] = useState<PdfResource[]>(() => StorageService.getSyncResources());
@@ -196,7 +197,11 @@ export default function App() {
   const [bodyLoadingSlug, setBodyLoadingSlug] = useState<string | null>(null);
   // Subject hub state: the code of the open hub (/subject/101 ... /subject/206).
   const [subjectCode, setSubjectCode] = useState<string | null>(null);
-  const [namazCity, setNamazCity] = useState<string | null>(null);
+  const [namazCity, setNamazCity] = useState<string | null>(() => {
+    if (typeof window === 'undefined') return null;
+    const m = window.location.pathname.match(/^\/namaz-somoy\/([^/]+)/);
+    return m && isPrayerDistrictId(m[1]) ? m[1] : null;
+  });
   // Dua library state: the slug of the open dua (/dua/:slug), null for the hub.
   const [duaSlug, setDuaSlug] = useState<string | null>(null);
   // Bisoy ayat-hadith state: the slug of the open topic
@@ -303,7 +308,7 @@ export default function App() {
           loadAllData({ background: true }).catch(() => {});
         });
       });
-    } else if (/^\/medha(\/|$)/.test(window.location.pathname)) {
+    } else if (/^\/(medha|namaz-somoy)(\/|$)/.test(window.location.pathname)) {
       // Medha hub needs no articles/resources — defer the full load so
       // it does not compete with covers/chunk on slow mobile (19 Dec).
       const t = setTimeout(() => loadAllData({ background: true }).catch(() => {}), 3000);

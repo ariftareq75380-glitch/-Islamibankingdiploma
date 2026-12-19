@@ -7,8 +7,9 @@ import './index.css';
 // Reload once to fetch the fresh page; sessionStorage guard prevents loops.
 window.addEventListener('vite:preloadError', (event) => {
   event.preventDefault();
-  if (!sessionStorage.getItem('chunk-reload')) {
-    sessionStorage.setItem('chunk-reload', '1');
+  const last = Number(sessionStorage.getItem('chunk-reload') || 0);
+  if (Date.now() - last > 60000) {
+    sessionStorage.setItem('chunk-reload', String(Date.now()));
     window.location.reload();
   }
 });
