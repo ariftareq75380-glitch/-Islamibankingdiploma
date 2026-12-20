@@ -146,6 +146,12 @@ export const BISOY_TOPIC_INDEX: BisoyTopicIndexEntry[] = [
     "searchTitle": "বাইয়াত সম্পর্কে আয়াত ও হাদীস",
     "ayatCount": 10,
     "hadithCount": 7
+  },
+  {
+    "slug": "tawba",
+    "searchTitle": "তাওবা সম্পর্কে আয়াত ও হাদীস",
+    "ayatCount": 13,
+    "hadithCount": 11
   }
 ];
 

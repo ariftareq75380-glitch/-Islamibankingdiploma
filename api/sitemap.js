@@ -241,6 +241,7 @@ const HADITH_URLS = [
   { loc: `${SITE_URL}/bisoy-ayat-hadis/takwa`, lastmod: '2026-12-17' },
   { loc: `${SITE_URL}/bisoy-ayat-hadis/porda`, lastmod: '2026-12-18' },
   { loc: `${SITE_URL}/bisoy-ayat-hadis/baiyat`, lastmod: '2026-12-19' },
+  { loc: `${SITE_URL}/bisoy-ayat-hadis/tawba`, lastmod: '2026-12-20' },
 ];
 
 // Islamic names (/islamic-names hub + 2 gender pages + letter pages) —
