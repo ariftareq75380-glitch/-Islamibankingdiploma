@@ -1798,5 +1798,105 @@
     "nameBn": "লায়ান",
     "slug": "layan",
     "source": null
+  },
+  {
+    "arabic": "عبد الغني",
+    "gender": "chele",
+    "letter": "আ",
+    "letterSlug": "aa",
+    "meaning": "অমুখাপেক্ষী সত্তার বান্দা",
+    "nameBn": "আব্দুল গনি",
+    "slug": "abdul-ghani",
+    "source": "আল্লাহর গুণবাচক নাম থেকে"
+  },
+  {
+    "arabic": "عبد السلام",
+    "gender": "chele",
+    "letter": "আ",
+    "letterSlug": "aa",
+    "meaning": "শান্তির উৎস সত্তার বান্দা",
+    "nameBn": "আব্দুস সালাম",
+    "slug": "abdus-salam",
+    "source": "আল্লাহর গুণবাচক নাম থেকে"
+  },
+  {
+    "arabic": "عبد الصمد",
+    "gender": "chele",
+    "letter": "আ",
+    "letterSlug": "aa",
+    "meaning": "চিরন্তন সত্তার বান্দা",
+    "nameBn": "আব্দুস সামাদ",
+    "slug": "abdus-samad",
+    "source": "আল্লাহর গুণবাচক নাম থেকে"
+  },
+  {
+    "arabic": "عبادة",
+    "gender": "chele",
+    "letter": "উ",
+    "letterSlug": "u",
+    "meaning": "ইবাদত, উপাসনা",
+    "nameBn": "উবাদা",
+    "slug": "ubada",
+    "source": "সাহাবীর নাম"
+  },
+  {
+    "arabic": "مصعب",
+    "gender": "chele",
+    "letter": "ম",
+    "letterSlug": "m",
+    "meaning": "দৃঢ় ও কষ্টসহিষ্ণু",
+    "nameBn": "মুসআব",
+    "slug": "musab",
+    "source": "সাহাবীর নাম"
+  },
+  {
+    "arabic": "ثريا",
+    "gender": "meye",
+    "letter": "স",
+    "letterSlug": "s",
+    "meaning": "কৃত্তিকা নক্ষত্রপুঞ্জ",
+    "nameBn": "সুরাইয়া",
+    "slug": "surayya",
+    "source": null
+  },
+  {
+    "arabic": "جمانة",
+    "gender": "meye",
+    "letter": "জ",
+    "letterSlug": "j",
+    "meaning": "রুপালি মুক্তা",
+    "nameBn": "জুমানা",
+    "slug": "jumana",
+    "source": null
+  },
+  {
+    "arabic": "فريدة",
+    "gender": "meye",
+    "letter": "ফ",
+    "letterSlug": "ph",
+    "meaning": "অনন্য ও মূল্যবান মুক্তা",
+    "nameBn": "ফারিদা",
+    "slug": "farida",
+    "source": null
+  },
+  {
+    "arabic": "خالدة",
+    "gender": "meye",
+    "letter": "খ",
+    "letterSlug": "kh",
+    "meaning": "চিরস্থায়ী",
+    "nameBn": "খালিদা",
+    "slug": "khalida",
+    "source": null
+  },
+  {
+    "arabic": "رشيدة",
+    "gender": "meye",
+    "letter": "র",
+    "letterSlug": "r",
+    "meaning": "সঠিক পথপ্রাপ্ত ও প্রাজ্ঞ",
+    "nameBn": "রাশিদা",
+    "slug": "rashida",
+    "source": null
   }
 ]

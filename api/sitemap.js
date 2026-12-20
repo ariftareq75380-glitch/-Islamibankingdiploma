@@ -69,7 +69,7 @@ const NAMAZ_URLS = PRAYER_DISTRICTS.map((d) => ({
   lastmod: '2026-12-09',
 }));
 
-// Dua library (/dua hub + 149 dua pages) — static, lastmod 2026-12-08 (hub + new pages 2026-12-20).
+// Dua library (/dua hub + 139 dua pages) — static, lastmod 2026-12-08 (hub + new pages 2026-12-18).
 const DUA_URLS = [
   { loc: `${SITE_URL}/dua`, lastmod: '2026-12-15' },
   { loc: `${SITE_URL}/dua/ghumer-dua`, lastmod: '2026-12-08' },
@@ -211,16 +211,6 @@ const DUA_URLS = [
   { loc: `${SITE_URL}/dua/rabbana-taqabbal-minna-dua`, lastmod: '2026-12-19' },
   { loc: `${SITE_URL}/dua/rabbana-asrif-anna-dua`, lastmod: '2026-12-19' },
   { loc: `${SITE_URL}/dua/rabbanaghfir-lana-israfana-dua`, lastmod: '2026-12-19' },
-  { loc: `${SITE_URL}/dua/rabbirhamhuma-dua`, lastmod: '2026-12-20' },
-  { loc: `${SITE_URL}/dua/rabbij-alni-muqimas-salah-dua`, lastmod: '2026-12-20' },
-  { loc: `${SITE_URL}/dua/rabbi-adkhilni-mudkhala-sidq-dua`, lastmod: '2026-12-20' },
-  { loc: `${SITE_URL}/dua/rabbighfir-warham-dua`, lastmod: '2026-12-20' },
-  { loc: `${SITE_URL}/dua/rabbana-alayka-tawakkalna-dua`, lastmod: '2026-12-20' },
-  { loc: `${SITE_URL}/dua/allahumma-audhu-min-sharri-sami-dua`, lastmod: '2026-12-20' },
-  { loc: `${SITE_URL}/dua/allahumma-akfini-bihalalik-dua`, lastmod: '2026-12-20' },
-  { loc: `${SITE_URL}/dua/allahumma-asalukath-thabat-dua`, lastmod: '2026-12-20' },
-  { loc: `${SITE_URL}/dua/allahumma-asaluka-filal-khayrat-dua`, lastmod: '2026-12-20' },
-  { loc: `${SITE_URL}/dua/allahumma-asaluka-minal-khayri-kullihi-dua`, lastmod: '2026-12-20' },
 ];
 
 // Hadith pages (/ajker-hadis + /bisoy-ayat-hadis hub + 19 topic pages) —
@@ -259,14 +249,14 @@ const HADITH_URLS = [
 // new names appears here automatically (new letter pages included).
 // lastmod 2026-12-10 = launch date; the daily cron updates it per batch.
 const NAMES_URLS = (() => {
-  const urls = [{ loc: `${SITE_URL}/islamic-names`, lastmod: '2026-12-18' }];
+  const urls = [{ loc: `${SITE_URL}/islamic-names`, lastmod: '2026-12-20' }];
   for (const gender of ['chele', 'meye']) {
-    urls.push({ loc: `${SITE_URL}/islamic-names/${gender}`, lastmod: '2026-12-18' });
+    urls.push({ loc: `${SITE_URL}/islamic-names/${gender}`, lastmod: '2026-12-20' });
   }
   for (const pg of getLetterPages()) {
     urls.push({
       loc: `${SITE_URL}/islamic-names/${pg.gender}/${pg.letterSlug}`,
-      lastmod: '2026-12-18',
+      lastmod: '2026-12-20',
     });
   }
   return urls;

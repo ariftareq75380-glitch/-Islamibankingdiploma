@@ -1,5 +1,5 @@
 /**
- * ইসলামিক নাম — ১৮০টি যাচাই করা নাম (৯০ ছেলে + ৯০ মেয়ে)।
+ * ইসলামিক নাম — ১৯০টি যাচাই করা নাম (৯৫ ছেলে + ৯৫ মেয়ে)।
  * Source of truth: src/data/islamicNames.json (verified content; Arabic
  * and meanings are used as-is, never re-worded).
  * The server copy server-data/namesData.js is generated from this JSON by
