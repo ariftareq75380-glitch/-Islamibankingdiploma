@@ -8,7 +8,8 @@
  * - 101 and 106: the 5 FAQs already written in the published guide drafts
  *   (~/workspace/dib-101-guide/draft-101-guide.md and
  *   ~/workspace/dib-106-guide/draft-106-guide.md), reused verbatim.
- * - 103 and 104: top-topic counts from their repeated-question banks
+ * - 102 (21 Dec 2026 GEO), 103 and 104: top-topic counts from their
+ *   repeated-question banks / published guide
  *   (~/workspace/your_files/dib-part-1-103-repeated-questions.md and
  *   ...-104-..., Sep 2016 – May 2026).
  * - Every subject: the DIB exam pattern (3 hours, full marks 100, pass
@@ -49,6 +50,7 @@ export const SUBJECT_FAQS: Record<string, SubjectFaq[]> = {
     { question: '১০২ সাবজেক্টটি কী নিয়ে?', answer: 'অর্থনীতির মূলনীতি: প্রচলিত ও ইসলামী — প্রচলিত অর্থনীতির মূল ধারণার পাশাপাশি ইসলামী অর্থনীতির নীতিমালা।' },
     { question: '১০২-এ পাস নম্বর কত?', answer: '৪৫। পূর্ণমান ১০০।' },
     { question: 'পরীক্ষার ধরন কেমন?', answer: PATTERN_ANSWER },
+    { question: 'সবচেয়ে বেশি আসা প্রশ্ন কোনটি?', answer: 'ইসলামী অর্থনীতির সংজ্ঞা, বৈশিষ্ট্য ও প্রচলিত অর্থনীতির সঙ্গে তুলনা — সেপ্টেম্বর ২০১৬ থেকে মে ২০২৬ পর্যন্ত ১৭ সেশনের সবকটিতেই এসেছে।' },
     { question: 'DIB পরীক্ষা কে পরিচালনা করে?', answer: CONDUCTED_BY },
     { question: '১০২-এর প্রস্তুতির বই কোথায় পাব?', answer: 'এই হাবেই ১০২-এর টপিক-ভিত্তিক পূর্ণাঙ্গ গাইড (৩১৬ পাতা) ও রিপিটেড প্রশ্নের মডেল উত্তর বই আছে — PDF সহ।' },
   ],
