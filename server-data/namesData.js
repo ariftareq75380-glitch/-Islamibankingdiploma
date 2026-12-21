@@ -1909,6 +1909,106 @@ export const islamicNames = [
     "nameBn": "রাশিদা",
     "slug": "rashida",
     "source": null
+  },
+  {
+    "arabic": "عبد الوهاب",
+    "gender": "chele",
+    "letter": "আ",
+    "letterSlug": "aa",
+    "meaning": "মহাদাতা সত্তার বান্দা",
+    "nameBn": "আব্দুল ওয়াহহাব",
+    "slug": "abdul-wahhab",
+    "source": "আল্লাহর গুণবাচক নাম থেকে"
+  },
+  {
+    "arabic": "محمود",
+    "gender": "chele",
+    "letter": "ম",
+    "letterSlug": "m",
+    "meaning": "প্রশংসিত",
+    "nameBn": "মাহমুদ",
+    "slug": "mahmud",
+    "source": null
+  },
+  {
+    "arabic": "منصور",
+    "gender": "chele",
+    "letter": "ম",
+    "letterSlug": "m",
+    "meaning": "বিজয়ী, আল্লাহর সাহায্যপ্রাপ্ত",
+    "nameBn": "মানসুর",
+    "slug": "mansur",
+    "source": null
+  },
+  {
+    "arabic": "نعيم",
+    "gender": "chele",
+    "letter": "ন",
+    "letterSlug": "n",
+    "meaning": "সুখ ও আনন্দ, অনুগ্রহ",
+    "nameBn": "নাঈম",
+    "slug": "naim",
+    "source": "কুরআনে আছে (সূরা আল-ইনফিতার ৮২:১৩)"
+  },
+  {
+    "arabic": "سليم",
+    "gender": "chele",
+    "letter": "স",
+    "letterSlug": "s",
+    "meaning": "সুস্থ, নিরাপদ ও ত্রুটিমুক্ত",
+    "nameBn": "সালিম",
+    "slug": "salim",
+    "source": null
+  },
+  {
+    "arabic": "صالحة",
+    "gender": "meye",
+    "letter": "স",
+    "letterSlug": "s",
+    "meaning": "সৎকর্মপরায়ণা ও পুণ্যবতী",
+    "nameBn": "সালিহা",
+    "slug": "salihah",
+    "source": null
+  },
+  {
+    "arabic": "شريفة",
+    "gender": "meye",
+    "letter": "শ",
+    "letterSlug": "sh",
+    "meaning": "সম্ভ্রান্ত ও মর্যাদাবতী",
+    "nameBn": "শরিফা",
+    "slug": "sharifa",
+    "source": null
+  },
+  {
+    "arabic": "سعيدة",
+    "gender": "meye",
+    "letter": "স",
+    "letterSlug": "s",
+    "meaning": "সুখী ও সৌভাগ্যবতী",
+    "nameBn": "সাঈদা",
+    "slug": "saida",
+    "source": null
+  },
+  {
+    "arabic": "رفيقة",
+    "gender": "meye",
+    "letter": "র",
+    "letterSlug": "r",
+    "meaning": "সঙ্গিনী ও ঘনিষ্ঠ বন্ধু",
+    "nameBn": "রফিকা",
+    "slug": "rafiqa",
+    "source": null
+  },
+  {
+    "arabic": "شفيقة",
+    "gender": "meye",
+    "letter": "শ",
+    "letterSlug": "sh",
+    "meaning": "স্নেহশীলা ও দয়ালু",
+    "nameBn": "শফিকা",
+    "slug": "shafiqa",
+    "source": null
   }
 ];
 
