@@ -152,6 +152,12 @@ export const BISOY_TOPIC_INDEX: BisoyTopicIndexEntry[] = [
     "searchTitle": "তাওবা সম্পর্কে আয়াত ও হাদীস",
     "ayatCount": 13,
     "hadithCount": 11
+  },
+  {
+    "slug": "muminder-gunaboli",
+    "searchTitle": "মুমিনদের গুণাবলী সম্পর্কে আয়াত ও হাদীস",
+    "ayatCount": 65,
+    "hadithCount": 56
   }
 ];
 
