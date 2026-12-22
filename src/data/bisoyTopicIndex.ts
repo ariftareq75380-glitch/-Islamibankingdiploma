@@ -158,6 +158,12 @@ export const BISOY_TOPIC_INDEX: BisoyTopicIndexEntry[] = [
     "searchTitle": "মুমিনদের গুণাবলী সম্পর্কে আয়াত ও হাদীস",
     "ayatCount": 65,
     "hadithCount": 56
+  },
+  {
+    "slug": "tyag-korbani",
+    "searchTitle": "ত্যাগ-কোরবানী সম্পর্কে আয়াত ও হাদীস",
+    "ayatCount": 6,
+    "hadithCount": 7
   }
 ];
 
