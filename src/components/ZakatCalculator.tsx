@@ -28,11 +28,13 @@ const formatDateBn = (iso: string): string => {
   return `${bn(Number(m[3]))} ${BN_MONTHS[Number(m[2]) - 1] || ''} ${bn(Number(m[1]))}`;
 };
 
-// Live gold/silver rates from /api/gold-price.js (BAJUS mirror, spot fallback).
-// Last-good copy kept in localStorage so the banner never shows a stale
-// admin rate while the endpoint is briefly unreachable.
-const LIVE_RATES_KEY = 'zakat-live-rates-v1';
-type PriceSource = 'live-bajus' | 'live-spot' | 'admin';
+// Live gold/silver rates from /api/gold-price.js — BAJUS basis only
+// (owner's order 22 Dec 2026; no international-spot nisab). Last-good
+// BAJUS copy kept in localStorage so the banner never shows a stale
+// admin rate while the endpoint is briefly unreachable. Key bumped to
+// v2 so a cached spot rate from before the fix is never applied.
+const LIVE_RATES_KEY = 'zakat-live-rates-v2';
+type PriceSource = 'live-bajus' | 'admin';
 interface LiveRates {
   priceDate: string;
   goldRate: number;
@@ -96,7 +98,7 @@ export const ZakatCalculator: React.FC<ZakatCalculatorProps> = ({
   const [lastUpdatedDate, setLastUpdatedDate] = useState<string>(() => initialPropSettings?.last_updated_date || '০৪/১১/২০২৬');
   const [goldRate, setGoldRate] = useState<number>(() => initialPropSettings?.gold_rate_22k_per_gram || 11500);
   const [silverRate, setSilverRate] = useState<number>(() => initialPropSettings?.silver_rate_per_gram || 282.85);
-  // Live-price state: 'live-bajus' (BAJUS mirror) / 'live-spot' (spot estimate)
+  // Live-price state: 'live-bajus' (BAJUS mirror)
   // / 'admin' (endpoint unreachable — admin-set rates from app_settings).
   const [priceSource, setPriceSource] = useState<PriceSource>('admin');
   const [priceDateLabel, setPriceDateLabel] = useState<string>('');
@@ -127,21 +129,23 @@ export const ZakatCalculator: React.FC<ZakatCalculatorProps> = ({
   useEffect(() => {
     try {
       const cached = JSON.parse(localStorage.getItem(LIVE_RATES_KEY) || 'null') as LiveRates | null;
-      if (cached && cached.goldRate && cached.silverRate) applyLiveRates(cached);
+      if (cached && cached.source === 'live-bajus' && cached.goldRate && cached.silverRate) applyLiveRates(cached);
     } catch { /* ignore corrupt cache */ }
     let cancelled = false;
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 8000);
-    fetch('/api/gold-price', { signal: controller.signal })
+    // ?v=bajus busts any CDN copy of the old spot-estimate response.
+    fetch('/api/gold-price?v=bajus', { signal: controller.signal })
       .then((r) => (r.ok ? r.json() : null))
       .then((d) => {
-        if (cancelled || !d || !d.ok) return;
+        // BAJUS basis only — never apply a spot-estimate response.
+        if (cancelled || !d || !d.ok || d.basis !== 'bajus-retail') return;
         applyLiveRates({
           priceDate: d.priceDate,
           goldRate: d.gold?.k22?.perGram,
           silverRate: d.silver?.k22?.perGram,
           silverTraditionalRate: d.silver?.traditional?.perGram ?? null,
-          source: d.basis === 'spot-estimate' ? 'live-spot' : 'live-bajus',
+          source: 'live-bajus',
         });
       })
       .catch(() => { /* endpoint unreachable — admin rates stay, banner says so */ })
@@ -341,9 +345,6 @@ export const ZakatCalculator: React.FC<ZakatCalculatorProps> = ({
           {priceSource === 'live-bajus' && (
             <>দর: বাজুস (BAJUS) খুচরা দর — সংগ্রহ: alaminjewellers.com · ২২ ক্যারেট ভিত্তি · {priceDateLabel ? `দরের তারিখ ${priceDateLabel}` : ''}</>
           )}
-          {priceSource === 'live-spot' && (
-            <>দর: আন্তর্জাতিক স্পট মূল্যের আনুমানিক হিসাব (বাজুসের খুচরা দর নয়) · ২২ ক্যারেট ভিত্তি · {priceDateLabel ? `হিসাবের তারিখ ${priceDateLabel}` : ''}</>
-          )}
           {priceSource === 'admin' && (
             <>লাইভ দর পাওয়া যায়নি — অ্যাডমিন-নির্ধারিত দর দেখানো হচ্ছে। লাইভ দর ফিরলে এই পাতা নিজে থেকেই হালনাগাদ হবে।</>
           )}
@@ -378,7 +379,6 @@ export const ZakatCalculator: React.FC<ZakatCalculatorProps> = ({
             <span className="w-2 h-2 rounded-full bg-emerald-600 animate-pulse"></span>
             <span>
               {priceSource === 'live-bajus' && 'বাজুসের বর্তমান বাজারদর (লাইভ):'}
-              {priceSource === 'live-spot' && 'আন্তর্জাতিক স্পট মূল্যের আনুমানিক হিসাব:'}
               {priceSource === 'admin' && 'অ্যাডমিন নির্ধারিত বর্তমান বাজারদর (লাইভ দর পাওয়া যায়নি):'}
             </span>
           </div>

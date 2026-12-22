@@ -14,12 +14,13 @@
  *   cites source "BAJUS (via alaminjewellers.com)" and the page must show
  *   "বাজুস (BAJUS) — সংগ্রহ: alaminjewellers.com".
  * - BAJUS direct (bajus.org): Cloudflare 403 — NOT usable, do not retry.
- * - FALLBACK 1 (spot estimate): api.gold-api.com XAU/XAG + open.er-api.com
- *   USD→BDT. Spot 22K ≈ ৳13,900/g vs BAJUS ৳17,955/g (~29% lower: VAT +
- *   local premium). NEVER presented as a BAJUS price — always labelled
- *   "আন্তর্জাতিক স্পট মূল্যের আনুমানিক হিসাব (বাজুসের খুচরা দর নয়)".
- * - FALLBACK 2: 503 — the client then uses the admin-set rates in
- *   Supabase `app_settings` (and its last-good localStorage copy).
+ * - Spot (api.gold-api.com XAU/XAG + open.er-api.com USD→BDT) is fetched
+ *   ONLY as a sanity cross-check. Owner's order 22 Dec 2026: the nisab
+ *   must be on the BAJUS basis, never the international spot estimate
+ *   (spot silver gave nisab ৳92,466 vs BAJUS ৳1,68,399) — so there is
+ *   no spot price fallback anymore.
+ * - FALLBACK: 503 — the client then uses the admin-set rates in
+ *   Supabase `app_settings` (and its last-good BAJUS localStorage copy).
  *
  * SANITY CHECKS (mandatory, doc §5): 22K gold/g within ৳10,000–30,000;
  * 22K silver/g within ৳100–600; per-bhori = per-gram × 11.664 (±1%);
@@ -38,12 +39,6 @@ const FX_URL = 'https://open.er-api.com/v6/latest/USD';
 const BHORI_TO_GRAM = 11.664;
 const GRAMS_PER_TROY_OUNCE = 31.1034768;
 const FETCH_TIMEOUT_MS = 8000;
-
-// Purity factors (carat / 24). "Traditional" (সনাতন) has no fixed carat:
-// for the spot estimate it is derived from 18K with the ratio observed in
-// the BAJUS table (gold 12,005/14,730 ≈ 0.815; silver 180/290 ≈ 0.621).
-const PURITY = { k22: 22 / 24, k21: 21 / 24, k18: 18 / 24 };
-const TRADITIONAL_RATIO = { gold: 12005 / 14730, silver: 180 / 290 };
 
 const MIRROR_UA =
   'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36';
@@ -64,11 +59,17 @@ function stripTags(s) {
     .trim();
 }
 
-/** "৳ 17,955" / "2,09,427" → 17955 / 209427. Returns null if not a number. */
+/**
+ * "৳ 17,955" / "2,09,427" → 17955 / 209427. Returns null if not a number.
+ * The mirror appends a USD conversion to each cell ("৳ 275$2.20 USD",
+ * seen 22 Dec 2026) — take the FIRST (taka) figure and ignore the rest.
+ * The old whole-cell regex rejected those cells, silently dropping the
+ * BAJUS mirror and falling back to the spot estimate (nisab ৳92,466).
+ */
 function parseTaka(text) {
-  const cleaned = String(text || '').replace(/[৳,\s]/g, '');
-  if (!/^\d+(\.\d+)?$/.test(cleaned)) return null;
-  const n = Number(cleaned);
+  const match = String(text || '').match(/৳?\s*([\d,]+(?:\.\d+)?)/);
+  if (!match) return null;
+  const n = Number(match[1].replace(/,/g, ''));
   return Number.isFinite(n) && n > 0 ? n : null;
 }
 
@@ -136,25 +137,6 @@ function buildRates(perGram, perBhori) {
   return out;
 }
 
-/** Spot estimate: pure-metal $/oz → BDT/g → carat-adjusted BDT/g. */
-function spotPerGram(spotUsdPerOz, usdBdt, metal) {
-  const purePerGram = (spotUsdPerOz / GRAMS_PER_TROY_OUNCE) * usdBdt;
-  const out = {};
-  for (const [key, factor] of Object.entries(PURITY)) {
-    out[key] = Math.round(purePerGram * factor);
-  }
-  out.traditional = Math.round(purePerGram * PURITY.k18 * TRADITIONAL_RATIO[metal]);
-  return out;
-}
-
-function perBhoriFromGram(perGram) {
-  const out = {};
-  for (const [key, v] of Object.entries(perGram)) {
-    out[key] = Math.round(v * BHORI_TO_GRAM);
-  }
-  return out;
-}
-
 /**
  * Sanity checks (doc §5). Returns { ok, reason? }. The spot-ratio check
  * is skipped when the spot price could not be fetched.
@@ -216,9 +198,9 @@ export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'public, s-maxage=86400, stale-while-revalidate=86400');
   res.setHeader('Content-Type', 'application/json; charset=utf-8');
 
-  // Spot prices are fetched in parallel: needed both for the mirror's
-  // cross-check and as fallback 1. A spot failure must not kill the
-  // mirror path — the ratio check is simply skipped then.
+  // Spot prices are fetched only for the mirror's sanity cross-check.
+  // A spot failure must not kill the mirror path — the ratio check is
+  // simply skipped then.
   let spot = null;
   try {
     spot = await fetchSpot();
@@ -275,29 +257,9 @@ export default async function handler(req, res) {
     console.warn('[gold-price] mirror fetch failed:', err?.message);
   }
 
-  // --- FALLBACK 1: international spot estimate -------------------------------
-  if (spot) {
-    const today = new Date().toISOString().slice(0, 10);
-    const goldGram = spotPerGram(spot.goldPerOz, spot.usdBdt, 'gold');
-    const silverGram = spotPerGram(spot.silverPerOz, spot.usdBdt, 'silver');
-    return res.status(200).json({
-      ok: true,
-      priceDate: today,
-      priceDateDisplay: today,
-      fetchedAt,
-      source: 'international spot (estimate)',
-      sourceBn: 'আন্তর্জাতিক স্পট মূল্যের আনুমানিক হিসাব',
-      basis: 'spot-estimate',
-      basisBn: 'আন্তর্জাতিক স্পট মূল্যের আনুমানিক হিসাব (বাজুসের খুচরা দর নয়)',
-      gold: buildRates(goldGram, perBhoriFromGram(goldGram)),
-      silver: buildRates(silverGram, perBhoriFromGram(silverGram)),
-      sanityChecked: true,
-      spotRatio: null,
-      usdBdt: spot.usdBdt,
-    });
-  }
-
-  // --- FALLBACK 2: nothing live — client uses admin-set rates ----------------
+  // --- FALLBACK: no BAJUS price — client uses admin-set rates ----------------
+  // Deliberately NO spot-estimate price here (owner's order 22 Dec 2026):
+  // a spot-based nisab understates the BAJUS nisab by ~45%.
   return res.status(503).json({
     ok: false,
     priceDate: null,
