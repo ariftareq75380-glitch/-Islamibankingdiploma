@@ -164,6 +164,12 @@ export const BISOY_TOPIC_INDEX: BisoyTopicIndexEntry[] = [
     "searchTitle": "ত্যাগ-কোরবানী সম্পর্কে আয়াত ও হাদীস",
     "ayatCount": 6,
     "hadithCount": 7
+  },
+  {
+    "slug": "islami-orthobyabostha",
+    "searchTitle": "ইসলামী অর্থব্যবস্থা সম্পর্কে আয়াত ও হাদীস",
+    "ayatCount": 17,
+    "hadithCount": 16
   }
 ];
 
