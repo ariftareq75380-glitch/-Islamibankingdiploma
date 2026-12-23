@@ -69,9 +69,9 @@ const NAMAZ_URLS = PRAYER_DISTRICTS.map((d) => ({
   lastmod: '2026-12-09',
 }));
 
-// Dua library (/dua hub + 169 dua pages) — static, lastmod 2026-12-08 (hub + new pages 2026-12-22).
+// Dua library (/dua hub + 179 dua pages) — static, lastmod 2026-12-08 (hub + new pages 2026-12-23).
 const DUA_URLS = [
-  { loc: `${SITE_URL}/dua`, lastmod: '2026-12-22' },
+  { loc: `${SITE_URL}/dua`, lastmod: '2026-12-23' },
   { loc: `${SITE_URL}/dua/ghumer-dua`, lastmod: '2026-12-08' },
   { loc: `${SITE_URL}/dua/ghum-theke-othar-dua`, lastmod: '2026-12-08' },
   { loc: `${SITE_URL}/dua/khawar-ager-dua`, lastmod: '2026-12-08' },
@@ -241,6 +241,16 @@ const DUA_URLS = [
   { loc: `${SITE_URL}/dua/rabbi-anzilni-munzalan-mubarakan-dua`, lastmod: '2026-12-22' },
   { loc: `${SITE_URL}/dua/rabbi-audhu-min-hamazatish-shayatin-dua`, lastmod: '2026-12-22' },
   { loc: `${SITE_URL}/dua/rabbana-amanna-bima-anzalta-dua`, lastmod: '2026-12-22' },
+  { loc: `${SITE_URL}/dua/allahumma-aslih-li-dini-dua`, lastmod: '2026-12-23' },
+  { loc: `${SITE_URL}/dua/subhanallahil-azim-wa-bihamdihi`, lastmod: '2026-12-23' },
+  { loc: `${SITE_URL}/dua/allahumma-audhu-minal-jui-wal-khiyanah`, lastmod: '2026-12-23' },
+  { loc: `${SITE_URL}/dua/allahumma-audhu-min-qalbin-la-yakhsha`, lastmod: '2026-12-23' },
+  { loc: `${SITE_URL}/dua/allahumma-rabbas-samawati-dua`, lastmod: '2026-12-23' },
+  { loc: `${SITE_URL}/dua/soforer-dua-antas-sahib`, lastmod: '2026-12-23' },
+  { loc: `${SITE_URL}/dua/allahumma-alimal-ghayb-dua`, lastmod: '2026-12-23' },
+  { loc: `${SITE_URL}/dua/rabbi-hab-li-minas-salihin`, lastmod: '2026-12-23' },
+  { loc: `${SITE_URL}/dua/rabbana-wabath-fihim-rasulan`, lastmod: '2026-12-23' },
+  { loc: `${SITE_URL}/dua/yusuf-er-dua-tawaffani-musliman`, lastmod: '2026-12-23' },
 ];
 
 // Hadith pages (/ajker-hadis + /bisoy-ayat-hadis hub + 19 topic pages) —

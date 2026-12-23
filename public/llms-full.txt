@@ -83,7 +83,7 @@ A free educational library for DIB candidates (Institute of Bankers, Bangladesh)
 - [Today's prayer times in Jamalpur (জামালপুর)](https://islamibankingdiploma-4f7m.vercel.app/namaz-somoy/jamalpur)
 - [Today's prayer times in Sherpur (শেরপুর)](https://islamibankingdiploma-4f7m.vercel.app/namaz-somoy/sherpur)
 - [Today's prayer times in Netrokona (নেত্রকোণা)](https://islamibankingdiploma-4f7m.vercel.app/namaz-somoy/netrokona)
-- [Dua library — 169 verified duas with Arabic, transliteration, meaning and source (দোয়ার ভান্ডার)](https://islamibankingdiploma-4f7m.vercel.app/dua)
+- [Dua library — 179 verified duas with Arabic, transliteration, meaning and source (দোয়ার ভান্ডার)](https://islamibankingdiploma-4f7m.vercel.app/dua)
 - [ঘুমানোর দোয়া](https://islamibankingdiploma-4f7m.vercel.app/dua/ghumer-dua)
 - [ঘুম থেকে ওঠার দোয়া](https://islamibankingdiploma-4f7m.vercel.app/dua/ghum-theke-othar-dua)
 - [খাওয়ার আগের দোয়া](https://islamibankingdiploma-4f7m.vercel.app/dua/khawar-ager-dua)
@@ -253,6 +253,16 @@ A free educational library for DIB candidates (Institute of Bankers, Bangladesh)
 - [রাব্বি আনজিলনি মুনজালান মুবারাকা — বরকতময় জায়গায় অবতরণের দোয়া](https://islamibankingdiploma-4f7m.vercel.app/dua/rabbi-anzilni-munzalan-mubarakan-dua)
 - [রাব্বি আউযু বিকা মিন হামাজাতিশ শায়াতিন — শয়তানের কুমন্ত্রণা থেকে আশ্রয়ের দোয়া](https://islamibankingdiploma-4f7m.vercel.app/dua/rabbi-audhu-min-hamazatish-shayatin-dua)
 - [রাব্বানা আমান্না বিমা আনজালতা — সত্যের সাক্ষীদের অন্তর্ভুক্ত হওয়ার দোয়া](https://islamibankingdiploma-4f7m.vercel.app/dua/rabbana-amanna-bima-anzalta-dua)
+- [আল্লাহুম্মা আসলিহ লি দ্বীনি — দ্বীন, দুনিয়া ও আখিরাত ঠিক করে দেওয়ার দোয়া](https://islamibankingdiploma-4f7m.vercel.app/dua/allahumma-aslih-li-dini-dua)
+- [সুবহানাল্লাহিল আজিম ওয়া বিহামদিহি — জান্নাতে খেজুর গাছ লাগানোর জিকির](https://islamibankingdiploma-4f7m.vercel.app/dua/subhanallahil-azim-wa-bihamdihi)
+- [আল্লাহুম্মা ইন্নি আউযু বিকা মিনাল জুই ওয়াল খিয়ানাহ — ক্ষুধা ও খিয়ানত থেকে আশ্রয়ের দোয়া](https://islamibankingdiploma-4f7m.vercel.app/dua/allahumma-audhu-minal-jui-wal-khiyanah)
+- [আল্লাহুম্মা ইন্নি আউযু বিকা মিন কালবিন লা ইয়াখশা — চারটি জিনিস থেকে আশ্রয়ের দোয়া](https://islamibankingdiploma-4f7m.vercel.app/dua/allahumma-audhu-min-qalbin-la-yakhsha)
+- [আল্লাহুম্মা রাব্বাস সামাওয়াতি ওয়া রাব্বাল আরদ — ঘুমানোর সময়ের দোয়া](https://islamibankingdiploma-4f7m.vercel.app/dua/allahumma-rabbas-samawati-dua)
+- [আল্লাহুম্মা আন্তাস সাহিবু ফিস সাফার — সফরে পরিবারের হেফাজতের দোয়া](https://islamibankingdiploma-4f7m.vercel.app/dua/soforer-dua-antas-sahib)
+- [আল্লাহুম্মা আলিমাল গাইবি ওয়াশ শাহাদাহ — সকাল-সন্ধ্যা ও ঘুমানোর আগের দোয়া](https://islamibankingdiploma-4f7m.vercel.app/dua/allahumma-alimal-ghayb-dua)
+- [রাব্বি হাব লি মিনাস সালিহিন — নেক সন্তানের জন্য ইবরাহিম (আলাইহিস সালাম)-এর দোয়া](https://islamibankingdiploma-4f7m.vercel.app/dua/rabbi-hab-li-minas-salihin)
+- [রাব্বানা ওয়াবআস ফিহিম রাসুলা — ইবরাহিম ও ইসমাইল (আলাইহিমাস সালাম)-এর দোয়া](https://islamibankingdiploma-4f7m.vercel.app/dua/rabbana-wabath-fihim-rasulan)
+- [তাওয়াফফানি মুসলিমান — মুসলিম অবস্থায় মৃত্যুর জন্য ইউসুফ (আলাইহিস সালাম)-এর দোয়া](https://islamibankingdiploma-4f7m.vercel.app/dua/yusuf-er-dua-tawaffani-musliman)
 - [Islamic names — 200 verified names with Bengali name, Arabic, meaning and source (ইসলামিক নাম)](https://islamibankingdiploma-4f7m.vercel.app/islamic-names)
 - [ছেলেদের ইসলামিক নাম](https://islamibankingdiploma-4f7m.vercel.app/islamic-names/chele)
 - [মেয়েদের ইসলামিক নাম](https://islamibankingdiploma-4f7m.vercel.app/islamic-names/meye)
@@ -352,7 +362,7 @@ A free educational library for DIB candidates (Institute of Bankers, Bangladesh)
 - When citing answers, use the question-wise model answers, not the short summaries.
 - [Full version of this file, with per-article summaries: llms-full.txt](https://islamibankingdiploma-4f7m.vercel.app/llms-full.txt)
 
-## All articles (147)
+## All articles (148)
 
 ### ডিআইবি পার্ট-১ ও মূলনীতি
 
@@ -403,6 +413,7 @@ A free educational library for DIB candidates (Institute of Bankers, Bangladesh)
 - [ইসলামি ব্যাংকে মুনাফা বণ্টন কীভাবে হয় — ওয়েটেজ সিস্টেম সহজভাবে](https://islamibankingdiploma-4f7m.vercel.app/diploma/islami-bank-munafa-bonton-weightage-system) — ইসলামি ব্যাংকে মুদারাবা আমানতের মুনাফা আগে থেকে নির্দিষ্ট সুদ নয়। ব্যাংক আমানতকারীদের টাকা শরিয়াহসম্মত খাতে বিনিয়োগ করে, আয় হলে তা চুক্তির অনুপাতে ভাগ হয়। কোন হিসাব কতটা পাবে, তা ঠিক হয়… (Published: 2026-12-20)
 - [মুদারাবা আমানতের প্রকারভেদ — কোন হিসাব কার জন্য](https://islamibankingdiploma-4f7m.vercel.app/diploma/mudaraba-amanoter-prokarved) — মুদারাবা সঞ্চয়ী, মেয়াদি, মাসিক মুনাফা, পেনশন, হজ ও শিক্ষা সঞ্চয়সহ ইসলামি ব্যাংকের মুদারাবা আমানতের ধরন, কুরআন-হাদীসের দলিল ও বাছাইয়ের নিয়ম। (Published: 2026-12-21)
 - [আল-ওয়াদিয়া চলতি হিসাব — ইসলামি ব্যাংকে কীভাবে করে](https://islamibankingdiploma-4f7m.vercel.app/diploma/al-wadiah-current-account-kivabe-kore) — আল-ওয়াদিয়া চলতি হিসাব কী, ব্যাংক কেন এতে মুনাফা দেয় না, টাকা ফেরতের গ্যারান্টি কীভাবে কাজ করে, কুরআন-হাদীসের দলিল এবং ওয়াদিয়া ইয়াদ আমানাহ বনাম ইয়াদ দামানাহর পার্থক্য সহজ ভাষায়। (Published: 2026-12-22)
+- [সুকুক বনাম বন্ড — পার্থক্য কোথায়, বাংলাদেশে সরকারি সুকুক কীভাবে করে](https://islamibankingdiploma-4f7m.vercel.app/diploma/sukuk-vs-bond-parthokko-bangladesh) — সুকুক আর বন্ড এক জিনিস নয়। বন্ডে আপনি ঋণদাতা, সুকুকে সম্পদ বা প্রকল্পের অংশীদার। AAOIFI-এর সংজ্ঞা, কুরআন-হাদীসের দলিল আর বাংলাদেশ ব্যাংকের সরকারি সুকুকের (BGIS) তথ্য দিয়ে সহজভাবে পার্থক্যটা বুঝুন। (Published: 2026-12-23)
 
 ### নিয়োগ বিজ্ঞপ্তি
 
