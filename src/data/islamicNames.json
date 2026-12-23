@@ -1998,5 +1998,105 @@
     "nameBn": "শফিকা",
     "slug": "shafiqa",
     "source": null
+  },
+  {
+    "arabic": "عبد المحسن",
+    "gender": "chele",
+    "letter": "আ",
+    "letterSlug": "aa",
+    "meaning": "পরম উপকারীর বান্দা",
+    "nameBn": "আব্দুল মুহসিন",
+    "slug": "abdul-muhsin",
+    "source": null
+  },
+  {
+    "arabic": "نبيل",
+    "gender": "chele",
+    "letter": "ন",
+    "letterSlug": "n",
+    "meaning": "সম্ভ্রান্ত ও মহৎ",
+    "nameBn": "নাবিল",
+    "slug": "nabil",
+    "source": null
+  },
+  {
+    "arabic": "شاكر",
+    "gender": "chele",
+    "letter": "শ",
+    "letterSlug": "sh",
+    "meaning": "কৃতজ্ঞ",
+    "nameBn": "শাকির",
+    "slug": "shakir",
+    "source": null
+  },
+  {
+    "arabic": "زكي",
+    "gender": "chele",
+    "letter": "জ",
+    "letterSlug": "j",
+    "meaning": "পবিত্র ও সৎ",
+    "nameBn": "জাকি",
+    "slug": "zaki",
+    "source": null
+  },
+  {
+    "arabic": "توفيق",
+    "gender": "chele",
+    "letter": "ত",
+    "letterSlug": "ta",
+    "meaning": "আল্লাহর পক্ষ থেকে সাফল্য ও সামর্থ্য",
+    "nameBn": "তাওফিক",
+    "slug": "tawfiq",
+    "source": null
+  },
+  {
+    "arabic": "فردوس",
+    "gender": "meye",
+    "letter": "ফ",
+    "letterSlug": "ph",
+    "meaning": "জান্নাতের সর্বোচ্চ বাগান",
+    "nameBn": "ফিরদাউস",
+    "slug": "firdaws",
+    "source": "কুরআনে আছে (সূরা আল-কাহফ ১৮:১০৭)"
+  },
+  {
+    "arabic": "سلسبيل",
+    "gender": "meye",
+    "letter": "স",
+    "letterSlug": "s",
+    "meaning": "জান্নাতের একটি ঝরনা",
+    "nameBn": "সালসাবিল",
+    "slug": "salsabil",
+    "source": "কুরআনে আছে (সূরা আল-ইনসান ৭৬:১৮)"
+  },
+  {
+    "arabic": "منيرة",
+    "gender": "meye",
+    "letter": "ম",
+    "letterSlug": "m",
+    "meaning": "উজ্জ্বল ও আলোকদাত্রী",
+    "nameBn": "মুনিরা",
+    "slug": "munira",
+    "source": null
+  },
+  {
+    "arabic": "نسيمة",
+    "gender": "meye",
+    "letter": "ন",
+    "letterSlug": "n",
+    "meaning": "মৃদু বাতাস",
+    "nameBn": "নাসিমা",
+    "slug": "nasima",
+    "source": null
+  },
+  {
+    "arabic": "سميرة",
+    "gender": "meye",
+    "letter": "স",
+    "letterSlug": "s",
+    "meaning": "সন্ধ্যার আলাপের সঙ্গিনী",
+    "nameBn": "সামিরা",
+    "slug": "samira",
+    "source": null
   }
 ]
