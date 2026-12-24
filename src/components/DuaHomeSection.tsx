@@ -50,8 +50,8 @@ export const DuaHomeSection: React.FC<DuaHomeSectionProps> = ({ lang, onNavigate
               </h2>
               <p className="text-xs text-stone-500 leading-snug">
                 {lang === 'bn'
-                  ? 'প্রতিদিনের দোয়া — আরবি, উচ্চারণ ও অর্থসহ · ১৭৯টি দোয়া'
-                  : 'Everyday duas — Arabic, transliteration & meaning · 179 duas'}
+                  ? 'প্রতিদিনের দোয়া — আরবি, উচ্চারণ ও অর্থসহ · ১৮৯টি দোয়া'
+                  : 'Everyday duas — Arabic, transliteration & meaning · 189 duas'}
               </p>
             </div>
           </div>
