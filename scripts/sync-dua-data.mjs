@@ -44,15 +44,11 @@ console.log(`server-data/duaData.js regenerated (${duas.length} duas).`);
 // DuaLibraryPage — so the homepage's main JS bundle no longer carries it
 // (PageSpeed mobile LCP/INP, Dec 2026). Regenerated here so it can never
 // drift from duas.json (this script runs in `prebuild` before every build).
-const slim = duas.map((d) => ({
-  slug: d.slug,
-  titleBn: d.titleBn,
-  category: d.category,
-  meaning: d.meaning,
-  sourceCollection: d.sourceCollection,
-  sourceNumber: d.sourceNumber,
-  sourceGrading: d.sourceGrading,
-}));
+// Compact tuple rows [slug,title,category,meaning,collection,number,grading]:
+// field names repeated 186x cost ~25KB in the initial bundle. Meaning is
+// only used for the meta description, so cap it at 110 chars.
+const slim = duas.map((d) => [d.slug, d.titleBn, d.category,
+  (d.meaning || '').slice(0, 110), d.sourceCollection, d.sourceNumber, d.sourceGrading]);
 const indexOut = `// GENERATED FILE — do not edit by hand.
 // Source of truth: src/data/duas.json. Regenerate with:
 //   node scripts/sync-dua-data.mjs
@@ -71,7 +67,11 @@ export interface DuaIndexEntry {
   sourceGrading: string;
 }
 
-export const DUA_INDEX: DuaIndexEntry[] = ${JSON.stringify(slim, null, 2)};
+const ROWS: string[][] = ${JSON.stringify(slim)};
+export const DUA_INDEX: DuaIndexEntry[] = ROWS.map((r) => ({
+  slug: r[0], titleBn: r[1], category: r[2], meaning: r[3],
+  sourceCollection: r[4], sourceNumber: r[5], sourceGrading: r[6],
+}));
 
 export function getDuaIndexBySlug(slug: string | null | undefined): DuaIndexEntry | undefined {
   if (!slug) return undefined;

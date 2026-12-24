@@ -493,3 +493,22 @@
   .brand-card button,.brand-card a{min-height:42px}
   .brand-hero button{min-height:42px}
 }
+
+/* Premium polish 24 Dec 2026 — presentation + perceived speed only. */
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
+::selection{background:#123B32;color:#F7F8F5}
+header.sticky{box-shadow:0 1px 0 rgba(200,169,107,.35),0 10px 30px -22px rgba(18,59,50,.55)}
+footer{background-image:radial-gradient(640px 240px at 90% -20%,rgba(200,169,107,.16),transparent 60%)}
+main>section{content-visibility:auto;contain-intrinsic-size:auto 480px}
+.article-html-content{max-width:72ch;font-size:1.02rem}
+.article-html-content p{line-height:1.9}
+img{max-width:100%;height:auto}
+a,button{-webkit-tap-highlight-color:transparent}
+@media (max-width:640px){
+  body{font-size:15.5px}
+  main>section{contain-intrinsic-size:auto 420px}
+  button,a[role="button"]{min-height:40px}
+  h1{line-height:1.35} h2{line-height:1.4}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
