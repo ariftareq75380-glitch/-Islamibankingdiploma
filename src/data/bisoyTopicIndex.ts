@@ -170,6 +170,12 @@ export const BISOY_TOPIC_INDEX: BisoyTopicIndexEntry[] = [
     "searchTitle": "ইসলামী অর্থব্যবস্থা সম্পর্কে আয়াত ও হাদীস",
     "ayatCount": 17,
     "hadithCount": 16
+  },
+  {
+    "slug": "islami-rashtrobyabostha",
+    "searchTitle": "ইসলামী রাষ্ট্রব্যবস্থা সম্পর্কে আয়াত ও হাদীস",
+    "ayatCount": 44,
+    "hadithCount": 23
   }
 ];
 
