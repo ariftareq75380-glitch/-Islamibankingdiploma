@@ -83,7 +83,7 @@ A free educational library for DIB candidates (Institute of Bankers, Bangladesh)
 - [Today's prayer times in Jamalpur (জামালপুর)](https://islamibankingdiploma-4f7m.vercel.app/namaz-somoy/jamalpur)
 - [Today's prayer times in Sherpur (শেরপুর)](https://islamibankingdiploma-4f7m.vercel.app/namaz-somoy/sherpur)
 - [Today's prayer times in Netrokona (নেত্রকোণা)](https://islamibankingdiploma-4f7m.vercel.app/namaz-somoy/netrokona)
-- [Dua library — 189 verified duas with Arabic, transliteration, meaning and source (দোয়ার ভান্ডার)](https://islamibankingdiploma-4f7m.vercel.app/dua)
+- [Dua library — 199 verified duas with Arabic, transliteration, meaning and source (দোয়ার ভান্ডার)](https://islamibankingdiploma-4f7m.vercel.app/dua)
 - [ঘুমানোর দোয়া](https://islamibankingdiploma-4f7m.vercel.app/dua/ghumer-dua)
 - [ঘুম থেকে ওঠার দোয়া](https://islamibankingdiploma-4f7m.vercel.app/dua/ghum-theke-othar-dua)
 - [খাওয়ার আগের দোয়া](https://islamibankingdiploma-4f7m.vercel.app/dua/khawar-ager-dua)
@@ -273,6 +273,16 @@ A free educational library for DIB candidates (Institute of Bankers, Bangladesh)
 - [সুব্বুহুন কুদ্দুসুন — রুকু ও সিজদায় নবীজি (সাল্লাল্লাহু আলাইহি ওয়া সাল্লাম)-এর তাসবিহ](https://islamibankingdiploma-4f7m.vercel.app/dua/subbuhun-quddusun-dua)
 - [আল্লাহুম্মাগফির লি মা কাদ্দামতু — তাশাহহুদ ও সালামের মাঝে সব গুনাহের ক্ষমার দোয়া](https://islamibankingdiploma-4f7m.vercel.app/dua/allahummaghfir-li-ma-qaddamtu-dua)
 - [ইয়া যাল জালালি ওয়াল ইকরাম — দোয়ায় সবসময় এই নামে ডাকার নির্দেশ](https://islamibankingdiploma-4f7m.vercel.app/dua/ya-dhal-jalali-wal-ikram-dua)
+- [রাব্বানা লা তাজআলনা মাআল কাওমিজ জালিমিন — জালিমদের সঙ্গী না হওয়ার দোয়া](https://islamibankingdiploma-4f7m.vercel.app/dua/rabbana-la-tajalna-maal-qawmiz-zalimin-dua)
+- [রাব্বিগফির লি ওয়া লি আখি — নিজের ও ভাইয়ের ক্ষমা এবং রহমতে প্রবেশের জন্য মূসা (আলাইহিস সালাম)-এর দোয়া](https://islamibankingdiploma-4f7m.vercel.app/dua/musar-dua-rabbighfir-li-wa-li-akhi)
+- [ওয়া মা তাওফিকি ইল্লা বিল্লাহ — সাফল্য একমাত্র আল্লাহর পক্ষ থেকে, শুআইব (আলাইহিস সালাম)-এর কথা](https://islamibankingdiploma-4f7m.vercel.app/dua/wa-ma-tawfiqi-illa-billah-dua)
+- [ইন্নামা আশকু বাসসি ওয়া হুজনি ইলাল্লাহ — দুঃখ-কষ্টের অভিযোগ একমাত্র আল্লাহর কাছে, ইয়াকুব (আলাইহিস সালাম)-এর কথা](https://islamibankingdiploma-4f7m.vercel.app/dua/innama-ashku-baththi-dua)
+- [রাব্বানা মা খালাকতা হাজা বাতিলা — সৃষ্টি নিয়ে চিন্তা করে জাহান্নাম থেকে বাঁচার দোয়া](https://islamibankingdiploma-4f7m.vercel.app/dua/rabbana-ma-khalaqta-hadha-batila-dua)
+- [রাব্বি আওজিনি আন আশকুরা নিমাতাক — চল্লিশ বছর বয়সে নেয়ামতের শুকরিয়া ও নেক সন্তানের দোয়া](https://islamibankingdiploma-4f7m.vercel.app/dua/rabbi-awzini-ashkura-nimataka-dua)
+- [রাব্বানা ওয়া আদখিলহুম জান্নাতি আদন — নেককার পরিবারসহ জান্নাতে প্রবেশের জন্য ফেরেশতাদের দোয়া](https://islamibankingdiploma-4f7m.vercel.app/dua/rabbana-wa-adkhilhum-jannati-adn-dua)
+- [রাব্বিগফির লি খাতিয়াতি ওয়া জাহলি — সব ধরনের গুনাহের ক্ষমার জন্য নবীজি (সাল্লাল্লাহু আলাইহি ওয়া সাল্লাম)-এর দোয়া](https://islamibankingdiploma-4f7m.vercel.app/dua/rabbighfir-li-khatiyati-wa-jahli-dua)
+- [আল্লাহুম্মা ইন্নি আউযু বিকা মিন ফিতনাতিল গিনা — সম্পদ ও অভাবের ফিতনা থেকে আশ্রয়ের দোয়া](https://islamibankingdiploma-4f7m.vercel.app/dua/allahumma-audhu-min-fitnatil-ghina-dua)
+- [আল্লাহুম্মা ইন্নি আউযু বিকা মিনাল বুখল — কৃপণতা, ভীরুতা ও নিকৃষ্ট বার্ধক্য থেকে আশ্রয়ের পাঁচ দোয়া](https://islamibankingdiploma-4f7m.vercel.app/dua/allahumma-audhu-minal-bukhl-dua)
 - [Islamic names — 210 verified names with Bengali name, Arabic, meaning and source (ইসলামিক নাম)](https://islamibankingdiploma-4f7m.vercel.app/islamic-names)
 - [ছেলেদের ইসলামিক নাম](https://islamibankingdiploma-4f7m.vercel.app/islamic-names/chele)
 - [মেয়েদের ইসলামিক নাম](https://islamibankingdiploma-4f7m.vercel.app/islamic-names/meye)
@@ -374,7 +384,7 @@ A free educational library for DIB candidates (Institute of Bankers, Bangladesh)
 - When citing answers, use the question-wise model answers, not the short summaries.
 - [Full version of this file, with per-article summaries: llms-full.txt](https://islamibankingdiploma-4f7m.vercel.app/llms-full.txt)
 
-## All articles (159)
+## All articles (160)
 
 ### ডিআইবি পার্ট-১ ও মূলনীতি
 
@@ -427,6 +437,7 @@ A free educational library for DIB candidates (Institute of Bankers, Bangladesh)
 - [আল-ওয়াদিয়া চলতি হিসাব — ইসলামি ব্যাংকে কীভাবে করে](https://islamibankingdiploma-4f7m.vercel.app/diploma/al-wadiah-current-account-kivabe-kore) — আল-ওয়াদিয়া চলতি হিসাব কী, ব্যাংক কেন এতে মুনাফা দেয় না, টাকা ফেরতের গ্যারান্টি কীভাবে কাজ করে, কুরআন-হাদীসের দলিল এবং ওয়াদিয়া ইয়াদ আমানাহ বনাম ইয়াদ দামানাহর পার্থক্য সহজ ভাষায়। (Published: 2026-12-22)
 - [সুকুক বনাম বন্ড — পার্থক্য কোথায়, বাংলাদেশে সরকারি সুকুক কীভাবে করে](https://islamibankingdiploma-4f7m.vercel.app/diploma/sukuk-vs-bond-parthokko-bangladesh) — সুকুক আর বন্ড এক জিনিস নয়। বন্ডে আপনি ঋণদাতা, সুকুকে সম্পদ বা প্রকল্পের অংশীদার। AAOIFI-এর সংজ্ঞা, কুরআন-হাদীসের দলিল আর বাংলাদেশ ব্যাংকের সরকারি সুকুকের (BGIS) তথ্য দিয়ে সহজভাবে পার্থক্যটা বুঝুন। (Published: 2026-12-23)
 - [শরিয়াহ সুপারভাইজরি কমিটি ও শরিয়াহ অডিট — ইসলামি ব্যাংকে কীভাবে করে](https://islamibankingdiploma-4f7m.vercel.app/diploma/shariah-supervisory-committee-shariah-audit-kivabe-kore) — ইসলামি ব্যাংকের প্রোডাক্ট, চুক্তি ও বিনিয়োগ শরিয়াহ অনুযায়ী হচ্ছে কি না কে দেখে? শরিয়াহ সুপারভাইজরি কমিটি, শরিয়াহ সেক্রেটারিয়েট ও অভ্যন্তরীণ শরিয়াহ অডিট কীভাবে কাজ করে, বাংলাদেশ ব্যাংকের… (Published: 2026-12-24)
+- [এলসি (Letter of Credit) — ইসলামি ব্যাংকে কীভাবে করে, ওয়াকালা-মুশারাকা-মুরাবাহা](https://islamibankingdiploma-4f7m.vercel.app/diploma/islami-bank-lc-letter-of-credit-kivabe-kore) — আমদানির এলসি ইসলামি ব্যাংকে সুদের ঋণ দিয়ে হয় না। পুরো মার্জিন থাকলে ওয়াকালা, আংশিক মার্জিনে মুশারাকা, আর আমদানির পর মুরাবাহা পোস্ট ইমপোর্টে কীভাবে এলসি খোলা ও রিটায়ার হয়, কুরআন-হাদীস ও AAOIFI… (Published: 2026-12-25)
 
 ### নিয়োগ বিজ্ঞপ্তি
 
