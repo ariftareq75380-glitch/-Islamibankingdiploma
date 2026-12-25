@@ -176,6 +176,12 @@ export const BISOY_TOPIC_INDEX: BisoyTopicIndexEntry[] = [
     "searchTitle": "ইসলামী রাষ্ট্রব্যবস্থা সম্পর্কে আয়াত ও হাদীস",
     "ayatCount": 44,
     "hadithCount": 23
+  },
+  {
+    "slug": "allahr-pothe-ortho-byay",
+    "searchTitle": "আল্লাহর পথে অর্থ ব্যয় সম্পর্কে আয়াত ও হাদীস",
+    "ayatCount": 58,
+    "hadithCount": 15
   }
 ];
 
