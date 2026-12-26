@@ -182,6 +182,12 @@ export const BISOY_TOPIC_INDEX: BisoyTopicIndexEntry[] = [
     "searchTitle": "আল্লাহর পথে অর্থ ব্যয় সম্পর্কে আয়াত ও হাদীস",
     "ayatCount": 58,
     "hadithCount": 15
+  },
+  {
+    "slug": "jannat",
+    "searchTitle": "জান্নাত সম্পর্কে আয়াত ও হাদীস",
+    "ayatCount": 19,
+    "hadithCount": 15
   }
 ];
 

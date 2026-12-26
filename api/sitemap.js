@@ -307,6 +307,7 @@ const HADITH_URLS = [
   { loc: `${SITE_URL}/bisoy-ayat-hadis/islami-orthobyabostha`, lastmod: '2026-12-23' },
   { loc: `${SITE_URL}/bisoy-ayat-hadis/islami-rashtrobyabostha`, lastmod: '2026-12-24' },
   { loc: `${SITE_URL}/bisoy-ayat-hadis/allahr-pothe-ortho-byay`, lastmod: '2026-12-25' },
+  { loc: `${SITE_URL}/bisoy-ayat-hadis/jannat`, lastmod: '2026-12-26' },
 ];
 
 // Islamic names (/islamic-names hub + 2 gender pages + letter pages) —
