@@ -2098,5 +2098,205 @@
     "nameBn": "সামিরা",
     "slug": "samira",
     "source": null
+  },
+  {
+    "arabic": "عبد الحي",
+    "gender": "chele",
+    "letter": "আ",
+    "letterSlug": "aa",
+    "meaning": "চিরঞ্জীব সত্তার বান্দা",
+    "nameBn": "আব্দুল হাই",
+    "slug": "abdul-hai",
+    "source": "আল্লাহর গুণবাচক নাম থেকে"
+  },
+  {
+    "arabic": "عبد القدوس",
+    "gender": "chele",
+    "letter": "আ",
+    "letterSlug": "aa",
+    "meaning": "পরম পবিত্র সত্তার বান্দা",
+    "nameBn": "আব্দুল কুদ্দুস",
+    "slug": "abdul-quddus",
+    "source": "আল্লাহর গুণবাচক নাম থেকে"
+  },
+  {
+    "arabic": "ريان",
+    "gender": "chele",
+    "letter": "র",
+    "letterSlug": "r",
+    "meaning": "সুজলা ও তৃপ্ত",
+    "nameBn": "রাইয়ান",
+    "slug": "rayyan",
+    "source": "হাদিসে আছে — রোজাদারদের জন্য জান্নাতের দরজার নাম (সহীহ বুখারী ১৮৯৬, সহীহ মুসলিম ১১৫২)"
+  },
+  {
+    "arabic": "عزيز",
+    "gender": "chele",
+    "letter": "আ",
+    "letterSlug": "aa",
+    "meaning": "পরাক্রমশালী ও প্রিয়",
+    "nameBn": "আজিজ",
+    "slug": "aziz",
+    "source": null
+  },
+  {
+    "arabic": "ماجد",
+    "gender": "chele",
+    "letter": "ম",
+    "letterSlug": "m",
+    "meaning": "মহিমান্বিত ও সম্ভ্রান্ত",
+    "nameBn": "মাজিদ",
+    "slug": "majid",
+    "source": null
+  },
+  {
+    "arabic": "مودة",
+    "gender": "meye",
+    "letter": "ম",
+    "letterSlug": "m",
+    "meaning": "ভালোবাসা ও স্নেহ",
+    "nameBn": "মাওয়াদ্দা",
+    "slug": "mawadda",
+    "source": "কুরআনে আছে (সূরা আর-রুম ৩০:২১)"
+  },
+  {
+    "arabic": "أفنان",
+    "gender": "meye",
+    "letter": "আ",
+    "letterSlug": "aa",
+    "meaning": "গাছের ডালপালা",
+    "nameBn": "আফনান",
+    "slug": "afnan",
+    "source": "কুরআনে আছে (সূরা আর-রহমান ৫৫:৪৮)"
+  },
+  {
+    "arabic": "جنان",
+    "gender": "meye",
+    "letter": "জ",
+    "letterSlug": "j",
+    "meaning": "জান্নাতের বাগানসমূহ",
+    "nameBn": "জিনান",
+    "slug": "jinan",
+    "source": null
+  },
+  {
+    "arabic": "لجين",
+    "gender": "meye",
+    "letter": "ল",
+    "letterSlug": "l",
+    "meaning": "রুপা",
+    "nameBn": "লুজাইন",
+    "slug": "lujayn",
+    "source": null
+  },
+  {
+    "arabic": "سحر",
+    "gender": "meye",
+    "letter": "স",
+    "letterSlug": "s",
+    "meaning": "ভোরের আগের সময়",
+    "nameBn": "সাহার",
+    "slug": "sahar",
+    "source": null
+  },
+  {
+    "arabic": "هارون",
+    "gender": "chele",
+    "letter": "হ",
+    "letterSlug": "h",
+    "meaning": "উচ্চ মর্যাদাবান",
+    "nameBn": "হারুন",
+    "slug": "harun",
+    "source": "নবীর নাম — কুরআনে আছে (সূরা মারইয়াম ১৯:৫৩)"
+  },
+  {
+    "arabic": "إلياس",
+    "gender": "chele",
+    "letter": "ই",
+    "letterSlug": "i",
+    "meaning": "আমার রব আল্লাহ",
+    "nameBn": "ইলিয়াস",
+    "slug": "ilyas",
+    "source": "নবীর নাম — কুরআনে আছে (সূরা আস-সাফফাত ৩৭:১২৩)"
+  },
+  {
+    "arabic": "شعيب",
+    "gender": "chele",
+    "letter": "শ",
+    "letterSlug": "sh",
+    "meaning": "সঠিক পথ প্রদর্শনকারী",
+    "nameBn": "শুআইব",
+    "slug": "shuayb",
+    "source": "নবীর নাম — কুরআনে আছে (সূরা হুদ ১১:৮৪)"
+  },
+  {
+    "arabic": "هود",
+    "gender": "chele",
+    "letter": "হ",
+    "letterSlug": "h",
+    "meaning": "তওবা করে আল্লাহর দিকে প্রত্যাবর্তনকারী",
+    "nameBn": "হুদ",
+    "slug": "hud",
+    "source": "নবীর নাম — কুরআনে আছে (সূরা হুদ ১১:৫০)"
+  },
+  {
+    "arabic": "حذيفة",
+    "gender": "chele",
+    "letter": "হ",
+    "letterSlug": "h",
+    "meaning": "সাহাবী হুজাইফা ইবনুল ইয়ামান (রা.)-এর নাম",
+    "nameBn": "হুজাইফা",
+    "slug": "hudhayfa",
+    "source": "সাহাবীর নাম"
+  },
+  {
+    "arabic": "حواء",
+    "gender": "meye",
+    "letter": "হ",
+    "letterSlug": "h",
+    "meaning": "প্রথম নারী — আদম (আ.)-এর স্ত্রী",
+    "nameBn": "হাওয়া",
+    "slug": "hawa",
+    "source": null
+  },
+  {
+    "arabic": "لبنى",
+    "gender": "meye",
+    "letter": "ল",
+    "letterSlug": "l",
+    "meaning": "সুগন্ধি রেজিন দেওয়া স্টোরাক্স গাছ",
+    "nameBn": "লুবনা",
+    "slug": "lubna",
+    "source": null
+  },
+  {
+    "arabic": "رفيدة",
+    "gender": "meye",
+    "letter": "র",
+    "letterSlug": "r",
+    "meaning": "সাহায্যকারী",
+    "nameBn": "রুফাইদা",
+    "slug": "rufayda",
+    "source": "সাহাবিয়ার নাম"
+  },
+  {
+    "arabic": "خنساء",
+    "gender": "meye",
+    "letter": "খ",
+    "letterSlug": "kh",
+    "meaning": "হরিণী",
+    "nameBn": "খানসা",
+    "slug": "khansa",
+    "source": "সাহাবিয়ার নাম"
+  },
+  {
+    "arabic": "نادية",
+    "gender": "meye",
+    "letter": "ন",
+    "letterSlug": "n",
+    "meaning": "শিশিরে সতেজ",
+    "nameBn": "নাদিয়া",
+    "slug": "nadiya",
+    "source": null
   }
 ]
