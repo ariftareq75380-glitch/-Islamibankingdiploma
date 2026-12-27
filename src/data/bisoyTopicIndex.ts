@@ -188,6 +188,12 @@ export const BISOY_TOPIC_INDEX: BisoyTopicIndexEntry[] = [
     "searchTitle": "জান্নাত সম্পর্কে আয়াত ও হাদীস",
     "ayatCount": 19,
     "hadithCount": 15
+  },
+  {
+    "slug": "jahannam",
+    "searchTitle": "জাহান্নাম সম্পর্কে আয়াত ও হাদীস",
+    "ayatCount": 21,
+    "hadithCount": 8
   }
 ];
 
