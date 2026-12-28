@@ -2309,6 +2309,106 @@ export const islamicNames = [
     "nameBn": "নাদিয়া",
     "slug": "nadiya",
     "source": null
+  },
+  {
+    "arabic": "نوح",
+    "gender": "chele",
+    "letter": "ন",
+    "letterSlug": "n",
+    "meaning": "নবী নূহ (আ.)-এর নাম",
+    "nameBn": "নূহ",
+    "slug": "nuh",
+    "source": "নবীর নাম — কুরআনে আছে (সূরা নূহ ৭১:১)"
+  },
+  {
+    "arabic": "لوط",
+    "gender": "chele",
+    "letter": "ল",
+    "letterSlug": "l",
+    "meaning": "নবী লূত (আ.)-এর নাম",
+    "nameBn": "লূত",
+    "slug": "lut",
+    "source": "নবীর নাম — কুরআনে আছে (সূরা আস-সাফফাত ৩৭:১৩৩)"
+  },
+  {
+    "arabic": "يعقوب",
+    "gender": "chele",
+    "letter": "ই",
+    "letterSlug": "i",
+    "meaning": "নবী ইয়াকুব (আ.)-এর নাম",
+    "nameBn": "ইয়াকুব",
+    "slug": "yaqub",
+    "source": "নবীর নাম — কুরআনে আছে (সূরা আল-বাকারা ২:১৩২)"
+  },
+  {
+    "arabic": "عيسى",
+    "gender": "chele",
+    "letter": "ঈ",
+    "letterSlug": "ii",
+    "meaning": "নবী ঈসা (আ.)-এর নাম",
+    "nameBn": "ঈসা",
+    "slug": "isa",
+    "source": "নবীর নাম — কুরআনে আছে (সূরা আলে ইমরান ৩:৪৫)"
+  },
+  {
+    "arabic": "عماد",
+    "gender": "chele",
+    "letter": "ই",
+    "letterSlug": "i",
+    "meaning": "স্তম্ভ, অবলম্বন",
+    "nameBn": "ইমাদ",
+    "slug": "imad",
+    "source": "কুরআনে শব্দটি আছে (সূরা আল-ফজর ৮৯:৭)"
+  },
+  {
+    "arabic": "صفا",
+    "gender": "meye",
+    "letter": "স",
+    "letterSlug": "s",
+    "meaning": "মসৃণ শক্ত পাথর; মক্কার সাফা পাহাড়",
+    "nameBn": "সাফা",
+    "slug": "safa",
+    "source": "কুরআনে আছে (সূরা আল-বাকারা ২:১৫৮)"
+  },
+  {
+    "arabic": "مروة",
+    "gender": "meye",
+    "letter": "ম",
+    "letterSlug": "m",
+    "meaning": "শক্ত পাথর; মক্কার মারওয়া পাহাড়",
+    "nameBn": "মারওয়া",
+    "slug": "marwa",
+    "source": "কুরআনে আছে (সূরা আল-বাকারা ২:১৫৮)"
+  },
+  {
+    "arabic": "زاهدة",
+    "gender": "meye",
+    "letter": "জ",
+    "letterSlug": "j",
+    "meaning": "দুনিয়াবিমুখ ইবাদতকারিণী",
+    "nameBn": "জাহিদা",
+    "slug": "zahida",
+    "source": null
+  },
+  {
+    "arabic": "عابدة",
+    "gender": "meye",
+    "letter": "আ",
+    "letterSlug": "aa",
+    "meaning": "ইবাদতকারিণী",
+    "nameBn": "আবিদা",
+    "slug": "abida",
+    "source": null
+  },
+  {
+    "arabic": "سلوى",
+    "gender": "meye",
+    "letter": "স",
+    "letterSlug": "s",
+    "meaning": "সান্ত্বনা ও প্রশান্তি",
+    "nameBn": "সালওয়া",
+    "slug": "salwa",
+    "source": null
   }
 ];
 
