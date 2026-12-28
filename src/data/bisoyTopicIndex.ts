@@ -194,6 +194,12 @@ export const BISOY_TOPIC_INDEX: BisoyTopicIndexEntry[] = [
     "searchTitle": "জাহান্নাম সম্পর্কে আয়াত ও হাদীস",
     "ayatCount": 21,
     "hadithCount": 8
+  },
+  {
+    "slug": "atmashuddhi",
+    "searchTitle": "আত্মশুদ্ধি সম্পর্কে আয়াত ও হাদীস",
+    "ayatCount": 6,
+    "hadithCount": 3
   }
 ];
 
