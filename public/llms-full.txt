@@ -83,7 +83,7 @@ A free educational library for DIB candidates (Institute of Bankers, Bangladesh)
 - [Today's prayer times in Jamalpur (জামালপুর)](https://islamibankingdiploma-4f7m.vercel.app/namaz-somoy/jamalpur)
 - [Today's prayer times in Sherpur (শেরপুর)](https://islamibankingdiploma-4f7m.vercel.app/namaz-somoy/sherpur)
 - [Today's prayer times in Netrokona (নেত্রকোণা)](https://islamibankingdiploma-4f7m.vercel.app/namaz-somoy/netrokona)
-- [Dua library — 219 verified duas with Arabic, transliteration, meaning and source (দোয়ার ভান্ডার)](https://islamibankingdiploma-4f7m.vercel.app/dua)
+- [Dua library — 229 verified duas with Arabic, transliteration, meaning and source (দোয়ার ভান্ডার)](https://islamibankingdiploma-4f7m.vercel.app/dua)
 - [ঘুমানোর দোয়া](https://islamibankingdiploma-4f7m.vercel.app/dua/ghumer-dua)
 - [ঘুম থেকে ওঠার দোয়া](https://islamibankingdiploma-4f7m.vercel.app/dua/ghum-theke-othar-dua)
 - [খাওয়ার আগের দোয়া](https://islamibankingdiploma-4f7m.vercel.app/dua/khawar-ager-dua)
@@ -303,6 +303,16 @@ A free educational library for DIB candidates (Institute of Bankers, Bangladesh)
 - [ঈমান এনে ক্ষমা ও রহমত চাওয়ার দোয়া](https://islamibankingdiploma-4f7m.vercel.app/dua/rabbana-amanna-faghfir-lana-dua)
 - [সুলাইমান (আ.)-এর দোয়া — ক্ষমা ও রাজত্ব চাওয়া](https://islamibankingdiploma-4f7m.vercel.app/dua/sulaymaner-dua-rabbighfir-li)
 - [শিরক থেকে আশ্রয়ের দোয়া](https://islamibankingdiploma-4f7m.vercel.app/dua/allahumma-audhu-an-ushrika-bika-dua)
+- [রাতে ঘুম ভাঙলে পড়ার দোয়া](https://islamibankingdiploma-4f7m.vercel.app/dua/rate-ghume-jagale-dua)
+- [নামাজ শুরুর দোয়া — আল্লাহুম্মা বাইদ বাইনি](https://islamibankingdiploma-4f7m.vercel.app/dua/namaz-shurur-dua-allahumma-baid)
+- [মৃতকে কবরে নামানোর সময়ের দোয়া](https://islamibankingdiploma-4f7m.vercel.app/dua/kobore-namanor-dua)
+- [দাফনের পর মৃতের জন্য দোয়া](https://islamibankingdiploma-4f7m.vercel.app/dua/kobor-dewar-porer-dua)
+- [বৃষ্টির পর বলার কথা — মুতিরনা বিফাদলিল্লাহ](https://islamibankingdiploma-4f7m.vercel.app/dua/brishtir-porer-dua)
+- [বিদায়ের সময় সফরকারীর জন্য দোয়া](https://islamibankingdiploma-4f7m.vercel.app/dua/bidaye-soforkarir-dua)
+- [সফরকারীর জন্য তাকওয়ার দোয়া — জাওয়াদাকাল্লাহুত তাকওয়া](https://islamibankingdiploma-4f7m.vercel.app/dua/soforkarir-jonno-taqwa-dua)
+- [বিতর নামাজের পরের জিকির — সুবহানাল মালিকিল কুদ্দুস](https://islamibankingdiploma-4f7m.vercel.app/dua/witrer-porer-jikir)
+- [সিজদায় পড়ার দোয়া — আল্লাহুম্মা লাকা সাজাদতু](https://islamibankingdiploma-4f7m.vercel.app/dua/allahumma-laka-sajadtu-dua)
+- [ফেরেশতাদের দোয়া — রাব্বানা ওয়াসি'তা কুল্লা শাইয়িন](https://islamibankingdiploma-4f7m.vercel.app/dua/rabbana-wasita-kulla-shayin-dua)
 - [Islamic names — 240 verified names with Bengali name, Arabic, meaning and source (ইসলামিক নাম)](https://islamibankingdiploma-4f7m.vercel.app/islamic-names)
 - [ছেলেদের ইসলামিক নাম](https://islamibankingdiploma-4f7m.vercel.app/islamic-names/chele)
 - [মেয়েদের ইসলামিক নাম](https://islamibankingdiploma-4f7m.vercel.app/islamic-names/meye)
@@ -409,7 +419,7 @@ A free educational library for DIB candidates (Institute of Bankers, Bangladesh)
 - When citing answers, use the question-wise model answers, not the short summaries.
 - [Full version of this file, with per-article summaries: llms-full.txt](https://islamibankingdiploma-4f7m.vercel.app/llms-full.txt)
 
-## All articles (154)
+## All articles (155)
 
 ### ডিআইবি পার্ট-১ ও মূলনীতি
 
@@ -466,6 +476,7 @@ A free educational library for DIB candidates (Institute of Bankers, Bangladesh)
 - [গারার ও মাইসির — ইসলামি ব্যাংকিংয়ে কেন নিষিদ্ধ, কোন লেনদেনে ধরা পড়ে](https://islamibankingdiploma-4f7m.vercel.app/diploma/gharar-maysir-islami-banking-keno-nishiddho) — গারার মানে চুক্তিতে বড় অনিশ্চয়তা, মাইসির মানে ভাগ্যের ওপর টাকা জেতা-হারা। কুরআন ৫:৯০-৯১, সহীহ মুসলিম ১৫১৩ ও AAOIFI স্ট্যান্ডার্ড ৩১ অনুযায়ী কোন অনিশ্চয়তা চুক্তি বাতিল করে, কোনটা সহনীয়, আর বীমা,… (Published: 2026-12-26)
 - [কাফালা — ইসলামি ব্যাংকে ব্যাংক গ্যারান্টি কীভাবে করে (কুরআন-হাদীস-ফিকহ)](https://islamibankingdiploma-4f7m.vercel.app/diploma/kafala-bank-guarantee-kivabe-kore) — কাফালা মানে জামিনদার নিজের দায় অন্যের দায়ের সঙ্গে যোগ করেন। কুরআন ১২:৭২, আবু দাউদ ৩৩২৮ ও ৩৫৬৫ এবং AAOIFI স্ট্যান্ডার্ড ৫ অনুযায়ী বিড বন্ড, পারফরম্যান্স গ্যারান্টি ও অগ্রিম পরিশোধের গ্যারান্টি… (Published: 2026-12-27)
 - [রিবা (সুদ) কত প্রকার — রিবা আন-নাসিয়া ও রিবা আল-ফাদল সহজভাবে](https://islamibankingdiploma-4f7m.vercel.app/diploma/riba-prokarved-nasiah-fadl) — রিবা মানে বিনিময় ছাড়া বাড়তি। কুরআন ২:২৭৫ ও ২:২৭৮-২৭৯ এবং সহীহ মুসলিম ১৫৮৭-এর ছয় পণ্যের হাদীস অনুযায়ী রিবা আন-নাসিয়া ও রিবা আল-ফাদল কী, কোন লেনদেনে কোনটি ধরা পড়ে, আর ইসলামি ব্যাংক কীভাবে… (Published: 2026-12-28)
+- [রেমিট্যান্স — ইসলামি ব্যাংকে প্রবাসী আয় কীভাবে আসে, ২.৫% প্রণোদনা ও শরিয়াহ](https://islamibankingdiploma-4f7m.vercel.app/diploma/remittance-islami-bank-probashi-ay-kivabe-ase) — প্রবাসী আয় ব্যাংকের মাধ্যমে দেশে এলে সরকারের ২.৫% নগদ প্রণোদনা পাওয়া যায়। ওয়াকালা ও সরফের ভিত্তিতে ইসলামি ব্যাংকে রেমিট্যান্স কীভাবে আসে, কুরআন ৪:৫৮ ও সহীহ মুসলিম ১৫৮৯ অনুযায়ী শরিয়াহ শর্ত কী,… (Published: 2026-12-29)
 
 ### নিয়োগ বিজ্ঞপ্তি
 
