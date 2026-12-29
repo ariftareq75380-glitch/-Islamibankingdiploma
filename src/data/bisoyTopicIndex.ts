@@ -200,6 +200,12 @@ export const BISOY_TOPIC_INDEX: BisoyTopicIndexEntry[] = [
     "searchTitle": "আত্মশুদ্ধি সম্পর্কে আয়াত ও হাদীস",
     "ayatCount": 6,
     "hadithCount": 3
+  },
+  {
+    "slug": "dayittoshilir-gunaboli",
+    "searchTitle": "দায়িত্বশীলের গুণাবলি সম্পর্কে আয়াত ও হাদীস",
+    "ayatCount": 2,
+    "hadithCount": 3
   }
 ];
 
