@@ -94,6 +94,7 @@ const JobCircularsHomeSection = lazy(() => import('./components/JobCircularsSect
 const JobCircularsPage = lazy(() => import('./components/JobCircularsSection').then((m) => ({ default: m.JobCircularsPage })));
 const EducationNewsPage = lazy(() => import('./components/EducationNewsSection').then((m) => ({ default: m.EducationNewsPage })));
 const WriteForUsBanner = lazy(() => import('./components/WriteForUsBanner').then((m) => ({ default: m.WriteForUsBanner })));
+const DeenQissaBanner = lazy(() => import('./components/DeenQissaBanner').then((m) => ({ default: m.DeenQissaBanner })));
 const DiplomaExamSection = lazy(() => import('./components/DiplomaExamSection').then((m) => ({ default: m.DiplomaExamSection })));
 const ResourceFilters = lazy(() => import('./components/ResourceFilters').then((m) => ({ default: m.ResourceFilters })));
 const PdfCard = lazy(() => import('./components/PdfCard').then((m) => ({ default: m.PdfCard })));
@@ -1814,6 +1815,11 @@ export default function App() {
                     MOVED DOWN 10 Dec 2026 with the dua band (was 0b).
                     Emerald tint (was the same gold gradient as Dua). */}
                 <Suspense fallback={<HomeSectionFallback minHeight={260} />}><HadithHomeSection lang={lang} onNavigateUrl={handleNavigateUrl} /></Suspense>
+
+                {/* Deen Qissa highlight banner — 29 Dec 2026, owner mockup:
+                    dark emerald card promoting the YouTube channel, right
+                    after the hadith band, before Highlighted Articles. */}
+                <Suspense fallback={<HomeSectionFallback minHeight={420} />}><DeenQissaBanner lang={lang} /></Suspense>
 
                 {/* HIDDEN 10 Dec 2026 — homepage declutter, owner order:
                     IslamicNamesHomeSection removed from the homepage for now.
