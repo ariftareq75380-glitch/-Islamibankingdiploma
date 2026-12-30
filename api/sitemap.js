@@ -69,7 +69,7 @@ const NAMAZ_URLS = PRAYER_DISTRICTS.map((d) => ({
   lastmod: '2026-12-09',
 }));
 
-// Dua library (/dua hub + 229 dua pages) — static, lastmod 2026-12-08 (hub + new pages 2026-12-29).
+// Dua library (/dua hub + 239 dua pages) — static, lastmod 2026-12-08 (hub + new pages 2026-12-30).
 const DUA_URLS = [
   { loc: `${SITE_URL}/dua`, lastmod: '2026-12-25' },
   { loc: `${SITE_URL}/dua/ghumer-dua`, lastmod: '2026-12-08' },
@@ -301,6 +301,16 @@ const DUA_URLS = [
   { loc: `${SITE_URL}/dua/witrer-porer-jikir`, lastmod: '2026-12-29' },
   { loc: `${SITE_URL}/dua/allahumma-laka-sajadtu-dua`, lastmod: '2026-12-29' },
   { loc: `${SITE_URL}/dua/rabbana-wasita-kulla-shayin-dua`, lastmod: '2026-12-29' },
+  { loc: `${SITE_URL}/dua/rabbana-wa-lakal-hamd-hamdan-kathiran-dua`, lastmod: '2026-12-30' },
+  { loc: `${SITE_URL}/dua/waqihimus-sayyiat-dua`, lastmod: '2026-12-30' },
+  { loc: `${SITE_URL}/dua/allahumma-isqina-dua`, lastmod: '2026-12-30' },
+  { loc: `${SITE_URL}/dua/luter-dua-rabbi-najjini-wa-ahli`, lastmod: '2026-12-30' },
+  { loc: `${SITE_URL}/dua/rabbi-ihkum-bil-haqq-dua`, lastmod: '2026-12-30' },
+  { loc: `${SITE_URL}/dua/luter-dua-rabbi-unsurni`, lastmod: '2026-12-30' },
+  { loc: `${SITE_URL}/dua/rabbana-la-tajalna-fitnatan-dua`, lastmod: '2026-12-30' },
+  { loc: `${SITE_URL}/dua/rabbana-afrigh-alayna-sabran-wa-tawaffana-dua`, lastmod: '2026-12-30' },
+  { loc: `${SITE_URL}/dua/ibrahimer-dua-rabbana-inni-askantu`, lastmod: '2026-12-30' },
+  { loc: `${SITE_URL}/dua/rabbi-unsurni-bima-kazzabun-dua`, lastmod: '2026-12-30' },
 ];
 
 // Hadith pages (/ajker-hadis + /bisoy-ayat-hadis hub + 19 topic pages) —
