@@ -2409,6 +2409,106 @@ export const islamicNames = [
     "nameBn": "সালওয়া",
     "slug": "salwa",
     "source": null
+  },
+  {
+    "arabic": "عبد العليم",
+    "gender": "chele",
+    "letter": "আ",
+    "letterSlug": "aa",
+    "meaning": "সর্বজ্ঞ সত্তার বান্দা",
+    "nameBn": "আব্দুল আলীম",
+    "slug": "abdul-alim",
+    "source": "আল্লাহর গুণবাচক নাম থেকে"
+  },
+  {
+    "arabic": "عبد الرزاق",
+    "gender": "chele",
+    "letter": "আ",
+    "letterSlug": "aa",
+    "meaning": "রিজিকদাতা সত্তার বান্দা",
+    "nameBn": "আব্দুর রাজ্জাক",
+    "slug": "abdur-razzaq",
+    "source": "আল্লাহর গুণবাচক নাম থেকে"
+  },
+  {
+    "arabic": "عبد الفتاح",
+    "gender": "chele",
+    "letter": "আ",
+    "letterSlug": "aa",
+    "meaning": "বিজয় ও রিজিকের দ্বার উন্মুক্তকারী সত্তার বান্দা",
+    "nameBn": "আব্দুল ফাত্তাহ",
+    "slug": "abdul-fattah",
+    "source": "আল্লাহর গুণবাচক নাম থেকে"
+  },
+  {
+    "arabic": "عبد المتين",
+    "gender": "chele",
+    "letter": "আ",
+    "letterSlug": "aa",
+    "meaning": "পরম শক্তিশালী ও অটল সত্তার বান্দা",
+    "nameBn": "আব্দুল মাতিন",
+    "slug": "abdul-matin",
+    "source": "আল্লাহর গুণবাচক নাম থেকে"
+  },
+  {
+    "arabic": "عبد الودود",
+    "gender": "chele",
+    "letter": "আ",
+    "letterSlug": "aa",
+    "meaning": "পরম স্নেহময় সত্তার বান্দা",
+    "nameBn": "আব্দুল ওয়াদুদ",
+    "slug": "abdul-wadud",
+    "source": "আল্লাহর গুণবাচক নাম থেকে"
+  },
+  {
+    "arabic": "هداية",
+    "gender": "meye",
+    "letter": "হ",
+    "letterSlug": "h",
+    "meaning": "সঠিক পথের দিশা",
+    "nameBn": "হিদায়া",
+    "slug": "hidaya",
+    "source": null
+  },
+  {
+    "arabic": "بينة",
+    "gender": "meye",
+    "letter": "ব",
+    "letterSlug": "b",
+    "meaning": "সুস্পষ্ট প্রমাণ",
+    "nameBn": "বাইয়িনা",
+    "slug": "bayyinah",
+    "source": "কুরআনে আছে (সূরা আল-বাইয়িনা ৯৮:১)"
+  },
+  {
+    "arabic": "عافية",
+    "gender": "meye",
+    "letter": "আ",
+    "letterSlug": "aa",
+    "meaning": "সুস্থতা ও নিরাপত্তা",
+    "nameBn": "আফিয়া",
+    "slug": "afia",
+    "source": null
+  },
+  {
+    "arabic": "شاكرة",
+    "gender": "meye",
+    "letter": "শ",
+    "letterSlug": "sh",
+    "meaning": "কৃতজ্ঞা",
+    "nameBn": "শাকিরা",
+    "slug": "shakira",
+    "source": null
+  },
+  {
+    "arabic": "صابرة",
+    "gender": "meye",
+    "letter": "স",
+    "letterSlug": "s",
+    "meaning": "ধৈর্যশীলা",
+    "nameBn": "সাবিরা",
+    "slug": "sabira",
+    "source": null
   }
 ];
 
