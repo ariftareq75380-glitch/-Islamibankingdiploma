@@ -387,6 +387,7 @@ A free educational library for DIB candidates (Institute of Bankers, Bangladesh)
 - [জাহান্নাম সম্পর্কে আয়াত ও হাদীস](https://islamibankingdiploma-4f7m.vercel.app/bisoy-ayat-hadis/jahannam)
 - [আত্মশুদ্ধি সম্পর্কে আয়াত ও হাদীস](https://islamibankingdiploma-4f7m.vercel.app/bisoy-ayat-hadis/atmashuddhi)
 - [দায়িত্বশীলের গুণাবলি সম্পর্কে আয়াত ও হাদীস](https://islamibankingdiploma-4f7m.vercel.app/bisoy-ayat-hadis/dayittoshilir-gunaboli)
+- [ইসলামী আন্দোলন না করার পরিণাম সম্পর্কে আয়াত ও হাদীস](https://islamibankingdiploma-4f7m.vercel.app/bisoy-ayat-hadis/islami-andolon-na-korar-porinam)
 - [Hajj & Umrah guide — step-by-step Hajj rites, documents, packing list, common mistakes and FAQs (হজ্জ ও ওমরাহ গাইড)](https://islamibankingdiploma-4f7m.vercel.app/hajj-umrah)
 - [হজ্জের ইহরাম কিভাবে বাঁধতে হয়](https://islamibankingdiploma-4f7m.vercel.app/hajj-umrah/ihram)
 - [তাওয়াফ কিভাবে করতে হয়](https://islamibankingdiploma-4f7m.vercel.app/hajj-umrah/tawaf)
@@ -419,7 +420,7 @@ A free educational library for DIB candidates (Institute of Bankers, Bangladesh)
 - When citing answers, use the question-wise model answers, not the short summaries.
 - [Full version of this file, with per-article summaries: llms-full.txt](https://islamibankingdiploma-4f7m.vercel.app/llms-full.txt)
 
-## All articles (155)
+## All articles (156)
 
 ### ডিআইবি পার্ট-১ ও মূলনীতি
 
@@ -614,6 +615,10 @@ A free educational library for DIB candidates (Institute of Bankers, Bangladesh)
 ### ইসলামী প্রবন্ধ ও গবেষণা
 
 - [ইসলাম: মানবজীবনের পূর্ণাঙ্গ জীবনবিধান](https://islamibankingdiploma-4f7m.vercel.app/diploma/islam-manobjiboner-purnango-jibonbidhan) — ইসলাম শুধু একটি ধর্ম নয় — মানবজীবনের প্রতিটি ক্ষেত্রের পূর্ণাঙ্গ জীবনবিধান। পাঁচ স্তম্ভ, নৈতিকতা, পরিবার ও সমাজে ইসলামের ভূমিকা নিয়ে mursida akter-এর লেখা। (Published: 2026-11-30)
+
+### ইসলামিক ভিডিও
+
+- [Deen Qissa | কুরআন-হাদিসের সত্য গল্পের বাংলা ইউটিউব চ্যানেল](https://islamibankingdiploma-4f7m.vercel.app/diploma/deen-qissa-youtube-channel) — Deen Qissa ইউটিউব চ্যানেলে দেখুন নবী, সাহাবী ও কুরআন-হাদিসের হৃদয়ছোঁয়া সত্য গল্প বাংলায়। প্রতিদিন নতুন ইসলামিক ভিডিও পেতে সাবস্ক্রাইব করুন। (Published: 2026-12-29)
 
 ## Subject hubs (DIB Part 1 & Part 2)
 

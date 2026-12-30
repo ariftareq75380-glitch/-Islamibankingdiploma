@@ -206,6 +206,12 @@ export const BISOY_TOPIC_INDEX: BisoyTopicIndexEntry[] = [
     "searchTitle": "দায়িত্বশীলের গুণাবলি সম্পর্কে আয়াত ও হাদীস",
     "ayatCount": 2,
     "hadithCount": 3
+  },
+  {
+    "slug": "islami-andolon-na-korar-porinam",
+    "searchTitle": "ইসলামী আন্দোলন না করার পরিণাম সম্পর্কে আয়াত ও হাদীস",
+    "ayatCount": 3,
+    "hadithCount": 0
   }
 ];
 
