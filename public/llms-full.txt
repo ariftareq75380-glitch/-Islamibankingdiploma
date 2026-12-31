@@ -323,7 +323,7 @@ A free educational library for DIB candidates (Institute of Bankers, Bangladesh)
 - [ধৈর্য ও ঈমানের মৃত্যুর দোয়া — রাব্বানা আফরিগ আলাইনা সাবরান](https://islamibankingdiploma-4f7m.vercel.app/dua/rabbana-afrigh-alayna-sabran-wa-tawaffana-dua)
 - [ইবরাহিম (আ.)-এর দোয়া — সন্তানদের নামাজ ও রিজিকের জন্য](https://islamibankingdiploma-4f7m.vercel.app/dua/ibrahimer-dua-rabbana-inni-askantu)
 - [মিথ্যা প্রতিপন্ন করার মুখে সাহায্যের দোয়া — রাব্বিনসুরনী বিমা কাযযাবূন](https://islamibankingdiploma-4f7m.vercel.app/dua/rabbi-unsurni-bima-kazzabun-dua)
-- [Islamic names — 250 verified names with Bengali name, Arabic, meaning and source (ইসলামিক নাম)](https://islamibankingdiploma-4f7m.vercel.app/islamic-names)
+- [Islamic names — 260 verified names with Bengali name, Arabic, meaning and source (ইসলামিক নাম)](https://islamibankingdiploma-4f7m.vercel.app/islamic-names)
 - [ছেলেদের ইসলামিক নাম](https://islamibankingdiploma-4f7m.vercel.app/islamic-names/chele)
 - [মেয়েদের ইসলামিক নাম](https://islamibankingdiploma-4f7m.vercel.app/islamic-names/meye)
 - [আ দিয়ে ছেলেদের ইসলামিক নাম](https://islamibankingdiploma-4f7m.vercel.app/islamic-names/chele/aa)
@@ -431,7 +431,7 @@ A free educational library for DIB candidates (Institute of Bankers, Bangladesh)
 - When citing answers, use the question-wise model answers, not the short summaries.
 - [Full version of this file, with per-article summaries: llms-full.txt](https://islamibankingdiploma-4f7m.vercel.app/llms-full.txt)
 
-## All articles (162)
+## All articles (163)
 
 ### ডিআইবি পার্ট-১ ও মূলনীতি
 
@@ -490,6 +490,7 @@ A free educational library for DIB candidates (Institute of Bankers, Bangladesh)
 - [রিবা (সুদ) কত প্রকার — রিবা আন-নাসিয়া ও রিবা আল-ফাদল সহজভাবে](https://islamibankingdiploma-4f7m.vercel.app/diploma/riba-prokarved-nasiah-fadl) — রিবা মানে বিনিময় ছাড়া বাড়তি। কুরআন ২:২৭৫ ও ২:২৭৮-২৭৯ এবং সহীহ মুসলিম ১৫৮৭-এর ছয় পণ্যের হাদীস অনুযায়ী রিবা আন-নাসিয়া ও রিবা আল-ফাদল কী, কোন লেনদেনে কোনটি ধরা পড়ে, আর ইসলামি ব্যাংক কীভাবে… (Published: 2026-12-28)
 - [রেমিট্যান্স — ইসলামি ব্যাংকে প্রবাসী আয় কীভাবে আসে, ২.৫% প্রণোদনা ও শরিয়াহ](https://islamibankingdiploma-4f7m.vercel.app/diploma/remittance-islami-bank-probashi-ay-kivabe-ase) — প্রবাসী আয় ব্যাংকের মাধ্যমে দেশে এলে সরকারের ২.৫% নগদ প্রণোদনা পাওয়া যায়। ওয়াকালা ও সরফের ভিত্তিতে ইসলামি ব্যাংকে রেমিট্যান্স কীভাবে আসে, কুরআন ৪:৫৮ ও সহীহ মুসলিম ১৫৮৯ অনুযায়ী শরিয়াহ শর্ত কী,… (Published: 2026-12-29)
 - [বাই সার্ফ — ইসলামি ব্যাংকে মুদ্রা বিনিময় কীভাবে করে (কুরআন-হাদীস-ফিকহ)](https://islamibankingdiploma-4f7m.vercel.app/diploma/bai-sarf-mudra-binimoy-kivabe-kore) — বাই সার্ফ হলো অর্থের বদলে অর্থ বিনিময়। একই মুদ্রা হলে সমান ও তাৎক্ষণিক, ভিন্ন মুদ্রা হলে দর যেকোনো হতে পারে তবে হাতে হাতে হতে হবে। কুরআন ২:২৭৫, সহীহ মুসলিম ১৫৮৭, AAOIFI স্ট্যান্ডার্ড ১ এবং… (Published: 2026-12-30)
+- [মুজারা ও মুসাকাত — বর্গা চাষ ও বাগান পরিচর্যায় ফসল ভাগাভাগি কীভাবে করে (কুরআন-হাদীস-ফিকহ)](https://islamibankingdiploma-4f7m.vercel.app/diploma/muzara-musaqat-borga-chash-fosol-vagavagi) — মুজারা হলো জমি দিয়ে ফসলের নির্দিষ্ট অনুপাতে ভাগ নেওয়া, বাংলাদেশে যাকে বর্গা চাষ বলা হয়। মুসাকাতে ফলবাগান পরিচর্যার বিনিময়ে ফলের ভাগ পাওয়া যায়। কুরআন ৪:২৯, সহীহ বুখারী ২৩২৯, মাযহাবের মতভেদ,… (Published: 2026-12-31)
 
 ### নিয়োগ বিজ্ঞপ্তি
 

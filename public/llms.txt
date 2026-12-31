@@ -323,7 +323,7 @@ A free educational library for DIB candidates (Institute of Bankers, Bangladesh)
 - [ধৈর্য ও ঈমানের মৃত্যুর দোয়া — রাব্বানা আফরিগ আলাইনা সাবরান](https://islamibankingdiploma-4f7m.vercel.app/dua/rabbana-afrigh-alayna-sabran-wa-tawaffana-dua)
 - [ইবরাহিম (আ.)-এর দোয়া — সন্তানদের নামাজ ও রিজিকের জন্য](https://islamibankingdiploma-4f7m.vercel.app/dua/ibrahimer-dua-rabbana-inni-askantu)
 - [মিথ্যা প্রতিপন্ন করার মুখে সাহায্যের দোয়া — রাব্বিনসুরনী বিমা কাযযাবূন](https://islamibankingdiploma-4f7m.vercel.app/dua/rabbi-unsurni-bima-kazzabun-dua)
-- [Islamic names — 250 verified names with Bengali name, Arabic, meaning and source (ইসলামিক নাম)](https://islamibankingdiploma-4f7m.vercel.app/islamic-names)
+- [Islamic names — 260 verified names with Bengali name, Arabic, meaning and source (ইসলামিক নাম)](https://islamibankingdiploma-4f7m.vercel.app/islamic-names)
 - [ছেলেদের ইসলামিক নাম](https://islamibankingdiploma-4f7m.vercel.app/islamic-names/chele)
 - [মেয়েদের ইসলামিক নাম](https://islamibankingdiploma-4f7m.vercel.app/islamic-names/meye)
 - [আ দিয়ে ছেলেদের ইসলামিক নাম](https://islamibankingdiploma-4f7m.vercel.app/islamic-names/chele/aa)
@@ -487,10 +487,11 @@ A free educational library for DIB candidates (Institute of Bankers, Bangladesh)
 - [Code 205 — ই-ব্যাংকিং (DIB Part 2)](https://islamibankingdiploma-4f7m.vercel.app/subject/205)
 - [Code 206 — ক্ষুদ্রঋণ ও পল্লী ব্যাংকিং: প্রচলিত ও ইসলামী (DIB Part 2)](https://islamibankingdiploma-4f7m.vercel.app/subject/206)
 
-## Other articles (130)
+## Other articles (131)
 
 ### ডিআইবি পার্ট-১ ও মূলনীতি
 
+- [মুজারা ও মুসাকাত — বর্গা চাষ ও বাগান পরিচর্যায় ফসল ভাগাভাগি কীভাবে করে (কুরআন-হাদীস-ফিকহ)](https://islamibankingdiploma-4f7m.vercel.app/diploma/muzara-musaqat-borga-chash-fosol-vagavagi)
 - [বাই সার্ফ — ইসলামি ব্যাংকে মুদ্রা বিনিময় কীভাবে করে (কুরআন-হাদীস-ফিকহ)](https://islamibankingdiploma-4f7m.vercel.app/diploma/bai-sarf-mudra-binimoy-kivabe-kore)
 - [রেমিট্যান্স — ইসলামি ব্যাংকে প্রবাসী আয় কীভাবে আসে, ২.৫% প্রণোদনা ও শরিয়াহ](https://islamibankingdiploma-4f7m.vercel.app/diploma/remittance-islami-bank-probashi-ay-kivabe-ase)
 - [রিবা (সুদ) কত প্রকার — রিবা আন-নাসিয়া ও রিবা আল-ফাদল সহজভাবে](https://islamibankingdiploma-4f7m.vercel.app/diploma/riba-prokarved-nasiah-fadl)

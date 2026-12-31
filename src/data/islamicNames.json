@@ -2498,5 +2498,105 @@
     "nameBn": "সাবিরা",
     "slug": "sabira",
     "source": null
+  },
+  {
+    "arabic": "عبد الخالق",
+    "gender": "chele",
+    "letter": "আ",
+    "letterSlug": "aa",
+    "meaning": "সৃষ্টিকর্তা সত্তার বান্দা",
+    "nameBn": "আব্দুল খালিক",
+    "slug": "abdul-khaliq",
+    "source": "আল্লাহর গুণবাচক নাম থেকে"
+  },
+  {
+    "arabic": "عبد المصور",
+    "gender": "chele",
+    "letter": "আ",
+    "letterSlug": "aa",
+    "meaning": "আকৃতিদানকারী সত্তার বান্দা",
+    "nameBn": "আব্দুল মুসাওয়ির",
+    "slug": "abdul-musawwir",
+    "source": "আল্লাহর গুণবাচক নাম থেকে"
+  },
+  {
+    "arabic": "عبد القهار",
+    "gender": "chele",
+    "letter": "আ",
+    "letterSlug": "aa",
+    "meaning": "পরাক্রমশালী ও সর্বজয়ী সত্তার বান্দা",
+    "nameBn": "আব্দুল কাহহার",
+    "slug": "abdul-qahhar",
+    "source": "আল্লাহর গুণবাচক নাম থেকে"
+  },
+  {
+    "arabic": "عبد الحكم",
+    "gender": "chele",
+    "letter": "আ",
+    "letterSlug": "aa",
+    "meaning": "ন্যায়বিচারক সত্তার বান্দা",
+    "nameBn": "আব্দুল হাকাম",
+    "slug": "abdul-hakam",
+    "source": "আল্লাহর গুণবাচক নাম থেকে"
+  },
+  {
+    "arabic": "عبد الخبير",
+    "gender": "chele",
+    "letter": "আ",
+    "letterSlug": "aa",
+    "meaning": "সর্ববিষয়ে অবগত সত্তার বান্দা",
+    "nameBn": "আব্দুল খাবীর",
+    "slug": "abdul-khabir",
+    "source": "আল্লাহর গুণবাচক নাম থেকে"
+  },
+  {
+    "arabic": "تزكية",
+    "gender": "meye",
+    "letter": "ত",
+    "letterSlug": "ta",
+    "meaning": "আত্মশুদ্ধি ও পবিত্রতা",
+    "nameBn": "তাজকিয়া",
+    "slug": "tazkiya",
+    "source": null
+  },
+  {
+    "arabic": "رضا",
+    "gender": "meye",
+    "letter": "র",
+    "letterSlug": "r",
+    "meaning": "আল্লাহর ফয়সালায় সন্তুষ্টি",
+    "nameBn": "রিদা",
+    "slug": "rida",
+    "source": null
+  },
+  {
+    "arabic": "رجاء",
+    "gender": "meye",
+    "letter": "র",
+    "letterSlug": "r",
+    "meaning": "আল্লাহর রহমতের আশা",
+    "nameBn": "রজা",
+    "slug": "raja",
+    "source": null
+  },
+  {
+    "arabic": "محبة",
+    "gender": "meye",
+    "letter": "ম",
+    "letterSlug": "m",
+    "meaning": "ভালোবাসা ও অনুরাগ",
+    "nameBn": "মহাব্বা",
+    "slug": "mahabba",
+    "source": null
+  },
+  {
+    "arabic": "خشوع",
+    "gender": "meye",
+    "letter": "খ",
+    "letterSlug": "kh",
+    "meaning": "বিনয় ও একাগ্রতা",
+    "nameBn": "খুশু",
+    "slug": "khushu",
+    "source": null
   }
 ]
