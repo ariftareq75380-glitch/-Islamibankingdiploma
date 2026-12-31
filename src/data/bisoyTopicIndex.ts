@@ -212,6 +212,12 @@ export const BISOY_TOPIC_INDEX: BisoyTopicIndexEntry[] = [
     "searchTitle": "ইসলামী আন্দোলন না করার পরিণাম সম্পর্কে আয়াত ও হাদীস",
     "ayatCount": 3,
     "hadithCount": 0
+  },
+  {
+    "slug": "kuraner-aloke-kuran",
+    "searchTitle": "কুরআনের আলোকে কুরআন সম্পর্কে আয়াত ও হাদীস",
+    "ayatCount": 4,
+    "hadithCount": 0
   }
 ];
 
