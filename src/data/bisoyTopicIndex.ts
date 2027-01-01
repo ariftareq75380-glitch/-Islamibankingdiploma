@@ -218,6 +218,12 @@ export const BISOY_TOPIC_INDEX: BisoyTopicIndexEntry[] = [
     "searchTitle": "কুরআনের আলোকে কুরআন সম্পর্কে আয়াত ও হাদীস",
     "ayatCount": 4,
     "hadithCount": 0
+  },
+  {
+    "slug": "kuran-pather-purbe-aojubillahi-minash-shaitanir-rajim",
+    "searchTitle": "কুরআন পাঠের পূর্বে আউযুবিল্লাহি মিনাশ শাইতানির রাজীম পড়ার নির্দেশ সম্পর্কে আয়াত ও হাদীস",
+    "ayatCount": 1,
+    "hadithCount": 0
   }
 ];
 
