@@ -69,7 +69,7 @@ const NAMAZ_URLS = PRAYER_DISTRICTS.map((d) => ({
   lastmod: '2026-12-09',
 }));
 
-// Dua library (/dua hub + 239 dua pages) — static, lastmod 2026-12-08 (hub + new pages 2026-12-30).
+// Dua library (/dua hub + 249 dua pages) — static, lastmod 2026-12-08 (hub + new pages 2027-01-01).
 const DUA_URLS = [
   { loc: `${SITE_URL}/dua`, lastmod: '2026-12-25' },
   { loc: `${SITE_URL}/dua/ghumer-dua`, lastmod: '2026-12-08' },
@@ -311,6 +311,16 @@ const DUA_URLS = [
   { loc: `${SITE_URL}/dua/rabbana-afrigh-alayna-sabran-wa-tawaffana-dua`, lastmod: '2026-12-30' },
   { loc: `${SITE_URL}/dua/ibrahimer-dua-rabbana-inni-askantu`, lastmod: '2026-12-30' },
   { loc: `${SITE_URL}/dua/rabbi-unsurni-bima-kazzabun-dua`, lastmod: '2026-12-30' },
+  { loc: `${SITE_URL}/dua/rabbana-akhrijna-min-hadhihil-qaryah-dua`, lastmod: '2027-01-01' },
+  { loc: `${SITE_URL}/dua/anta-waliyyuna-faghfir-lana-dua`, lastmod: '2027-01-01' },
+  { loc: `${SITE_URL}/dua/rabbanaghfirli-yawma-yaqumul-hisab-dua`, lastmod: '2027-01-01' },
+  { loc: `${SITE_URL}/dua/faftah-bayni-wa-baynahum-dua`, lastmod: '2027-01-01' },
+  { loc: `${SITE_URL}/dua/rabbi-bima-anamta-alayya-dua`, lastmod: '2027-01-01' },
+  { loc: `${SITE_URL}/dua/asa-rabbi-an-yahdiyani-dua`, lastmod: '2027-01-01' },
+  { loc: `${SITE_URL}/dua/rabbij-al-hadha-baladan-aminan-dua`, lastmod: '2027-01-01' },
+  { loc: `${SITE_URL}/dua/inni-uidhuha-bika-dua`, lastmod: '2027-01-01' },
+  { loc: `${SITE_URL}/dua/rabbi-inni-zalamtu-nafsi-wa-aslamtu-dua`, lastmod: '2027-01-01' },
+  { loc: `${SITE_URL}/dua/bismillahi-majreha-wa-mursaha-dua`, lastmod: '2027-01-01' },
 ];
 
 // Hadith pages (/ajker-hadis + /bisoy-ayat-hadis hub + 19 topic pages) —
