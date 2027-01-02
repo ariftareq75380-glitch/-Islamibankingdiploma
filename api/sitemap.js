@@ -354,6 +354,7 @@ const HADITH_URLS = [
   { loc: `${SITE_URL}/bisoy-ayat-hadis/islami-andolon-na-korar-porinam`, lastmod: '2026-12-30' },
   { loc: `${SITE_URL}/bisoy-ayat-hadis/kuraner-aloke-kuran`, lastmod: '2026-12-31' },
   { loc: `${SITE_URL}/bisoy-ayat-hadis/kuran-pather-purbe-aojubillahi-minash-shaitanir-rajim`, lastmod: '2027-01-01' },
+  { loc: `${SITE_URL}/bisoy-ayat-hadis/bismillahir-rahmanir-rahim-porar-nirdesh`, lastmod: '2027-01-02' },
 ];
 
 // Islamic names (/islamic-names hub + 2 gender pages + letter pages) —

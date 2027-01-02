@@ -488,7 +488,7 @@ A free educational library for DIB candidates (Institute of Bankers, Bangladesh)
 - [Code 205 — ই-ব্যাংকিং (DIB Part 2)](https://islamibankingdiploma-4f7m.vercel.app/subject/205)
 - [Code 206 — ক্ষুদ্রঋণ ও পল্লী ব্যাংকিং: প্রচলিত ও ইসলামী (DIB Part 2)](https://islamibankingdiploma-4f7m.vercel.app/subject/206)
 
-## Other articles (124)
+## Other articles (125)
 
 ### নিয়োগ বিজ্ঞপ্তি
 
@@ -565,6 +565,7 @@ A free educational library for DIB candidates (Institute of Bankers, Bangladesh)
 
 ### ডিআইবি পার্ট-১ ও মূলনীতি
 
+- [হাওয়ালা — ঋণের দায় একজনের কাছ থেকে আরেকজনের কাছে কীভাবে যায় (কুরআন-হাদীস-ফিকহ)](https://islamibankingdiploma-4f7m.vercel.app/diploma/hawala-rin-sthanantor-kivabe-kore)
 - [মুজারা ও মুসাকাত — বর্গা চাষ ও বাগান পরিচর্যায় ফসল ভাগাভাগি কীভাবে করে (কুরআন-হাদীস-ফিকহ)](https://islamibankingdiploma-4f7m.vercel.app/diploma/muzara-musaqat-borga-chash-fosol-vagavagi)
 - [বাই সার্ফ — ইসলামি ব্যাংকে মুদ্রা বিনিময় কীভাবে করে (কুরআন-হাদীস-ফিকহ)](https://islamibankingdiploma-4f7m.vercel.app/diploma/bai-sarf-mudra-binimoy-kivabe-kore)
 - [রেমিট্যান্স — ইসলামি ব্যাংকে প্রবাসী আয় কীভাবে আসে, ২.৫% প্রণোদনা ও শরিয়াহ](https://islamibankingdiploma-4f7m.vercel.app/diploma/remittance-islami-bank-probashi-ay-kivabe-ase)

@@ -224,6 +224,12 @@ export const BISOY_TOPIC_INDEX: BisoyTopicIndexEntry[] = [
     "searchTitle": "কুরআন পাঠের পূর্বে আউযুবিল্লাহি মিনাশ শাইতানির রাজীম পড়ার নির্দেশ সম্পর্কে আয়াত ও হাদীস",
     "ayatCount": 1,
     "hadithCount": 0
+  },
+  {
+    "slug": "bismillahir-rahmanir-rahim-porar-nirdesh",
+    "searchTitle": "বিসমিল্লাহির রাহমানির রাহীম পড়ার নির্দেশ সম্পর্কে আয়াত ও হাদীস",
+    "ayatCount": 1,
+    "hadithCount": 0
   }
 ];
 
